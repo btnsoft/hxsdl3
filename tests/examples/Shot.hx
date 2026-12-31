@@ -242,7 +242,7 @@ class Shot {
 		return input == "camera" ? SDL.GetDisplays(count) /* any list with an id */ : SDL._GetCameras(count);
 
 	static function OpenCamera(id:CameraID, spec:CameraSpec):Camera {
-		final loaded = SDL.LoadPNG(Sys.getEnv("HXSDL3_SHOT_CAMERA"));
+		final loaded = SDL.ConvertSurface(SDL.LoadPNG(Sys.getEnv("HXSDL3_SHOT_CAMERA")), PixelFormat.RGBA32);
 		final scaled = SDL.ScaleSurface(loaded, 640, 480, ScaleMode.LINEAR);
 		picture = SDL.ConvertSurface(scaled, PixelFormat.NV12); // what a Mac camera gives
 		if (picture == null)
