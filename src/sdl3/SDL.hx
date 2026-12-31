@@ -2425,7 +2425,7 @@ class SDL {
 	public static function GetDefaultLogOutputFunction():Null<sdl3.Mem> { return sdl3.Mem.wrap(new sdl3.Mem(0), sdl3._native.Native.GetDefaultLogOutputFunction()); }
 	/** Get the current log output function. **/
 	public static function GetLogOutputFunction(callback:Null<sdl3.Data>, userdata:Null<sdl3.PtrRef>):Void { sdl3._native.Native.GetLogOutputFunction(sdl3.Mem.address(callback), sdl3.Mem.address(userdata)); sdl3._native.Memory.keep(callback); sdl3._native.Memory.keep(userdata); }
-	/** Replace the default log output function with one of your own. **/
+	/** Replace the default log output function with one of your own. `null` brings back the default output. **/
 	public static function SetLogOutputFunction(callback:Null<(category:Int, priority:sdl3.LogPriority, message:Null<String>) -> Void>):Void { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:Int, p1:Int, p2:sdl3.Ptr):Void { callback(p0, p1, sdl3._native.Convert.fromUtf8(p2)); }], 0); sdl3._native.Native.SetLogOutputFunction(slot); sdl3._native.Callbacks.replace("SDL_SetLogOutputFunction:" + sdl3._native.Callbacks.id(null), slot); }
 	/** Create a modal message box. **/
 	public static function ShowMessageBox(messageboxdata:Null<sdl3.MessageBoxData>, buttonid:Null<sdl3.Int32Ref>):Bool { final result = sdl3._native.Native.ShowMessageBox(sdl3.Mem.address(messageboxdata), sdl3.Mem.address(buttonid)); sdl3._native.Memory.keep(messageboxdata); sdl3._native.Memory.keep(buttonid); return result; }

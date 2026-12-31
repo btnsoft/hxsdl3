@@ -307,6 +307,54 @@ static int SDLCALL hxsdl_cb_CreateThreadWithProperties_fn(void *data) {
 	HXSDL_LEAVE(result == 0)
 	return (int)result;
 }
+static Sint64 SDLCALL hxsdl_cb_IOStreamInterface_size(void *userdata) {
+	volatile int64_t result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
+	if (c->hasValue) result = ((int64_t (*)(void *))c->fun)(c->value);
+	else result = ((int64_t (*)(void))c->fun)();
+	HXSDL_LEAVE(result == 0)
+	return (Sint64)result;
+}
+static Sint64 SDLCALL hxsdl_cb_IOStreamInterface_seek(void *userdata, Sint64 offset, SDL_IOWhence whence) {
+	volatile int64_t result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 1)
+	if (c->hasValue) result = ((int64_t (*)(void *, int64_t, int))c->fun)(c->value, (int64_t)offset, (int)whence);
+	else result = ((int64_t (*)(int64_t, int))c->fun)((int64_t)offset, (int)whence);
+	HXSDL_LEAVE(result == 0)
+	return (Sint64)result;
+}
+static size_t SDLCALL hxsdl_cb_IOStreamInterface_read(void *userdata, void *ptr, size_t size, SDL_IOStatus *status) {
+	volatile int64_t result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 2)
+	if (c->hasValue) result = ((int64_t (*)(void *, void *, int64_t, void *))c->fun)(c->value, (void *)ptr, (int64_t)size, (void *)status);
+	else result = ((int64_t (*)(void *, int64_t, void *))c->fun)((void *)ptr, (int64_t)size, (void *)status);
+	HXSDL_LEAVE(result == 0)
+	return (size_t)result;
+}
+static size_t SDLCALL hxsdl_cb_IOStreamInterface_write(void *userdata, const void *ptr, size_t size, SDL_IOStatus *status) {
+	volatile int64_t result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 3)
+	if (c->hasValue) result = ((int64_t (*)(void *, void *, int64_t, void *))c->fun)(c->value, (void *)ptr, (int64_t)size, (void *)status);
+	else result = ((int64_t (*)(void *, int64_t, void *))c->fun)((void *)ptr, (int64_t)size, (void *)status);
+	HXSDL_LEAVE(result == 0)
+	return (size_t)result;
+}
+static bool SDLCALL hxsdl_cb_IOStreamInterface_flush(void *userdata, SDL_IOStatus *status) {
+	volatile bool result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 4)
+	if (c->hasValue) result = ((bool (*)(void *, void *))c->fun)(c->value, (void *)status);
+	else result = ((bool (*)(void *))c->fun)((void *)status);
+	HXSDL_LEAVE(result == 0)
+	return (bool)result;
+}
+static bool SDLCALL hxsdl_cb_IOStreamInterface_close(void *userdata) {
+	volatile bool result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 5)
+	if (c->hasValue) result = ((bool (*)(void *))c->fun)(c->value);
+	else result = ((bool (*)(void))c->fun)();
+	HXSDL_LEAVE(result == 0)
+	return (bool)result;
+}
 static bool SDLCALL hxsdl_cb_StorageInterface_close(void *userdata) {
 	volatile bool result = 0;
 	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
@@ -394,54 +442,6 @@ static Uint64 SDLCALL hxsdl_cb_StorageInterface_space_remaining(void *userdata) 
 	else result = ((int64_t (*)(void))c->fun)();
 	HXSDL_LEAVE(result == 0)
 	return (Uint64)result;
-}
-static Sint64 SDLCALL hxsdl_cb_IOStreamInterface_size(void *userdata) {
-	volatile int64_t result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
-	if (c->hasValue) result = ((int64_t (*)(void *))c->fun)(c->value);
-	else result = ((int64_t (*)(void))c->fun)();
-	HXSDL_LEAVE(result == 0)
-	return (Sint64)result;
-}
-static Sint64 SDLCALL hxsdl_cb_IOStreamInterface_seek(void *userdata, Sint64 offset, SDL_IOWhence whence) {
-	volatile int64_t result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 1)
-	if (c->hasValue) result = ((int64_t (*)(void *, int64_t, int))c->fun)(c->value, (int64_t)offset, (int)whence);
-	else result = ((int64_t (*)(int64_t, int))c->fun)((int64_t)offset, (int)whence);
-	HXSDL_LEAVE(result == 0)
-	return (Sint64)result;
-}
-static size_t SDLCALL hxsdl_cb_IOStreamInterface_read(void *userdata, void *ptr, size_t size, SDL_IOStatus *status) {
-	volatile int64_t result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 2)
-	if (c->hasValue) result = ((int64_t (*)(void *, void *, int64_t, void *))c->fun)(c->value, (void *)ptr, (int64_t)size, (void *)status);
-	else result = ((int64_t (*)(void *, int64_t, void *))c->fun)((void *)ptr, (int64_t)size, (void *)status);
-	HXSDL_LEAVE(result == 0)
-	return (size_t)result;
-}
-static size_t SDLCALL hxsdl_cb_IOStreamInterface_write(void *userdata, const void *ptr, size_t size, SDL_IOStatus *status) {
-	volatile int64_t result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 3)
-	if (c->hasValue) result = ((int64_t (*)(void *, void *, int64_t, void *))c->fun)(c->value, (void *)ptr, (int64_t)size, (void *)status);
-	else result = ((int64_t (*)(void *, int64_t, void *))c->fun)((void *)ptr, (int64_t)size, (void *)status);
-	HXSDL_LEAVE(result == 0)
-	return (size_t)result;
-}
-static bool SDLCALL hxsdl_cb_IOStreamInterface_flush(void *userdata, SDL_IOStatus *status) {
-	volatile bool result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 4)
-	if (c->hasValue) result = ((bool (*)(void *, void *))c->fun)(c->value, (void *)status);
-	else result = ((bool (*)(void *))c->fun)((void *)status);
-	HXSDL_LEAVE(result == 0)
-	return (bool)result;
-}
-static bool SDLCALL hxsdl_cb_IOStreamInterface_close(void *userdata) {
-	volatile bool result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 5)
-	if (c->hasValue) result = ((bool (*)(void *))c->fun)(c->value);
-	else result = ((bool (*)(void))c->fun)();
-	HXSDL_LEAVE(result == 0)
-	return (bool)result;
 }
 static void SDLCALL hxsdl_cb_VirtualJoystickDesc_Update(void *userdata) {
 	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
