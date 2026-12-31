@@ -30,7 +30,7 @@ class Callbacks {
 		return {add: () -> { SDL.AddAtomicInt(value, 1); }, get: () -> SDL.GetAtomicInt(value)};
 	}
 
-	static function wait(done:() -> Bool, ms = 3000):Bool {
+	public static function wait(done:() -> Bool, ms = 3000):Bool {
 		final end = SDL.GetTicks() + ms;
 		while (!done()) {
 			if (SDL.GetTicks() > end) return false;

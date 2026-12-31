@@ -184,8 +184,7 @@ class Test {
 		final samples = new FloatRef(4800);
 		check("queue audio", SDL.PutAudioStreamData(stream, samples, 4800 * 4) && SDL.GetAudioStreamQueued(stream) == 19200);
 		SDL.ResumeAudioStreamDevice(stream);
-		SDL.Delay(60);
-		check("audio plays", SDL.GetAudioStreamQueued(stream) < 19200);
+		check("audio plays", Callbacks.wait(() -> SDL.GetAudioStreamQueued(stream) < 19200));
 		SDL.DestroyAudioStream(stream);
 	}
 
