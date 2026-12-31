@@ -3,18 +3,19 @@ package sdl3;
 
 /** A structure specifying parameters related to binding buffers in a compute pass. **/
 class GPUStorageBufferReadWriteBinding extends sdl3.Mem {
-	public static inline final SIZE = 16;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(16, 8, 8);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(16, 8, 8));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUStorageBufferReadWriteBinding return view(new GPUStorageBufferReadWriteBinding(0), index * SIZE);
 
-	public var buffer(get, set):GPUBuffer;
-	inline function get_buffer():GPUBuffer return new GPUBuffer(getPtr(0));
-	inline function set_buffer(v:GPUBuffer):GPUBuffer { setPtr(0, v.ptr); return v; }
+	public var buffer(get, set):sdl3.GPUBuffer;
+	inline function get_buffer():sdl3.GPUBuffer return new sdl3.GPUBuffer(getPtr(0));
+	inline function set_buffer(v:sdl3.GPUBuffer):sdl3.GPUBuffer { setPtr(0, v.ptr); return v; }
 	public var cycle(get, set):Bool;
-	inline function get_cycle():Bool return getBool(8);
-	inline function set_cycle(v:Bool):Bool { setBool(8, v); return v; }
+	inline function get_cycle():Bool return getBool(sdl3._native.Memory.pick(8, 4, 4));
+	inline function set_cycle(v:Bool):Bool { setBool(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
 }

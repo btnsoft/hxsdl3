@@ -6,21 +6,21 @@ class PinchFingerEvent extends sdl3.Mem {
 	public static inline final SIZE = 24;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 24);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):PinchFingerEvent return view(new PinchFingerEvent(0), index * SIZE);
 
-	public var type(get, set):EventType;
-	inline function get_type():EventType return getI32(0);
-	inline function set_type(v:EventType):EventType { setI32(0, v); return v; }
+	public var type(get, set):sdl3.EventType;
+	inline function get_type():sdl3.EventType return getI32(0);
+	inline function set_type(v:sdl3.EventType):sdl3.EventType { setI32(0, v); return v; }
 	public var timestamp(get, set):haxe.Int64;
 	inline function get_timestamp():haxe.Int64 return getI64(8);
 	inline function set_timestamp(v:haxe.Int64):haxe.Int64 { setI64(8, v); return v; }
 	public var scale(get, set):Float;
 	inline function get_scale():Float return getF32(16);
 	inline function set_scale(v:Float):Float { setF32(16, v); return v; }
-	public var windowID(get, set):WindowID;
-	inline function get_windowID():WindowID return getI32(20);
-	inline function set_windowID(v:WindowID):WindowID { setI32(20, v); return v; }
+	public var windowID(get, set):sdl3.WindowID;
+	inline function get_windowID():sdl3.WindowID return getI32(20);
+	inline function set_windowID(v:sdl3.WindowID):sdl3.WindowID { setI32(20, v); return v; }
 }

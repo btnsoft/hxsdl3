@@ -1,6 +1,6 @@
 package sdl3;
 
-/** C `Sint64 *`, `Uint64 *` and `size_t *`: an out parameter, or an array when `count` is more than one. **/
+/** C `Sint64 *` and `Uint64 *`: an out parameter, or an array when `count` is more than one. **/
 class Int64Ref extends Mem {
 	public var value(get, set):haxe.Int64;
 

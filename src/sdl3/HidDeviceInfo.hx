@@ -2,10 +2,11 @@
 package sdl3;
 
 class HidDeviceInfo extends sdl3.Mem {
-	public static inline final SIZE = 80;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(80, 52, 52);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(80, 52, 52));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):HidDeviceInfo return view(new HidDeviceInfo(0), index * SIZE);
@@ -14,36 +15,42 @@ class HidDeviceInfo extends sdl3.Mem {
 	inline function get_path():Null<String> return getString(0);
 	inline function set_path(v:Null<String>):Null<String> { setString(0, v); return v; }
 	public var vendor_id(get, set):Int;
-	inline function get_vendor_id():Int return getU16(8);
-	inline function set_vendor_id(v:Int):Int { setU16(8, v); return v; }
+	inline function get_vendor_id():Int return getU16(sdl3._native.Memory.pick(8, 4, 4));
+	inline function set_vendor_id(v:Int):Int { setU16(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
 	public var product_id(get, set):Int;
-	inline function get_product_id():Int return getU16(10);
-	inline function set_product_id(v:Int):Int { setU16(10, v); return v; }
+	inline function get_product_id():Int return getU16(sdl3._native.Memory.pick(10, 6, 6));
+	inline function set_product_id(v:Int):Int { setU16(sdl3._native.Memory.pick(10, 6, 6), v); return v; }
+	public var serial_number(get, never):Null<String>;
+	inline function get_serial_number():Null<String> return sdl3.SDL.WideToUTF8(sdl3.Mem.wrap(new sdl3.Mem(0), getPtr(sdl3._native.Memory.pick(16, 8, 8))));
 	public var release_number(get, set):Int;
-	inline function get_release_number():Int return getU16(24);
-	inline function set_release_number(v:Int):Int { setU16(24, v); return v; }
+	inline function get_release_number():Int return getU16(sdl3._native.Memory.pick(24, 12, 12));
+	inline function set_release_number(v:Int):Int { setU16(sdl3._native.Memory.pick(24, 12, 12), v); return v; }
+	public var manufacturer_string(get, never):Null<String>;
+	inline function get_manufacturer_string():Null<String> return sdl3.SDL.WideToUTF8(sdl3.Mem.wrap(new sdl3.Mem(0), getPtr(sdl3._native.Memory.pick(32, 16, 16))));
+	public var product_string(get, never):Null<String>;
+	inline function get_product_string():Null<String> return sdl3.SDL.WideToUTF8(sdl3.Mem.wrap(new sdl3.Mem(0), getPtr(sdl3._native.Memory.pick(40, 20, 20))));
 	public var usage_page(get, set):Int;
-	inline function get_usage_page():Int return getU16(48);
-	inline function set_usage_page(v:Int):Int { setU16(48, v); return v; }
+	inline function get_usage_page():Int return getU16(sdl3._native.Memory.pick(48, 24, 24));
+	inline function set_usage_page(v:Int):Int { setU16(sdl3._native.Memory.pick(48, 24, 24), v); return v; }
 	public var usage(get, set):Int;
-	inline function get_usage():Int return getU16(50);
-	inline function set_usage(v:Int):Int { setU16(50, v); return v; }
+	inline function get_usage():Int return getU16(sdl3._native.Memory.pick(50, 26, 26));
+	inline function set_usage(v:Int):Int { setU16(sdl3._native.Memory.pick(50, 26, 26), v); return v; }
 	public var interface_number(get, set):Int;
-	inline function get_interface_number():Int return getI32(52);
-	inline function set_interface_number(v:Int):Int { setI32(52, v); return v; }
+	inline function get_interface_number():Int return getI32(sdl3._native.Memory.pick(52, 28, 28));
+	inline function set_interface_number(v:Int):Int { setI32(sdl3._native.Memory.pick(52, 28, 28), v); return v; }
 	public var interface_class(get, set):Int;
-	inline function get_interface_class():Int return getI32(56);
-	inline function set_interface_class(v:Int):Int { setI32(56, v); return v; }
+	inline function get_interface_class():Int return getI32(sdl3._native.Memory.pick(56, 32, 32));
+	inline function set_interface_class(v:Int):Int { setI32(sdl3._native.Memory.pick(56, 32, 32), v); return v; }
 	public var interface_subclass(get, set):Int;
-	inline function get_interface_subclass():Int return getI32(60);
-	inline function set_interface_subclass(v:Int):Int { setI32(60, v); return v; }
+	inline function get_interface_subclass():Int return getI32(sdl3._native.Memory.pick(60, 36, 36));
+	inline function set_interface_subclass(v:Int):Int { setI32(sdl3._native.Memory.pick(60, 36, 36), v); return v; }
 	public var interface_protocol(get, set):Int;
-	inline function get_interface_protocol():Int return getI32(64);
-	inline function set_interface_protocol(v:Int):Int { setI32(64, v); return v; }
-	public var bus_type(get, set):HidBusType;
-	inline function get_bus_type():HidBusType return getI32(68);
-	inline function set_bus_type(v:HidBusType):HidBusType { setI32(68, v); return v; }
-	public var next(get, set):Null<HidDeviceInfo>;
-	inline function get_next():Null<HidDeviceInfo> { final address = getPtr(72); return address == null ? null : sdl3.Mem.wrap(new HidDeviceInfo(0), address); }
-	inline function set_next(v:Null<HidDeviceInfo>):Null<HidDeviceInfo> { setMem(72, v); return v; }
+	inline function get_interface_protocol():Int return getI32(sdl3._native.Memory.pick(64, 40, 40));
+	inline function set_interface_protocol(v:Int):Int { setI32(sdl3._native.Memory.pick(64, 40, 40), v); return v; }
+	public var bus_type(get, set):sdl3.HidBusType;
+	inline function get_bus_type():sdl3.HidBusType return getI32(sdl3._native.Memory.pick(68, 44, 44));
+	inline function set_bus_type(v:sdl3.HidBusType):sdl3.HidBusType { setI32(sdl3._native.Memory.pick(68, 44, 44), v); return v; }
+	public var next(get, set):Null<sdl3.HidDeviceInfo>;
+	inline function get_next():Null<sdl3.HidDeviceInfo> return sdl3.Mem.wrap(new sdl3.HidDeviceInfo(0), getPtr(sdl3._native.Memory.pick(72, 48, 48)));
+	inline function set_next(v:Null<sdl3.HidDeviceInfo>):Null<sdl3.HidDeviceInfo> { setMem(sdl3._native.Memory.pick(72, 48, 48), v); return v; }
 }

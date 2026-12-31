@@ -32,7 +32,7 @@ def library_folder():
     return Path(os.environ.get("SDL3_LIB") or NATIVE / "lib" / host()).resolve()
 
 
-def library(name):
+def find_library(name):
     """The file to link for an SDL library: the name the system looks for at run time comes first."""
     names = {
         "macos": [f"lib{name}.0.dylib", f"lib{name}.dylib"],
@@ -42,7 +42,14 @@ def library(name):
     for file in names:
         if (library_folder() / file).exists():
             return library_folder() / file
-    raise SystemExit(f"There is no {names[0]} in {library_folder()}")
+    return None
+
+
+def library(name):
+    found = find_library(name)
+    if not found:
+        raise SystemExit(f"There is no {name} library in {library_folder()}")
+    return found
 
 
 def hashlink(file, folders):
@@ -115,7 +122,11 @@ def build(source, env):
 
 
 def main(names=()):
-    names = names or [p.stem[:-len("_hl")] for p in sorted(NATIVE.glob("*_hl.c"))]
+    if not names:
+        names = [p.stem[:-len("_hl")] for p in sorted(NATIVE.glob("*_hl.c"))]
+        for name in [n for n in names if n != "hxsdl3" and not find_library(n.replace("hxsdl3", "SDL3"))]:
+            print(f"skipped {name}.hdll: its SDL library is not in {library_folder()}")
+            names.remove(name)
     env = msvc() if host().startswith("windows") else dict(os.environ)
     for name in names:
         build(NATIVE / f"{name}_hl.c", env)

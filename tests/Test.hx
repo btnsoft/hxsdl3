@@ -6,7 +6,7 @@ class Test {
 	static var failed = 0;
 	static var passed = 0;
 
-	static function check(what:String, ok:Bool) {
+	public static function check(what:String, ok:Bool) {
 		if (ok) passed++ else { failed++; Sys.println('FAIL $what   SDL: ${SDL.GetError()}'); }
 	}
 
@@ -23,12 +23,14 @@ class Test {
 		gamepad();
 		audio();
 		surface();
+		Callbacks.run();
+		Libraries.run();
 		SDL.Quit();
 		Sys.println('$passed passed, $failed failed (${#if hl "HashLink" #else "hxcpp" #end}, ${SDL.GetPlatform()}, SDL ${SDL.GetRevision()})');
 		Sys.exit(failed == 0 ? 0 : 1);
 	}
 
-	static function collect() {
+	public static function collect() {
 		for (_ in 0...3) {
 			#if hl hl.Gc.major(); #else cpp.vm.Gc.run(true); #end
 			for (_ in 0...2000) new Rect(4);

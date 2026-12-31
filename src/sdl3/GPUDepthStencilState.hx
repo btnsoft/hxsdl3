@@ -6,18 +6,18 @@ class GPUDepthStencilState extends sdl3.Mem {
 	public static inline final SIZE = 44;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 44);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUDepthStencilState return view(new GPUDepthStencilState(0), index * SIZE);
 
-	public var compare_op(get, set):GPUCompareOp;
-	inline function get_compare_op():GPUCompareOp return getI32(0);
-	inline function set_compare_op(v:GPUCompareOp):GPUCompareOp { setI32(0, v); return v; }
-	public var back_stencil_state(get, never):GPUStencilOpState;
-	inline function get_back_stencil_state():GPUStencilOpState return view(new GPUStencilOpState(0), 4);
-	public var front_stencil_state(get, never):GPUStencilOpState;
-	inline function get_front_stencil_state():GPUStencilOpState return view(new GPUStencilOpState(0), 20);
+	public var compare_op(get, set):sdl3.GPUCompareOp;
+	inline function get_compare_op():sdl3.GPUCompareOp return getI32(0);
+	inline function set_compare_op(v:sdl3.GPUCompareOp):sdl3.GPUCompareOp { setI32(0, v); return v; }
+	public var back_stencil_state(get, never):sdl3.GPUStencilOpState;
+	inline function get_back_stencil_state():sdl3.GPUStencilOpState return view(new sdl3.GPUStencilOpState(0), 4);
+	public var front_stencil_state(get, never):sdl3.GPUStencilOpState;
+	inline function get_front_stencil_state():sdl3.GPUStencilOpState return view(new sdl3.GPUStencilOpState(0), 20);
 	public var compare_mask(get, set):Int;
 	inline function get_compare_mask():Int return getU8(36);
 	inline function set_compare_mask(v:Int):Int { setU8(36, v); return v; }

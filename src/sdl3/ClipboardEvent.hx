@@ -3,17 +3,18 @@ package sdl3;
 
 /** An event triggered when the clipboard contents have changed (event.clipboard.*) **/
 class ClipboardEvent extends sdl3.Mem {
-	public static inline final SIZE = 32;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(32, 32, 28);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(32, 32, 28));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):ClipboardEvent return view(new ClipboardEvent(0), index * SIZE);
 
-	public var type(get, set):EventType;
-	inline function get_type():EventType return getI32(0);
-	inline function set_type(v:EventType):EventType { setI32(0, v); return v; }
+	public var type(get, set):sdl3.EventType;
+	inline function get_type():sdl3.EventType return getI32(0);
+	inline function set_type(v:sdl3.EventType):sdl3.EventType { setI32(0, v); return v; }
 	public var timestamp(get, set):haxe.Int64;
 	inline function get_timestamp():haxe.Int64 return getI64(8);
 	inline function set_timestamp(v:haxe.Int64):haxe.Int64 { setI64(8, v); return v; }
@@ -24,6 +25,6 @@ class ClipboardEvent extends sdl3.Mem {
 	inline function get_num_mime_types():Int return getI32(20);
 	inline function set_num_mime_types(v:Int):Int { setI32(20, v); return v; }
 	public var mime_types(get, set):Null<sdl3.PtrRef>;
-	inline function get_mime_types():Null<sdl3.PtrRef> { final address = getPtr(24); return address == null ? null : sdl3.Mem.wrap(new sdl3.PtrRef(0), address); }
+	inline function get_mime_types():Null<sdl3.PtrRef> return sdl3.Mem.wrap(new sdl3.PtrRef(0), getPtr(24));
 	inline function set_mime_types(v:Null<sdl3.PtrRef>):Null<sdl3.PtrRef> { setMem(24, v); return v; }
 }

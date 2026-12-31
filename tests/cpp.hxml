@@ -1,4 +1,5 @@
 -cp tests
 -lib hxsdl3
+-resource tests/boxes.ttf@font
 -main Test
 -cpp build/cpp

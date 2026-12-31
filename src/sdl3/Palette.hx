@@ -3,10 +3,11 @@ package sdl3;
 
 /** A set of indexed colors representing a palette. **/
 class Palette extends sdl3.Mem {
-	public static inline final SIZE = 24;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(24, 16, 16);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(24, 16, 16));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):Palette return view(new Palette(0), index * SIZE);
@@ -14,13 +15,13 @@ class Palette extends sdl3.Mem {
 	public var ncolors(get, set):Int;
 	inline function get_ncolors():Int return getI32(0);
 	inline function set_ncolors(v:Int):Int { setI32(0, v); return v; }
-	public var colors(get, set):Null<Color>;
-	inline function get_colors():Null<Color> { final address = getPtr(8); return address == null ? null : sdl3.Mem.wrap(new Color(0), address); }
-	inline function set_colors(v:Null<Color>):Null<Color> { setMem(8, v); return v; }
+	public var colors(get, set):Null<sdl3.Color>;
+	inline function get_colors():Null<sdl3.Color> return sdl3.Mem.wrap(new sdl3.Color(0), getPtr(sdl3._native.Memory.pick(8, 4, 4)));
+	inline function set_colors(v:Null<sdl3.Color>):Null<sdl3.Color> { setMem(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
 	public var version(get, set):Int;
-	inline function get_version():Int return getI32(16);
-	inline function set_version(v:Int):Int { setI32(16, v); return v; }
+	inline function get_version():Int return getI32(sdl3._native.Memory.pick(16, 8, 8));
+	inline function set_version(v:Int):Int { setI32(sdl3._native.Memory.pick(16, 8, 8), v); return v; }
 	public var refcount(get, set):Int;
-	inline function get_refcount():Int return getI32(20);
-	inline function set_refcount(v:Int):Int { setI32(20, v); return v; }
+	inline function get_refcount():Int return getI32(sdl3._native.Memory.pick(20, 12, 12));
+	inline function set_refcount(v:Int):Int { setI32(sdl3._native.Memory.pick(20, 12, 12), v); return v; }
 }

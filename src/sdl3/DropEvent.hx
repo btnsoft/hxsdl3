@@ -3,23 +3,24 @@ package sdl3;
 
 /** An event used to drop text or request a file open by the system (event.drop.*) **/
 class DropEvent extends sdl3.Mem {
-	public static inline final SIZE = 48;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(48, 40, 36);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(48, 40, 36));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):DropEvent return view(new DropEvent(0), index * SIZE);
 
-	public var type(get, set):EventType;
-	inline function get_type():EventType return getI32(0);
-	inline function set_type(v:EventType):EventType { setI32(0, v); return v; }
+	public var type(get, set):sdl3.EventType;
+	inline function get_type():sdl3.EventType return getI32(0);
+	inline function set_type(v:sdl3.EventType):sdl3.EventType { setI32(0, v); return v; }
 	public var timestamp(get, set):haxe.Int64;
 	inline function get_timestamp():haxe.Int64 return getI64(8);
 	inline function set_timestamp(v:haxe.Int64):haxe.Int64 { setI64(8, v); return v; }
-	public var windowID(get, set):WindowID;
-	inline function get_windowID():WindowID return getI32(16);
-	inline function set_windowID(v:WindowID):WindowID { setI32(16, v); return v; }
+	public var windowID(get, set):sdl3.WindowID;
+	inline function get_windowID():sdl3.WindowID return getI32(16);
+	inline function set_windowID(v:sdl3.WindowID):sdl3.WindowID { setI32(16, v); return v; }
 	public var x(get, set):Float;
 	inline function get_x():Float return getF32(20);
 	inline function set_x(v:Float):Float { setF32(20, v); return v; }
@@ -27,9 +28,9 @@ class DropEvent extends sdl3.Mem {
 	inline function get_y():Float return getF32(24);
 	inline function set_y(v:Float):Float { setF32(24, v); return v; }
 	public var source(get, set):Null<String>;
-	inline function get_source():Null<String> return getString(32);
-	inline function set_source(v:Null<String>):Null<String> { setString(32, v); return v; }
+	inline function get_source():Null<String> return getString(sdl3._native.Memory.pick(32, 28, 28));
+	inline function set_source(v:Null<String>):Null<String> { setString(sdl3._native.Memory.pick(32, 28, 28), v); return v; }
 	public var data(get, set):Null<String>;
-	inline function get_data():Null<String> return getString(40);
-	inline function set_data(v:Null<String>):Null<String> { setString(40, v); return v; }
+	inline function get_data():Null<String> return getString(sdl3._native.Memory.pick(40, 32, 32));
+	inline function set_data(v:Null<String>):Null<String> { setString(sdl3._native.Memory.pick(40, 32, 32), v); return v; }
 }

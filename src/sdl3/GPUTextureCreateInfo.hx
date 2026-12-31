@@ -6,20 +6,20 @@ class GPUTextureCreateInfo extends sdl3.Mem {
 	public static inline final SIZE = 36;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 36);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUTextureCreateInfo return view(new GPUTextureCreateInfo(0), index * SIZE);
 
-	public var type(get, set):GPUTextureType;
-	inline function get_type():GPUTextureType return getI32(0);
-	inline function set_type(v:GPUTextureType):GPUTextureType { setI32(0, v); return v; }
-	public var format(get, set):GPUTextureFormat;
-	inline function get_format():GPUTextureFormat return getI32(4);
-	inline function set_format(v:GPUTextureFormat):GPUTextureFormat { setI32(4, v); return v; }
-	public var usage(get, set):GPUTextureUsageFlags;
-	inline function get_usage():GPUTextureUsageFlags return getI32(8);
-	inline function set_usage(v:GPUTextureUsageFlags):GPUTextureUsageFlags { setI32(8, v); return v; }
+	public var type(get, set):sdl3.GPUTextureType;
+	inline function get_type():sdl3.GPUTextureType return getI32(0);
+	inline function set_type(v:sdl3.GPUTextureType):sdl3.GPUTextureType { setI32(0, v); return v; }
+	public var format(get, set):sdl3.GPUTextureFormat;
+	inline function get_format():sdl3.GPUTextureFormat return getI32(4);
+	inline function set_format(v:sdl3.GPUTextureFormat):sdl3.GPUTextureFormat { setI32(4, v); return v; }
+	public var usage(get, set):sdl3.GPUTextureUsageFlags;
+	inline function get_usage():sdl3.GPUTextureUsageFlags return getI32(8);
+	inline function set_usage(v:sdl3.GPUTextureUsageFlags):sdl3.GPUTextureUsageFlags { setI32(8, v); return v; }
 	public var width(get, set):Int;
 	inline function get_width():Int return getI32(12);
 	inline function set_width(v:Int):Int { setI32(12, v); return v; }
@@ -32,10 +32,10 @@ class GPUTextureCreateInfo extends sdl3.Mem {
 	public var num_levels(get, set):Int;
 	inline function get_num_levels():Int return getI32(24);
 	inline function set_num_levels(v:Int):Int { setI32(24, v); return v; }
-	public var sample_count(get, set):GPUSampleCount;
-	inline function get_sample_count():GPUSampleCount return getI32(28);
-	inline function set_sample_count(v:GPUSampleCount):GPUSampleCount { setI32(28, v); return v; }
-	public var props(get, set):PropertiesID;
-	inline function get_props():PropertiesID return getI32(32);
-	inline function set_props(v:PropertiesID):PropertiesID { setI32(32, v); return v; }
+	public var sample_count(get, set):sdl3.GPUSampleCount;
+	inline function get_sample_count():sdl3.GPUSampleCount return getI32(28);
+	inline function set_sample_count(v:sdl3.GPUSampleCount):sdl3.GPUSampleCount { setI32(28, v); return v; }
+	public var props(get, set):sdl3.PropertiesID;
+	inline function get_props():sdl3.PropertiesID return getI32(32);
+	inline function set_props(v:sdl3.PropertiesID):sdl3.PropertiesID { setI32(32, v); return v; }
 }

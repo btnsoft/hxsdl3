@@ -1,5 +1,9 @@
 <xml>
-	<set name="HXSDL3_GLUE" value="hxsdl3" />
-	<set name="HXSDL3_LINK" value="SDL3" />
-	<include name="${haxelib:hxsdl3}/native/Library.xml" />
+	<section unless="HXSDL3_CORE">
+		<set name="HXSDL3_CORE" value="1" />
+		<set name="HXSDL3_GLUE" value="hxsdl3" />
+		<set name="HXSDL3_LINK" value="SDL3" />
+		<set name="HXSDL3_PART" value="sdl" />
+		<include name="${haxelib:hxsdl3}/native/Library.xml" />
+	</section>
 </xml>

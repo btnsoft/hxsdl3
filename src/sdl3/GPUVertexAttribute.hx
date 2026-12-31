@@ -6,7 +6,7 @@ class GPUVertexAttribute extends sdl3.Mem {
 	public static inline final SIZE = 16;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 16);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUVertexAttribute return view(new GPUVertexAttribute(0), index * SIZE);
@@ -17,9 +17,9 @@ class GPUVertexAttribute extends sdl3.Mem {
 	public var buffer_slot(get, set):Int;
 	inline function get_buffer_slot():Int return getI32(4);
 	inline function set_buffer_slot(v:Int):Int { setI32(4, v); return v; }
-	public var format(get, set):GPUVertexElementFormat;
-	inline function get_format():GPUVertexElementFormat return getI32(8);
-	inline function set_format(v:GPUVertexElementFormat):GPUVertexElementFormat { setI32(8, v); return v; }
+	public var format(get, set):sdl3.GPUVertexElementFormat;
+	inline function get_format():sdl3.GPUVertexElementFormat return getI32(8);
+	inline function set_format(v:sdl3.GPUVertexElementFormat):sdl3.GPUVertexElementFormat { setI32(8, v); return v; }
 	public var offset(get, set):Int;
 	inline function get_offset():Int return getI32(12);
 	inline function set_offset(v:Int):Int { setI32(12, v); return v; }

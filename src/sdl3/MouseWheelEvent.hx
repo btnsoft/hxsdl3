@@ -3,35 +3,36 @@ package sdl3;
 
 /** Mouse wheel event structure (event.wheel.*) **/
 class MouseWheelEvent extends sdl3.Mem {
-	public static inline final SIZE = 56;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(56, 56, 52);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(56, 56, 52));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):MouseWheelEvent return view(new MouseWheelEvent(0), index * SIZE);
 
-	public var type(get, set):EventType;
-	inline function get_type():EventType return getI32(0);
-	inline function set_type(v:EventType):EventType { setI32(0, v); return v; }
+	public var type(get, set):sdl3.EventType;
+	inline function get_type():sdl3.EventType return getI32(0);
+	inline function set_type(v:sdl3.EventType):sdl3.EventType { setI32(0, v); return v; }
 	public var timestamp(get, set):haxe.Int64;
 	inline function get_timestamp():haxe.Int64 return getI64(8);
 	inline function set_timestamp(v:haxe.Int64):haxe.Int64 { setI64(8, v); return v; }
-	public var windowID(get, set):WindowID;
-	inline function get_windowID():WindowID return getI32(16);
-	inline function set_windowID(v:WindowID):WindowID { setI32(16, v); return v; }
-	public var which(get, set):MouseID;
-	inline function get_which():MouseID return getI32(20);
-	inline function set_which(v:MouseID):MouseID { setI32(20, v); return v; }
+	public var windowID(get, set):sdl3.WindowID;
+	inline function get_windowID():sdl3.WindowID return getI32(16);
+	inline function set_windowID(v:sdl3.WindowID):sdl3.WindowID { setI32(16, v); return v; }
+	public var which(get, set):sdl3.MouseID;
+	inline function get_which():sdl3.MouseID return getI32(20);
+	inline function set_which(v:sdl3.MouseID):sdl3.MouseID { setI32(20, v); return v; }
 	public var x(get, set):Float;
 	inline function get_x():Float return getF32(24);
 	inline function set_x(v:Float):Float { setF32(24, v); return v; }
 	public var y(get, set):Float;
 	inline function get_y():Float return getF32(28);
 	inline function set_y(v:Float):Float { setF32(28, v); return v; }
-	public var direction(get, set):MouseWheelDirection;
-	inline function get_direction():MouseWheelDirection return getI32(32);
-	inline function set_direction(v:MouseWheelDirection):MouseWheelDirection { setI32(32, v); return v; }
+	public var direction(get, set):sdl3.MouseWheelDirection;
+	inline function get_direction():sdl3.MouseWheelDirection return getI32(32);
+	inline function set_direction(v:sdl3.MouseWheelDirection):sdl3.MouseWheelDirection { setI32(32, v); return v; }
 	public var mouse_x(get, set):Float;
 	inline function get_mouse_x():Float return getF32(36);
 	inline function set_mouse_x(v:Float):Float { setF32(36, v); return v; }

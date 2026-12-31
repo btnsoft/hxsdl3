@@ -3,44 +3,45 @@ package sdl3;
 
 /** A structure specifying the parameters of a color target used by a render pass. **/
 class GPUColorTargetInfo extends sdl3.Mem {
-	public static inline final SIZE = 64;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(64, 52, 52);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(64, 52, 52));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUColorTargetInfo return view(new GPUColorTargetInfo(0), index * SIZE);
 
-	public var texture(get, set):GPUTexture;
-	inline function get_texture():GPUTexture return new GPUTexture(getPtr(0));
-	inline function set_texture(v:GPUTexture):GPUTexture { setPtr(0, v.ptr); return v; }
+	public var texture(get, set):sdl3.GPUTexture;
+	inline function get_texture():sdl3.GPUTexture return new sdl3.GPUTexture(getPtr(0));
+	inline function set_texture(v:sdl3.GPUTexture):sdl3.GPUTexture { setPtr(0, v.ptr); return v; }
 	public var mip_level(get, set):Int;
-	inline function get_mip_level():Int return getI32(8);
-	inline function set_mip_level(v:Int):Int { setI32(8, v); return v; }
+	inline function get_mip_level():Int return getI32(sdl3._native.Memory.pick(8, 4, 4));
+	inline function set_mip_level(v:Int):Int { setI32(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
 	public var layer_or_depth_plane(get, set):Int;
-	inline function get_layer_or_depth_plane():Int return getI32(12);
-	inline function set_layer_or_depth_plane(v:Int):Int { setI32(12, v); return v; }
-	public var clear_color(get, never):FColor;
-	inline function get_clear_color():FColor return view(new FColor(0), 16);
-	public var load_op(get, set):GPULoadOp;
-	inline function get_load_op():GPULoadOp return getI32(32);
-	inline function set_load_op(v:GPULoadOp):GPULoadOp { setI32(32, v); return v; }
-	public var store_op(get, set):GPUStoreOp;
-	inline function get_store_op():GPUStoreOp return getI32(36);
-	inline function set_store_op(v:GPUStoreOp):GPUStoreOp { setI32(36, v); return v; }
-	public var resolve_texture(get, set):GPUTexture;
-	inline function get_resolve_texture():GPUTexture return new GPUTexture(getPtr(40));
-	inline function set_resolve_texture(v:GPUTexture):GPUTexture { setPtr(40, v.ptr); return v; }
+	inline function get_layer_or_depth_plane():Int return getI32(sdl3._native.Memory.pick(12, 8, 8));
+	inline function set_layer_or_depth_plane(v:Int):Int { setI32(sdl3._native.Memory.pick(12, 8, 8), v); return v; }
+	public var clear_color(get, never):sdl3.FColor;
+	inline function get_clear_color():sdl3.FColor return view(new sdl3.FColor(0), sdl3._native.Memory.pick(16, 12, 12));
+	public var load_op(get, set):sdl3.GPULoadOp;
+	inline function get_load_op():sdl3.GPULoadOp return getI32(sdl3._native.Memory.pick(32, 28, 28));
+	inline function set_load_op(v:sdl3.GPULoadOp):sdl3.GPULoadOp { setI32(sdl3._native.Memory.pick(32, 28, 28), v); return v; }
+	public var store_op(get, set):sdl3.GPUStoreOp;
+	inline function get_store_op():sdl3.GPUStoreOp return getI32(sdl3._native.Memory.pick(36, 32, 32));
+	inline function set_store_op(v:sdl3.GPUStoreOp):sdl3.GPUStoreOp { setI32(sdl3._native.Memory.pick(36, 32, 32), v); return v; }
+	public var resolve_texture(get, set):sdl3.GPUTexture;
+	inline function get_resolve_texture():sdl3.GPUTexture return new sdl3.GPUTexture(getPtr(sdl3._native.Memory.pick(40, 36, 36)));
+	inline function set_resolve_texture(v:sdl3.GPUTexture):sdl3.GPUTexture { setPtr(sdl3._native.Memory.pick(40, 36, 36), v.ptr); return v; }
 	public var resolve_mip_level(get, set):Int;
-	inline function get_resolve_mip_level():Int return getI32(48);
-	inline function set_resolve_mip_level(v:Int):Int { setI32(48, v); return v; }
+	inline function get_resolve_mip_level():Int return getI32(sdl3._native.Memory.pick(48, 40, 40));
+	inline function set_resolve_mip_level(v:Int):Int { setI32(sdl3._native.Memory.pick(48, 40, 40), v); return v; }
 	public var resolve_layer(get, set):Int;
-	inline function get_resolve_layer():Int return getI32(52);
-	inline function set_resolve_layer(v:Int):Int { setI32(52, v); return v; }
+	inline function get_resolve_layer():Int return getI32(sdl3._native.Memory.pick(52, 44, 44));
+	inline function set_resolve_layer(v:Int):Int { setI32(sdl3._native.Memory.pick(52, 44, 44), v); return v; }
 	public var cycle(get, set):Bool;
-	inline function get_cycle():Bool return getBool(56);
-	inline function set_cycle(v:Bool):Bool { setBool(56, v); return v; }
+	inline function get_cycle():Bool return getBool(sdl3._native.Memory.pick(56, 48, 48));
+	inline function set_cycle(v:Bool):Bool { setBool(sdl3._native.Memory.pick(56, 48, 48), v); return v; }
 	public var cycle_resolve_texture(get, set):Bool;
-	inline function get_cycle_resolve_texture():Bool return getBool(57);
-	inline function set_cycle_resolve_texture(v:Bool):Bool { setBool(57, v); return v; }
+	inline function get_cycle_resolve_texture():Bool return getBool(sdl3._native.Memory.pick(57, 49, 49));
+	inline function set_cycle_resolve_texture(v:Bool):Bool { setBool(sdl3._native.Memory.pick(57, 49, 49), v); return v; }
 }

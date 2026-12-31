@@ -1,9 +1,10 @@
 <!--
-	Adds one SDL library and its glue to an hxcpp build. Build.xml sets these two and includes this file;
+	Adds one SDL library and its glue to an hxcpp build. Build.xml sets these and includes this file;
 	a further library does the same in its own Build-<name>.xml:
 
 		HXSDL3_GLUE   the glue: native/<HXSDL3_GLUE>_cpp.cpp
 		HXSDL3_LINK   the library: SDL3, SDL3_image, ...
+		HXSDL3_PART   its files in native/generated: sdl, image, ...
 
 	The library comes from native/lib/<platform>, or from SDL3_LIB (a define or an environment variable), and is
 	copied next to the program. Files that a library loads by itself need a <copyFile> of their own there.
@@ -54,7 +55,16 @@
 	</section>
 
 	<files id="hxsdl3">
-		<file name="${HXSDL3}/${HXSDL3_GLUE}_cpp.cpp" />
+		<file name="${HXSDL3}/${HXSDL3_GLUE}_cpp.cpp">
+			<depend name="${HXSDL3}/hxsdl3.h" />
+			<depend name="${HXSDL3}/hxsdl3_runtime_cpp.h" />
+			<depend name="${HXSDL3}/hxsdl3_shims.h" />
+			<depend name="${HXSDL3}/hxsdl3_slot.h" />
+			<depend name="${HXSDL3}/hxsdl3_slot_impl.h" />
+			<depend name="${HXSDL3}/generated/${HXSDL3_PART}_functions.inc" />
+			<depend name="${HXSDL3}/generated/${HXSDL3_PART}_callbacks_cpp.inc" />
+			<depend name="${HXSDL3}/generated/${HXSDL3_PART}_layout.inc" />
+		</file>
 	</files>
 
 	<!-- Links the file under the name that the system looks for at run time, so no symbolic links are needed. -->
