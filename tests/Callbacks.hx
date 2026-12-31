@@ -20,6 +20,7 @@ class Callbacks {
 		mainThread();
 		app();
 		released();
+		manyInARow();
 		text();
 		platform();
 	}
@@ -318,6 +319,29 @@ class Callbacks {
 
 	static function app() {
 		check("run app", SDL.RunApp(0, null, (argc, argv) -> 7, null) == 7);
+	}
+
+	/** A callback costs the same after many others. **/
+	static function manyInARow() {
+		final props = SDL.CreateProperties();
+		SDL.SetNumberProperty(props, "n", 1);
+		var calls = 0;
+		final each = (_, _) -> { calls++; };
+		function best():Float {
+			var least = 1e9;
+			for (_ in 0...3) {
+				final start = haxe.Timer.stamp();
+				for (_ in 0...2000) SDL.EnumerateProperties(props, each);
+				least = Math.min(least, haxe.Timer.stamp() - start);
+			}
+			return least;
+		}
+		final first = best();
+		for (_ in 0...60000) SDL.EnumerateProperties(props, each);
+		final last = best();
+		check("callbacks stay fast", calls == 72000 && last < first * 8 + 0.02);
+		if (last >= first * 8 + 0.02) Sys.println('  2000 callbacks took ${Math.round(first * 1e6)} us, later ${Math.round(last * 1e6)} us');
+		SDL.DestroyProperties(props);
 	}
 
 	/** Slots must not keep closures alive after their last use. **/

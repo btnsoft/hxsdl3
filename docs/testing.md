@@ -1,6 +1,6 @@
 # Testing
 
-`tests/run.py` makes 240 checks on each target, and `tests/examples/check.py` builds and runs all 50 examples. They use a
+`tests/run.py` makes 241 checks on each target, and `tests/examples/check.py` builds and runs all 50 examples. They use a
 hidden window, a silent sound device and faked input.
 
 Many of them follow the tests of others: SDL's own suite, [sdl3-rs](https://github.com/vhspace/sdl3-rs) and
