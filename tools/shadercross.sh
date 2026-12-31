@@ -26,7 +26,6 @@ shadercross() {
 		-DSDLSHADERCROSS_SHARED=ON -DSDLSHADERCROSS_STATIC=OFF -DSDLSHADERCROSS_CLI=OFF -DSDLSHADERCROSS_INSTALL=OFF "$@"
 }
 license() { cp "$src/$2" "$out/licenses/$1.txt"; }
-find1() { find "$build" "$work" -name "$1" -type f | head -1; }
 
 case $platform in
 macos)
@@ -70,7 +69,7 @@ windows-*)
 		zip=$work/dxc_2026_02_20.zip
 		curl -sfL -o "$zip" https://github.com/microsoft/DirectXShaderCompiler/releases/download/v1.9.2602/dxc_2026_02_20.zip
 		echo "a1e89031421cf3c1fca6627766ab3020ca4f962ac7e2caa7fab2b33a8436151e  $zip" | sha256sum -c -
-		unzip -qo "$zip" -d "$dxc"
+		mkdir -p "$dxc" && (cd "$dxc" && cmake -E tar xf ../dxc_2026_02_20.zip)
 	fi
 	# the C++ runtime is linked in, so the DLLs do not need the Visual C++ redistributable
 	runtime="-DCMAKE_POLICY_DEFAULT_CMP0091=NEW -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded"

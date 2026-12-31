@@ -7,8 +7,8 @@ RUN dnf -y install dnf-plugins-core epel-release && dnf config-manager --set-ena
 		wayland-devel patchelf cpio file binutils && \
 	alternatives --set python3 /usr/bin/python3.12 && dnf clean all
 
-# PipeWire and libdecor are too old or missing in AlmaLinux 8. SDL loads both at runtime and only needs their
-# headers and library names here, so the newer packages do not raise the glibc version.
+# PipeWire, libdecor and liburing are too old or missing in AlmaLinux 8. SDL loads them at runtime and only needs their
+# headers and library names here, so the packages of AlmaLinux 9 do not raise the glibc version.
 RUN set -e; for target in x64:x86_64 arm64:aarch64; do \
 		root=/sysroot/${target%:*}; arch=${target#*:}; \
 		for dir in bin sbin lib lib64; do mkdir -p $root/usr/$dir; ln -s usr/$dir $root/$dir; done; \
@@ -25,7 +25,7 @@ RUN set -e; for target in x64:x86_64 arm64:aarch64; do \
 			--repofrompath=el9-app,https://repo.almalinux.org/almalinux/9/AppStream/$arch/os \
 			--repofrompath=el9-crb,https://repo.almalinux.org/almalinux/9/CRB/$arch/os \
 			--repofrompath=el9-base,https://repo.almalinux.org/almalinux/9/BaseOS/$arch/os \
-			pipewire-devel pipewire-libs libdecor-devel libdecor liburing-devel liburing; \
+			pipewire-devel pipewire-libs libdecor-devel libdecor liburing-devel liburing kernel-headers; \
 		for rpm in *.$arch.rpm; do rpm2cpio $rpm | (cd $root && cpio -idmu --quiet); done; \
 		cd / && rm -rf /tmp/el9 $root/var/cache/dnf; \
 	done; dnf clean all
