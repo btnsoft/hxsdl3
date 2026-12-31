@@ -72,5 +72,6 @@ The Windows files are the original ones.
 | SDL_net on Linux | none | |
 | SDL_shadercross | `SDLSHADERCROSS_STATIC=OFF`, `SDLSHADERCROSS_CLI=OFF`; `SDLSHADERCROSS_VENDORED=ON` except on Windows; macOS: arm64 and x86_64 for macOS 11; Windows: C++ runtime linked in | only the shared library is used |
 | SPIRV-Cross | shared; Windows: C++ runtime linked in | no Visual C++ redistributable needed |
-| DXC on macOS and Linux | the options that SDL_shadercross sets; linux-arm64 takes the code generator (tablegen) from a separate x64 build | it is a cross build |
+| DXC on macOS and Linux | the options that SDL_shadercross sets; Linux: `LLVM_ENABLE_ZLIB=OFF`; linux-arm64 takes the code generator (tablegen) from a separate x64 build | not every system has zlib, and shaders do not use it; linux-arm64 is a cross build |
+| DXC's validator on Linux | the library name inside the file is `libdxil.so` instead of `libdxildll.so` | DXC loads it as `libdxil.so` |
 | DXC on Windows | not built: Microsoft's release 1.9.2602, the one that SDL_shadercross pins | |
