@@ -117,7 +117,7 @@ class World {
 			1.5 + Math.sin(pitch) * distance,
 			CENTER[2] + Math.cos(yaw) * Math.cos(pitch) * distance
 		];
-		final camera = multiply(perspective(0.9, aspect, 0.1, 200), lookAt(eye, [0, 1.8, 0]));
+		final camera = multiply(perspective(0.9, aspect, 0.5, 200), lookAt(eye, [0, 1.8, 0]));
 		final light = multiply(orthographic(19, 1, 80), lookAt([for (v in SUN) v * 40], [0, 0, 0]));
 		final view = FloatRef.of(camera.concat(light).concat([0, 1, aspect, 0]));
 		final ground_ = FloatRef.of(camera.concat(light).concat([count, 1, aspect, 0]));
@@ -393,6 +393,9 @@ class World {
 		info.fragment_shader = shader(fragment, ShaderStage.FRAGMENT);
 		info.primitive_type = GPUPrimitiveType.TRIANGLELIST;
 		if (options.mesh) {
+			// Otherwise the far sides shine through at the edges, where they are as deep as the near ones.
+			info.rasterizer_state.cull_mode = GPUCullMode.BACK;
+			info.rasterizer_state.front_face = GPUFrontFace.COUNTER_CLOCKWISE;
 			final attributes = new GPUVertexAttribute(3);
 			for (i => format in [GPUVertexElementFormat.FLOAT3, GPUVertexElementFormat.FLOAT3, GPUVertexElementFormat.FLOAT2]) {
 				attributes.at(i).location = i;
@@ -518,7 +521,7 @@ class World {
 				for (corner in [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) {
 					final position = [0.0, 0.0, 0.0], normal = [0.0, 0.0, 0.0];
 					position[axis] = normal[axis] = side;
-					position[(axis + 1) % 3] = corner[0];
+					position[(axis + 1) % 3] = corner[0] * side; // counterclockwise from outside
 					position[(axis + 2) % 3] = corner[1];
 					for (v in position.concat(normal)) out.push(v);
 					// the picture stands upright on the sides, and is not mirrored
