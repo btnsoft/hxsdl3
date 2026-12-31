@@ -67,6 +67,9 @@ haxelib dev hxsdl3 path/to/hxsdl3
 haxelib run hxsdl3 install         # downloads the SDL libraries for this computer
 ```
 
+There is no release yet, so `install` has nothing to download today. Until then `docs/natives.md` tells how to build the
+libraries, and the "Packs" workflow keeps them as artifacts.
+
 - **hxcpp:** nothing else. The glue is compiled with your program and the libraries are copied next to it. Use
   hxcpp 4.3.184 or newer on Apple silicon.
 - **HashLink:** `haxelib run hxsdl3 copy <folder>` puts the `.hdll` files and the SDL libraries next to your `.hl` file.

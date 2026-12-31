@@ -139,10 +139,39 @@ jobs:
           curl -sfL -o hxcpp.zip "$HXCPP_URL"
           echo "$HXCPP_SHA256  hxcpp.zip" | sha256sum -c -
           haxelib newrepo && haxelib install hxcpp.zip --quiet && haxelib dev hxsdl3 .
+          echo "HASHLINK=$PWD/hashlink" >> "$GITHUB_ENV"
           HASHLINK="$PWD/hashlink" python3 tests/run.py
+      - name: Examples
+        if: matrix.arch == 'x64'
+        env:
+          HXCPP_CACHE_MB: 0 # parallel builds would delete each other's cache folders
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb xauth mesa-vulkan-drivers libvulkan1 libxcursor1 libxi6 \
+            libxrandr2 libxss1 libxtst6 libxfixes3 libxkbcommon0 libegl1 libgl1
+          xvfb-run -a python3 tests/examples/check.py
+
+  # hxcpp only: HashLink 1.16 has no release for Linux on arm64
+  linux-arm64-test:
+    if: github.ref_type != 'tag'
+    needs: linux
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: linux-arm64
+          path: build/packs
+      - name: Test
+        run: |
+          mkdir -p native/lib/linux-arm64 && unzip -q build/packs/hxsdl3-linux-arm64.zip -d native/lib/linux-arm64
+          sudo apt-get update && sudo apt-get install -y haxe g++
+          curl -sfL -o hxcpp.zip "$HXCPP_URL"
+          echo "$HXCPP_SHA256  hxcpp.zip" | sha256sum -c -
+          haxelib newrepo && haxelib install hxcpp.zip --quiet && haxelib dev hxsdl3 .
+          python3 tests/run.py cpp
 
   packs:
-    needs: [macos, windows, linux]
+    needs: [macos, windows, linux, linux-arm64-test]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
