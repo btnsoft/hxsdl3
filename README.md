@@ -47,7 +47,14 @@ Early. Everything is generated from the SDL headers: 1500 functions, 140 structs
 | | HashLink | hxcpp |
 |---|---|---|
 | macOS (Apple silicon) | tested | tested |
-| Windows, Linux | not tested yet | not tested yet |
+| Windows x64 | tested | tested |
+| Linux x64 | tested without a real GPU or desktop | tested without a real GPU or desktop |
+| Windows x86 | no | builds, but crashes at random in the thread tests |
+
+The tests use a hidden window, a silent sound device and faked input. The oldest HashLink that works is 1.12.
+On Windows, drawing to a window was tested with Vulkan; Direct3D 12 was only tested drawing to a texture.
+On Linux, HashLink 1.16 passes, but a nightly build of the coming 2.0 (458d8cc) crashed at random in the garbage
+collector test. The reason is not known yet.
 
 [`docs/coverage.md`](docs/coverage.md) lists everything that is not bound, with the reason.
 
@@ -92,6 +99,9 @@ SDL, HashLink and hxcpp are used as they are published. This is everything that 
 
 - **HashLink on Windows** (`native/delayload.c`). `hl.exe` comes with an `SDL3.dll` of its own, often an older one, which
   Windows would load first. The `.hdll` files load the SDL libraries next to them instead.
+- **HashLink 1.12 to 1.15** (`native/hxsdl3_runtime_hl.h`). They do not export the function that prints an uncaught
+  exception, so callbacks use a copy of it. On Windows, `hl.h` also turns names like `CreateWindow` into macros, so there
+  the glue defines its functions without them.
 - **The SDL libraries for macOS** (`tools/natives.py`). The official frameworks become plain `.dylib` files: other install
   names and search path, and a new ad hoc signature.
 - **The SDL libraries for Linux** (`tools/linux`). Built here, because there are no official ones: without sndio, and with
@@ -123,8 +133,12 @@ We found these while testing and do not patch them:
 
 ```sh
 python3 tools/generate.py      # regenerate from native/include, needs clang
-python3 tests/run.py           # both targets, needs HashLink
+python3 tests/run.py           # both targets, needs HashLink; --cube also draws a picture with the GPU
+python3 tests/examples/check.py   # builds and runs every example
 ```
+
+Without a desktop, in an SSH session for example, set `SDL_GPU_DRIVER=vulkan` on Windows, because Direct3D 12 cannot draw to
+a window there. On Linux use `xvfb-run -a`.
 
 To move to a new SDL version, replace the headers in `native/include` and run the generator. The C compiler checks
 every struct size and field offset, so a mismatch is a build error.
