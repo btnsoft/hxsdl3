@@ -12,10 +12,11 @@
 struct hxsdl_opaque { unsigned char byte; };
 inline bool operator==(const ::cpp::Pointer<hxsdl_opaque> &a, const ::cpp::Pointer<hxsdl_opaque> &b) { return a.ptr == b.ptr; }
 
-/* Offsets that differ between 64-bit, 32-bit, and 32-bit x86 outside Windows. */
+/* Offsets that differ between 64-bit, 32-bit, and 32-bit where 8-byte values are 4-aligned: x86 outside Windows, and
+   Visual C++, for which SDL's headers pack structs that way. */
 #if defined(__LP64__) || defined(_WIN64) || defined(__aarch64__) || defined(__x86_64__)
 #define HXSDL_PICK(wide, narrow, x86) (wide)
-#elif defined(__i386__) && !defined(_WIN32)
+#elif defined(_MSC_VER) || (defined(__i386__) && !defined(_WIN32))
 #define HXSDL_PICK(wide, narrow, x86) (x86)
 #else
 #define HXSDL_PICK(wide, narrow, x86) (narrow)
