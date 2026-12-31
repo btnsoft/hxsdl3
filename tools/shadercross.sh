@@ -2,7 +2,7 @@
 # Builds SDL_shadercross, which has no releases, with SPIRV-Cross and DXC as shared libraries.
 #   tools/shadercross.sh <platform>
 # macos: on a Mac. windows-x64, windows-arm64, windows-x86: in Git Bash with the Visual C++ environment of that
-# target. linux-*: inside the container, see tools/linux. android-*: anywhere with ANDROID_NDK set, without DXC,
+# target. linux-*: inside the container, see tools/linux. android-*: anywhere with ANDROID_NDK_ROOT set, without DXC,
 # so there is no HLSL input. Not for ios and tvos.
 # SDL3 has to be in native/lib/<platform> already. Needs CMake, Ninja, Python 3 and git.
 set -e
@@ -87,7 +87,7 @@ windows-*)
 	;;
 android-*)
 	shadercross -DSDLSHADERCROSS_VENDORED=ON -DSDLSHADERCROSS_DXC=OFF -DANDROID_ABI="${platform#android-}" \
-		-DCMAKE_TOOLCHAIN_FILE="${ANDROID_NDK:?}/build/cmake/android.toolchain.cmake" -DANDROID_PLATFORM=android-21 \
+		-DCMAKE_TOOLCHAIN_FILE="${ANDROID_NDK_ROOT:?}/build/cmake/android.toolchain.cmake" -DANDROID_PLATFORM=android-21 \
 		-DANDROID_STL=c++_static "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-z,max-page-size=16384 -s"
 	cmake --build "$build" --target SDL3_shadercross-shared
 	for name in SDL3_shadercross spirv-cross-c-shared; do

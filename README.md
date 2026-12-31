@@ -50,17 +50,18 @@ Early. Everything is generated from the SDL headers: 1500 functions, 140 structs
 
 ## Setup
 
-Needs Haxe 4.3. The SDL libraries go in `native/lib/<platform>`, for example `native/lib/macos`,
-`native/lib/linux-x64` or `native/lib/windows-x64`. Then:
+Needs Haxe 4.3.
 
 ```sh
 haxelib dev hxsdl3 path/to/hxsdl3
+haxelib run hxsdl3 install         # downloads the SDL libraries for this computer
 ```
 
 - **hxcpp:** nothing else. The glue is compiled with your program and the libraries are copied next to it. Use
   hxcpp 4.3.184 or newer on Apple silicon.
-- **HashLink:** run `python3 tools/build_hdll.py` once, with `HASHLINK` set to a HashLink release or source tree.
-  Put the `.hdll` files and the SDL libraries you use next to your `.hl` file.
+- **HashLink:** `haxelib run hxsdl3 copy <folder>` puts the `.hdll` files and the SDL libraries next to your `.hl` file.
+
+[`docs/natives.md`](docs/natives.md) has the list of platforms and tells how the libraries are made.
 
 ## Things to know
 
