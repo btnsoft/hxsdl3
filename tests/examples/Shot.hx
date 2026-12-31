@@ -76,6 +76,12 @@ class Shot {
 		return SDL._RenderPresent(renderer);
 	}
 
+	static function UpdateWindowSurface(window:Window):Bool {
+		if (!done)
+			save(SDL.DuplicateSurface(SDL.GetWindowSurface(window)));
+		return SDL._UpdateWindowSurface(window);
+	}
+
 	static function due():Bool
 		return !done && SDL.GetTicks() >= time;
 

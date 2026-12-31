@@ -98,7 +98,7 @@ class Main {
 
 			final now = SDL.GetTicksNS();
 			for (i in 0...playerCount)
-				players[i].update(Int64.toInt(now - past) * 1e-9, MAP_BOX_SCALE);
+				players[i].update(Int64.toInt((now - past) / 1000) / 1000000, MAP_BOX_SCALE);
 			draw(renderer);
 			if (now - lastCount >= second) {
 				lastCount = now;
