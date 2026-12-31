@@ -23,12 +23,28 @@ SHOTS = run.ROOT / "build" / "shots"
 # Faked input, see Shot.hx. A few run on SDL's dummy video driver, which has its own clipboard and mouse.
 INPUT = {
     "audio/planar-data": "click-left", "misc/clipboard": "copy-paste", "pen/drawing-lines": "pen",
-    "demo/snake": "right", "demo/woodeneye-008": "players", "camera/read-and-draw": "camera", "camera/vhs-camera": "camera",
+    "demo/snake": "down", "demo/woodeneye-008": "players", "camera/read-and-draw": "camera", "camera/vhs-camera": "camera",
     "input/joystick-polling": "pad", "input/joystick-events": "pad", "input/gamepad-polling": "pad",
     "input/gamepad-events": "pad", "input/gamepad-rumble": "pad",
 }
 DUMMY_VIDEO = {"misc/clipboard", "demo/woodeneye-008"}
+ARGUMENTS = {"demo/bytepusher": lambda: [bytepusher()]}
 NO_PICTURE = {"camera/list", "dialogs/message-box"}  # these only print
+
+
+def bytepusher():
+    """A program for the BytePusher example: it copies a picture to the screen, one byte per instruction."""
+    code, picture, screen = 0x100000, 0x020000, 0x010000
+    ram = bytearray(code + 0x10000 * 9)
+    ram[2:6] = code.to_bytes(3, "big") + bytes([screen >> 16])
+    for i in range(0x10000):
+        x, y = i % 256, i // 256
+        ram[picture + i] = x * 6 // 256 * 36 + y * 6 // 256 * 6 + (x + y) % 6
+        following = code + (i + 1) % 0x10000 * 9
+        ram[code + i * 9:code + i * 9 + 9] = b"".join(n.to_bytes(3, "big") for n in (picture + i, screen + i, following))
+    path = run.ROOT / "build" / "check" / "picture.BytePusher"
+    path.write_bytes(ram)
+    return str(path)
 
 
 def script(command, env=None, log=None, timeout=300):
@@ -56,6 +72,7 @@ def check(job):
     picture = SHOTS / f"{name.replace('/', '-')}-{target}.bmp"
     picture.unlink(missing_ok=True)
     command, env = run.hashlink(out / "main.hl") if target == "hl" else ([str(out / "Main")], dict(os.environ))
+    command += ARGUMENTS.get(name, list)()
     env.update(SDL_AUDIO_DRIVER="dummy", SDL_MAC_BACKGROUND_APP="1", HXSDL3_SHOT=str(picture),
                HXSDL3_SHOT_CAMERA=str(run.EXAMPLES / "assets" / "sample.png"))
     if name in INPUT:

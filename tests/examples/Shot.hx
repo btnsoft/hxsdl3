@@ -182,7 +182,7 @@ class Shot {
 			e -> key(e, EventType.KEY_DOWN, Keycode.W, 2),
 			e -> key(e, EventType.KEY_DOWN, Keycode.D, 2)
 		],
-		"right" => [e -> key(e, EventType.KEY_DOWN, Keycode.RIGHT, 0)],
+		"down" => [e -> key(e, EventType.KEY_DOWN, Keycode.DOWN, 0)],
 	];
 
 	static function mouse(event:Event, type:EventType, x:Float, y:Float) {
