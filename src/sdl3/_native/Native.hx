@@ -3,11 +3,44 @@ package sdl3._native;
 
 #if hl
 class Native {
+	@:hlNative("hxsdl3", "malloc") public static function malloc(size:sdl3._native.I64):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "calloc") public static function calloc(nmemb:sdl3._native.I64, size:sdl3._native.I64):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "realloc") public static function realloc(mem:sdl3.Ptr, size:sdl3._native.I64):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "free") public static function free(mem:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "aligned_alloc") public static function aligned_alloc(alignment:sdl3._native.I64, size:sdl3._native.I64):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "aligned_free") public static function aligned_free(mem:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "GetNumAllocations") public static function GetNumAllocations():Int { return 0;}
+	@:hlNative("hxsdl3", "GetEnvironment") public static function GetEnvironment():sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "CreateEnvironment") public static function CreateEnvironment(populated:Bool):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "GetEnvironmentVariable") public static function GetEnvironmentVariable(env:sdl3.Ptr, name:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "GetEnvironmentVariables") public static function GetEnvironmentVariables(env:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "SetEnvironmentVariable") public static function SetEnvironmentVariable(env:sdl3.Ptr, name:sdl3.Ptr, value:sdl3.Ptr, overwrite:Bool):Bool { return false;}
+	@:hlNative("hxsdl3", "UnsetEnvironmentVariable") public static function UnsetEnvironmentVariable(env:sdl3.Ptr, name:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "DestroyEnvironment") public static function DestroyEnvironment(env:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "getenv") public static function getenv(name:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "setenv_unsafe") public static function setenv_unsafe(name:sdl3.Ptr, value:sdl3.Ptr, overwrite:Int):Int { return 0;}
+	@:hlNative("hxsdl3", "unsetenv_unsafe") public static function unsetenv_unsafe(name:sdl3.Ptr):Int { return 0;}
+	@:hlNative("hxsdl3", "crc16") public static function crc16(crc:Int, data:sdl3.Ptr, len:sdl3._native.I64):Int { return 0;}
+	@:hlNative("hxsdl3", "crc32") public static function crc32(crc:Int, data:sdl3.Ptr, len:sdl3._native.I64):Int { return 0;}
+	@:hlNative("hxsdl3", "murmur3_32") public static function murmur3_32(data:sdl3.Ptr, len:sdl3._native.I64, seed:Int):Int { return 0;}
+	@:hlNative("hxsdl3", "memset") public static function memset(dst:sdl3.Ptr, c:Int, len:sdl3._native.I64):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "srand") public static function srand(seed:sdl3._native.I64):Void {}
+	@:hlNative("hxsdl3", "rand") public static function rand(n:Int):Int { return 0;}
+	@:hlNative("hxsdl3", "randf") public static function randf():sdl3._native.F32 { return 0;}
+	@:hlNative("hxsdl3", "rand_bits") public static function rand_bits():Int { return 0;}
+	@:hlNative("hxsdl3", "rand_r") public static function rand_r(state:sdl3.Ptr, n:Int):Int { return 0;}
+	@:hlNative("hxsdl3", "randf_r") public static function randf_r(state:sdl3.Ptr):sdl3._native.F32 { return 0;}
+	@:hlNative("hxsdl3", "rand_bits_r") public static function rand_bits_r(state:sdl3.Ptr):Int { return 0;}
+	@:hlNative("hxsdl3", "ReportAssertion") public static function ReportAssertion(data:sdl3.Ptr, func:sdl3.Ptr, file:sdl3.Ptr, line:Int):Int { return 0;}
+	@:hlNative("hxsdl3", "SetAssertionHandler") public static function SetAssertionHandler(slot:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "GetDefaultAssertionHandler") public static function GetDefaultAssertionHandler():sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "GetAssertionHandler") public static function GetAssertionHandler(puserdata:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "GetAssertionReport") public static function GetAssertionReport():sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "ResetAssertionReport") public static function ResetAssertionReport():Void {}
 	@:hlNative("hxsdl3", "AsyncIOFromFile") public static function AsyncIOFromFile(file:sdl3.Ptr, mode:sdl3.Ptr):sdl3.Ptr { return null;}
-	@:hlNative("hxsdl3", "GetAsyncIOSize") public static function GetAsyncIOSize(asyncio:sdl3.Ptr):hl.I64 { return 0;}
-	@:hlNative("hxsdl3", "ReadAsyncIO") public static function ReadAsyncIO(asyncio:sdl3.Ptr, ptr:sdl3.Ptr, offset:hl.I64, size:hl.I64, queue:sdl3.Ptr, userdata:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "WriteAsyncIO") public static function WriteAsyncIO(asyncio:sdl3.Ptr, ptr:sdl3.Ptr, offset:hl.I64, size:hl.I64, queue:sdl3.Ptr, userdata:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "GetAsyncIOSize") public static function GetAsyncIOSize(asyncio:sdl3.Ptr):sdl3._native.I64 { return 0;}
+	@:hlNative("hxsdl3", "ReadAsyncIO") public static function ReadAsyncIO(asyncio:sdl3.Ptr, ptr:sdl3.Ptr, offset:sdl3._native.I64, size:sdl3._native.I64, queue:sdl3.Ptr, userdata:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "WriteAsyncIO") public static function WriteAsyncIO(asyncio:sdl3.Ptr, ptr:sdl3.Ptr, offset:sdl3._native.I64, size:sdl3._native.I64, queue:sdl3.Ptr, userdata:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "CloseAsyncIO") public static function CloseAsyncIO(asyncio:sdl3.Ptr, flush:Bool, queue:sdl3.Ptr, userdata:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "CreateAsyncIOQueue") public static function CreateAsyncIOQueue():sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "DestroyAsyncIOQueue") public static function DestroyAsyncIOQueue(queue:sdl3.Ptr):Void {}
@@ -15,6 +48,23 @@ class Native {
 	@:hlNative("hxsdl3", "WaitAsyncIOResult") public static function WaitAsyncIOResult(queue:sdl3.Ptr, outcome:sdl3.Ptr, timeoutMS:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "SignalAsyncIOQueue") public static function SignalAsyncIOQueue(queue:sdl3.Ptr):Void {}
 	@:hlNative("hxsdl3", "LoadFileAsync") public static function LoadFileAsync(file:sdl3.Ptr, queue:sdl3.Ptr, userdata:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "TryLockSpinlock") public static function TryLockSpinlock(lock:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "LockSpinlock") public static function LockSpinlock(lock:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "UnlockSpinlock") public static function UnlockSpinlock(lock:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "MemoryBarrierReleaseFunction") public static function MemoryBarrierReleaseFunction():Void {}
+	@:hlNative("hxsdl3", "MemoryBarrierAcquireFunction") public static function MemoryBarrierAcquireFunction():Void {}
+	@:hlNative("hxsdl3", "CompareAndSwapAtomicInt") public static function CompareAndSwapAtomicInt(a:sdl3.Ptr, oldval:Int, newval:Int):Bool { return false;}
+	@:hlNative("hxsdl3", "SetAtomicInt") public static function SetAtomicInt(a:sdl3.Ptr, v:Int):Int { return 0;}
+	@:hlNative("hxsdl3", "GetAtomicInt") public static function GetAtomicInt(a:sdl3.Ptr):Int { return 0;}
+	@:hlNative("hxsdl3", "AddAtomicInt") public static function AddAtomicInt(a:sdl3.Ptr, v:Int):Int { return 0;}
+	@:hlNative("hxsdl3", "CompareAndSwapAtomicU32") public static function CompareAndSwapAtomicU32(a:sdl3.Ptr, oldval:Int, newval:Int):Bool { return false;}
+	@:hlNative("hxsdl3", "SetAtomicU32") public static function SetAtomicU32(a:sdl3.Ptr, v:Int):Int { return 0;}
+	@:hlNative("hxsdl3", "GetAtomicU32") public static function GetAtomicU32(a:sdl3.Ptr):Int { return 0;}
+	@:hlNative("hxsdl3", "AddAtomicU32") public static function AddAtomicU32(a:sdl3.Ptr, v:Int):Int { return 0;}
+	@:hlNative("hxsdl3", "CompareAndSwapAtomicPointer") public static function CompareAndSwapAtomicPointer(a:sdl3.Ptr, oldval:sdl3.Ptr, newval:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "SetAtomicPointer") public static function SetAtomicPointer(a:sdl3.Ptr, v:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "GetAtomicPointer") public static function GetAtomicPointer(a:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "SetError") public static function SetError(message:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "OutOfMemory") public static function OutOfMemory():Bool { return false;}
 	@:hlNative("hxsdl3", "GetError") public static function GetError():sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "ClearError") public static function ClearError():Bool { return false;}
@@ -23,38 +73,79 @@ class Native {
 	@:hlNative("hxsdl3", "CopyProperties") public static function CopyProperties(src:Int, dst:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "LockProperties") public static function LockProperties(props:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "UnlockProperties") public static function UnlockProperties(props:Int):Void {}
+	@:hlNative("hxsdl3", "SetPointerPropertyWithCleanup") public static function SetPointerPropertyWithCleanup(props:Int, name:sdl3.Ptr, value:sdl3.Ptr, slot:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "SetPointerProperty") public static function SetPointerProperty(props:Int, name:sdl3.Ptr, value:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "SetStringProperty") public static function SetStringProperty(props:Int, name:sdl3.Ptr, value:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "SetNumberProperty") public static function SetNumberProperty(props:Int, name:sdl3.Ptr, value:hl.I64):Bool { return false;}
-	@:hlNative("hxsdl3", "SetFloatProperty") public static function SetFloatProperty(props:Int, name:sdl3.Ptr, value:hl.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "SetNumberProperty") public static function SetNumberProperty(props:Int, name:sdl3.Ptr, value:sdl3._native.I64):Bool { return false;}
+	@:hlNative("hxsdl3", "SetFloatProperty") public static function SetFloatProperty(props:Int, name:sdl3.Ptr, value:sdl3._native.F32):Bool { return false;}
 	@:hlNative("hxsdl3", "SetBooleanProperty") public static function SetBooleanProperty(props:Int, name:sdl3.Ptr, value:Bool):Bool { return false;}
 	@:hlNative("hxsdl3", "HasProperty") public static function HasProperty(props:Int, name:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetPropertyType") public static function GetPropertyType(props:Int, name:sdl3.Ptr):Int { return 0;}
 	@:hlNative("hxsdl3", "GetPointerProperty") public static function GetPointerProperty(props:Int, name:sdl3.Ptr, default_value:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GetStringProperty") public static function GetStringProperty(props:Int, name:sdl3.Ptr, default_value:sdl3.Ptr):sdl3.Ptr { return null;}
-	@:hlNative("hxsdl3", "GetNumberProperty") public static function GetNumberProperty(props:Int, name:sdl3.Ptr, default_value:hl.I64):hl.I64 { return 0;}
-	@:hlNative("hxsdl3", "GetFloatProperty") public static function GetFloatProperty(props:Int, name:sdl3.Ptr, default_value:hl.F32):hl.F32 { return 0;}
+	@:hlNative("hxsdl3", "GetNumberProperty") public static function GetNumberProperty(props:Int, name:sdl3.Ptr, default_value:sdl3._native.I64):sdl3._native.I64 { return 0;}
+	@:hlNative("hxsdl3", "GetFloatProperty") public static function GetFloatProperty(props:Int, name:sdl3.Ptr, default_value:sdl3._native.F32):sdl3._native.F32 { return 0;}
 	@:hlNative("hxsdl3", "GetBooleanProperty") public static function GetBooleanProperty(props:Int, name:sdl3.Ptr, default_value:Bool):Bool { return false;}
 	@:hlNative("hxsdl3", "ClearProperty") public static function ClearProperty(props:Int, name:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "EnumerateProperties") public static function EnumerateProperties(props:Int, slot:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "DestroyProperties") public static function DestroyProperties(props:Int):Void {}
+	@:hlNative("hxsdl3", "GetThreadName") public static function GetThreadName(thread:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "GetCurrentThreadID") public static function GetCurrentThreadID():sdl3._native.I64 { return 0;}
+	@:hlNative("hxsdl3", "GetThreadID") public static function GetThreadID(thread:sdl3.Ptr):sdl3._native.I64 { return 0;}
+	@:hlNative("hxsdl3", "SetCurrentThreadPriority") public static function SetCurrentThreadPriority(priority:Int):Bool { return false;}
+	@:hlNative("hxsdl3", "WaitThread") public static function WaitThread(thread:sdl3.Ptr, status:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "GetThreadState") public static function GetThreadState(thread:sdl3.Ptr):Int { return 0;}
+	@:hlNative("hxsdl3", "DetachThread") public static function DetachThread(thread:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "GetTLS") public static function GetTLS(id:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "SetTLS") public static function SetTLS(id:sdl3.Ptr, value:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "CleanupTLS") public static function CleanupTLS():Void {}
+	@:hlNative("hxsdl3", "CreateMutex") public static function CreateMutex():sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "LockMutex") public static function LockMutex(mutex:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "TryLockMutex") public static function TryLockMutex(mutex:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "UnlockMutex") public static function UnlockMutex(mutex:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "DestroyMutex") public static function DestroyMutex(mutex:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "CreateRWLock") public static function CreateRWLock():sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "LockRWLockForReading") public static function LockRWLockForReading(rwlock:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "LockRWLockForWriting") public static function LockRWLockForWriting(rwlock:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "TryLockRWLockForReading") public static function TryLockRWLockForReading(rwlock:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "TryLockRWLockForWriting") public static function TryLockRWLockForWriting(rwlock:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "UnlockRWLock") public static function UnlockRWLock(rwlock:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "DestroyRWLock") public static function DestroyRWLock(rwlock:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "CreateSemaphore") public static function CreateSemaphore(initial_value:Int):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "DestroySemaphore") public static function DestroySemaphore(sem:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "WaitSemaphore") public static function WaitSemaphore(sem:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "TryWaitSemaphore") public static function TryWaitSemaphore(sem:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "WaitSemaphoreTimeout") public static function WaitSemaphoreTimeout(sem:sdl3.Ptr, timeoutMS:Int):Bool { return false;}
+	@:hlNative("hxsdl3", "SignalSemaphore") public static function SignalSemaphore(sem:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "GetSemaphoreValue") public static function GetSemaphoreValue(sem:sdl3.Ptr):Int { return 0;}
+	@:hlNative("hxsdl3", "CreateCondition") public static function CreateCondition():sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "DestroyCondition") public static function DestroyCondition(cond:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "SignalCondition") public static function SignalCondition(cond:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "BroadcastCondition") public static function BroadcastCondition(cond:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "WaitCondition") public static function WaitCondition(cond:sdl3.Ptr, mutex:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "WaitConditionTimeout") public static function WaitConditionTimeout(cond:sdl3.Ptr, mutex:sdl3.Ptr, timeoutMS:Int):Bool { return false;}
+	@:hlNative("hxsdl3", "ShouldInit") public static function ShouldInit(state:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "ShouldQuit") public static function ShouldQuit(state:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "SetInitialized") public static function SetInitialized(state:sdl3.Ptr, initialized:Bool):Void {}
 	@:hlNative("hxsdl3", "IOFromFile") public static function IOFromFile(file:sdl3.Ptr, mode:sdl3.Ptr):sdl3.Ptr { return null;}
-	@:hlNative("hxsdl3", "IOFromMem") public static function IOFromMem(mem:sdl3.Ptr, size:hl.I64):sdl3.Ptr { return null;}
-	@:hlNative("hxsdl3", "IOFromConstMem") public static function IOFromConstMem(mem:sdl3.Ptr, size:hl.I64):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "IOFromMem") public static function IOFromMem(mem:sdl3.Ptr, size:sdl3._native.I64):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "IOFromConstMem") public static function IOFromConstMem(mem:sdl3.Ptr, size:sdl3._native.I64):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "IOFromDynamicMem") public static function IOFromDynamicMem():sdl3.Ptr { return null;}
-	@:hlNative("hxsdl3", "OpenIO") public static function OpenIO(iface:sdl3.Ptr, userdata:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "OpenIO") public static function OpenIO(iface:sdl3.Ptr, slot:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "CloseIO") public static function CloseIO(context:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetIOProperties") public static function GetIOProperties(context:sdl3.Ptr):Int { return 0;}
 	@:hlNative("hxsdl3", "GetIOStatus") public static function GetIOStatus(context:sdl3.Ptr):Int { return 0;}
-	@:hlNative("hxsdl3", "GetIOSize") public static function GetIOSize(context:sdl3.Ptr):hl.I64 { return 0;}
-	@:hlNative("hxsdl3", "SeekIO") public static function SeekIO(context:sdl3.Ptr, offset:hl.I64, whence:Int):hl.I64 { return 0;}
-	@:hlNative("hxsdl3", "TellIO") public static function TellIO(context:sdl3.Ptr):hl.I64 { return 0;}
-	@:hlNative("hxsdl3", "ReadIO") public static function ReadIO(context:sdl3.Ptr, ptr:sdl3.Ptr, size:hl.I64):hl.I64 { return 0;}
-	@:hlNative("hxsdl3", "WriteIO") public static function WriteIO(context:sdl3.Ptr, ptr:sdl3.Ptr, size:hl.I64):hl.I64 { return 0;}
+	@:hlNative("hxsdl3", "GetIOSize") public static function GetIOSize(context:sdl3.Ptr):sdl3._native.I64 { return 0;}
+	@:hlNative("hxsdl3", "SeekIO") public static function SeekIO(context:sdl3.Ptr, offset:sdl3._native.I64, whence:Int):sdl3._native.I64 { return 0;}
+	@:hlNative("hxsdl3", "TellIO") public static function TellIO(context:sdl3.Ptr):sdl3._native.I64 { return 0;}
+	@:hlNative("hxsdl3", "ReadIO") public static function ReadIO(context:sdl3.Ptr, ptr:sdl3.Ptr, size:sdl3._native.I64):sdl3._native.I64 { return 0;}
+	@:hlNative("hxsdl3", "WriteIO") public static function WriteIO(context:sdl3.Ptr, ptr:sdl3.Ptr, size:sdl3._native.I64):sdl3._native.I64 { return 0;}
+	@:hlNative("hxsdl3", "IOprintf") public static function IOprintf(context:sdl3.Ptr, text:sdl3.Ptr):sdl3._native.I64 { return 0;}
 	@:hlNative("hxsdl3", "FlushIO") public static function FlushIO(context:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "LoadFile_IO") public static function LoadFile_IO(src:sdl3.Ptr, datasize:sdl3.Ptr, closeio:Bool):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "LoadFile") public static function LoadFile(file:sdl3.Ptr, datasize:sdl3.Ptr):sdl3.Ptr { return null;}
-	@:hlNative("hxsdl3", "SaveFile_IO") public static function SaveFile_IO(src:sdl3.Ptr, data:sdl3.Ptr, datasize:hl.I64, closeio:Bool):Bool { return false;}
-	@:hlNative("hxsdl3", "SaveFile") public static function SaveFile(file:sdl3.Ptr, data:sdl3.Ptr, datasize:hl.I64):Bool { return false;}
+	@:hlNative("hxsdl3", "SaveFile_IO") public static function SaveFile_IO(src:sdl3.Ptr, data:sdl3.Ptr, datasize:sdl3._native.I64, closeio:Bool):Bool { return false;}
+	@:hlNative("hxsdl3", "SaveFile") public static function SaveFile(file:sdl3.Ptr, data:sdl3.Ptr, datasize:sdl3._native.I64):Bool { return false;}
 	@:hlNative("hxsdl3", "ReadU8") public static function ReadU8(src:sdl3.Ptr, value:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "ReadS8") public static function ReadS8(src:sdl3.Ptr, value:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "ReadU16LE") public static function ReadU16LE(src:sdl3.Ptr, value:sdl3.Ptr):Bool { return false;}
@@ -79,10 +170,10 @@ class Native {
 	@:hlNative("hxsdl3", "WriteS32LE") public static function WriteS32LE(dst:sdl3.Ptr, value:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "WriteU32BE") public static function WriteU32BE(dst:sdl3.Ptr, value:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "WriteS32BE") public static function WriteS32BE(dst:sdl3.Ptr, value:Int):Bool { return false;}
-	@:hlNative("hxsdl3", "WriteU64LE") public static function WriteU64LE(dst:sdl3.Ptr, value:hl.I64):Bool { return false;}
-	@:hlNative("hxsdl3", "WriteS64LE") public static function WriteS64LE(dst:sdl3.Ptr, value:hl.I64):Bool { return false;}
-	@:hlNative("hxsdl3", "WriteU64BE") public static function WriteU64BE(dst:sdl3.Ptr, value:hl.I64):Bool { return false;}
-	@:hlNative("hxsdl3", "WriteS64BE") public static function WriteS64BE(dst:sdl3.Ptr, value:hl.I64):Bool { return false;}
+	@:hlNative("hxsdl3", "WriteU64LE") public static function WriteU64LE(dst:sdl3.Ptr, value:sdl3._native.I64):Bool { return false;}
+	@:hlNative("hxsdl3", "WriteS64LE") public static function WriteS64LE(dst:sdl3.Ptr, value:sdl3._native.I64):Bool { return false;}
+	@:hlNative("hxsdl3", "WriteU64BE") public static function WriteU64BE(dst:sdl3.Ptr, value:sdl3._native.I64):Bool { return false;}
+	@:hlNative("hxsdl3", "WriteS64BE") public static function WriteS64BE(dst:sdl3.Ptr, value:sdl3._native.I64):Bool { return false;}
 	@:hlNative("hxsdl3", "GetNumAudioDrivers") public static function GetNumAudioDrivers():Int { return 0;}
 	@:hlNative("hxsdl3", "GetAudioDriver") public static function GetAudioDriver(index:Int):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GetCurrentAudioDriver") public static function GetCurrentAudioDriver():sdl3.Ptr { return null;}
@@ -97,8 +188,8 @@ class Native {
 	@:hlNative("hxsdl3", "PauseAudioDevice") public static function PauseAudioDevice(devid:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "ResumeAudioDevice") public static function ResumeAudioDevice(devid:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "AudioDevicePaused") public static function AudioDevicePaused(devid:Int):Bool { return false;}
-	@:hlNative("hxsdl3", "GetAudioDeviceGain") public static function GetAudioDeviceGain(devid:Int):hl.F32 { return 0;}
-	@:hlNative("hxsdl3", "SetAudioDeviceGain") public static function SetAudioDeviceGain(devid:Int, gain:hl.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "GetAudioDeviceGain") public static function GetAudioDeviceGain(devid:Int):sdl3._native.F32 { return 0;}
+	@:hlNative("hxsdl3", "SetAudioDeviceGain") public static function SetAudioDeviceGain(devid:Int, gain:sdl3._native.F32):Bool { return false;}
 	@:hlNative("hxsdl3", "CloseAudioDevice") public static function CloseAudioDevice(devid:Int):Void {}
 	@:hlNative("hxsdl3", "BindAudioStreams") public static function BindAudioStreams(devid:Int, streams:sdl3.Ptr, num_streams:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "BindAudioStream") public static function BindAudioStream(devid:Int, stream:sdl3.Ptr):Bool { return false;}
@@ -109,15 +200,16 @@ class Native {
 	@:hlNative("hxsdl3", "GetAudioStreamProperties") public static function GetAudioStreamProperties(stream:sdl3.Ptr):Int { return 0;}
 	@:hlNative("hxsdl3", "GetAudioStreamFormat") public static function GetAudioStreamFormat(stream:sdl3.Ptr, src_spec:sdl3.Ptr, dst_spec:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "SetAudioStreamFormat") public static function SetAudioStreamFormat(stream:sdl3.Ptr, src_spec:sdl3.Ptr, dst_spec:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "GetAudioStreamFrequencyRatio") public static function GetAudioStreamFrequencyRatio(stream:sdl3.Ptr):hl.F32 { return 0;}
-	@:hlNative("hxsdl3", "SetAudioStreamFrequencyRatio") public static function SetAudioStreamFrequencyRatio(stream:sdl3.Ptr, ratio:hl.F32):Bool { return false;}
-	@:hlNative("hxsdl3", "GetAudioStreamGain") public static function GetAudioStreamGain(stream:sdl3.Ptr):hl.F32 { return 0;}
-	@:hlNative("hxsdl3", "SetAudioStreamGain") public static function SetAudioStreamGain(stream:sdl3.Ptr, gain:hl.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "GetAudioStreamFrequencyRatio") public static function GetAudioStreamFrequencyRatio(stream:sdl3.Ptr):sdl3._native.F32 { return 0;}
+	@:hlNative("hxsdl3", "SetAudioStreamFrequencyRatio") public static function SetAudioStreamFrequencyRatio(stream:sdl3.Ptr, ratio:sdl3._native.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "GetAudioStreamGain") public static function GetAudioStreamGain(stream:sdl3.Ptr):sdl3._native.F32 { return 0;}
+	@:hlNative("hxsdl3", "SetAudioStreamGain") public static function SetAudioStreamGain(stream:sdl3.Ptr, gain:sdl3._native.F32):Bool { return false;}
 	@:hlNative("hxsdl3", "GetAudioStreamInputChannelMap") public static function GetAudioStreamInputChannelMap(stream:sdl3.Ptr, count:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GetAudioStreamOutputChannelMap") public static function GetAudioStreamOutputChannelMap(stream:sdl3.Ptr, count:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "SetAudioStreamInputChannelMap") public static function SetAudioStreamInputChannelMap(stream:sdl3.Ptr, chmap:sdl3.Ptr, count:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "SetAudioStreamOutputChannelMap") public static function SetAudioStreamOutputChannelMap(stream:sdl3.Ptr, chmap:sdl3.Ptr, count:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "PutAudioStreamData") public static function PutAudioStreamData(stream:sdl3.Ptr, buf:sdl3.Ptr, len:Int):Bool { return false;}
+	@:hlNative("hxsdl3", "PutAudioStreamDataNoCopy") public static function PutAudioStreamDataNoCopy(stream:sdl3.Ptr, buf:sdl3.Ptr, len:Int, slot:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "PutAudioStreamPlanarData") public static function PutAudioStreamPlanarData(stream:sdl3.Ptr, channel_buffers:sdl3.Ptr, num_channels:Int, num_samples:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "GetAudioStreamData") public static function GetAudioStreamData(stream:sdl3.Ptr, buf:sdl3.Ptr, len:Int):Int { return 0;}
 	@:hlNative("hxsdl3", "GetAudioStreamAvailable") public static function GetAudioStreamAvailable(stream:sdl3.Ptr):Int { return 0;}
@@ -129,11 +221,14 @@ class Native {
 	@:hlNative("hxsdl3", "AudioStreamDevicePaused") public static function AudioStreamDevicePaused(stream:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "LockAudioStream") public static function LockAudioStream(stream:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "UnlockAudioStream") public static function UnlockAudioStream(stream:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "SetAudioStreamGetCallback") public static function SetAudioStreamGetCallback(stream:sdl3.Ptr, slot:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "SetAudioStreamPutCallback") public static function SetAudioStreamPutCallback(stream:sdl3.Ptr, slot:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "DestroyAudioStream") public static function DestroyAudioStream(stream:sdl3.Ptr):Void {}
-	@:hlNative("hxsdl3", "OpenAudioDeviceStream") public static function OpenAudioDeviceStream(devid:Int, spec:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "OpenAudioDeviceStream") public static function OpenAudioDeviceStream(devid:Int, spec:sdl3.Ptr, slot:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "SetAudioPostmixCallback") public static function SetAudioPostmixCallback(devid:Int, slot:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "LoadWAV_IO") public static function LoadWAV_IO(src:sdl3.Ptr, closeio:Bool, spec:sdl3.Ptr, audio_buf:sdl3.Ptr, audio_len:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "LoadWAV") public static function LoadWAV(path:sdl3.Ptr, spec:sdl3.Ptr, audio_buf:sdl3.Ptr, audio_len:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "MixAudio") public static function MixAudio(dst:sdl3.Ptr, src:sdl3.Ptr, format:Int, len:Int, volume:hl.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "MixAudio") public static function MixAudio(dst:sdl3.Ptr, src:sdl3.Ptr, format:Int, len:Int, volume:sdl3._native.F32):Bool { return false;}
 	@:hlNative("hxsdl3", "ConvertAudioSamples") public static function ConvertAudioSamples(src_spec:sdl3.Ptr, src_data:sdl3.Ptr, src_len:Int, dst_spec:sdl3.Ptr, dst_data:sdl3.Ptr, dst_len:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetAudioFormatName") public static function GetAudioFormatName(format:Int):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GetSilenceValueForFormat") public static function GetSilenceValueForFormat(format:Int):Int { return 0;}
@@ -160,7 +255,7 @@ class Native {
 	@:hlNative("hxsdl3", "GetRectAndLineIntersection") public static function GetRectAndLineIntersection(rect:sdl3.Ptr, X1:sdl3.Ptr, Y1:sdl3.Ptr, X2:sdl3.Ptr, Y2:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "PointInRectFloat") public static function PointInRectFloat(p:sdl3.Ptr, r:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "RectEmptyFloat") public static function RectEmptyFloat(r:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "RectsEqualEpsilon") public static function RectsEqualEpsilon(a:sdl3.Ptr, b:sdl3.Ptr, epsilon:hl.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "RectsEqualEpsilon") public static function RectsEqualEpsilon(a:sdl3.Ptr, b:sdl3.Ptr, epsilon:sdl3._native.F32):Bool { return false;}
 	@:hlNative("hxsdl3", "RectsEqualFloat") public static function RectsEqualFloat(a:sdl3.Ptr, b:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "HasRectIntersectionFloat") public static function HasRectIntersectionFloat(A:sdl3.Ptr, B:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetRectIntersectionFloat") public static function GetRectIntersectionFloat(A:sdl3.Ptr, B:sdl3.Ptr, result:sdl3.Ptr):Bool { return false;}
@@ -206,7 +301,7 @@ class Native {
 	@:hlNative("hxsdl3", "SetSurfaceClipRect") public static function SetSurfaceClipRect(surface:sdl3.Ptr, rect:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetSurfaceClipRect") public static function GetSurfaceClipRect(surface:sdl3.Ptr, rect:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "FlipSurface") public static function FlipSurface(surface:sdl3.Ptr, flip:Int):Bool { return false;}
-	@:hlNative("hxsdl3", "RotateSurface") public static function RotateSurface(surface:sdl3.Ptr, angle:hl.F32):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "RotateSurface") public static function RotateSurface(surface:sdl3.Ptr, angle:sdl3._native.F32):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "DuplicateSurface") public static function DuplicateSurface(surface:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "ScaleSurface") public static function ScaleSurface(surface:sdl3.Ptr, width:Int, height:Int, scaleMode:Int):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "ConvertSurface") public static function ConvertSurface(surface:sdl3.Ptr, format:Int):sdl3.Ptr { return null;}
@@ -215,7 +310,7 @@ class Native {
 	@:hlNative("hxsdl3", "ConvertPixelsAndColorspace") public static function ConvertPixelsAndColorspace(width:Int, height:Int, src_format:Int, src_colorspace:Int, src_properties:Int, src:sdl3.Ptr, src_pitch:Int, dst_format:Int, dst_colorspace:Int, dst_properties:Int, dst:sdl3.Ptr, dst_pitch:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "PremultiplyAlpha") public static function PremultiplyAlpha(width:Int, height:Int, src_format:Int, src:sdl3.Ptr, src_pitch:Int, dst_format:Int, dst:sdl3.Ptr, dst_pitch:Int, linear:Bool):Bool { return false;}
 	@:hlNative("hxsdl3", "PremultiplySurfaceAlpha") public static function PremultiplySurfaceAlpha(surface:sdl3.Ptr, linear:Bool):Bool { return false;}
-	@:hlNative("hxsdl3", "ClearSurface") public static function ClearSurface(surface:sdl3.Ptr, r:hl.F32, g:hl.F32, b:hl.F32, a:hl.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "ClearSurface") public static function ClearSurface(surface:sdl3.Ptr, r:sdl3._native.F32, g:sdl3._native.F32, b:sdl3._native.F32, a:sdl3._native.F32):Bool { return false;}
 	@:hlNative("hxsdl3", "FillSurfaceRect") public static function FillSurfaceRect(dst:sdl3.Ptr, rect:sdl3.Ptr, color:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "FillSurfaceRects") public static function FillSurfaceRects(dst:sdl3.Ptr, rects:sdl3.Ptr, count:Int, color:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "BlitSurface") public static function BlitSurface(src:sdl3.Ptr, srcrect:sdl3.Ptr, dst:sdl3.Ptr, dstrect:sdl3.Ptr):Bool { return false;}
@@ -224,14 +319,14 @@ class Native {
 	@:hlNative("hxsdl3", "BlitSurfaceUncheckedScaled") public static function BlitSurfaceUncheckedScaled(src:sdl3.Ptr, srcrect:sdl3.Ptr, dst:sdl3.Ptr, dstrect:sdl3.Ptr, scaleMode:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "StretchSurface") public static function StretchSurface(src:sdl3.Ptr, srcrect:sdl3.Ptr, dst:sdl3.Ptr, dstrect:sdl3.Ptr, scaleMode:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "BlitSurfaceTiled") public static function BlitSurfaceTiled(src:sdl3.Ptr, srcrect:sdl3.Ptr, dst:sdl3.Ptr, dstrect:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "BlitSurfaceTiledWithScale") public static function BlitSurfaceTiledWithScale(src:sdl3.Ptr, srcrect:sdl3.Ptr, scale:hl.F32, scaleMode:Int, dst:sdl3.Ptr, dstrect:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "BlitSurface9Grid") public static function BlitSurface9Grid(src:sdl3.Ptr, srcrect:sdl3.Ptr, left_width:Int, right_width:Int, top_height:Int, bottom_height:Int, scale:hl.F32, scaleMode:Int, dst:sdl3.Ptr, dstrect:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "BlitSurfaceTiledWithScale") public static function BlitSurfaceTiledWithScale(src:sdl3.Ptr, srcrect:sdl3.Ptr, scale:sdl3._native.F32, scaleMode:Int, dst:sdl3.Ptr, dstrect:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "BlitSurface9Grid") public static function BlitSurface9Grid(src:sdl3.Ptr, srcrect:sdl3.Ptr, left_width:Int, right_width:Int, top_height:Int, bottom_height:Int, scale:sdl3._native.F32, scaleMode:Int, dst:sdl3.Ptr, dstrect:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "MapSurfaceRGB") public static function MapSurfaceRGB(surface:sdl3.Ptr, r:Int, g:Int, b:Int):Int { return 0;}
 	@:hlNative("hxsdl3", "MapSurfaceRGBA") public static function MapSurfaceRGBA(surface:sdl3.Ptr, r:Int, g:Int, b:Int, a:Int):Int { return 0;}
 	@:hlNative("hxsdl3", "ReadSurfacePixel") public static function ReadSurfacePixel(surface:sdl3.Ptr, x:Int, y:Int, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr, a:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "ReadSurfacePixelFloat") public static function ReadSurfacePixelFloat(surface:sdl3.Ptr, x:Int, y:Int, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr, a:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "WriteSurfacePixel") public static function WriteSurfacePixel(surface:sdl3.Ptr, x:Int, y:Int, r:Int, g:Int, b:Int, a:Int):Bool { return false;}
-	@:hlNative("hxsdl3", "WriteSurfacePixelFloat") public static function WriteSurfacePixelFloat(surface:sdl3.Ptr, x:Int, y:Int, r:hl.F32, g:hl.F32, b:hl.F32, a:hl.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "WriteSurfacePixelFloat") public static function WriteSurfacePixelFloat(surface:sdl3.Ptr, x:Int, y:Int, r:sdl3._native.F32, g:sdl3._native.F32, b:sdl3._native.F32, a:sdl3._native.F32):Bool { return false;}
 	@:hlNative("hxsdl3", "GetNumCameraDrivers") public static function GetNumCameraDrivers():Int { return 0;}
 	@:hlNative("hxsdl3", "GetCameraDriver") public static function GetCameraDriver(index:Int):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GetCurrentCameraDriver") public static function GetCurrentCameraDriver():sdl3.Ptr { return null;}
@@ -253,6 +348,7 @@ class Native {
 	@:hlNative("hxsdl3", "SetPrimarySelectionText") public static function SetPrimarySelectionText(text:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetPrimarySelectionText") public static function GetPrimarySelectionText():sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "HasPrimarySelectionText") public static function HasPrimarySelectionText():Bool { return false;}
+	@:hlNative("hxsdl3", "SetClipboardData") public static function SetClipboardData(mime_types:sdl3.Ptr, num_mime_types:sdl3._native.I64, slot:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "ClearClipboardData") public static function ClearClipboardData():Bool { return false;}
 	@:hlNative("hxsdl3", "GetClipboardData") public static function GetClipboardData(mime_type:sdl3.Ptr, size:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "HasClipboardData") public static function HasClipboardData(mime_type:sdl3.Ptr):Bool { return false;}
@@ -274,7 +370,7 @@ class Native {
 	@:hlNative("hxsdl3", "HasLSX") public static function HasLSX():Bool { return false;}
 	@:hlNative("hxsdl3", "HasLASX") public static function HasLASX():Bool { return false;}
 	@:hlNative("hxsdl3", "GetSystemRAM") public static function GetSystemRAM():Int { return 0;}
-	@:hlNative("hxsdl3", "GetSIMDAlignment") public static function GetSIMDAlignment():hl.I64 { return 0;}
+	@:hlNative("hxsdl3", "GetSIMDAlignment") public static function GetSIMDAlignment():sdl3._native.I64 { return 0;}
 	@:hlNative("hxsdl3", "GetSystemPageSize") public static function GetSystemPageSize():Int { return 0;}
 	@:hlNative("hxsdl3", "GetNumVideoDrivers") public static function GetNumVideoDrivers():Int { return 0;}
 	@:hlNative("hxsdl3", "GetVideoDriver") public static function GetVideoDriver(index:Int):sdl3.Ptr { return null;}
@@ -288,29 +384,29 @@ class Native {
 	@:hlNative("hxsdl3", "GetDisplayUsableBounds") public static function GetDisplayUsableBounds(displayID:Int, rect:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetNaturalDisplayOrientation") public static function GetNaturalDisplayOrientation(displayID:Int):Int { return 0;}
 	@:hlNative("hxsdl3", "GetCurrentDisplayOrientation") public static function GetCurrentDisplayOrientation(displayID:Int):Int { return 0;}
-	@:hlNative("hxsdl3", "GetDisplayContentScale") public static function GetDisplayContentScale(displayID:Int):hl.F32 { return 0;}
+	@:hlNative("hxsdl3", "GetDisplayContentScale") public static function GetDisplayContentScale(displayID:Int):sdl3._native.F32 { return 0;}
 	@:hlNative("hxsdl3", "GetFullscreenDisplayModes") public static function GetFullscreenDisplayModes(displayID:Int, count:sdl3.Ptr):sdl3.Ptr { return null;}
-	@:hlNative("hxsdl3", "GetClosestFullscreenDisplayMode") public static function GetClosestFullscreenDisplayMode(displayID:Int, w:Int, h:Int, refresh_rate:hl.F32, include_high_density_modes:Bool, closest:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "GetClosestFullscreenDisplayMode") public static function GetClosestFullscreenDisplayMode(displayID:Int, w:Int, h:Int, refresh_rate:sdl3._native.F32, include_high_density_modes:Bool, closest:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetDesktopDisplayMode") public static function GetDesktopDisplayMode(displayID:Int):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GetCurrentDisplayMode") public static function GetCurrentDisplayMode(displayID:Int):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GetDisplayForPoint") public static function GetDisplayForPoint(point:sdl3.Ptr):Int { return 0;}
 	@:hlNative("hxsdl3", "GetDisplayForRect") public static function GetDisplayForRect(rect:sdl3.Ptr):Int { return 0;}
 	@:hlNative("hxsdl3", "GetDisplayForWindow") public static function GetDisplayForWindow(window:sdl3.Ptr):Int { return 0;}
-	@:hlNative("hxsdl3", "GetWindowPixelDensity") public static function GetWindowPixelDensity(window:sdl3.Ptr):hl.F32 { return 0;}
-	@:hlNative("hxsdl3", "GetWindowDisplayScale") public static function GetWindowDisplayScale(window:sdl3.Ptr):hl.F32 { return 0;}
+	@:hlNative("hxsdl3", "GetWindowPixelDensity") public static function GetWindowPixelDensity(window:sdl3.Ptr):sdl3._native.F32 { return 0;}
+	@:hlNative("hxsdl3", "GetWindowDisplayScale") public static function GetWindowDisplayScale(window:sdl3.Ptr):sdl3._native.F32 { return 0;}
 	@:hlNative("hxsdl3", "SetWindowFullscreenMode") public static function SetWindowFullscreenMode(window:sdl3.Ptr, mode:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetWindowFullscreenMode") public static function GetWindowFullscreenMode(window:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GetWindowICCProfile") public static function GetWindowICCProfile(window:sdl3.Ptr, size:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GetWindowPixelFormat") public static function GetWindowPixelFormat(window:sdl3.Ptr):Int { return 0;}
 	@:hlNative("hxsdl3", "GetWindows") public static function GetWindows(count:sdl3.Ptr):sdl3.Ptr { return null;}
-	@:hlNative("hxsdl3", "CreateWindow") public static function CreateWindow(title:sdl3.Ptr, w:Int, h:Int, flags:hl.I64):sdl3.Ptr { return null;}
-	@:hlNative("hxsdl3", "CreatePopupWindow") public static function CreatePopupWindow(parent:sdl3.Ptr, offset_x:Int, offset_y:Int, w:Int, h:Int, flags:hl.I64):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "CreateWindow") public static function CreateWindow(title:sdl3.Ptr, w:Int, h:Int, flags:sdl3._native.I64):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "CreatePopupWindow") public static function CreatePopupWindow(parent:sdl3.Ptr, offset_x:Int, offset_y:Int, w:Int, h:Int, flags:sdl3._native.I64):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "CreateWindowWithProperties") public static function CreateWindowWithProperties(props:Int):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GetWindowID") public static function GetWindowID(window:sdl3.Ptr):Int { return 0;}
 	@:hlNative("hxsdl3", "GetWindowFromID") public static function GetWindowFromID(id:Int):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GetWindowParent") public static function GetWindowParent(window:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GetWindowProperties") public static function GetWindowProperties(window:sdl3.Ptr):Int { return 0;}
-	@:hlNative("hxsdl3", "GetWindowFlags") public static function GetWindowFlags(window:sdl3.Ptr):hl.I64 { return 0;}
+	@:hlNative("hxsdl3", "GetWindowFlags") public static function GetWindowFlags(window:sdl3.Ptr):sdl3._native.I64 { return 0;}
 	@:hlNative("hxsdl3", "SetWindowTitle") public static function SetWindowTitle(window:sdl3.Ptr, title:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetWindowTitle") public static function GetWindowTitle(window:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "SetWindowIcon") public static function SetWindowIcon(window:sdl3.Ptr, icon:sdl3.Ptr):Bool { return false;}
@@ -319,7 +415,7 @@ class Native {
 	@:hlNative("hxsdl3", "SetWindowSize") public static function SetWindowSize(window:sdl3.Ptr, w:Int, h:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "GetWindowSize") public static function GetWindowSize(window:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetWindowSafeArea") public static function GetWindowSafeArea(window:sdl3.Ptr, rect:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "SetWindowAspectRatio") public static function SetWindowAspectRatio(window:sdl3.Ptr, min_aspect:hl.F32, max_aspect:hl.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "SetWindowAspectRatio") public static function SetWindowAspectRatio(window:sdl3.Ptr, min_aspect:sdl3._native.F32, max_aspect:sdl3._native.F32):Bool { return false;}
 	@:hlNative("hxsdl3", "GetWindowAspectRatio") public static function GetWindowAspectRatio(window:sdl3.Ptr, min_aspect:sdl3.Ptr, max_aspect:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetWindowBordersSize") public static function GetWindowBordersSize(window:sdl3.Ptr, top:sdl3.Ptr, left:sdl3.Ptr, bottom:sdl3.Ptr, right:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetWindowSizeInPixels") public static function GetWindowSizeInPixels(window:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr):Bool { return false;}
@@ -353,23 +449,26 @@ class Native {
 	@:hlNative("hxsdl3", "GetGrabbedWindow") public static function GetGrabbedWindow():sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "SetWindowMouseRect") public static function SetWindowMouseRect(window:sdl3.Ptr, rect:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetWindowMouseRect") public static function GetWindowMouseRect(window:sdl3.Ptr):sdl3.Ptr { return null;}
-	@:hlNative("hxsdl3", "SetWindowOpacity") public static function SetWindowOpacity(window:sdl3.Ptr, opacity:hl.F32):Bool { return false;}
-	@:hlNative("hxsdl3", "GetWindowOpacity") public static function GetWindowOpacity(window:sdl3.Ptr):hl.F32 { return 0;}
+	@:hlNative("hxsdl3", "SetWindowOpacity") public static function SetWindowOpacity(window:sdl3.Ptr, opacity:sdl3._native.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "GetWindowOpacity") public static function GetWindowOpacity(window:sdl3.Ptr):sdl3._native.F32 { return 0;}
 	@:hlNative("hxsdl3", "SetWindowParent") public static function SetWindowParent(window:sdl3.Ptr, parent:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "SetWindowModal") public static function SetWindowModal(window:sdl3.Ptr, modal:Bool):Bool { return false;}
 	@:hlNative("hxsdl3", "SetWindowFocusable") public static function SetWindowFocusable(window:sdl3.Ptr, focusable:Bool):Bool { return false;}
 	@:hlNative("hxsdl3", "ShowWindowSystemMenu") public static function ShowWindowSystemMenu(window:sdl3.Ptr, x:Int, y:Int):Bool { return false;}
+	@:hlNative("hxsdl3", "SetWindowHitTest") public static function SetWindowHitTest(window:sdl3.Ptr, slot:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "SetWindowShape") public static function SetWindowShape(window:sdl3.Ptr, shape:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "FlashWindow") public static function FlashWindow(window:sdl3.Ptr, operation:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "SetWindowProgressState") public static function SetWindowProgressState(window:sdl3.Ptr, state:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "GetWindowProgressState") public static function GetWindowProgressState(window:sdl3.Ptr):Int { return 0;}
-	@:hlNative("hxsdl3", "SetWindowProgressValue") public static function SetWindowProgressValue(window:sdl3.Ptr, value:hl.F32):Bool { return false;}
-	@:hlNative("hxsdl3", "GetWindowProgressValue") public static function GetWindowProgressValue(window:sdl3.Ptr):hl.F32 { return 0;}
+	@:hlNative("hxsdl3", "SetWindowProgressValue") public static function SetWindowProgressValue(window:sdl3.Ptr, value:sdl3._native.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "GetWindowProgressValue") public static function GetWindowProgressValue(window:sdl3.Ptr):sdl3._native.F32 { return 0;}
 	@:hlNative("hxsdl3", "DestroyWindow") public static function DestroyWindow(window:sdl3.Ptr):Void {}
 	@:hlNative("hxsdl3", "ScreenSaverEnabled") public static function ScreenSaverEnabled():Bool { return false;}
 	@:hlNative("hxsdl3", "EnableScreenSaver") public static function EnableScreenSaver():Bool { return false;}
 	@:hlNative("hxsdl3", "DisableScreenSaver") public static function DisableScreenSaver():Bool { return false;}
 	@:hlNative("hxsdl3", "GL_LoadLibrary") public static function GL_LoadLibrary(path:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "GL_GetProcAddress") public static function GL_GetProcAddress(proc:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "EGL_GetProcAddress") public static function EGL_GetProcAddress(proc:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GL_UnloadLibrary") public static function GL_UnloadLibrary():Void {}
 	@:hlNative("hxsdl3", "GL_ExtensionSupported") public static function GL_ExtensionSupported(extension:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GL_ResetAttributes") public static function GL_ResetAttributes():Void {}
@@ -382,10 +481,15 @@ class Native {
 	@:hlNative("hxsdl3", "EGL_GetCurrentDisplay") public static function EGL_GetCurrentDisplay():sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "EGL_GetCurrentConfig") public static function EGL_GetCurrentConfig():sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "EGL_GetWindowSurface") public static function EGL_GetWindowSurface(window:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "EGL_SetAttributeCallbacks") public static function EGL_SetAttributeCallbacks(slot:sdl3.Ptr):Void {}
 	@:hlNative("hxsdl3", "GL_SetSwapInterval") public static function GL_SetSwapInterval(interval:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "GL_GetSwapInterval") public static function GL_GetSwapInterval(interval:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GL_SwapWindow") public static function GL_SwapWindow(window:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GL_DestroyContext") public static function GL_DestroyContext(context:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "ShowOpenFileDialog") public static function ShowOpenFileDialog(window:sdl3.Ptr, filters:sdl3.Ptr, nfilters:Int, default_location:sdl3.Ptr, allow_many:Bool, slot:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "ShowSaveFileDialog") public static function ShowSaveFileDialog(window:sdl3.Ptr, filters:sdl3.Ptr, nfilters:Int, default_location:sdl3.Ptr, slot:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "ShowOpenFolderDialog") public static function ShowOpenFolderDialog(window:sdl3.Ptr, default_location:sdl3.Ptr, allow_many:Bool, slot:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "ShowFileDialogWithProperties") public static function ShowFileDialogWithProperties(type:Int, props:Int, slot:sdl3.Ptr):Void {}
 	@:hlNative("hxsdl3", "GUIDToString") public static function GUIDToString(guid:sdl3.Ptr, pszGUID:sdl3.Ptr, cbGUID:Int):Void {}
 	@:hlNative("hxsdl3", "StringToGUID") public static function StringToGUID(pchGUID:sdl3.Ptr, result:sdl3.Ptr):Void {}
 	@:hlNative("hxsdl3", "GetPowerInfo") public static function GetPowerInfo(seconds:sdl3.Ptr, percent:sdl3.Ptr):Int { return 0;}
@@ -425,8 +529,8 @@ class Native {
 	@:hlNative("hxsdl3", "SetJoystickVirtualBall") public static function SetJoystickVirtualBall(joystick:sdl3.Ptr, ball:Int, xrel:Int, yrel:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "SetJoystickVirtualButton") public static function SetJoystickVirtualButton(joystick:sdl3.Ptr, button:Int, down:Bool):Bool { return false;}
 	@:hlNative("hxsdl3", "SetJoystickVirtualHat") public static function SetJoystickVirtualHat(joystick:sdl3.Ptr, hat:Int, value:Int):Bool { return false;}
-	@:hlNative("hxsdl3", "SetJoystickVirtualTouchpad") public static function SetJoystickVirtualTouchpad(joystick:sdl3.Ptr, touchpad:Int, finger:Int, down:Bool, x:hl.F32, y:hl.F32, pressure:hl.F32):Bool { return false;}
-	@:hlNative("hxsdl3", "SendJoystickVirtualSensorData") public static function SendJoystickVirtualSensorData(joystick:sdl3.Ptr, type:Int, sensor_timestamp:hl.I64, data:sdl3.Ptr, num_values:Int):Bool { return false;}
+	@:hlNative("hxsdl3", "SetJoystickVirtualTouchpad") public static function SetJoystickVirtualTouchpad(joystick:sdl3.Ptr, touchpad:Int, finger:Int, down:Bool, x:sdl3._native.F32, y:sdl3._native.F32, pressure:sdl3._native.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "SendJoystickVirtualSensorData") public static function SendJoystickVirtualSensorData(joystick:sdl3.Ptr, type:Int, sensor_timestamp:sdl3._native.I64, data:sdl3.Ptr, num_values:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "GetJoystickProperties") public static function GetJoystickProperties(joystick:sdl3.Ptr):Int { return 0;}
 	@:hlNative("hxsdl3", "GetJoystickName") public static function GetJoystickName(joystick:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GetJoystickPath") public static function GetJoystickPath(joystick:sdl3.Ptr):sdl3.Ptr { return null;}
@@ -498,7 +602,7 @@ class Native {
 	@:hlNative("hxsdl3", "GetGamepadProductVersion") public static function GetGamepadProductVersion(gamepad:sdl3.Ptr):Int { return 0;}
 	@:hlNative("hxsdl3", "GetGamepadFirmwareVersion") public static function GetGamepadFirmwareVersion(gamepad:sdl3.Ptr):Int { return 0;}
 	@:hlNative("hxsdl3", "GetGamepadSerial") public static function GetGamepadSerial(gamepad:sdl3.Ptr):sdl3.Ptr { return null;}
-	@:hlNative("hxsdl3", "GetGamepadSteamHandle") public static function GetGamepadSteamHandle(gamepad:sdl3.Ptr):hl.I64 { return 0;}
+	@:hlNative("hxsdl3", "GetGamepadSteamHandle") public static function GetGamepadSteamHandle(gamepad:sdl3.Ptr):sdl3._native.I64 { return 0;}
 	@:hlNative("hxsdl3", "GetGamepadConnectionState") public static function GetGamepadConnectionState(gamepad:sdl3.Ptr):Int { return 0;}
 	@:hlNative("hxsdl3", "GetGamepadPowerInfo") public static function GetGamepadPowerInfo(gamepad:sdl3.Ptr, percent:sdl3.Ptr):Int { return 0;}
 	@:hlNative("hxsdl3", "GamepadConnected") public static function GamepadConnected(gamepad:sdl3.Ptr):Bool { return false;}
@@ -525,7 +629,7 @@ class Native {
 	@:hlNative("hxsdl3", "GamepadHasSensor") public static function GamepadHasSensor(gamepad:sdl3.Ptr, type:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "SetGamepadSensorEnabled") public static function SetGamepadSensorEnabled(gamepad:sdl3.Ptr, type:Int, enabled:Bool):Bool { return false;}
 	@:hlNative("hxsdl3", "GamepadSensorEnabled") public static function GamepadSensorEnabled(gamepad:sdl3.Ptr, type:Int):Bool { return false;}
-	@:hlNative("hxsdl3", "GetGamepadSensorDataRate") public static function GetGamepadSensorDataRate(gamepad:sdl3.Ptr, type:Int):hl.F32 { return 0;}
+	@:hlNative("hxsdl3", "GetGamepadSensorDataRate") public static function GetGamepadSensorDataRate(gamepad:sdl3.Ptr, type:Int):sdl3._native.F32 { return 0;}
 	@:hlNative("hxsdl3", "GetGamepadSensorData") public static function GetGamepadSensorData(gamepad:sdl3.Ptr, type:Int, data:sdl3.Ptr, num_values:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "RumbleGamepad") public static function RumbleGamepad(gamepad:sdl3.Ptr, low_frequency_rumble:Int, high_frequency_rumble:Int, duration_ms:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "RumbleGamepadTriggers") public static function RumbleGamepadTriggers(gamepad:sdl3.Ptr, left_rumble:Int, right_rumble:Int, duration_ms:Int):Bool { return false;}
@@ -565,8 +669,9 @@ class Native {
 	@:hlNative("hxsdl3", "GetMouseState") public static function GetMouseState(x:sdl3.Ptr, y:sdl3.Ptr):Int { return 0;}
 	@:hlNative("hxsdl3", "GetGlobalMouseState") public static function GetGlobalMouseState(x:sdl3.Ptr, y:sdl3.Ptr):Int { return 0;}
 	@:hlNative("hxsdl3", "GetRelativeMouseState") public static function GetRelativeMouseState(x:sdl3.Ptr, y:sdl3.Ptr):Int { return 0;}
-	@:hlNative("hxsdl3", "WarpMouseInWindow") public static function WarpMouseInWindow(window:sdl3.Ptr, x:hl.F32, y:hl.F32):Void {}
-	@:hlNative("hxsdl3", "WarpMouseGlobal") public static function WarpMouseGlobal(x:hl.F32, y:hl.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "WarpMouseInWindow") public static function WarpMouseInWindow(window:sdl3.Ptr, x:sdl3._native.F32, y:sdl3._native.F32):Void {}
+	@:hlNative("hxsdl3", "WarpMouseGlobal") public static function WarpMouseGlobal(x:sdl3._native.F32, y:sdl3._native.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "SetRelativeMouseTransform") public static function SetRelativeMouseTransform(slot:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "SetWindowRelativeMouseMode") public static function SetWindowRelativeMouseMode(window:sdl3.Ptr, enabled:Bool):Bool { return false;}
 	@:hlNative("hxsdl3", "GetWindowRelativeMouseMode") public static function GetWindowRelativeMouseMode(window:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "CaptureMouse") public static function CaptureMouse(enabled:Bool):Bool { return false;}
@@ -582,9 +687,9 @@ class Native {
 	@:hlNative("hxsdl3", "HideCursor") public static function HideCursor():Bool { return false;}
 	@:hlNative("hxsdl3", "CursorVisible") public static function CursorVisible():Bool { return false;}
 	@:hlNative("hxsdl3", "GetTouchDevices") public static function GetTouchDevices(count:sdl3.Ptr):sdl3.Ptr { return null;}
-	@:hlNative("hxsdl3", "GetTouchDeviceName") public static function GetTouchDeviceName(touchID:hl.I64):sdl3.Ptr { return null;}
-	@:hlNative("hxsdl3", "GetTouchDeviceType") public static function GetTouchDeviceType(touchID:hl.I64):Int { return 0;}
-	@:hlNative("hxsdl3", "GetTouchFingers") public static function GetTouchFingers(touchID:hl.I64, count:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "GetTouchDeviceName") public static function GetTouchDeviceName(touchID:sdl3._native.I64):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "GetTouchDeviceType") public static function GetTouchDeviceType(touchID:sdl3._native.I64):Int { return 0;}
+	@:hlNative("hxsdl3", "GetTouchFingers") public static function GetTouchFingers(touchID:sdl3._native.I64, count:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GetPenDeviceType") public static function GetPenDeviceType(instance_id:Int):Int { return 0;}
 	@:hlNative("hxsdl3", "PumpEvents") public static function PumpEvents():Void {}
 	@:hlNative("hxsdl3", "PeepEvents") public static function PeepEvents(events:sdl3.Ptr, numevents:Int, action:Int, minType:Int, maxType:Int):Int { return 0;}
@@ -596,7 +701,11 @@ class Native {
 	@:hlNative("hxsdl3", "WaitEvent") public static function WaitEvent(event:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "WaitEventTimeout") public static function WaitEventTimeout(event:sdl3.Ptr, timeoutMS:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "PushEvent") public static function PushEvent(event:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "SetEventFilter") public static function SetEventFilter(slot:sdl3.Ptr):Void {}
 	@:hlNative("hxsdl3", "GetEventFilter") public static function GetEventFilter(filter:sdl3.Ptr, userdata:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "AddEventWatch") public static function AddEventWatch(slot:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "RemoveEventWatch") public static function RemoveEventWatch(slot:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "FilterEvents") public static function FilterEvents(slot:sdl3.Ptr):Void {}
 	@:hlNative("hxsdl3", "SetEventEnabled") public static function SetEventEnabled(type:Int, enabled:Bool):Void {}
 	@:hlNative("hxsdl3", "EventEnabled") public static function EventEnabled(type:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "RegisterEvents") public static function RegisterEvents(numevents:Int):Int { return 0;}
@@ -606,6 +715,7 @@ class Native {
 	@:hlNative("hxsdl3", "GetPrefPath") public static function GetPrefPath(org:sdl3.Ptr, app:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GetUserFolder") public static function GetUserFolder(folder:Int):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "CreateDirectory") public static function CreateDirectory(path:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "EnumerateDirectory") public static function EnumerateDirectory(path:sdl3.Ptr, slot:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "RemovePath") public static function RemovePath(path:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "RenamePath") public static function RenamePath(oldpath:sdl3.Ptr, newpath:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "CopyFile") public static function CopyFile(oldpath:sdl3.Ptr, newpath:sdl3.Ptr):Bool { return false;}
@@ -736,25 +846,30 @@ class Native {
 	@:hlNative("hxsdl3", "StopHapticEffects") public static function StopHapticEffects(haptic:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "HapticRumbleSupported") public static function HapticRumbleSupported(haptic:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "InitHapticRumble") public static function InitHapticRumble(haptic:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "PlayHapticRumble") public static function PlayHapticRumble(haptic:sdl3.Ptr, strength:hl.F32, length:Int):Bool { return false;}
+	@:hlNative("hxsdl3", "PlayHapticRumble") public static function PlayHapticRumble(haptic:sdl3.Ptr, strength:sdl3._native.F32, length:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "StopHapticRumble") public static function StopHapticRumble(haptic:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "hid_init") public static function hid_init():Int { return 0;}
 	@:hlNative("hxsdl3", "hid_exit") public static function hid_exit():Int { return 0;}
 	@:hlNative("hxsdl3", "hid_device_change_count") public static function hid_device_change_count():Int { return 0;}
 	@:hlNative("hxsdl3", "hid_enumerate") public static function hid_enumerate(vendor_id:Int, product_id:Int):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "hid_free_enumeration") public static function hid_free_enumeration(devs:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "hid_open") public static function hid_open(vendor_id:Int, product_id:Int, serial_number:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "hid_open_path") public static function hid_open_path(path:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "hid_get_properties") public static function hid_get_properties(dev:sdl3.Ptr):Int { return 0;}
-	@:hlNative("hxsdl3", "hid_write") public static function hid_write(dev:sdl3.Ptr, data:sdl3.Ptr, length:hl.I64):Int { return 0;}
-	@:hlNative("hxsdl3", "hid_read_timeout") public static function hid_read_timeout(dev:sdl3.Ptr, data:sdl3.Ptr, length:hl.I64, milliseconds:Int):Int { return 0;}
-	@:hlNative("hxsdl3", "hid_read") public static function hid_read(dev:sdl3.Ptr, data:sdl3.Ptr, length:hl.I64):Int { return 0;}
+	@:hlNative("hxsdl3", "hid_write") public static function hid_write(dev:sdl3.Ptr, data:sdl3.Ptr, length:sdl3._native.I64):Int { return 0;}
+	@:hlNative("hxsdl3", "hid_read_timeout") public static function hid_read_timeout(dev:sdl3.Ptr, data:sdl3.Ptr, length:sdl3._native.I64, milliseconds:Int):Int { return 0;}
+	@:hlNative("hxsdl3", "hid_read") public static function hid_read(dev:sdl3.Ptr, data:sdl3.Ptr, length:sdl3._native.I64):Int { return 0;}
 	@:hlNative("hxsdl3", "hid_set_nonblocking") public static function hid_set_nonblocking(dev:sdl3.Ptr, nonblock:Int):Int { return 0;}
-	@:hlNative("hxsdl3", "hid_send_feature_report") public static function hid_send_feature_report(dev:sdl3.Ptr, data:sdl3.Ptr, length:hl.I64):Int { return 0;}
-	@:hlNative("hxsdl3", "hid_get_feature_report") public static function hid_get_feature_report(dev:sdl3.Ptr, data:sdl3.Ptr, length:hl.I64):Int { return 0;}
-	@:hlNative("hxsdl3", "hid_get_input_report") public static function hid_get_input_report(dev:sdl3.Ptr, data:sdl3.Ptr, length:hl.I64):Int { return 0;}
+	@:hlNative("hxsdl3", "hid_send_feature_report") public static function hid_send_feature_report(dev:sdl3.Ptr, data:sdl3.Ptr, length:sdl3._native.I64):Int { return 0;}
+	@:hlNative("hxsdl3", "hid_get_feature_report") public static function hid_get_feature_report(dev:sdl3.Ptr, data:sdl3.Ptr, length:sdl3._native.I64):Int { return 0;}
+	@:hlNative("hxsdl3", "hid_get_input_report") public static function hid_get_input_report(dev:sdl3.Ptr, data:sdl3.Ptr, length:sdl3._native.I64):Int { return 0;}
 	@:hlNative("hxsdl3", "hid_close") public static function hid_close(dev:sdl3.Ptr):Int { return 0;}
+	@:hlNative("hxsdl3", "hid_get_manufacturer_string") public static function hid_get_manufacturer_string(dev:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "hid_get_product_string") public static function hid_get_product_string(dev:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "hid_get_serial_number_string") public static function hid_get_serial_number_string(dev:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "hid_get_indexed_string") public static function hid_get_indexed_string(dev:sdl3.Ptr, string_index:Int):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "hid_get_device_info") public static function hid_get_device_info(dev:sdl3.Ptr):sdl3.Ptr { return null;}
-	@:hlNative("hxsdl3", "hid_get_report_descriptor") public static function hid_get_report_descriptor(dev:sdl3.Ptr, buf:sdl3.Ptr, buf_size:hl.I64):Int { return 0;}
+	@:hlNative("hxsdl3", "hid_get_report_descriptor") public static function hid_get_report_descriptor(dev:sdl3.Ptr, buf:sdl3.Ptr, buf_size:sdl3._native.I64):Int { return 0;}
 	@:hlNative("hxsdl3", "hid_ble_scan") public static function hid_ble_scan(active:Bool):Void {}
 	@:hlNative("hxsdl3", "SetHintWithPriority") public static function SetHintWithPriority(name:sdl3.Ptr, value:sdl3.Ptr, priority:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "SetHint") public static function SetHint(name:sdl3.Ptr, value:sdl3.Ptr):Bool { return false;}
@@ -762,16 +877,20 @@ class Native {
 	@:hlNative("hxsdl3", "ResetHints") public static function ResetHints():Void {}
 	@:hlNative("hxsdl3", "GetHint") public static function GetHint(name:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GetHintBoolean") public static function GetHintBoolean(name:sdl3.Ptr, default_value:Bool):Bool { return false;}
+	@:hlNative("hxsdl3", "AddHintCallback") public static function AddHintCallback(name:sdl3.Ptr, slot:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "RemoveHintCallback") public static function RemoveHintCallback(name:sdl3.Ptr, slot:sdl3.Ptr):Void {}
 	@:hlNative("hxsdl3", "Init") public static function Init(flags:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "InitSubSystem") public static function InitSubSystem(flags:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "QuitSubSystem") public static function QuitSubSystem(flags:Int):Void {}
 	@:hlNative("hxsdl3", "WasInit") public static function WasInit(flags:Int):Int { return 0;}
 	@:hlNative("hxsdl3", "Quit") public static function Quit():Void {}
 	@:hlNative("hxsdl3", "IsMainThread") public static function IsMainThread():Bool { return false;}
+	@:hlNative("hxsdl3", "RunOnMainThread") public static function RunOnMainThread(wait_complete:Bool, slot:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "SetAppMetadata") public static function SetAppMetadata(appname:sdl3.Ptr, appversion:sdl3.Ptr, appidentifier:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "SetAppMetadataProperty") public static function SetAppMetadataProperty(name:sdl3.Ptr, value:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetAppMetadataProperty") public static function GetAppMetadataProperty(name:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "LoadObject") public static function LoadObject(sofile:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "LoadFunction") public static function LoadFunction(handle:sdl3.Ptr, name:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "UnloadObject") public static function UnloadObject(handle:sdl3.Ptr):Void {}
 	@:hlNative("hxsdl3", "GetPreferredLocales") public static function GetPreferredLocales(count:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "SetLogPriorities") public static function SetLogPriorities(priority:Int):Void {}
@@ -779,7 +898,18 @@ class Native {
 	@:hlNative("hxsdl3", "GetLogPriority") public static function GetLogPriority(category:Int):Int { return 0;}
 	@:hlNative("hxsdl3", "ResetLogPriorities") public static function ResetLogPriorities():Void {}
 	@:hlNative("hxsdl3", "SetLogPriorityPrefix") public static function SetLogPriorityPrefix(priority:Int, prefix:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "Log") public static function Log(message:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "LogTrace") public static function LogTrace(category:Int, message:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "LogVerbose") public static function LogVerbose(category:Int, message:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "LogDebug") public static function LogDebug(category:Int, message:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "LogInfo") public static function LogInfo(category:Int, message:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "LogWarn") public static function LogWarn(category:Int, message:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "LogError") public static function LogError(category:Int, message:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "LogCritical") public static function LogCritical(category:Int, message:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "LogMessage") public static function LogMessage(category:Int, priority:Int, message:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "GetDefaultLogOutputFunction") public static function GetDefaultLogOutputFunction():sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GetLogOutputFunction") public static function GetLogOutputFunction(callback:sdl3.Ptr, userdata:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "SetLogOutputFunction") public static function SetLogOutputFunction(slot:sdl3.Ptr):Void {}
 	@:hlNative("hxsdl3", "ShowMessageBox") public static function ShowMessageBox(messageboxdata:sdl3.Ptr, buttonid:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "ShowSimpleMessageBox") public static function ShowSimpleMessageBox(flags:Int, title:sdl3.Ptr, message:sdl3.Ptr, window:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "Metal_CreateView") public static function Metal_CreateView(window:sdl3.Ptr):sdl3.Ptr { return null;}
@@ -798,7 +928,7 @@ class Native {
 	@:hlNative("hxsdl3", "DestroyProcess") public static function DestroyProcess(process:sdl3.Ptr):Void {}
 	@:hlNative("hxsdl3", "GetNumRenderDrivers") public static function GetNumRenderDrivers():Int { return 0;}
 	@:hlNative("hxsdl3", "GetRenderDriver") public static function GetRenderDriver(index:Int):sdl3.Ptr { return null;}
-	@:hlNative("hxsdl3", "CreateWindowAndRenderer") public static function CreateWindowAndRenderer(title:sdl3.Ptr, width:Int, height:Int, window_flags:hl.I64, window:sdl3.Ptr, renderer:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "CreateWindowAndRenderer") public static function CreateWindowAndRenderer(title:sdl3.Ptr, width:Int, height:Int, window_flags:sdl3._native.I64, window:sdl3.Ptr, renderer:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "CreateRenderer") public static function CreateRenderer(window:sdl3.Ptr, name:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "CreateRendererWithProperties") public static function CreateRendererWithProperties(props:Int):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "CreateGPURenderer") public static function CreateGPURenderer(device:sdl3.Ptr, window:sdl3.Ptr):sdl3.Ptr { return null;}
@@ -819,11 +949,11 @@ class Native {
 	@:hlNative("hxsdl3", "SetTexturePalette") public static function SetTexturePalette(texture:sdl3.Ptr, palette:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetTexturePalette") public static function GetTexturePalette(texture:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "SetTextureColorMod") public static function SetTextureColorMod(texture:sdl3.Ptr, r:Int, g:Int, b:Int):Bool { return false;}
-	@:hlNative("hxsdl3", "SetTextureColorModFloat") public static function SetTextureColorModFloat(texture:sdl3.Ptr, r:hl.F32, g:hl.F32, b:hl.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "SetTextureColorModFloat") public static function SetTextureColorModFloat(texture:sdl3.Ptr, r:sdl3._native.F32, g:sdl3._native.F32, b:sdl3._native.F32):Bool { return false;}
 	@:hlNative("hxsdl3", "GetTextureColorMod") public static function GetTextureColorMod(texture:sdl3.Ptr, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetTextureColorModFloat") public static function GetTextureColorModFloat(texture:sdl3.Ptr, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "SetTextureAlphaMod") public static function SetTextureAlphaMod(texture:sdl3.Ptr, alpha:Int):Bool { return false;}
-	@:hlNative("hxsdl3", "SetTextureAlphaModFloat") public static function SetTextureAlphaModFloat(texture:sdl3.Ptr, alpha:hl.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "SetTextureAlphaModFloat") public static function SetTextureAlphaModFloat(texture:sdl3.Ptr, alpha:sdl3._native.F32):Bool { return false;}
 	@:hlNative("hxsdl3", "GetTextureAlphaMod") public static function GetTextureAlphaMod(texture:sdl3.Ptr, alpha:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetTextureAlphaModFloat") public static function GetTextureAlphaModFloat(texture:sdl3.Ptr, alpha:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "SetTextureBlendMode") public static function SetTextureBlendMode(texture:sdl3.Ptr, blendMode:Int):Bool { return false;}
@@ -841,8 +971,8 @@ class Native {
 	@:hlNative("hxsdl3", "SetRenderLogicalPresentation") public static function SetRenderLogicalPresentation(renderer:sdl3.Ptr, w:Int, h:Int, mode:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "GetRenderLogicalPresentation") public static function GetRenderLogicalPresentation(renderer:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr, mode:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetRenderLogicalPresentationRect") public static function GetRenderLogicalPresentationRect(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "RenderCoordinatesFromWindow") public static function RenderCoordinatesFromWindow(renderer:sdl3.Ptr, window_x:hl.F32, window_y:hl.F32, x:sdl3.Ptr, y:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "RenderCoordinatesToWindow") public static function RenderCoordinatesToWindow(renderer:sdl3.Ptr, x:hl.F32, y:hl.F32, window_x:sdl3.Ptr, window_y:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "RenderCoordinatesFromWindow") public static function RenderCoordinatesFromWindow(renderer:sdl3.Ptr, window_x:sdl3._native.F32, window_y:sdl3._native.F32, x:sdl3.Ptr, y:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "RenderCoordinatesToWindow") public static function RenderCoordinatesToWindow(renderer:sdl3.Ptr, x:sdl3._native.F32, y:sdl3._native.F32, window_x:sdl3.Ptr, window_y:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "ConvertEventToRenderCoordinates") public static function ConvertEventToRenderCoordinates(renderer:sdl3.Ptr, event:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "SetRenderViewport") public static function SetRenderViewport(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetRenderViewport") public static function GetRenderViewport(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool { return false;}
@@ -851,20 +981,20 @@ class Native {
 	@:hlNative("hxsdl3", "SetRenderClipRect") public static function SetRenderClipRect(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetRenderClipRect") public static function GetRenderClipRect(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "RenderClipEnabled") public static function RenderClipEnabled(renderer:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "SetRenderScale") public static function SetRenderScale(renderer:sdl3.Ptr, scaleX:hl.F32, scaleY:hl.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "SetRenderScale") public static function SetRenderScale(renderer:sdl3.Ptr, scaleX:sdl3._native.F32, scaleY:sdl3._native.F32):Bool { return false;}
 	@:hlNative("hxsdl3", "GetRenderScale") public static function GetRenderScale(renderer:sdl3.Ptr, scaleX:sdl3.Ptr, scaleY:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "SetRenderDrawColor") public static function SetRenderDrawColor(renderer:sdl3.Ptr, r:Int, g:Int, b:Int, a:Int):Bool { return false;}
-	@:hlNative("hxsdl3", "SetRenderDrawColorFloat") public static function SetRenderDrawColorFloat(renderer:sdl3.Ptr, r:hl.F32, g:hl.F32, b:hl.F32, a:hl.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "SetRenderDrawColorFloat") public static function SetRenderDrawColorFloat(renderer:sdl3.Ptr, r:sdl3._native.F32, g:sdl3._native.F32, b:sdl3._native.F32, a:sdl3._native.F32):Bool { return false;}
 	@:hlNative("hxsdl3", "GetRenderDrawColor") public static function GetRenderDrawColor(renderer:sdl3.Ptr, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr, a:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetRenderDrawColorFloat") public static function GetRenderDrawColorFloat(renderer:sdl3.Ptr, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr, a:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "SetRenderColorScale") public static function SetRenderColorScale(renderer:sdl3.Ptr, scale:hl.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "SetRenderColorScale") public static function SetRenderColorScale(renderer:sdl3.Ptr, scale:sdl3._native.F32):Bool { return false;}
 	@:hlNative("hxsdl3", "GetRenderColorScale") public static function GetRenderColorScale(renderer:sdl3.Ptr, scale:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "SetRenderDrawBlendMode") public static function SetRenderDrawBlendMode(renderer:sdl3.Ptr, blendMode:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "GetRenderDrawBlendMode") public static function GetRenderDrawBlendMode(renderer:sdl3.Ptr, blendMode:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "RenderClear") public static function RenderClear(renderer:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "RenderPoint") public static function RenderPoint(renderer:sdl3.Ptr, x:hl.F32, y:hl.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "RenderPoint") public static function RenderPoint(renderer:sdl3.Ptr, x:sdl3._native.F32, y:sdl3._native.F32):Bool { return false;}
 	@:hlNative("hxsdl3", "RenderPoints") public static function RenderPoints(renderer:sdl3.Ptr, points:sdl3.Ptr, count:Int):Bool { return false;}
-	@:hlNative("hxsdl3", "RenderLine") public static function RenderLine(renderer:sdl3.Ptr, x1:hl.F32, y1:hl.F32, x2:hl.F32, y2:hl.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "RenderLine") public static function RenderLine(renderer:sdl3.Ptr, x1:sdl3._native.F32, y1:sdl3._native.F32, x2:sdl3._native.F32, y2:sdl3._native.F32):Bool { return false;}
 	@:hlNative("hxsdl3", "RenderLines") public static function RenderLines(renderer:sdl3.Ptr, points:sdl3.Ptr, count:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "RenderRect") public static function RenderRect(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "RenderRects") public static function RenderRects(renderer:sdl3.Ptr, rects:sdl3.Ptr, count:Int):Bool { return false;}
@@ -873,9 +1003,9 @@ class Native {
 	@:hlNative("hxsdl3", "RenderTexture") public static function RenderTexture(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, dstrect:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "RenderTextureRotated") public static function RenderTextureRotated(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, dstrect:sdl3.Ptr, angle:Float, center:sdl3.Ptr, flip:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "RenderTextureAffine") public static function RenderTextureAffine(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, origin:sdl3.Ptr, right:sdl3.Ptr, down:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "RenderTextureTiled") public static function RenderTextureTiled(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, scale:hl.F32, dstrect:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "RenderTexture9Grid") public static function RenderTexture9Grid(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, left_width:hl.F32, right_width:hl.F32, top_height:hl.F32, bottom_height:hl.F32, scale:hl.F32, dstrect:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "RenderTexture9GridTiled") public static function RenderTexture9GridTiled(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, left_width:hl.F32, right_width:hl.F32, top_height:hl.F32, bottom_height:hl.F32, scale:hl.F32, dstrect:sdl3.Ptr, tileScale:hl.F32):Bool { return false;}
+	@:hlNative("hxsdl3", "RenderTextureTiled") public static function RenderTextureTiled(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, scale:sdl3._native.F32, dstrect:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "RenderTexture9Grid") public static function RenderTexture9Grid(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, left_width:sdl3._native.F32, right_width:sdl3._native.F32, top_height:sdl3._native.F32, bottom_height:sdl3._native.F32, scale:sdl3._native.F32, dstrect:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "RenderTexture9GridTiled") public static function RenderTexture9GridTiled(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, left_width:sdl3._native.F32, right_width:sdl3._native.F32, top_height:sdl3._native.F32, bottom_height:sdl3._native.F32, scale:sdl3._native.F32, dstrect:sdl3.Ptr, tileScale:sdl3._native.F32):Bool { return false;}
 	@:hlNative("hxsdl3", "RenderGeometry") public static function RenderGeometry(renderer:sdl3.Ptr, texture:sdl3.Ptr, vertices:sdl3.Ptr, num_vertices:Int, indices:sdl3.Ptr, num_indices:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "RenderGeometryRaw") public static function RenderGeometryRaw(renderer:sdl3.Ptr, texture:sdl3.Ptr, xy:sdl3.Ptr, xy_stride:Int, color:sdl3.Ptr, color_stride:Int, uv:sdl3.Ptr, uv_stride:Int, num_vertices:Int, indices:sdl3.Ptr, num_indices:Int, size_indices:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "SetRenderTextureAddressMode") public static function SetRenderTextureAddressMode(renderer:sdl3.Ptr, u_mode:Int, v_mode:Int):Bool { return false;}
@@ -887,10 +1017,11 @@ class Native {
 	@:hlNative("hxsdl3", "FlushRenderer") public static function FlushRenderer(renderer:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetRenderMetalLayer") public static function GetRenderMetalLayer(renderer:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "GetRenderMetalCommandEncoder") public static function GetRenderMetalCommandEncoder(renderer:sdl3.Ptr):sdl3.Ptr { return null;}
-	@:hlNative("hxsdl3", "AddVulkanRenderSemaphores") public static function AddVulkanRenderSemaphores(renderer:sdl3.Ptr, wait_stage_mask:Int, wait_semaphore:hl.I64, signal_semaphore:hl.I64):Bool { return false;}
+	@:hlNative("hxsdl3", "AddVulkanRenderSemaphores") public static function AddVulkanRenderSemaphores(renderer:sdl3.Ptr, wait_stage_mask:Int, wait_semaphore:sdl3._native.I64, signal_semaphore:sdl3._native.I64):Bool { return false;}
 	@:hlNative("hxsdl3", "SetRenderVSync") public static function SetRenderVSync(renderer:sdl3.Ptr, vsync:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "GetRenderVSync") public static function GetRenderVSync(renderer:sdl3.Ptr, vsync:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "RenderDebugText") public static function RenderDebugText(renderer:sdl3.Ptr, x:hl.F32, y:hl.F32, str:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "RenderDebugText") public static function RenderDebugText(renderer:sdl3.Ptr, x:sdl3._native.F32, y:sdl3._native.F32, str:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "RenderDebugTextFormat") public static function RenderDebugTextFormat(renderer:sdl3.Ptr, x:sdl3._native.F32, y:sdl3._native.F32, text:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "SetDefaultTextureScaleMode") public static function SetDefaultTextureScaleMode(renderer:sdl3.Ptr, scale_mode:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "GetDefaultTextureScaleMode") public static function GetDefaultTextureScaleMode(renderer:sdl3.Ptr, scale_mode:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "CreateGPURenderState") public static function CreateGPURenderState(renderer:sdl3.Ptr, createinfo:sdl3.Ptr):sdl3.Ptr { return null;}
@@ -900,19 +1031,21 @@ class Native {
 	@:hlNative("hxsdl3", "OpenTitleStorage") public static function OpenTitleStorage(override_:sdl3.Ptr, props:Int):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "OpenUserStorage") public static function OpenUserStorage(org:sdl3.Ptr, app:sdl3.Ptr, props:Int):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "OpenFileStorage") public static function OpenFileStorage(path:sdl3.Ptr):sdl3.Ptr { return null;}
-	@:hlNative("hxsdl3", "OpenStorage") public static function OpenStorage(iface:sdl3.Ptr, userdata:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "OpenStorage") public static function OpenStorage(iface:sdl3.Ptr, slot:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "CloseStorage") public static function CloseStorage(storage:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "StorageReady") public static function StorageReady(storage:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetStorageFileSize") public static function GetStorageFileSize(storage:sdl3.Ptr, path:sdl3.Ptr, length:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "ReadStorageFile") public static function ReadStorageFile(storage:sdl3.Ptr, path:sdl3.Ptr, destination:sdl3.Ptr, length:hl.I64):Bool { return false;}
-	@:hlNative("hxsdl3", "WriteStorageFile") public static function WriteStorageFile(storage:sdl3.Ptr, path:sdl3.Ptr, source:sdl3.Ptr, length:hl.I64):Bool { return false;}
+	@:hlNative("hxsdl3", "ReadStorageFile") public static function ReadStorageFile(storage:sdl3.Ptr, path:sdl3.Ptr, destination:sdl3.Ptr, length:sdl3._native.I64):Bool { return false;}
+	@:hlNative("hxsdl3", "WriteStorageFile") public static function WriteStorageFile(storage:sdl3.Ptr, path:sdl3.Ptr, source:sdl3.Ptr, length:sdl3._native.I64):Bool { return false;}
 	@:hlNative("hxsdl3", "CreateStorageDirectory") public static function CreateStorageDirectory(storage:sdl3.Ptr, path:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "EnumerateStorageDirectory") public static function EnumerateStorageDirectory(storage:sdl3.Ptr, path:sdl3.Ptr, slot:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "RemoveStoragePath") public static function RemoveStoragePath(storage:sdl3.Ptr, path:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "RenameStoragePath") public static function RenameStoragePath(storage:sdl3.Ptr, oldpath:sdl3.Ptr, newpath:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "CopyStorageFile") public static function CopyStorageFile(storage:sdl3.Ptr, oldpath:sdl3.Ptr, newpath:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetStoragePathInfo") public static function GetStoragePathInfo(storage:sdl3.Ptr, path:sdl3.Ptr, info:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "GetStorageSpaceRemaining") public static function GetStorageSpaceRemaining(storage:sdl3.Ptr):hl.I64 { return 0;}
+	@:hlNative("hxsdl3", "GetStorageSpaceRemaining") public static function GetStorageSpaceRemaining(storage:sdl3.Ptr):sdl3._native.I64 { return 0;}
 	@:hlNative("hxsdl3", "GlobStorageDirectory") public static function GlobStorageDirectory(storage:sdl3.Ptr, path:sdl3.Ptr, pattern:sdl3.Ptr, flags:Int, count:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "SetX11EventHook") public static function SetX11EventHook(slot:sdl3.Ptr):Void {}
 	@:hlNative("hxsdl3", "IsTablet") public static function IsTablet():Bool { return false;}
 	@:hlNative("hxsdl3", "IsTV") public static function IsTV():Bool { return false;}
 	@:hlNative("hxsdl3", "GetSandbox") public static function GetSandbox():Int { return 0;}
@@ -924,20 +1057,22 @@ class Native {
 	@:hlNative("hxsdl3", "OnApplicationDidEnterForeground") public static function OnApplicationDidEnterForeground():Void {}
 	@:hlNative("hxsdl3", "GetDateTimeLocalePreferences") public static function GetDateTimeLocalePreferences(dateFormat:sdl3.Ptr, timeFormat:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "GetCurrentTime") public static function GetCurrentTime(ticks:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "TimeToDateTime") public static function TimeToDateTime(ticks:hl.I64, dt:sdl3.Ptr, localTime:Bool):Bool { return false;}
+	@:hlNative("hxsdl3", "TimeToDateTime") public static function TimeToDateTime(ticks:sdl3._native.I64, dt:sdl3.Ptr, localTime:Bool):Bool { return false;}
 	@:hlNative("hxsdl3", "DateTimeToTime") public static function DateTimeToTime(dt:sdl3.Ptr, ticks:sdl3.Ptr):Bool { return false;}
-	@:hlNative("hxsdl3", "TimeToWindows") public static function TimeToWindows(ticks:hl.I64, dwLowDateTime:sdl3.Ptr, dwHighDateTime:sdl3.Ptr):Void {}
-	@:hlNative("hxsdl3", "TimeFromWindows") public static function TimeFromWindows(dwLowDateTime:Int, dwHighDateTime:Int):hl.I64 { return 0;}
+	@:hlNative("hxsdl3", "TimeToWindows") public static function TimeToWindows(ticks:sdl3._native.I64, dwLowDateTime:sdl3.Ptr, dwHighDateTime:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "TimeFromWindows") public static function TimeFromWindows(dwLowDateTime:Int, dwHighDateTime:Int):sdl3._native.I64 { return 0;}
 	@:hlNative("hxsdl3", "GetDaysInMonth") public static function GetDaysInMonth(year:Int, month:Int):Int { return 0;}
 	@:hlNative("hxsdl3", "GetDayOfYear") public static function GetDayOfYear(year:Int, month:Int, day:Int):Int { return 0;}
 	@:hlNative("hxsdl3", "GetDayOfWeek") public static function GetDayOfWeek(year:Int, month:Int, day:Int):Int { return 0;}
-	@:hlNative("hxsdl3", "GetTicks") public static function GetTicks():hl.I64 { return 0;}
-	@:hlNative("hxsdl3", "GetTicksNS") public static function GetTicksNS():hl.I64 { return 0;}
-	@:hlNative("hxsdl3", "GetPerformanceCounter") public static function GetPerformanceCounter():hl.I64 { return 0;}
-	@:hlNative("hxsdl3", "GetPerformanceFrequency") public static function GetPerformanceFrequency():hl.I64 { return 0;}
+	@:hlNative("hxsdl3", "GetTicks") public static function GetTicks():sdl3._native.I64 { return 0;}
+	@:hlNative("hxsdl3", "GetTicksNS") public static function GetTicksNS():sdl3._native.I64 { return 0;}
+	@:hlNative("hxsdl3", "GetPerformanceCounter") public static function GetPerformanceCounter():sdl3._native.I64 { return 0;}
+	@:hlNative("hxsdl3", "GetPerformanceFrequency") public static function GetPerformanceFrequency():sdl3._native.I64 { return 0;}
 	@:hlNative("hxsdl3", "Delay") public static function Delay(ms:Int):Void {}
-	@:hlNative("hxsdl3", "DelayNS") public static function DelayNS(ns:hl.I64):Void {}
-	@:hlNative("hxsdl3", "DelayPrecise") public static function DelayPrecise(ns:hl.I64):Void {}
+	@:hlNative("hxsdl3", "DelayNS") public static function DelayNS(ns:sdl3._native.I64):Void {}
+	@:hlNative("hxsdl3", "DelayPrecise") public static function DelayPrecise(ns:sdl3._native.I64):Void {}
+	@:hlNative("hxsdl3", "AddTimer") public static function AddTimer(interval:Int, slot:sdl3.Ptr):Int { return 0;}
+	@:hlNative("hxsdl3", "AddTimerNS") public static function AddTimerNS(interval:sdl3._native.I64, slot:sdl3.Ptr):Int { return 0;}
 	@:hlNative("hxsdl3", "RemoveTimer") public static function RemoveTimer(id:Int):Bool { return false;}
 	@:hlNative("hxsdl3", "CreateTray") public static function CreateTray(icon:sdl3.Ptr, tooltip:sdl3.Ptr):sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "SetTrayIcon") public static function SetTrayIcon(tray:sdl3.Ptr, icon:sdl3.Ptr):Void {}
@@ -955,6 +1090,7 @@ class Native {
 	@:hlNative("hxsdl3", "GetTrayEntryChecked") public static function GetTrayEntryChecked(entry:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "SetTrayEntryEnabled") public static function SetTrayEntryEnabled(entry:sdl3.Ptr, enabled:Bool):Void {}
 	@:hlNative("hxsdl3", "GetTrayEntryEnabled") public static function GetTrayEntryEnabled(entry:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "SetTrayEntryCallback") public static function SetTrayEntryCallback(entry:sdl3.Ptr, slot:sdl3.Ptr):Void {}
 	@:hlNative("hxsdl3", "ClickTrayEntry") public static function ClickTrayEntry(entry:sdl3.Ptr):Void {}
 	@:hlNative("hxsdl3", "DestroyTray") public static function DestroyTray(tray:sdl3.Ptr):Void {}
 	@:hlNative("hxsdl3", "GetTrayEntryParent") public static function GetTrayEntryParent(entry:sdl3.Ptr):sdl3.Ptr { return null;}
@@ -964,982 +1100,1240 @@ class Native {
 	@:hlNative("hxsdl3", "GetVersion") public static function GetVersion():Int { return 0;}
 	@:hlNative("hxsdl3", "GetRevision") public static function GetRevision():sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "SetMainReady") public static function SetMainReady():Void {}
+	@:hlNative("hxsdl3", "RunApp") public static function RunApp(argc:Int, argv:sdl3.Ptr, reserved:sdl3.Ptr, slot:sdl3.Ptr):Int { return 0;}
+	@:hlNative("hxsdl3", "EnterAppMainCallbacks") public static function EnterAppMainCallbacks(argc:Int, argv:sdl3.Ptr, slot:sdl3.Ptr):Int { return 0;}
+	@:hlNative("hxsdl3", "GDKSuspendComplete") public static function GDKSuspendComplete():Void {}
 	@:hlNative("hxsdl3", "Vulkan_LoadLibrary") public static function Vulkan_LoadLibrary(path:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "Vulkan_GetVkGetInstanceProcAddr") public static function Vulkan_GetVkGetInstanceProcAddr():sdl3.Ptr { return null;}
 	@:hlNative("hxsdl3", "Vulkan_UnloadLibrary") public static function Vulkan_UnloadLibrary():Void {}
 	@:hlNative("hxsdl3", "Vulkan_GetInstanceExtensions") public static function Vulkan_GetInstanceExtensions(count:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "Vulkan_CreateSurface") public static function Vulkan_CreateSurface(window:sdl3.Ptr, instance:sdl3.Ptr, allocator:sdl3.Ptr, surface:sdl3.Ptr):Bool { return false;}
 	@:hlNative("hxsdl3", "Vulkan_DestroySurface") public static function Vulkan_DestroySurface(instance:sdl3.Ptr, surface:sdl3.Ptr, allocator:sdl3.Ptr):Void {}
 	@:hlNative("hxsdl3", "Vulkan_GetPresentationSupport") public static function Vulkan_GetPresentationSupport(instance:sdl3.Ptr, physicalDevice:sdl3.Ptr, queueFamilyIndex:Int):Bool { return false;}
+	@:hlNative("hxsdl3", "GDKSuspendGPU") public static function GDKSuspendGPU(device:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "GDKResumeGPU") public static function GDKResumeGPU(device:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "RegisterApp") public static function RegisterApp(name:sdl3.Ptr, style:Int, hInst:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "UnregisterApp") public static function UnregisterApp():Void {}
+	@:hlNative("hxsdl3", "SetWindowsMessageHook") public static function SetWindowsMessageHook(slot:sdl3.Ptr):Void {}
+	@:hlNative("hxsdl3", "GetDirect3D9AdapterIndex") public static function GetDirect3D9AdapterIndex(displayID:Int):Int { return 0;}
+	@:hlNative("hxsdl3", "GetDXGIOutputInfo") public static function GetDXGIOutputInfo(displayID:Int, adapterIndex:sdl3.Ptr, outputIndex:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "SetLinuxThreadPriority") public static function SetLinuxThreadPriority(threadID:sdl3._native.I64, priority:Int):Bool { return false;}
+	@:hlNative("hxsdl3", "SetLinuxThreadPriorityAndPolicy") public static function SetLinuxThreadPriorityAndPolicy(threadID:sdl3._native.I64, sdlPriority:Int, schedPolicy:Int):Bool { return false;}
+	@:hlNative("hxsdl3", "SetiOSAnimationCallback") public static function SetiOSAnimationCallback(window:sdl3.Ptr, interval:Int, callbackParam:sdl3.Ptr, slot:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "SetiOSEventPump") public static function SetiOSEventPump(enabled:Bool):Void {}
+	@:hlNative("hxsdl3", "GetAndroidJNIEnv") public static function GetAndroidJNIEnv():sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "GetAndroidActivity") public static function GetAndroidActivity():sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "GetAndroidSDKVersion") public static function GetAndroidSDKVersion():Int { return 0;}
+	@:hlNative("hxsdl3", "IsChromebook") public static function IsChromebook():Bool { return false;}
+	@:hlNative("hxsdl3", "IsDeXMode") public static function IsDeXMode():Bool { return false;}
+	@:hlNative("hxsdl3", "SendAndroidBackButton") public static function SendAndroidBackButton():Void {}
+	@:hlNative("hxsdl3", "GetAndroidInternalStoragePath") public static function GetAndroidInternalStoragePath():sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "GetAndroidExternalStorageState") public static function GetAndroidExternalStorageState():Int { return 0;}
+	@:hlNative("hxsdl3", "GetAndroidExternalStoragePath") public static function GetAndroidExternalStoragePath():sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "GetAndroidCachePath") public static function GetAndroidCachePath():sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "RequestAndroidPermission") public static function RequestAndroidPermission(permission:sdl3.Ptr, slot:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "ShowAndroidToast") public static function ShowAndroidToast(message:sdl3.Ptr, duration:Int, gravity:Int, xoffset:Int, yoffset:Int):Bool { return false;}
+	@:hlNative("hxsdl3", "SendAndroidMessage") public static function SendAndroidMessage(command:Int, param:Int):Bool { return false;}
+	@:hlNative("hxsdl3", "OnApplicationDidChangeStatusBarOrientation") public static function OnApplicationDidChangeStatusBarOrientation():Void {}
+	@:hlNative("hxsdl3", "GetGDKTaskQueue") public static function GetGDKTaskQueue(outTaskQueue:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "GetGDKDefaultUser") public static function GetGDKDefaultUser(outUserHandle:sdl3.Ptr):Bool { return false;}
+	@:hlNative("hxsdl3", "CreateThread") public static function CreateThread(name:sdl3.Ptr, slot:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "CreateThreadWithProperties") public static function CreateThreadWithProperties(props:Int, slot:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "CallEnumerateDirectoryCallback") public static function CallEnumerateDirectoryCallback(callback:sdl3.Ptr, context:sdl3.Ptr, dirname:sdl3.Ptr, fname:sdl3.Ptr):Int { return 0;}
+	@:hlNative("hxsdl3", "WideToUTF8") public static function WideToUTF8(wide:sdl3.Ptr):sdl3.Ptr { return null;}
+	@:hlNative("hxsdl3", "StorageInterface_close") public static function StorageInterface_close(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "StorageInterface_ready") public static function StorageInterface_ready(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "StorageInterface_enumerate") public static function StorageInterface_enumerate(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "StorageInterface_info") public static function StorageInterface_info(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "StorageInterface_read_file") public static function StorageInterface_read_file(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "StorageInterface_write_file") public static function StorageInterface_write_file(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "StorageInterface_mkdir") public static function StorageInterface_mkdir(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "StorageInterface_remove") public static function StorageInterface_remove(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "StorageInterface_rename") public static function StorageInterface_rename(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "StorageInterface_copy") public static function StorageInterface_copy(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "StorageInterface_space_remaining") public static function StorageInterface_space_remaining(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "VirtualJoystickDesc_Update") public static function VirtualJoystickDesc_Update(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "VirtualJoystickDesc_SetPlayerIndex") public static function VirtualJoystickDesc_SetPlayerIndex(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "VirtualJoystickDesc_Rumble") public static function VirtualJoystickDesc_Rumble(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "VirtualJoystickDesc_RumbleTriggers") public static function VirtualJoystickDesc_RumbleTriggers(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "VirtualJoystickDesc_SetLED") public static function VirtualJoystickDesc_SetLED(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "VirtualJoystickDesc_SendEffect") public static function VirtualJoystickDesc_SendEffect(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "VirtualJoystickDesc_SetSensorsEnabled") public static function VirtualJoystickDesc_SetSensorsEnabled(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "VirtualJoystickDesc_Cleanup") public static function VirtualJoystickDesc_Cleanup(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "IOStreamInterface_size") public static function IOStreamInterface_size(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "IOStreamInterface_seek") public static function IOStreamInterface_seek(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "IOStreamInterface_read") public static function IOStreamInterface_read(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "IOStreamInterface_write") public static function IOStreamInterface_write(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "IOStreamInterface_flush") public static function IOStreamInterface_flush(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "IOStreamInterface_close") public static function IOStreamInterface_close(self:sdl3.Ptr, on:Bool):Void {}
 }
 #elseif cpp
 @:include("hxsdl3.h")
 @:buildXml('<include name="${haxelib:hxsdl3}/native/Build.xml" />')
 extern class Native {
-	@:native("hxsdl_free") public static function free(mem:sdl3.Ptr):Void;
-	@:native("hxsdl_AsyncIOFromFile") public static function AsyncIOFromFile(file:sdl3.Ptr, mode:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetAsyncIOSize") public static function GetAsyncIOSize(asyncio:sdl3.Ptr):cpp.Int64;
-	@:native("hxsdl_ReadAsyncIO") public static function ReadAsyncIO(asyncio:sdl3.Ptr, ptr:sdl3.Ptr, offset:cpp.Int64, size:cpp.Int64, queue:sdl3.Ptr, userdata:sdl3.Ptr):Bool;
-	@:native("hxsdl_WriteAsyncIO") public static function WriteAsyncIO(asyncio:sdl3.Ptr, ptr:sdl3.Ptr, offset:cpp.Int64, size:cpp.Int64, queue:sdl3.Ptr, userdata:sdl3.Ptr):Bool;
-	@:native("hxsdl_CloseAsyncIO") public static function CloseAsyncIO(asyncio:sdl3.Ptr, flush:Bool, queue:sdl3.Ptr, userdata:sdl3.Ptr):Bool;
-	@:native("hxsdl_CreateAsyncIOQueue") public static function CreateAsyncIOQueue():sdl3.Ptr;
-	@:native("hxsdl_DestroyAsyncIOQueue") public static function DestroyAsyncIOQueue(queue:sdl3.Ptr):Void;
-	@:native("hxsdl_GetAsyncIOResult") public static function GetAsyncIOResult(queue:sdl3.Ptr, outcome:sdl3.Ptr):Bool;
-	@:native("hxsdl_WaitAsyncIOResult") public static function WaitAsyncIOResult(queue:sdl3.Ptr, outcome:sdl3.Ptr, timeoutMS:Int):Bool;
-	@:native("hxsdl_SignalAsyncIOQueue") public static function SignalAsyncIOQueue(queue:sdl3.Ptr):Void;
-	@:native("hxsdl_LoadFileAsync") public static function LoadFileAsync(file:sdl3.Ptr, queue:sdl3.Ptr, userdata:sdl3.Ptr):Bool;
-	@:native("hxsdl_OutOfMemory") public static function OutOfMemory():Bool;
-	@:native("hxsdl_GetError") public static function GetError():sdl3.Ptr;
-	@:native("hxsdl_ClearError") public static function ClearError():Bool;
-	@:native("hxsdl_GetGlobalProperties") public static function GetGlobalProperties():Int;
-	@:native("hxsdl_CreateProperties") public static function CreateProperties():Int;
-	@:native("hxsdl_CopyProperties") public static function CopyProperties(src:Int, dst:Int):Bool;
-	@:native("hxsdl_LockProperties") public static function LockProperties(props:Int):Bool;
-	@:native("hxsdl_UnlockProperties") public static function UnlockProperties(props:Int):Void;
-	@:native("hxsdl_SetPointerProperty") public static function SetPointerProperty(props:Int, name:sdl3.Ptr, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetStringProperty") public static function SetStringProperty(props:Int, name:sdl3.Ptr, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetNumberProperty") public static function SetNumberProperty(props:Int, name:sdl3.Ptr, value:cpp.Int64):Bool;
-	@:native("hxsdl_SetFloatProperty") public static function SetFloatProperty(props:Int, name:sdl3.Ptr, value:cpp.Float32):Bool;
-	@:native("hxsdl_SetBooleanProperty") public static function SetBooleanProperty(props:Int, name:sdl3.Ptr, value:Bool):Bool;
-	@:native("hxsdl_HasProperty") public static function HasProperty(props:Int, name:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetPropertyType") public static function GetPropertyType(props:Int, name:sdl3.Ptr):Int;
-	@:native("hxsdl_GetPointerProperty") public static function GetPointerProperty(props:Int, name:sdl3.Ptr, default_value:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetStringProperty") public static function GetStringProperty(props:Int, name:sdl3.Ptr, default_value:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetNumberProperty") public static function GetNumberProperty(props:Int, name:sdl3.Ptr, default_value:cpp.Int64):cpp.Int64;
-	@:native("hxsdl_GetFloatProperty") public static function GetFloatProperty(props:Int, name:sdl3.Ptr, default_value:cpp.Float32):cpp.Float32;
-	@:native("hxsdl_GetBooleanProperty") public static function GetBooleanProperty(props:Int, name:sdl3.Ptr, default_value:Bool):Bool;
-	@:native("hxsdl_ClearProperty") public static function ClearProperty(props:Int, name:sdl3.Ptr):Bool;
-	@:native("hxsdl_DestroyProperties") public static function DestroyProperties(props:Int):Void;
-	@:native("hxsdl_IOFromFile") public static function IOFromFile(file:sdl3.Ptr, mode:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_IOFromMem") public static function IOFromMem(mem:sdl3.Ptr, size:cpp.Int64):sdl3.Ptr;
-	@:native("hxsdl_IOFromConstMem") public static function IOFromConstMem(mem:sdl3.Ptr, size:cpp.Int64):sdl3.Ptr;
-	@:native("hxsdl_IOFromDynamicMem") public static function IOFromDynamicMem():sdl3.Ptr;
-	@:native("hxsdl_OpenIO") public static function OpenIO(iface:sdl3.Ptr, userdata:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_CloseIO") public static function CloseIO(context:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetIOProperties") public static function GetIOProperties(context:sdl3.Ptr):Int;
-	@:native("hxsdl_GetIOStatus") public static function GetIOStatus(context:sdl3.Ptr):Int;
-	@:native("hxsdl_GetIOSize") public static function GetIOSize(context:sdl3.Ptr):cpp.Int64;
-	@:native("hxsdl_SeekIO") public static function SeekIO(context:sdl3.Ptr, offset:cpp.Int64, whence:Int):cpp.Int64;
-	@:native("hxsdl_TellIO") public static function TellIO(context:sdl3.Ptr):cpp.Int64;
-	@:native("hxsdl_ReadIO") public static function ReadIO(context:sdl3.Ptr, ptr:sdl3.Ptr, size:cpp.Int64):cpp.Int64;
-	@:native("hxsdl_WriteIO") public static function WriteIO(context:sdl3.Ptr, ptr:sdl3.Ptr, size:cpp.Int64):cpp.Int64;
-	@:native("hxsdl_FlushIO") public static function FlushIO(context:sdl3.Ptr):Bool;
-	@:native("hxsdl_LoadFile_IO") public static function LoadFile_IO(src:sdl3.Ptr, datasize:sdl3.Ptr, closeio:Bool):sdl3.Ptr;
-	@:native("hxsdl_LoadFile") public static function LoadFile(file:sdl3.Ptr, datasize:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_SaveFile_IO") public static function SaveFile_IO(src:sdl3.Ptr, data:sdl3.Ptr, datasize:cpp.Int64, closeio:Bool):Bool;
-	@:native("hxsdl_SaveFile") public static function SaveFile(file:sdl3.Ptr, data:sdl3.Ptr, datasize:cpp.Int64):Bool;
-	@:native("hxsdl_ReadU8") public static function ReadU8(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_ReadS8") public static function ReadS8(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_ReadU16LE") public static function ReadU16LE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_ReadS16LE") public static function ReadS16LE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_ReadU16BE") public static function ReadU16BE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_ReadS16BE") public static function ReadS16BE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_ReadU32LE") public static function ReadU32LE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_ReadS32LE") public static function ReadS32LE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_ReadU32BE") public static function ReadU32BE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_ReadS32BE") public static function ReadS32BE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_ReadU64LE") public static function ReadU64LE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_ReadS64LE") public static function ReadS64LE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_ReadU64BE") public static function ReadU64BE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_ReadS64BE") public static function ReadS64BE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_WriteU8") public static function WriteU8(dst:sdl3.Ptr, value:Int):Bool;
-	@:native("hxsdl_WriteS8") public static function WriteS8(dst:sdl3.Ptr, value:Int):Bool;
-	@:native("hxsdl_WriteU16LE") public static function WriteU16LE(dst:sdl3.Ptr, value:Int):Bool;
-	@:native("hxsdl_WriteS16LE") public static function WriteS16LE(dst:sdl3.Ptr, value:Int):Bool;
-	@:native("hxsdl_WriteU16BE") public static function WriteU16BE(dst:sdl3.Ptr, value:Int):Bool;
-	@:native("hxsdl_WriteS16BE") public static function WriteS16BE(dst:sdl3.Ptr, value:Int):Bool;
-	@:native("hxsdl_WriteU32LE") public static function WriteU32LE(dst:sdl3.Ptr, value:Int):Bool;
-	@:native("hxsdl_WriteS32LE") public static function WriteS32LE(dst:sdl3.Ptr, value:Int):Bool;
-	@:native("hxsdl_WriteU32BE") public static function WriteU32BE(dst:sdl3.Ptr, value:Int):Bool;
-	@:native("hxsdl_WriteS32BE") public static function WriteS32BE(dst:sdl3.Ptr, value:Int):Bool;
-	@:native("hxsdl_WriteU64LE") public static function WriteU64LE(dst:sdl3.Ptr, value:cpp.Int64):Bool;
-	@:native("hxsdl_WriteS64LE") public static function WriteS64LE(dst:sdl3.Ptr, value:cpp.Int64):Bool;
-	@:native("hxsdl_WriteU64BE") public static function WriteU64BE(dst:sdl3.Ptr, value:cpp.Int64):Bool;
-	@:native("hxsdl_WriteS64BE") public static function WriteS64BE(dst:sdl3.Ptr, value:cpp.Int64):Bool;
-	@:native("hxsdl_GetNumAudioDrivers") public static function GetNumAudioDrivers():Int;
-	@:native("hxsdl_GetAudioDriver") public static function GetAudioDriver(index:Int):sdl3.Ptr;
-	@:native("hxsdl_GetCurrentAudioDriver") public static function GetCurrentAudioDriver():sdl3.Ptr;
-	@:native("hxsdl_GetAudioPlaybackDevices") public static function GetAudioPlaybackDevices(count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetAudioRecordingDevices") public static function GetAudioRecordingDevices(count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetAudioDeviceName") public static function GetAudioDeviceName(devid:Int):sdl3.Ptr;
-	@:native("hxsdl_GetAudioDeviceFormat") public static function GetAudioDeviceFormat(devid:Int, spec:sdl3.Ptr, sample_frames:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetAudioDeviceChannelMap") public static function GetAudioDeviceChannelMap(devid:Int, count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_OpenAudioDevice") public static function OpenAudioDevice(devid:Int, spec:sdl3.Ptr):Int;
-	@:native("hxsdl_IsAudioDevicePhysical") public static function IsAudioDevicePhysical(devid:Int):Bool;
-	@:native("hxsdl_IsAudioDevicePlayback") public static function IsAudioDevicePlayback(devid:Int):Bool;
-	@:native("hxsdl_PauseAudioDevice") public static function PauseAudioDevice(devid:Int):Bool;
-	@:native("hxsdl_ResumeAudioDevice") public static function ResumeAudioDevice(devid:Int):Bool;
-	@:native("hxsdl_AudioDevicePaused") public static function AudioDevicePaused(devid:Int):Bool;
-	@:native("hxsdl_GetAudioDeviceGain") public static function GetAudioDeviceGain(devid:Int):cpp.Float32;
-	@:native("hxsdl_SetAudioDeviceGain") public static function SetAudioDeviceGain(devid:Int, gain:cpp.Float32):Bool;
-	@:native("hxsdl_CloseAudioDevice") public static function CloseAudioDevice(devid:Int):Void;
-	@:native("hxsdl_BindAudioStreams") public static function BindAudioStreams(devid:Int, streams:sdl3.Ptr, num_streams:Int):Bool;
-	@:native("hxsdl_BindAudioStream") public static function BindAudioStream(devid:Int, stream:sdl3.Ptr):Bool;
-	@:native("hxsdl_UnbindAudioStreams") public static function UnbindAudioStreams(streams:sdl3.Ptr, num_streams:Int):Void;
-	@:native("hxsdl_UnbindAudioStream") public static function UnbindAudioStream(stream:sdl3.Ptr):Void;
-	@:native("hxsdl_GetAudioStreamDevice") public static function GetAudioStreamDevice(stream:sdl3.Ptr):Int;
-	@:native("hxsdl_CreateAudioStream") public static function CreateAudioStream(src_spec:sdl3.Ptr, dst_spec:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetAudioStreamProperties") public static function GetAudioStreamProperties(stream:sdl3.Ptr):Int;
-	@:native("hxsdl_GetAudioStreamFormat") public static function GetAudioStreamFormat(stream:sdl3.Ptr, src_spec:sdl3.Ptr, dst_spec:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetAudioStreamFormat") public static function SetAudioStreamFormat(stream:sdl3.Ptr, src_spec:sdl3.Ptr, dst_spec:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetAudioStreamFrequencyRatio") public static function GetAudioStreamFrequencyRatio(stream:sdl3.Ptr):cpp.Float32;
-	@:native("hxsdl_SetAudioStreamFrequencyRatio") public static function SetAudioStreamFrequencyRatio(stream:sdl3.Ptr, ratio:cpp.Float32):Bool;
-	@:native("hxsdl_GetAudioStreamGain") public static function GetAudioStreamGain(stream:sdl3.Ptr):cpp.Float32;
-	@:native("hxsdl_SetAudioStreamGain") public static function SetAudioStreamGain(stream:sdl3.Ptr, gain:cpp.Float32):Bool;
-	@:native("hxsdl_GetAudioStreamInputChannelMap") public static function GetAudioStreamInputChannelMap(stream:sdl3.Ptr, count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetAudioStreamOutputChannelMap") public static function GetAudioStreamOutputChannelMap(stream:sdl3.Ptr, count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_SetAudioStreamInputChannelMap") public static function SetAudioStreamInputChannelMap(stream:sdl3.Ptr, chmap:sdl3.Ptr, count:Int):Bool;
-	@:native("hxsdl_SetAudioStreamOutputChannelMap") public static function SetAudioStreamOutputChannelMap(stream:sdl3.Ptr, chmap:sdl3.Ptr, count:Int):Bool;
-	@:native("hxsdl_PutAudioStreamData") public static function PutAudioStreamData(stream:sdl3.Ptr, buf:sdl3.Ptr, len:Int):Bool;
-	@:native("hxsdl_PutAudioStreamPlanarData") public static function PutAudioStreamPlanarData(stream:sdl3.Ptr, channel_buffers:sdl3.Ptr, num_channels:Int, num_samples:Int):Bool;
-	@:native("hxsdl_GetAudioStreamData") public static function GetAudioStreamData(stream:sdl3.Ptr, buf:sdl3.Ptr, len:Int):Int;
-	@:native("hxsdl_GetAudioStreamAvailable") public static function GetAudioStreamAvailable(stream:sdl3.Ptr):Int;
-	@:native("hxsdl_GetAudioStreamQueued") public static function GetAudioStreamQueued(stream:sdl3.Ptr):Int;
-	@:native("hxsdl_FlushAudioStream") public static function FlushAudioStream(stream:sdl3.Ptr):Bool;
-	@:native("hxsdl_ClearAudioStream") public static function ClearAudioStream(stream:sdl3.Ptr):Bool;
-	@:native("hxsdl_PauseAudioStreamDevice") public static function PauseAudioStreamDevice(stream:sdl3.Ptr):Bool;
-	@:native("hxsdl_ResumeAudioStreamDevice") public static function ResumeAudioStreamDevice(stream:sdl3.Ptr):Bool;
-	@:native("hxsdl_AudioStreamDevicePaused") public static function AudioStreamDevicePaused(stream:sdl3.Ptr):Bool;
-	@:native("hxsdl_LockAudioStream") public static function LockAudioStream(stream:sdl3.Ptr):Bool;
-	@:native("hxsdl_UnlockAudioStream") public static function UnlockAudioStream(stream:sdl3.Ptr):Bool;
-	@:native("hxsdl_DestroyAudioStream") public static function DestroyAudioStream(stream:sdl3.Ptr):Void;
-	@:native("hxsdl_OpenAudioDeviceStream") public static function OpenAudioDeviceStream(devid:Int, spec:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_LoadWAV_IO") public static function LoadWAV_IO(src:sdl3.Ptr, closeio:Bool, spec:sdl3.Ptr, audio_buf:sdl3.Ptr, audio_len:sdl3.Ptr):Bool;
-	@:native("hxsdl_LoadWAV") public static function LoadWAV(path:sdl3.Ptr, spec:sdl3.Ptr, audio_buf:sdl3.Ptr, audio_len:sdl3.Ptr):Bool;
-	@:native("hxsdl_MixAudio") public static function MixAudio(dst:sdl3.Ptr, src:sdl3.Ptr, format:Int, len:Int, volume:cpp.Float32):Bool;
-	@:native("hxsdl_ConvertAudioSamples") public static function ConvertAudioSamples(src_spec:sdl3.Ptr, src_data:sdl3.Ptr, src_len:Int, dst_spec:sdl3.Ptr, dst_data:sdl3.Ptr, dst_len:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetAudioFormatName") public static function GetAudioFormatName(format:Int):sdl3.Ptr;
-	@:native("hxsdl_GetSilenceValueForFormat") public static function GetSilenceValueForFormat(format:Int):Int;
-	@:native("hxsdl_ComposeCustomBlendMode") public static function ComposeCustomBlendMode(srcColorFactor:Int, dstColorFactor:Int, colorOperation:Int, srcAlphaFactor:Int, dstAlphaFactor:Int, alphaOperation:Int):Int;
-	@:native("hxsdl_GetPixelFormatName") public static function GetPixelFormatName(format:Int):sdl3.Ptr;
-	@:native("hxsdl_GetMasksForPixelFormat") public static function GetMasksForPixelFormat(format:Int, bpp:sdl3.Ptr, Rmask:sdl3.Ptr, Gmask:sdl3.Ptr, Bmask:sdl3.Ptr, Amask:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetPixelFormatForMasks") public static function GetPixelFormatForMasks(bpp:Int, Rmask:Int, Gmask:Int, Bmask:Int, Amask:Int):Int;
-	@:native("hxsdl_GetPixelFormatDetails") public static function GetPixelFormatDetails(format:Int):sdl3.Ptr;
-	@:native("hxsdl_CreatePalette") public static function CreatePalette(ncolors:Int):sdl3.Ptr;
-	@:native("hxsdl_SetPaletteColors") public static function SetPaletteColors(palette:sdl3.Ptr, colors:sdl3.Ptr, firstcolor:Int, ncolors:Int):Bool;
-	@:native("hxsdl_DestroyPalette") public static function DestroyPalette(palette:sdl3.Ptr):Void;
-	@:native("hxsdl_MapRGB") public static function MapRGB(format:sdl3.Ptr, palette:sdl3.Ptr, r:Int, g:Int, b:Int):Int;
-	@:native("hxsdl_MapRGBA") public static function MapRGBA(format:sdl3.Ptr, palette:sdl3.Ptr, r:Int, g:Int, b:Int, a:Int):Int;
-	@:native("hxsdl_GetRGB") public static function GetRGB(pixelvalue:Int, format:sdl3.Ptr, palette:sdl3.Ptr, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr):Void;
-	@:native("hxsdl_GetRGBA") public static function GetRGBA(pixelvalue:Int, format:sdl3.Ptr, palette:sdl3.Ptr, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr, a:sdl3.Ptr):Void;
-	@:native("hxsdl_RectToFRect") public static function RectToFRect(rect:sdl3.Ptr, frect:sdl3.Ptr):Void;
-	@:native("hxsdl_PointInRect") public static function PointInRect(p:sdl3.Ptr, r:sdl3.Ptr):Bool;
-	@:native("hxsdl_RectEmpty") public static function RectEmpty(r:sdl3.Ptr):Bool;
-	@:native("hxsdl_RectsEqual") public static function RectsEqual(a:sdl3.Ptr, b:sdl3.Ptr):Bool;
-	@:native("hxsdl_HasRectIntersection") public static function HasRectIntersection(A:sdl3.Ptr, B:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetRectIntersection") public static function GetRectIntersection(A:sdl3.Ptr, B:sdl3.Ptr, result:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetRectUnion") public static function GetRectUnion(A:sdl3.Ptr, B:sdl3.Ptr, result:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetRectEnclosingPoints") public static function GetRectEnclosingPoints(points:sdl3.Ptr, count:Int, clip:sdl3.Ptr, result:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetRectAndLineIntersection") public static function GetRectAndLineIntersection(rect:sdl3.Ptr, X1:sdl3.Ptr, Y1:sdl3.Ptr, X2:sdl3.Ptr, Y2:sdl3.Ptr):Bool;
-	@:native("hxsdl_PointInRectFloat") public static function PointInRectFloat(p:sdl3.Ptr, r:sdl3.Ptr):Bool;
-	@:native("hxsdl_RectEmptyFloat") public static function RectEmptyFloat(r:sdl3.Ptr):Bool;
-	@:native("hxsdl_RectsEqualEpsilon") public static function RectsEqualEpsilon(a:sdl3.Ptr, b:sdl3.Ptr, epsilon:cpp.Float32):Bool;
-	@:native("hxsdl_RectsEqualFloat") public static function RectsEqualFloat(a:sdl3.Ptr, b:sdl3.Ptr):Bool;
-	@:native("hxsdl_HasRectIntersectionFloat") public static function HasRectIntersectionFloat(A:sdl3.Ptr, B:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetRectIntersectionFloat") public static function GetRectIntersectionFloat(A:sdl3.Ptr, B:sdl3.Ptr, result:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetRectUnionFloat") public static function GetRectUnionFloat(A:sdl3.Ptr, B:sdl3.Ptr, result:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetRectEnclosingPointsFloat") public static function GetRectEnclosingPointsFloat(points:sdl3.Ptr, count:Int, clip:sdl3.Ptr, result:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetRectAndLineIntersectionFloat") public static function GetRectAndLineIntersectionFloat(rect:sdl3.Ptr, X1:sdl3.Ptr, Y1:sdl3.Ptr, X2:sdl3.Ptr, Y2:sdl3.Ptr):Bool;
-	@:native("hxsdl_CreateSurface") public static function CreateSurface(width:Int, height:Int, format:Int):sdl3.Ptr;
-	@:native("hxsdl_CreateSurfaceFrom") public static function CreateSurfaceFrom(width:Int, height:Int, format:Int, pixels:sdl3.Ptr, pitch:Int):sdl3.Ptr;
-	@:native("hxsdl_DestroySurface") public static function DestroySurface(surface:sdl3.Ptr):Void;
-	@:native("hxsdl_GetSurfaceProperties") public static function GetSurfaceProperties(surface:sdl3.Ptr):Int;
-	@:native("hxsdl_SetSurfaceColorspace") public static function SetSurfaceColorspace(surface:sdl3.Ptr, colorspace:Int):Bool;
-	@:native("hxsdl_GetSurfaceColorspace") public static function GetSurfaceColorspace(surface:sdl3.Ptr):Int;
-	@:native("hxsdl_CreateSurfacePalette") public static function CreateSurfacePalette(surface:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_SetSurfacePalette") public static function SetSurfacePalette(surface:sdl3.Ptr, palette:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetSurfacePalette") public static function GetSurfacePalette(surface:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_AddSurfaceAlternateImage") public static function AddSurfaceAlternateImage(surface:sdl3.Ptr, image:sdl3.Ptr):Bool;
-	@:native("hxsdl_SurfaceHasAlternateImages") public static function SurfaceHasAlternateImages(surface:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetSurfaceImages") public static function GetSurfaceImages(surface:sdl3.Ptr, count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_RemoveSurfaceAlternateImages") public static function RemoveSurfaceAlternateImages(surface:sdl3.Ptr):Void;
-	@:native("hxsdl_LockSurface") public static function LockSurface(surface:sdl3.Ptr):Bool;
-	@:native("hxsdl_UnlockSurface") public static function UnlockSurface(surface:sdl3.Ptr):Void;
-	@:native("hxsdl_LoadSurface_IO") public static function LoadSurface_IO(src:sdl3.Ptr, closeio:Bool):sdl3.Ptr;
-	@:native("hxsdl_LoadSurface") public static function LoadSurface(file:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_LoadBMP_IO") public static function LoadBMP_IO(src:sdl3.Ptr, closeio:Bool):sdl3.Ptr;
-	@:native("hxsdl_LoadBMP") public static function LoadBMP(file:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_SaveBMP_IO") public static function SaveBMP_IO(surface:sdl3.Ptr, dst:sdl3.Ptr, closeio:Bool):Bool;
-	@:native("hxsdl_SaveBMP") public static function SaveBMP(surface:sdl3.Ptr, file:sdl3.Ptr):Bool;
-	@:native("hxsdl_LoadPNG_IO") public static function LoadPNG_IO(src:sdl3.Ptr, closeio:Bool):sdl3.Ptr;
-	@:native("hxsdl_LoadPNG") public static function LoadPNG(file:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_SavePNG_IO") public static function SavePNG_IO(surface:sdl3.Ptr, dst:sdl3.Ptr, closeio:Bool):Bool;
-	@:native("hxsdl_SavePNG") public static function SavePNG(surface:sdl3.Ptr, file:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetSurfaceRLE") public static function SetSurfaceRLE(surface:sdl3.Ptr, enabled:Bool):Bool;
-	@:native("hxsdl_SurfaceHasRLE") public static function SurfaceHasRLE(surface:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetSurfaceColorKey") public static function SetSurfaceColorKey(surface:sdl3.Ptr, enabled:Bool, key:Int):Bool;
-	@:native("hxsdl_SurfaceHasColorKey") public static function SurfaceHasColorKey(surface:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetSurfaceColorKey") public static function GetSurfaceColorKey(surface:sdl3.Ptr, key:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetSurfaceColorMod") public static function SetSurfaceColorMod(surface:sdl3.Ptr, r:Int, g:Int, b:Int):Bool;
-	@:native("hxsdl_GetSurfaceColorMod") public static function GetSurfaceColorMod(surface:sdl3.Ptr, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetSurfaceAlphaMod") public static function SetSurfaceAlphaMod(surface:sdl3.Ptr, alpha:Int):Bool;
-	@:native("hxsdl_GetSurfaceAlphaMod") public static function GetSurfaceAlphaMod(surface:sdl3.Ptr, alpha:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetSurfaceBlendMode") public static function SetSurfaceBlendMode(surface:sdl3.Ptr, blendMode:Int):Bool;
-	@:native("hxsdl_GetSurfaceBlendMode") public static function GetSurfaceBlendMode(surface:sdl3.Ptr, blendMode:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetSurfaceClipRect") public static function SetSurfaceClipRect(surface:sdl3.Ptr, rect:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetSurfaceClipRect") public static function GetSurfaceClipRect(surface:sdl3.Ptr, rect:sdl3.Ptr):Bool;
-	@:native("hxsdl_FlipSurface") public static function FlipSurface(surface:sdl3.Ptr, flip:Int):Bool;
-	@:native("hxsdl_RotateSurface") public static function RotateSurface(surface:sdl3.Ptr, angle:cpp.Float32):sdl3.Ptr;
-	@:native("hxsdl_DuplicateSurface") public static function DuplicateSurface(surface:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_ScaleSurface") public static function ScaleSurface(surface:sdl3.Ptr, width:Int, height:Int, scaleMode:Int):sdl3.Ptr;
-	@:native("hxsdl_ConvertSurface") public static function ConvertSurface(surface:sdl3.Ptr, format:Int):sdl3.Ptr;
-	@:native("hxsdl_ConvertSurfaceAndColorspace") public static function ConvertSurfaceAndColorspace(surface:sdl3.Ptr, format:Int, palette:sdl3.Ptr, colorspace:Int, props:Int):sdl3.Ptr;
-	@:native("hxsdl_ConvertPixels") public static function ConvertPixels(width:Int, height:Int, src_format:Int, src:sdl3.Ptr, src_pitch:Int, dst_format:Int, dst:sdl3.Ptr, dst_pitch:Int):Bool;
-	@:native("hxsdl_ConvertPixelsAndColorspace") public static function ConvertPixelsAndColorspace(width:Int, height:Int, src_format:Int, src_colorspace:Int, src_properties:Int, src:sdl3.Ptr, src_pitch:Int, dst_format:Int, dst_colorspace:Int, dst_properties:Int, dst:sdl3.Ptr, dst_pitch:Int):Bool;
-	@:native("hxsdl_PremultiplyAlpha") public static function PremultiplyAlpha(width:Int, height:Int, src_format:Int, src:sdl3.Ptr, src_pitch:Int, dst_format:Int, dst:sdl3.Ptr, dst_pitch:Int, linear:Bool):Bool;
-	@:native("hxsdl_PremultiplySurfaceAlpha") public static function PremultiplySurfaceAlpha(surface:sdl3.Ptr, linear:Bool):Bool;
-	@:native("hxsdl_ClearSurface") public static function ClearSurface(surface:sdl3.Ptr, r:cpp.Float32, g:cpp.Float32, b:cpp.Float32, a:cpp.Float32):Bool;
-	@:native("hxsdl_FillSurfaceRect") public static function FillSurfaceRect(dst:sdl3.Ptr, rect:sdl3.Ptr, color:Int):Bool;
-	@:native("hxsdl_FillSurfaceRects") public static function FillSurfaceRects(dst:sdl3.Ptr, rects:sdl3.Ptr, count:Int, color:Int):Bool;
-	@:native("hxsdl_BlitSurface") public static function BlitSurface(src:sdl3.Ptr, srcrect:sdl3.Ptr, dst:sdl3.Ptr, dstrect:sdl3.Ptr):Bool;
-	@:native("hxsdl_BlitSurfaceUnchecked") public static function BlitSurfaceUnchecked(src:sdl3.Ptr, srcrect:sdl3.Ptr, dst:sdl3.Ptr, dstrect:sdl3.Ptr):Bool;
-	@:native("hxsdl_BlitSurfaceScaled") public static function BlitSurfaceScaled(src:sdl3.Ptr, srcrect:sdl3.Ptr, dst:sdl3.Ptr, dstrect:sdl3.Ptr, scaleMode:Int):Bool;
-	@:native("hxsdl_BlitSurfaceUncheckedScaled") public static function BlitSurfaceUncheckedScaled(src:sdl3.Ptr, srcrect:sdl3.Ptr, dst:sdl3.Ptr, dstrect:sdl3.Ptr, scaleMode:Int):Bool;
-	@:native("hxsdl_StretchSurface") public static function StretchSurface(src:sdl3.Ptr, srcrect:sdl3.Ptr, dst:sdl3.Ptr, dstrect:sdl3.Ptr, scaleMode:Int):Bool;
-	@:native("hxsdl_BlitSurfaceTiled") public static function BlitSurfaceTiled(src:sdl3.Ptr, srcrect:sdl3.Ptr, dst:sdl3.Ptr, dstrect:sdl3.Ptr):Bool;
-	@:native("hxsdl_BlitSurfaceTiledWithScale") public static function BlitSurfaceTiledWithScale(src:sdl3.Ptr, srcrect:sdl3.Ptr, scale:cpp.Float32, scaleMode:Int, dst:sdl3.Ptr, dstrect:sdl3.Ptr):Bool;
-	@:native("hxsdl_BlitSurface9Grid") public static function BlitSurface9Grid(src:sdl3.Ptr, srcrect:sdl3.Ptr, left_width:Int, right_width:Int, top_height:Int, bottom_height:Int, scale:cpp.Float32, scaleMode:Int, dst:sdl3.Ptr, dstrect:sdl3.Ptr):Bool;
-	@:native("hxsdl_MapSurfaceRGB") public static function MapSurfaceRGB(surface:sdl3.Ptr, r:Int, g:Int, b:Int):Int;
-	@:native("hxsdl_MapSurfaceRGBA") public static function MapSurfaceRGBA(surface:sdl3.Ptr, r:Int, g:Int, b:Int, a:Int):Int;
-	@:native("hxsdl_ReadSurfacePixel") public static function ReadSurfacePixel(surface:sdl3.Ptr, x:Int, y:Int, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr, a:sdl3.Ptr):Bool;
-	@:native("hxsdl_ReadSurfacePixelFloat") public static function ReadSurfacePixelFloat(surface:sdl3.Ptr, x:Int, y:Int, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr, a:sdl3.Ptr):Bool;
-	@:native("hxsdl_WriteSurfacePixel") public static function WriteSurfacePixel(surface:sdl3.Ptr, x:Int, y:Int, r:Int, g:Int, b:Int, a:Int):Bool;
-	@:native("hxsdl_WriteSurfacePixelFloat") public static function WriteSurfacePixelFloat(surface:sdl3.Ptr, x:Int, y:Int, r:cpp.Float32, g:cpp.Float32, b:cpp.Float32, a:cpp.Float32):Bool;
-	@:native("hxsdl_GetNumCameraDrivers") public static function GetNumCameraDrivers():Int;
-	@:native("hxsdl_GetCameraDriver") public static function GetCameraDriver(index:Int):sdl3.Ptr;
-	@:native("hxsdl_GetCurrentCameraDriver") public static function GetCurrentCameraDriver():sdl3.Ptr;
-	@:native("hxsdl_GetCameras") public static function GetCameras(count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetCameraSupportedFormats") public static function GetCameraSupportedFormats(instance_id:Int, count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetCameraName") public static function GetCameraName(instance_id:Int):sdl3.Ptr;
-	@:native("hxsdl_GetCameraPosition") public static function GetCameraPosition(instance_id:Int):Int;
-	@:native("hxsdl_OpenCamera") public static function OpenCamera(instance_id:Int, spec:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetCameraPermissionState") public static function GetCameraPermissionState(camera:sdl3.Ptr):Int;
-	@:native("hxsdl_GetCameraID") public static function GetCameraID(camera:sdl3.Ptr):Int;
-	@:native("hxsdl_GetCameraProperties") public static function GetCameraProperties(camera:sdl3.Ptr):Int;
-	@:native("hxsdl_GetCameraFormat") public static function GetCameraFormat(camera:sdl3.Ptr, spec:sdl3.Ptr):Bool;
-	@:native("hxsdl_AcquireCameraFrame") public static function AcquireCameraFrame(camera:sdl3.Ptr, timestampNS:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_ReleaseCameraFrame") public static function ReleaseCameraFrame(camera:sdl3.Ptr, frame:sdl3.Ptr):Void;
-	@:native("hxsdl_CloseCamera") public static function CloseCamera(camera:sdl3.Ptr):Void;
-	@:native("hxsdl_SetClipboardText") public static function SetClipboardText(text:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetClipboardText") public static function GetClipboardText():sdl3.Ptr;
-	@:native("hxsdl_HasClipboardText") public static function HasClipboardText():Bool;
-	@:native("hxsdl_SetPrimarySelectionText") public static function SetPrimarySelectionText(text:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetPrimarySelectionText") public static function GetPrimarySelectionText():sdl3.Ptr;
-	@:native("hxsdl_HasPrimarySelectionText") public static function HasPrimarySelectionText():Bool;
-	@:native("hxsdl_ClearClipboardData") public static function ClearClipboardData():Bool;
-	@:native("hxsdl_GetClipboardData") public static function GetClipboardData(mime_type:sdl3.Ptr, size:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_HasClipboardData") public static function HasClipboardData(mime_type:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetClipboardMimeTypes") public static function GetClipboardMimeTypes(num_mime_types:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetNumLogicalCPUCores") public static function GetNumLogicalCPUCores():Int;
-	@:native("hxsdl_GetCPUCacheLineSize") public static function GetCPUCacheLineSize():Int;
-	@:native("hxsdl_HasAltiVec") public static function HasAltiVec():Bool;
-	@:native("hxsdl_HasMMX") public static function HasMMX():Bool;
-	@:native("hxsdl_HasSSE") public static function HasSSE():Bool;
-	@:native("hxsdl_HasSSE2") public static function HasSSE2():Bool;
-	@:native("hxsdl_HasSSE3") public static function HasSSE3():Bool;
-	@:native("hxsdl_HasSSE41") public static function HasSSE41():Bool;
-	@:native("hxsdl_HasSSE42") public static function HasSSE42():Bool;
-	@:native("hxsdl_HasAVX") public static function HasAVX():Bool;
-	@:native("hxsdl_HasAVX2") public static function HasAVX2():Bool;
-	@:native("hxsdl_HasAVX512F") public static function HasAVX512F():Bool;
-	@:native("hxsdl_HasARMSIMD") public static function HasARMSIMD():Bool;
-	@:native("hxsdl_HasNEON") public static function HasNEON():Bool;
-	@:native("hxsdl_HasLSX") public static function HasLSX():Bool;
-	@:native("hxsdl_HasLASX") public static function HasLASX():Bool;
-	@:native("hxsdl_GetSystemRAM") public static function GetSystemRAM():Int;
-	@:native("hxsdl_GetSIMDAlignment") public static function GetSIMDAlignment():cpp.Int64;
-	@:native("hxsdl_GetSystemPageSize") public static function GetSystemPageSize():Int;
-	@:native("hxsdl_GetNumVideoDrivers") public static function GetNumVideoDrivers():Int;
-	@:native("hxsdl_GetVideoDriver") public static function GetVideoDriver(index:Int):sdl3.Ptr;
-	@:native("hxsdl_GetCurrentVideoDriver") public static function GetCurrentVideoDriver():sdl3.Ptr;
-	@:native("hxsdl_GetSystemTheme") public static function GetSystemTheme():Int;
-	@:native("hxsdl_GetDisplays") public static function GetDisplays(count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetPrimaryDisplay") public static function GetPrimaryDisplay():Int;
-	@:native("hxsdl_GetDisplayProperties") public static function GetDisplayProperties(displayID:Int):Int;
-	@:native("hxsdl_GetDisplayName") public static function GetDisplayName(displayID:Int):sdl3.Ptr;
-	@:native("hxsdl_GetDisplayBounds") public static function GetDisplayBounds(displayID:Int, rect:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetDisplayUsableBounds") public static function GetDisplayUsableBounds(displayID:Int, rect:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetNaturalDisplayOrientation") public static function GetNaturalDisplayOrientation(displayID:Int):Int;
-	@:native("hxsdl_GetCurrentDisplayOrientation") public static function GetCurrentDisplayOrientation(displayID:Int):Int;
-	@:native("hxsdl_GetDisplayContentScale") public static function GetDisplayContentScale(displayID:Int):cpp.Float32;
-	@:native("hxsdl_GetFullscreenDisplayModes") public static function GetFullscreenDisplayModes(displayID:Int, count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetClosestFullscreenDisplayMode") public static function GetClosestFullscreenDisplayMode(displayID:Int, w:Int, h:Int, refresh_rate:cpp.Float32, include_high_density_modes:Bool, closest:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetDesktopDisplayMode") public static function GetDesktopDisplayMode(displayID:Int):sdl3.Ptr;
-	@:native("hxsdl_GetCurrentDisplayMode") public static function GetCurrentDisplayMode(displayID:Int):sdl3.Ptr;
-	@:native("hxsdl_GetDisplayForPoint") public static function GetDisplayForPoint(point:sdl3.Ptr):Int;
-	@:native("hxsdl_GetDisplayForRect") public static function GetDisplayForRect(rect:sdl3.Ptr):Int;
-	@:native("hxsdl_GetDisplayForWindow") public static function GetDisplayForWindow(window:sdl3.Ptr):Int;
-	@:native("hxsdl_GetWindowPixelDensity") public static function GetWindowPixelDensity(window:sdl3.Ptr):cpp.Float32;
-	@:native("hxsdl_GetWindowDisplayScale") public static function GetWindowDisplayScale(window:sdl3.Ptr):cpp.Float32;
-	@:native("hxsdl_SetWindowFullscreenMode") public static function SetWindowFullscreenMode(window:sdl3.Ptr, mode:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetWindowFullscreenMode") public static function GetWindowFullscreenMode(window:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetWindowICCProfile") public static function GetWindowICCProfile(window:sdl3.Ptr, size:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetWindowPixelFormat") public static function GetWindowPixelFormat(window:sdl3.Ptr):Int;
-	@:native("hxsdl_GetWindows") public static function GetWindows(count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_CreateWindow") public static function CreateWindow(title:sdl3.Ptr, w:Int, h:Int, flags:cpp.Int64):sdl3.Ptr;
-	@:native("hxsdl_CreatePopupWindow") public static function CreatePopupWindow(parent:sdl3.Ptr, offset_x:Int, offset_y:Int, w:Int, h:Int, flags:cpp.Int64):sdl3.Ptr;
-	@:native("hxsdl_CreateWindowWithProperties") public static function CreateWindowWithProperties(props:Int):sdl3.Ptr;
-	@:native("hxsdl_GetWindowID") public static function GetWindowID(window:sdl3.Ptr):Int;
-	@:native("hxsdl_GetWindowFromID") public static function GetWindowFromID(id:Int):sdl3.Ptr;
-	@:native("hxsdl_GetWindowParent") public static function GetWindowParent(window:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetWindowProperties") public static function GetWindowProperties(window:sdl3.Ptr):Int;
-	@:native("hxsdl_GetWindowFlags") public static function GetWindowFlags(window:sdl3.Ptr):cpp.Int64;
-	@:native("hxsdl_SetWindowTitle") public static function SetWindowTitle(window:sdl3.Ptr, title:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetWindowTitle") public static function GetWindowTitle(window:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_SetWindowIcon") public static function SetWindowIcon(window:sdl3.Ptr, icon:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetWindowPosition") public static function SetWindowPosition(window:sdl3.Ptr, x:Int, y:Int):Bool;
-	@:native("hxsdl_GetWindowPosition") public static function GetWindowPosition(window:sdl3.Ptr, x:sdl3.Ptr, y:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetWindowSize") public static function SetWindowSize(window:sdl3.Ptr, w:Int, h:Int):Bool;
-	@:native("hxsdl_GetWindowSize") public static function GetWindowSize(window:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetWindowSafeArea") public static function GetWindowSafeArea(window:sdl3.Ptr, rect:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetWindowAspectRatio") public static function SetWindowAspectRatio(window:sdl3.Ptr, min_aspect:cpp.Float32, max_aspect:cpp.Float32):Bool;
-	@:native("hxsdl_GetWindowAspectRatio") public static function GetWindowAspectRatio(window:sdl3.Ptr, min_aspect:sdl3.Ptr, max_aspect:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetWindowBordersSize") public static function GetWindowBordersSize(window:sdl3.Ptr, top:sdl3.Ptr, left:sdl3.Ptr, bottom:sdl3.Ptr, right:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetWindowSizeInPixels") public static function GetWindowSizeInPixels(window:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetWindowMinimumSize") public static function SetWindowMinimumSize(window:sdl3.Ptr, min_w:Int, min_h:Int):Bool;
-	@:native("hxsdl_GetWindowMinimumSize") public static function GetWindowMinimumSize(window:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetWindowMaximumSize") public static function SetWindowMaximumSize(window:sdl3.Ptr, max_w:Int, max_h:Int):Bool;
-	@:native("hxsdl_GetWindowMaximumSize") public static function GetWindowMaximumSize(window:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetWindowBordered") public static function SetWindowBordered(window:sdl3.Ptr, bordered:Bool):Bool;
-	@:native("hxsdl_SetWindowResizable") public static function SetWindowResizable(window:sdl3.Ptr, resizable:Bool):Bool;
-	@:native("hxsdl_SetWindowAlwaysOnTop") public static function SetWindowAlwaysOnTop(window:sdl3.Ptr, on_top:Bool):Bool;
-	@:native("hxsdl_SetWindowFillDocument") public static function SetWindowFillDocument(window:sdl3.Ptr, fill:Bool):Bool;
-	@:native("hxsdl_ShowWindow") public static function ShowWindow(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_HideWindow") public static function HideWindow(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_RaiseWindow") public static function RaiseWindow(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_MaximizeWindow") public static function MaximizeWindow(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_MinimizeWindow") public static function MinimizeWindow(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_RestoreWindow") public static function RestoreWindow(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetWindowFullscreen") public static function SetWindowFullscreen(window:sdl3.Ptr, fullscreen:Bool):Bool;
-	@:native("hxsdl_SyncWindow") public static function SyncWindow(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_WindowHasSurface") public static function WindowHasSurface(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetWindowSurface") public static function GetWindowSurface(window:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_SetWindowSurfaceVSync") public static function SetWindowSurfaceVSync(window:sdl3.Ptr, vsync:Int):Bool;
-	@:native("hxsdl_GetWindowSurfaceVSync") public static function GetWindowSurfaceVSync(window:sdl3.Ptr, vsync:sdl3.Ptr):Bool;
-	@:native("hxsdl_UpdateWindowSurface") public static function UpdateWindowSurface(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_UpdateWindowSurfaceRects") public static function UpdateWindowSurfaceRects(window:sdl3.Ptr, rects:sdl3.Ptr, numrects:Int):Bool;
-	@:native("hxsdl_DestroyWindowSurface") public static function DestroyWindowSurface(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetWindowKeyboardGrab") public static function SetWindowKeyboardGrab(window:sdl3.Ptr, grabbed:Bool):Bool;
-	@:native("hxsdl_SetWindowMouseGrab") public static function SetWindowMouseGrab(window:sdl3.Ptr, grabbed:Bool):Bool;
-	@:native("hxsdl_GetWindowKeyboardGrab") public static function GetWindowKeyboardGrab(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetWindowMouseGrab") public static function GetWindowMouseGrab(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetGrabbedWindow") public static function GetGrabbedWindow():sdl3.Ptr;
-	@:native("hxsdl_SetWindowMouseRect") public static function SetWindowMouseRect(window:sdl3.Ptr, rect:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetWindowMouseRect") public static function GetWindowMouseRect(window:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_SetWindowOpacity") public static function SetWindowOpacity(window:sdl3.Ptr, opacity:cpp.Float32):Bool;
-	@:native("hxsdl_GetWindowOpacity") public static function GetWindowOpacity(window:sdl3.Ptr):cpp.Float32;
-	@:native("hxsdl_SetWindowParent") public static function SetWindowParent(window:sdl3.Ptr, parent:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetWindowModal") public static function SetWindowModal(window:sdl3.Ptr, modal:Bool):Bool;
-	@:native("hxsdl_SetWindowFocusable") public static function SetWindowFocusable(window:sdl3.Ptr, focusable:Bool):Bool;
-	@:native("hxsdl_ShowWindowSystemMenu") public static function ShowWindowSystemMenu(window:sdl3.Ptr, x:Int, y:Int):Bool;
-	@:native("hxsdl_SetWindowShape") public static function SetWindowShape(window:sdl3.Ptr, shape:sdl3.Ptr):Bool;
-	@:native("hxsdl_FlashWindow") public static function FlashWindow(window:sdl3.Ptr, operation:Int):Bool;
-	@:native("hxsdl_SetWindowProgressState") public static function SetWindowProgressState(window:sdl3.Ptr, state:Int):Bool;
-	@:native("hxsdl_GetWindowProgressState") public static function GetWindowProgressState(window:sdl3.Ptr):Int;
-	@:native("hxsdl_SetWindowProgressValue") public static function SetWindowProgressValue(window:sdl3.Ptr, value:cpp.Float32):Bool;
-	@:native("hxsdl_GetWindowProgressValue") public static function GetWindowProgressValue(window:sdl3.Ptr):cpp.Float32;
-	@:native("hxsdl_DestroyWindow") public static function DestroyWindow(window:sdl3.Ptr):Void;
-	@:native("hxsdl_ScreenSaverEnabled") public static function ScreenSaverEnabled():Bool;
-	@:native("hxsdl_EnableScreenSaver") public static function EnableScreenSaver():Bool;
-	@:native("hxsdl_DisableScreenSaver") public static function DisableScreenSaver():Bool;
-	@:native("hxsdl_GL_LoadLibrary") public static function GL_LoadLibrary(path:sdl3.Ptr):Bool;
-	@:native("hxsdl_GL_UnloadLibrary") public static function GL_UnloadLibrary():Void;
-	@:native("hxsdl_GL_ExtensionSupported") public static function GL_ExtensionSupported(extension:sdl3.Ptr):Bool;
-	@:native("hxsdl_GL_ResetAttributes") public static function GL_ResetAttributes():Void;
-	@:native("hxsdl_GL_SetAttribute") public static function GL_SetAttribute(attr:Int, value:Int):Bool;
-	@:native("hxsdl_GL_GetAttribute") public static function GL_GetAttribute(attr:Int, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_GL_CreateContext") public static function GL_CreateContext(window:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GL_MakeCurrent") public static function GL_MakeCurrent(window:sdl3.Ptr, context:sdl3.Ptr):Bool;
-	@:native("hxsdl_GL_GetCurrentWindow") public static function GL_GetCurrentWindow():sdl3.Ptr;
-	@:native("hxsdl_GL_GetCurrentContext") public static function GL_GetCurrentContext():sdl3.Ptr;
-	@:native("hxsdl_EGL_GetCurrentDisplay") public static function EGL_GetCurrentDisplay():sdl3.Ptr;
-	@:native("hxsdl_EGL_GetCurrentConfig") public static function EGL_GetCurrentConfig():sdl3.Ptr;
-	@:native("hxsdl_EGL_GetWindowSurface") public static function EGL_GetWindowSurface(window:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GL_SetSwapInterval") public static function GL_SetSwapInterval(interval:Int):Bool;
-	@:native("hxsdl_GL_GetSwapInterval") public static function GL_GetSwapInterval(interval:sdl3.Ptr):Bool;
-	@:native("hxsdl_GL_SwapWindow") public static function GL_SwapWindow(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_GL_DestroyContext") public static function GL_DestroyContext(context:sdl3.Ptr):Bool;
-	@:native("hxsdl_GUIDToString") public static function GUIDToString(guid:sdl3.Ptr, pszGUID:sdl3.Ptr, cbGUID:Int):Void;
-	@:native("hxsdl_StringToGUID") public static function StringToGUID(pchGUID:sdl3.Ptr, result:sdl3.Ptr):Void;
-	@:native("hxsdl_GetPowerInfo") public static function GetPowerInfo(seconds:sdl3.Ptr, percent:sdl3.Ptr):Int;
-	@:native("hxsdl_GetSensors") public static function GetSensors(count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetSensorNameForID") public static function GetSensorNameForID(instance_id:Int):sdl3.Ptr;
-	@:native("hxsdl_GetSensorTypeForID") public static function GetSensorTypeForID(instance_id:Int):Int;
-	@:native("hxsdl_GetSensorNonPortableTypeForID") public static function GetSensorNonPortableTypeForID(instance_id:Int):Int;
-	@:native("hxsdl_OpenSensor") public static function OpenSensor(instance_id:Int):sdl3.Ptr;
-	@:native("hxsdl_GetSensorFromID") public static function GetSensorFromID(instance_id:Int):sdl3.Ptr;
-	@:native("hxsdl_GetSensorProperties") public static function GetSensorProperties(sensor:sdl3.Ptr):Int;
-	@:native("hxsdl_GetSensorName") public static function GetSensorName(sensor:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetSensorType") public static function GetSensorType(sensor:sdl3.Ptr):Int;
-	@:native("hxsdl_GetSensorNonPortableType") public static function GetSensorNonPortableType(sensor:sdl3.Ptr):Int;
-	@:native("hxsdl_GetSensorID") public static function GetSensorID(sensor:sdl3.Ptr):Int;
-	@:native("hxsdl_GetSensorData") public static function GetSensorData(sensor:sdl3.Ptr, data:sdl3.Ptr, num_values:Int):Bool;
-	@:native("hxsdl_CloseSensor") public static function CloseSensor(sensor:sdl3.Ptr):Void;
-	@:native("hxsdl_UpdateSensors") public static function UpdateSensors():Void;
-	@:native("hxsdl_LockJoysticks") public static function LockJoysticks():Void;
-	@:native("hxsdl_UnlockJoysticks") public static function UnlockJoysticks():Void;
-	@:native("hxsdl_HasJoystick") public static function HasJoystick():Bool;
-	@:native("hxsdl_GetJoysticks") public static function GetJoysticks(count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetJoystickNameForID") public static function GetJoystickNameForID(instance_id:Int):sdl3.Ptr;
-	@:native("hxsdl_GetJoystickPathForID") public static function GetJoystickPathForID(instance_id:Int):sdl3.Ptr;
-	@:native("hxsdl_GetJoystickPlayerIndexForID") public static function GetJoystickPlayerIndexForID(instance_id:Int):Int;
-	@:native("hxsdl_GetJoystickGUIDForID") public static function GetJoystickGUIDForID(instance_id:Int, result:sdl3.Ptr):Void;
-	@:native("hxsdl_GetJoystickVendorForID") public static function GetJoystickVendorForID(instance_id:Int):Int;
-	@:native("hxsdl_GetJoystickProductForID") public static function GetJoystickProductForID(instance_id:Int):Int;
-	@:native("hxsdl_GetJoystickProductVersionForID") public static function GetJoystickProductVersionForID(instance_id:Int):Int;
-	@:native("hxsdl_GetJoystickTypeForID") public static function GetJoystickTypeForID(instance_id:Int):Int;
-	@:native("hxsdl_OpenJoystick") public static function OpenJoystick(instance_id:Int):sdl3.Ptr;
-	@:native("hxsdl_GetJoystickFromID") public static function GetJoystickFromID(instance_id:Int):sdl3.Ptr;
-	@:native("hxsdl_GetJoystickFromPlayerIndex") public static function GetJoystickFromPlayerIndex(player_index:Int):sdl3.Ptr;
-	@:native("hxsdl_AttachVirtualJoystick") public static function AttachVirtualJoystick(desc:sdl3.Ptr):Int;
-	@:native("hxsdl_DetachVirtualJoystick") public static function DetachVirtualJoystick(instance_id:Int):Bool;
-	@:native("hxsdl_IsJoystickVirtual") public static function IsJoystickVirtual(instance_id:Int):Bool;
-	@:native("hxsdl_SetJoystickVirtualAxis") public static function SetJoystickVirtualAxis(joystick:sdl3.Ptr, axis:Int, value:Int):Bool;
-	@:native("hxsdl_SetJoystickVirtualBall") public static function SetJoystickVirtualBall(joystick:sdl3.Ptr, ball:Int, xrel:Int, yrel:Int):Bool;
-	@:native("hxsdl_SetJoystickVirtualButton") public static function SetJoystickVirtualButton(joystick:sdl3.Ptr, button:Int, down:Bool):Bool;
-	@:native("hxsdl_SetJoystickVirtualHat") public static function SetJoystickVirtualHat(joystick:sdl3.Ptr, hat:Int, value:Int):Bool;
-	@:native("hxsdl_SetJoystickVirtualTouchpad") public static function SetJoystickVirtualTouchpad(joystick:sdl3.Ptr, touchpad:Int, finger:Int, down:Bool, x:cpp.Float32, y:cpp.Float32, pressure:cpp.Float32):Bool;
-	@:native("hxsdl_SendJoystickVirtualSensorData") public static function SendJoystickVirtualSensorData(joystick:sdl3.Ptr, type:Int, sensor_timestamp:cpp.Int64, data:sdl3.Ptr, num_values:Int):Bool;
-	@:native("hxsdl_GetJoystickProperties") public static function GetJoystickProperties(joystick:sdl3.Ptr):Int;
-	@:native("hxsdl_GetJoystickName") public static function GetJoystickName(joystick:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetJoystickPath") public static function GetJoystickPath(joystick:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetJoystickPlayerIndex") public static function GetJoystickPlayerIndex(joystick:sdl3.Ptr):Int;
-	@:native("hxsdl_SetJoystickPlayerIndex") public static function SetJoystickPlayerIndex(joystick:sdl3.Ptr, player_index:Int):Bool;
-	@:native("hxsdl_GetJoystickGUID") public static function GetJoystickGUID(joystick:sdl3.Ptr, result:sdl3.Ptr):Void;
-	@:native("hxsdl_GetJoystickVendor") public static function GetJoystickVendor(joystick:sdl3.Ptr):Int;
-	@:native("hxsdl_GetJoystickProduct") public static function GetJoystickProduct(joystick:sdl3.Ptr):Int;
-	@:native("hxsdl_GetJoystickProductVersion") public static function GetJoystickProductVersion(joystick:sdl3.Ptr):Int;
-	@:native("hxsdl_GetJoystickFirmwareVersion") public static function GetJoystickFirmwareVersion(joystick:sdl3.Ptr):Int;
-	@:native("hxsdl_GetJoystickSerial") public static function GetJoystickSerial(joystick:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetJoystickType") public static function GetJoystickType(joystick:sdl3.Ptr):Int;
-	@:native("hxsdl_GetJoystickGUIDInfo") public static function GetJoystickGUIDInfo(guid:sdl3.Ptr, vendor:sdl3.Ptr, product:sdl3.Ptr, version:sdl3.Ptr, crc16:sdl3.Ptr):Void;
-	@:native("hxsdl_JoystickConnected") public static function JoystickConnected(joystick:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetJoystickID") public static function GetJoystickID(joystick:sdl3.Ptr):Int;
-	@:native("hxsdl_GetNumJoystickAxes") public static function GetNumJoystickAxes(joystick:sdl3.Ptr):Int;
-	@:native("hxsdl_GetNumJoystickBalls") public static function GetNumJoystickBalls(joystick:sdl3.Ptr):Int;
-	@:native("hxsdl_GetNumJoystickHats") public static function GetNumJoystickHats(joystick:sdl3.Ptr):Int;
-	@:native("hxsdl_GetNumJoystickButtons") public static function GetNumJoystickButtons(joystick:sdl3.Ptr):Int;
-	@:native("hxsdl_SetJoystickEventsEnabled") public static function SetJoystickEventsEnabled(enabled:Bool):Void;
-	@:native("hxsdl_JoystickEventsEnabled") public static function JoystickEventsEnabled():Bool;
-	@:native("hxsdl_UpdateJoysticks") public static function UpdateJoysticks():Void;
-	@:native("hxsdl_GetJoystickAxis") public static function GetJoystickAxis(joystick:sdl3.Ptr, axis:Int):Int;
-	@:native("hxsdl_GetJoystickAxisInitialState") public static function GetJoystickAxisInitialState(joystick:sdl3.Ptr, axis:Int, state:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetJoystickBall") public static function GetJoystickBall(joystick:sdl3.Ptr, ball:Int, dx:sdl3.Ptr, dy:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetJoystickHat") public static function GetJoystickHat(joystick:sdl3.Ptr, hat:Int):Int;
-	@:native("hxsdl_GetJoystickButton") public static function GetJoystickButton(joystick:sdl3.Ptr, button:Int):Bool;
-	@:native("hxsdl_RumbleJoystick") public static function RumbleJoystick(joystick:sdl3.Ptr, low_frequency_rumble:Int, high_frequency_rumble:Int, duration_ms:Int):Bool;
-	@:native("hxsdl_RumbleJoystickTriggers") public static function RumbleJoystickTriggers(joystick:sdl3.Ptr, left_rumble:Int, right_rumble:Int, duration_ms:Int):Bool;
-	@:native("hxsdl_SetJoystickLED") public static function SetJoystickLED(joystick:sdl3.Ptr, red:Int, green:Int, blue:Int):Bool;
-	@:native("hxsdl_SendJoystickEffect") public static function SendJoystickEffect(joystick:sdl3.Ptr, data:sdl3.Ptr, size:Int):Bool;
-	@:native("hxsdl_CloseJoystick") public static function CloseJoystick(joystick:sdl3.Ptr):Void;
-	@:native("hxsdl_GetJoystickConnectionState") public static function GetJoystickConnectionState(joystick:sdl3.Ptr):Int;
-	@:native("hxsdl_GetJoystickPowerInfo") public static function GetJoystickPowerInfo(joystick:sdl3.Ptr, percent:sdl3.Ptr):Int;
-	@:native("hxsdl_AddGamepadMapping") public static function AddGamepadMapping(mapping:sdl3.Ptr):Int;
-	@:native("hxsdl_AddGamepadMappingsFromIO") public static function AddGamepadMappingsFromIO(src:sdl3.Ptr, closeio:Bool):Int;
-	@:native("hxsdl_AddGamepadMappingsFromFile") public static function AddGamepadMappingsFromFile(file:sdl3.Ptr):Int;
-	@:native("hxsdl_ReloadGamepadMappings") public static function ReloadGamepadMappings():Bool;
-	@:native("hxsdl_GetGamepadMappings") public static function GetGamepadMappings(count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetGamepadMappingForGUID") public static function GetGamepadMappingForGUID(guid:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetGamepadMapping") public static function GetGamepadMapping(gamepad:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_SetGamepadMapping") public static function SetGamepadMapping(instance_id:Int, mapping:sdl3.Ptr):Bool;
-	@:native("hxsdl_HasGamepad") public static function HasGamepad():Bool;
-	@:native("hxsdl_GetGamepads") public static function GetGamepads(count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_IsGamepad") public static function IsGamepad(instance_id:Int):Bool;
-	@:native("hxsdl_GetGamepadNameForID") public static function GetGamepadNameForID(instance_id:Int):sdl3.Ptr;
-	@:native("hxsdl_GetGamepadPathForID") public static function GetGamepadPathForID(instance_id:Int):sdl3.Ptr;
-	@:native("hxsdl_GetGamepadPlayerIndexForID") public static function GetGamepadPlayerIndexForID(instance_id:Int):Int;
-	@:native("hxsdl_GetGamepadGUIDForID") public static function GetGamepadGUIDForID(instance_id:Int, result:sdl3.Ptr):Void;
-	@:native("hxsdl_GetGamepadVendorForID") public static function GetGamepadVendorForID(instance_id:Int):Int;
-	@:native("hxsdl_GetGamepadProductForID") public static function GetGamepadProductForID(instance_id:Int):Int;
-	@:native("hxsdl_GetGamepadProductVersionForID") public static function GetGamepadProductVersionForID(instance_id:Int):Int;
-	@:native("hxsdl_GetGamepadTypeForID") public static function GetGamepadTypeForID(instance_id:Int):Int;
-	@:native("hxsdl_GetRealGamepadTypeForID") public static function GetRealGamepadTypeForID(instance_id:Int):Int;
-	@:native("hxsdl_GetGamepadMappingForID") public static function GetGamepadMappingForID(instance_id:Int):sdl3.Ptr;
-	@:native("hxsdl_OpenGamepad") public static function OpenGamepad(instance_id:Int):sdl3.Ptr;
-	@:native("hxsdl_GetGamepadFromID") public static function GetGamepadFromID(instance_id:Int):sdl3.Ptr;
-	@:native("hxsdl_GetGamepadFromPlayerIndex") public static function GetGamepadFromPlayerIndex(player_index:Int):sdl3.Ptr;
-	@:native("hxsdl_GetGamepadProperties") public static function GetGamepadProperties(gamepad:sdl3.Ptr):Int;
-	@:native("hxsdl_GetGamepadID") public static function GetGamepadID(gamepad:sdl3.Ptr):Int;
-	@:native("hxsdl_GetGamepadName") public static function GetGamepadName(gamepad:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetGamepadPath") public static function GetGamepadPath(gamepad:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetGamepadType") public static function GetGamepadType(gamepad:sdl3.Ptr):Int;
-	@:native("hxsdl_GetRealGamepadType") public static function GetRealGamepadType(gamepad:sdl3.Ptr):Int;
-	@:native("hxsdl_GetGamepadPlayerIndex") public static function GetGamepadPlayerIndex(gamepad:sdl3.Ptr):Int;
-	@:native("hxsdl_SetGamepadPlayerIndex") public static function SetGamepadPlayerIndex(gamepad:sdl3.Ptr, player_index:Int):Bool;
-	@:native("hxsdl_GetGamepadVendor") public static function GetGamepadVendor(gamepad:sdl3.Ptr):Int;
-	@:native("hxsdl_GetGamepadProduct") public static function GetGamepadProduct(gamepad:sdl3.Ptr):Int;
-	@:native("hxsdl_GetGamepadProductVersion") public static function GetGamepadProductVersion(gamepad:sdl3.Ptr):Int;
-	@:native("hxsdl_GetGamepadFirmwareVersion") public static function GetGamepadFirmwareVersion(gamepad:sdl3.Ptr):Int;
-	@:native("hxsdl_GetGamepadSerial") public static function GetGamepadSerial(gamepad:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetGamepadSteamHandle") public static function GetGamepadSteamHandle(gamepad:sdl3.Ptr):cpp.Int64;
-	@:native("hxsdl_GetGamepadConnectionState") public static function GetGamepadConnectionState(gamepad:sdl3.Ptr):Int;
-	@:native("hxsdl_GetGamepadPowerInfo") public static function GetGamepadPowerInfo(gamepad:sdl3.Ptr, percent:sdl3.Ptr):Int;
-	@:native("hxsdl_GamepadConnected") public static function GamepadConnected(gamepad:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetGamepadJoystick") public static function GetGamepadJoystick(gamepad:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_SetGamepadEventsEnabled") public static function SetGamepadEventsEnabled(enabled:Bool):Void;
-	@:native("hxsdl_GamepadEventsEnabled") public static function GamepadEventsEnabled():Bool;
-	@:native("hxsdl_GetGamepadBindings") public static function GetGamepadBindings(gamepad:sdl3.Ptr, count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_UpdateGamepads") public static function UpdateGamepads():Void;
-	@:native("hxsdl_GetGamepadTypeFromString") public static function GetGamepadTypeFromString(str:sdl3.Ptr):Int;
-	@:native("hxsdl_GetGamepadStringForType") public static function GetGamepadStringForType(type:Int):sdl3.Ptr;
-	@:native("hxsdl_GetGamepadAxisFromString") public static function GetGamepadAxisFromString(str:sdl3.Ptr):Int;
-	@:native("hxsdl_GetGamepadStringForAxis") public static function GetGamepadStringForAxis(axis:Int):sdl3.Ptr;
-	@:native("hxsdl_GamepadHasAxis") public static function GamepadHasAxis(gamepad:sdl3.Ptr, axis:Int):Bool;
-	@:native("hxsdl_GetGamepadAxis") public static function GetGamepadAxis(gamepad:sdl3.Ptr, axis:Int):Int;
-	@:native("hxsdl_GetGamepadButtonFromString") public static function GetGamepadButtonFromString(str:sdl3.Ptr):Int;
-	@:native("hxsdl_GetGamepadStringForButton") public static function GetGamepadStringForButton(button:Int):sdl3.Ptr;
-	@:native("hxsdl_GamepadHasButton") public static function GamepadHasButton(gamepad:sdl3.Ptr, button:Int):Bool;
-	@:native("hxsdl_GetGamepadButton") public static function GetGamepadButton(gamepad:sdl3.Ptr, button:Int):Bool;
-	@:native("hxsdl_GetGamepadButtonLabelForType") public static function GetGamepadButtonLabelForType(type:Int, button:Int):Int;
-	@:native("hxsdl_GetGamepadButtonLabel") public static function GetGamepadButtonLabel(gamepad:sdl3.Ptr, button:Int):Int;
-	@:native("hxsdl_GetNumGamepadTouchpads") public static function GetNumGamepadTouchpads(gamepad:sdl3.Ptr):Int;
-	@:native("hxsdl_GetNumGamepadTouchpadFingers") public static function GetNumGamepadTouchpadFingers(gamepad:sdl3.Ptr, touchpad:Int):Int;
-	@:native("hxsdl_GetGamepadTouchpadFinger") public static function GetGamepadTouchpadFinger(gamepad:sdl3.Ptr, touchpad:Int, finger:Int, down:sdl3.Ptr, x:sdl3.Ptr, y:sdl3.Ptr, pressure:sdl3.Ptr):Bool;
-	@:native("hxsdl_GamepadHasSensor") public static function GamepadHasSensor(gamepad:sdl3.Ptr, type:Int):Bool;
-	@:native("hxsdl_SetGamepadSensorEnabled") public static function SetGamepadSensorEnabled(gamepad:sdl3.Ptr, type:Int, enabled:Bool):Bool;
-	@:native("hxsdl_GamepadSensorEnabled") public static function GamepadSensorEnabled(gamepad:sdl3.Ptr, type:Int):Bool;
-	@:native("hxsdl_GetGamepadSensorDataRate") public static function GetGamepadSensorDataRate(gamepad:sdl3.Ptr, type:Int):cpp.Float32;
-	@:native("hxsdl_GetGamepadSensorData") public static function GetGamepadSensorData(gamepad:sdl3.Ptr, type:Int, data:sdl3.Ptr, num_values:Int):Bool;
-	@:native("hxsdl_RumbleGamepad") public static function RumbleGamepad(gamepad:sdl3.Ptr, low_frequency_rumble:Int, high_frequency_rumble:Int, duration_ms:Int):Bool;
-	@:native("hxsdl_RumbleGamepadTriggers") public static function RumbleGamepadTriggers(gamepad:sdl3.Ptr, left_rumble:Int, right_rumble:Int, duration_ms:Int):Bool;
-	@:native("hxsdl_SetGamepadLED") public static function SetGamepadLED(gamepad:sdl3.Ptr, red:Int, green:Int, blue:Int):Bool;
-	@:native("hxsdl_SendGamepadEffect") public static function SendGamepadEffect(gamepad:sdl3.Ptr, data:sdl3.Ptr, size:Int):Bool;
-	@:native("hxsdl_CloseGamepad") public static function CloseGamepad(gamepad:sdl3.Ptr):Void;
-	@:native("hxsdl_GetGamepadAppleSFSymbolsNameForButton") public static function GetGamepadAppleSFSymbolsNameForButton(gamepad:sdl3.Ptr, button:Int):sdl3.Ptr;
-	@:native("hxsdl_GetGamepadAppleSFSymbolsNameForAxis") public static function GetGamepadAppleSFSymbolsNameForAxis(gamepad:sdl3.Ptr, axis:Int):sdl3.Ptr;
-	@:native("hxsdl_HasKeyboard") public static function HasKeyboard():Bool;
-	@:native("hxsdl_GetKeyboards") public static function GetKeyboards(count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetKeyboardNameForID") public static function GetKeyboardNameForID(instance_id:Int):sdl3.Ptr;
-	@:native("hxsdl_GetKeyboardFocus") public static function GetKeyboardFocus():sdl3.Ptr;
-	@:native("hxsdl_GetKeyboardState") public static function GetKeyboardState(numkeys:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_ResetKeyboard") public static function ResetKeyboard():Void;
-	@:native("hxsdl_GetModState") public static function GetModState():Int;
-	@:native("hxsdl_SetModState") public static function SetModState(modstate:Int):Void;
-	@:native("hxsdl_GetKeyFromScancode") public static function GetKeyFromScancode(scancode:Int, modstate:Int, key_event:Bool):Int;
-	@:native("hxsdl_GetScancodeFromKey") public static function GetScancodeFromKey(key:Int, modstate:sdl3.Ptr):Int;
-	@:native("hxsdl_SetScancodeName") public static function SetScancodeName(scancode:Int, name:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetScancodeName") public static function GetScancodeName(scancode:Int):sdl3.Ptr;
-	@:native("hxsdl_GetScancodeFromName") public static function GetScancodeFromName(name:sdl3.Ptr):Int;
-	@:native("hxsdl_GetKeyName") public static function GetKeyName(key:Int):sdl3.Ptr;
-	@:native("hxsdl_GetKeyFromName") public static function GetKeyFromName(name:sdl3.Ptr):Int;
-	@:native("hxsdl_StartTextInput") public static function StartTextInput(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_StartTextInputWithProperties") public static function StartTextInputWithProperties(window:sdl3.Ptr, props:Int):Bool;
-	@:native("hxsdl_TextInputActive") public static function TextInputActive(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_StopTextInput") public static function StopTextInput(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_ClearComposition") public static function ClearComposition(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetTextInputArea") public static function SetTextInputArea(window:sdl3.Ptr, rect:sdl3.Ptr, cursor:Int):Bool;
-	@:native("hxsdl_GetTextInputArea") public static function GetTextInputArea(window:sdl3.Ptr, rect:sdl3.Ptr, cursor:sdl3.Ptr):Bool;
-	@:native("hxsdl_HasScreenKeyboardSupport") public static function HasScreenKeyboardSupport():Bool;
-	@:native("hxsdl_ScreenKeyboardShown") public static function ScreenKeyboardShown(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_HasMouse") public static function HasMouse():Bool;
-	@:native("hxsdl_GetMice") public static function GetMice(count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetMouseNameForID") public static function GetMouseNameForID(instance_id:Int):sdl3.Ptr;
-	@:native("hxsdl_GetMouseFocus") public static function GetMouseFocus():sdl3.Ptr;
-	@:native("hxsdl_GetMouseState") public static function GetMouseState(x:sdl3.Ptr, y:sdl3.Ptr):Int;
-	@:native("hxsdl_GetGlobalMouseState") public static function GetGlobalMouseState(x:sdl3.Ptr, y:sdl3.Ptr):Int;
-	@:native("hxsdl_GetRelativeMouseState") public static function GetRelativeMouseState(x:sdl3.Ptr, y:sdl3.Ptr):Int;
-	@:native("hxsdl_WarpMouseInWindow") public static function WarpMouseInWindow(window:sdl3.Ptr, x:cpp.Float32, y:cpp.Float32):Void;
-	@:native("hxsdl_WarpMouseGlobal") public static function WarpMouseGlobal(x:cpp.Float32, y:cpp.Float32):Bool;
-	@:native("hxsdl_SetWindowRelativeMouseMode") public static function SetWindowRelativeMouseMode(window:sdl3.Ptr, enabled:Bool):Bool;
-	@:native("hxsdl_GetWindowRelativeMouseMode") public static function GetWindowRelativeMouseMode(window:sdl3.Ptr):Bool;
-	@:native("hxsdl_CaptureMouse") public static function CaptureMouse(enabled:Bool):Bool;
-	@:native("hxsdl_CreateCursor") public static function CreateCursor(data:sdl3.Ptr, mask:sdl3.Ptr, w:Int, h:Int, hot_x:Int, hot_y:Int):sdl3.Ptr;
-	@:native("hxsdl_CreateColorCursor") public static function CreateColorCursor(surface:sdl3.Ptr, hot_x:Int, hot_y:Int):sdl3.Ptr;
-	@:native("hxsdl_CreateAnimatedCursor") public static function CreateAnimatedCursor(frames:sdl3.Ptr, frame_count:Int, hot_x:Int, hot_y:Int):sdl3.Ptr;
-	@:native("hxsdl_CreateSystemCursor") public static function CreateSystemCursor(id:Int):sdl3.Ptr;
-	@:native("hxsdl_SetCursor") public static function SetCursor(cursor:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetCursor") public static function GetCursor():sdl3.Ptr;
-	@:native("hxsdl_GetDefaultCursor") public static function GetDefaultCursor():sdl3.Ptr;
-	@:native("hxsdl_DestroyCursor") public static function DestroyCursor(cursor:sdl3.Ptr):Void;
-	@:native("hxsdl_ShowCursor") public static function ShowCursor():Bool;
-	@:native("hxsdl_HideCursor") public static function HideCursor():Bool;
-	@:native("hxsdl_CursorVisible") public static function CursorVisible():Bool;
-	@:native("hxsdl_GetTouchDevices") public static function GetTouchDevices(count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetTouchDeviceName") public static function GetTouchDeviceName(touchID:cpp.Int64):sdl3.Ptr;
-	@:native("hxsdl_GetTouchDeviceType") public static function GetTouchDeviceType(touchID:cpp.Int64):Int;
-	@:native("hxsdl_GetTouchFingers") public static function GetTouchFingers(touchID:cpp.Int64, count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetPenDeviceType") public static function GetPenDeviceType(instance_id:Int):Int;
-	@:native("hxsdl_PumpEvents") public static function PumpEvents():Void;
-	@:native("hxsdl_PeepEvents") public static function PeepEvents(events:sdl3.Ptr, numevents:Int, action:Int, minType:Int, maxType:Int):Int;
-	@:native("hxsdl_HasEvent") public static function HasEvent(type:Int):Bool;
-	@:native("hxsdl_HasEvents") public static function HasEvents(minType:Int, maxType:Int):Bool;
-	@:native("hxsdl_FlushEvent") public static function FlushEvent(type:Int):Void;
-	@:native("hxsdl_FlushEvents") public static function FlushEvents(minType:Int, maxType:Int):Void;
-	@:native("hxsdl_PollEvent") public static function PollEvent(event:sdl3.Ptr):Bool;
-	@:native("hxsdl_WaitEvent") public static function WaitEvent(event:sdl3.Ptr):Bool;
-	@:native("hxsdl_WaitEventTimeout") public static function WaitEventTimeout(event:sdl3.Ptr, timeoutMS:Int):Bool;
-	@:native("hxsdl_PushEvent") public static function PushEvent(event:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetEventFilter") public static function GetEventFilter(filter:sdl3.Ptr, userdata:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetEventEnabled") public static function SetEventEnabled(type:Int, enabled:Bool):Void;
-	@:native("hxsdl_EventEnabled") public static function EventEnabled(type:Int):Bool;
-	@:native("hxsdl_RegisterEvents") public static function RegisterEvents(numevents:Int):Int;
-	@:native("hxsdl_GetWindowFromEvent") public static function GetWindowFromEvent(event:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetEventDescription") public static function GetEventDescription(event:sdl3.Ptr, buf:sdl3.Ptr, buflen:Int):Int;
-	@:native("hxsdl_GetBasePath") public static function GetBasePath():sdl3.Ptr;
-	@:native("hxsdl_GetPrefPath") public static function GetPrefPath(org:sdl3.Ptr, app:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetUserFolder") public static function GetUserFolder(folder:Int):sdl3.Ptr;
-	@:native("hxsdl_CreateDirectory") public static function CreateDirectory(path:sdl3.Ptr):Bool;
-	@:native("hxsdl_RemovePath") public static function RemovePath(path:sdl3.Ptr):Bool;
-	@:native("hxsdl_RenamePath") public static function RenamePath(oldpath:sdl3.Ptr, newpath:sdl3.Ptr):Bool;
-	@:native("hxsdl_CopyFile") public static function CopyFile(oldpath:sdl3.Ptr, newpath:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetPathInfo") public static function GetPathInfo(path:sdl3.Ptr, info:sdl3.Ptr):Bool;
-	@:native("hxsdl_GlobDirectory") public static function GlobDirectory(path:sdl3.Ptr, pattern:sdl3.Ptr, flags:Int, count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetCurrentDirectory") public static function GetCurrentDirectory():sdl3.Ptr;
-	@:native("hxsdl_GPUSupportsShaderFormats") public static function GPUSupportsShaderFormats(format_flags:Int, name:sdl3.Ptr):Bool;
-	@:native("hxsdl_GPUSupportsProperties") public static function GPUSupportsProperties(props:Int):Bool;
-	@:native("hxsdl_CreateGPUDevice") public static function CreateGPUDevice(format_flags:Int, debug_mode:Bool, name:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_CreateGPUDeviceWithProperties") public static function CreateGPUDeviceWithProperties(props:Int):sdl3.Ptr;
-	@:native("hxsdl_DestroyGPUDevice") public static function DestroyGPUDevice(device:sdl3.Ptr):Void;
-	@:native("hxsdl_GetNumGPUDrivers") public static function GetNumGPUDrivers():Int;
-	@:native("hxsdl_GetGPUDriver") public static function GetGPUDriver(index:Int):sdl3.Ptr;
-	@:native("hxsdl_GetGPUDeviceDriver") public static function GetGPUDeviceDriver(device:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetGPUShaderFormats") public static function GetGPUShaderFormats(device:sdl3.Ptr):Int;
-	@:native("hxsdl_GetGPUDeviceProperties") public static function GetGPUDeviceProperties(device:sdl3.Ptr):Int;
-	@:native("hxsdl_CreateGPUComputePipeline") public static function CreateGPUComputePipeline(device:sdl3.Ptr, createinfo:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_CreateGPUGraphicsPipeline") public static function CreateGPUGraphicsPipeline(device:sdl3.Ptr, createinfo:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_CreateGPUSampler") public static function CreateGPUSampler(device:sdl3.Ptr, createinfo:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_CreateGPUShader") public static function CreateGPUShader(device:sdl3.Ptr, createinfo:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_CreateGPUTexture") public static function CreateGPUTexture(device:sdl3.Ptr, createinfo:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_CreateGPUBuffer") public static function CreateGPUBuffer(device:sdl3.Ptr, createinfo:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_CreateGPUTransferBuffer") public static function CreateGPUTransferBuffer(device:sdl3.Ptr, createinfo:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_SetGPUBufferName") public static function SetGPUBufferName(device:sdl3.Ptr, buffer:sdl3.Ptr, text:sdl3.Ptr):Void;
-	@:native("hxsdl_SetGPUTextureName") public static function SetGPUTextureName(device:sdl3.Ptr, texture:sdl3.Ptr, text:sdl3.Ptr):Void;
-	@:native("hxsdl_InsertGPUDebugLabel") public static function InsertGPUDebugLabel(command_buffer:sdl3.Ptr, text:sdl3.Ptr):Void;
-	@:native("hxsdl_PushGPUDebugGroup") public static function PushGPUDebugGroup(command_buffer:sdl3.Ptr, name:sdl3.Ptr):Void;
-	@:native("hxsdl_PopGPUDebugGroup") public static function PopGPUDebugGroup(command_buffer:sdl3.Ptr):Void;
-	@:native("hxsdl_ReleaseGPUTexture") public static function ReleaseGPUTexture(device:sdl3.Ptr, texture:sdl3.Ptr):Void;
-	@:native("hxsdl_ReleaseGPUSampler") public static function ReleaseGPUSampler(device:sdl3.Ptr, sampler:sdl3.Ptr):Void;
-	@:native("hxsdl_ReleaseGPUBuffer") public static function ReleaseGPUBuffer(device:sdl3.Ptr, buffer:sdl3.Ptr):Void;
-	@:native("hxsdl_ReleaseGPUTransferBuffer") public static function ReleaseGPUTransferBuffer(device:sdl3.Ptr, transfer_buffer:sdl3.Ptr):Void;
-	@:native("hxsdl_ReleaseGPUComputePipeline") public static function ReleaseGPUComputePipeline(device:sdl3.Ptr, compute_pipeline:sdl3.Ptr):Void;
-	@:native("hxsdl_ReleaseGPUShader") public static function ReleaseGPUShader(device:sdl3.Ptr, shader:sdl3.Ptr):Void;
-	@:native("hxsdl_ReleaseGPUGraphicsPipeline") public static function ReleaseGPUGraphicsPipeline(device:sdl3.Ptr, graphics_pipeline:sdl3.Ptr):Void;
-	@:native("hxsdl_AcquireGPUCommandBuffer") public static function AcquireGPUCommandBuffer(device:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_PushGPUVertexUniformData") public static function PushGPUVertexUniformData(command_buffer:sdl3.Ptr, slot_index:Int, data:sdl3.Ptr, length:Int):Void;
-	@:native("hxsdl_PushGPUFragmentUniformData") public static function PushGPUFragmentUniformData(command_buffer:sdl3.Ptr, slot_index:Int, data:sdl3.Ptr, length:Int):Void;
-	@:native("hxsdl_PushGPUComputeUniformData") public static function PushGPUComputeUniformData(command_buffer:sdl3.Ptr, slot_index:Int, data:sdl3.Ptr, length:Int):Void;
-	@:native("hxsdl_BeginGPURenderPass") public static function BeginGPURenderPass(command_buffer:sdl3.Ptr, color_target_infos:sdl3.Ptr, num_color_targets:Int, depth_stencil_target_info:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_BindGPUGraphicsPipeline") public static function BindGPUGraphicsPipeline(render_pass:sdl3.Ptr, graphics_pipeline:sdl3.Ptr):Void;
-	@:native("hxsdl_SetGPUViewport") public static function SetGPUViewport(render_pass:sdl3.Ptr, viewport:sdl3.Ptr):Void;
-	@:native("hxsdl_SetGPUScissor") public static function SetGPUScissor(render_pass:sdl3.Ptr, scissor:sdl3.Ptr):Void;
-	@:native("hxsdl_SetGPUBlendConstants") public static function SetGPUBlendConstants(render_pass:sdl3.Ptr, blend_constants:sdl3.Ptr):Void;
-	@:native("hxsdl_SetGPUStencilReference") public static function SetGPUStencilReference(render_pass:sdl3.Ptr, reference:Int):Void;
-	@:native("hxsdl_BindGPUVertexBuffers") public static function BindGPUVertexBuffers(render_pass:sdl3.Ptr, first_slot:Int, bindings:sdl3.Ptr, num_bindings:Int):Void;
-	@:native("hxsdl_BindGPUIndexBuffer") public static function BindGPUIndexBuffer(render_pass:sdl3.Ptr, binding:sdl3.Ptr, index_element_size:Int):Void;
-	@:native("hxsdl_BindGPUVertexSamplers") public static function BindGPUVertexSamplers(render_pass:sdl3.Ptr, first_slot:Int, texture_sampler_bindings:sdl3.Ptr, num_bindings:Int):Void;
-	@:native("hxsdl_BindGPUVertexStorageTextures") public static function BindGPUVertexStorageTextures(render_pass:sdl3.Ptr, first_slot:Int, storage_textures:sdl3.Ptr, num_bindings:Int):Void;
-	@:native("hxsdl_BindGPUVertexStorageBuffers") public static function BindGPUVertexStorageBuffers(render_pass:sdl3.Ptr, first_slot:Int, storage_buffers:sdl3.Ptr, num_bindings:Int):Void;
-	@:native("hxsdl_BindGPUFragmentSamplers") public static function BindGPUFragmentSamplers(render_pass:sdl3.Ptr, first_slot:Int, texture_sampler_bindings:sdl3.Ptr, num_bindings:Int):Void;
-	@:native("hxsdl_BindGPUFragmentStorageTextures") public static function BindGPUFragmentStorageTextures(render_pass:sdl3.Ptr, first_slot:Int, storage_textures:sdl3.Ptr, num_bindings:Int):Void;
-	@:native("hxsdl_BindGPUFragmentStorageBuffers") public static function BindGPUFragmentStorageBuffers(render_pass:sdl3.Ptr, first_slot:Int, storage_buffers:sdl3.Ptr, num_bindings:Int):Void;
-	@:native("hxsdl_DrawGPUIndexedPrimitives") public static function DrawGPUIndexedPrimitives(render_pass:sdl3.Ptr, num_indices:Int, num_instances:Int, first_index:Int, vertex_offset:Int, first_instance:Int):Void;
-	@:native("hxsdl_DrawGPUPrimitives") public static function DrawGPUPrimitives(render_pass:sdl3.Ptr, num_vertices:Int, num_instances:Int, first_vertex:Int, first_instance:Int):Void;
-	@:native("hxsdl_DrawGPUPrimitivesIndirect") public static function DrawGPUPrimitivesIndirect(render_pass:sdl3.Ptr, buffer:sdl3.Ptr, offset:Int, draw_count:Int):Void;
-	@:native("hxsdl_DrawGPUIndexedPrimitivesIndirect") public static function DrawGPUIndexedPrimitivesIndirect(render_pass:sdl3.Ptr, buffer:sdl3.Ptr, offset:Int, draw_count:Int):Void;
-	@:native("hxsdl_EndGPURenderPass") public static function EndGPURenderPass(render_pass:sdl3.Ptr):Void;
-	@:native("hxsdl_BeginGPUComputePass") public static function BeginGPUComputePass(command_buffer:sdl3.Ptr, storage_texture_bindings:sdl3.Ptr, num_storage_texture_bindings:Int, storage_buffer_bindings:sdl3.Ptr, num_storage_buffer_bindings:Int):sdl3.Ptr;
-	@:native("hxsdl_BindGPUComputePipeline") public static function BindGPUComputePipeline(compute_pass:sdl3.Ptr, compute_pipeline:sdl3.Ptr):Void;
-	@:native("hxsdl_BindGPUComputeSamplers") public static function BindGPUComputeSamplers(compute_pass:sdl3.Ptr, first_slot:Int, texture_sampler_bindings:sdl3.Ptr, num_bindings:Int):Void;
-	@:native("hxsdl_BindGPUComputeStorageTextures") public static function BindGPUComputeStorageTextures(compute_pass:sdl3.Ptr, first_slot:Int, storage_textures:sdl3.Ptr, num_bindings:Int):Void;
-	@:native("hxsdl_BindGPUComputeStorageBuffers") public static function BindGPUComputeStorageBuffers(compute_pass:sdl3.Ptr, first_slot:Int, storage_buffers:sdl3.Ptr, num_bindings:Int):Void;
-	@:native("hxsdl_DispatchGPUCompute") public static function DispatchGPUCompute(compute_pass:sdl3.Ptr, groupcount_x:Int, groupcount_y:Int, groupcount_z:Int):Void;
-	@:native("hxsdl_DispatchGPUComputeIndirect") public static function DispatchGPUComputeIndirect(compute_pass:sdl3.Ptr, buffer:sdl3.Ptr, offset:Int):Void;
-	@:native("hxsdl_EndGPUComputePass") public static function EndGPUComputePass(compute_pass:sdl3.Ptr):Void;
-	@:native("hxsdl_MapGPUTransferBuffer") public static function MapGPUTransferBuffer(device:sdl3.Ptr, transfer_buffer:sdl3.Ptr, cycle:Bool):sdl3.Ptr;
-	@:native("hxsdl_UnmapGPUTransferBuffer") public static function UnmapGPUTransferBuffer(device:sdl3.Ptr, transfer_buffer:sdl3.Ptr):Void;
-	@:native("hxsdl_BeginGPUCopyPass") public static function BeginGPUCopyPass(command_buffer:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_UploadToGPUTexture") public static function UploadToGPUTexture(copy_pass:sdl3.Ptr, source:sdl3.Ptr, destination:sdl3.Ptr, cycle:Bool):Void;
-	@:native("hxsdl_UploadToGPUBuffer") public static function UploadToGPUBuffer(copy_pass:sdl3.Ptr, source:sdl3.Ptr, destination:sdl3.Ptr, cycle:Bool):Void;
-	@:native("hxsdl_CopyGPUTextureToTexture") public static function CopyGPUTextureToTexture(copy_pass:sdl3.Ptr, source:sdl3.Ptr, destination:sdl3.Ptr, w:Int, h:Int, d:Int, cycle:Bool):Void;
-	@:native("hxsdl_CopyGPUBufferToBuffer") public static function CopyGPUBufferToBuffer(copy_pass:sdl3.Ptr, source:sdl3.Ptr, destination:sdl3.Ptr, size:Int, cycle:Bool):Void;
-	@:native("hxsdl_DownloadFromGPUTexture") public static function DownloadFromGPUTexture(copy_pass:sdl3.Ptr, source:sdl3.Ptr, destination:sdl3.Ptr):Void;
-	@:native("hxsdl_DownloadFromGPUBuffer") public static function DownloadFromGPUBuffer(copy_pass:sdl3.Ptr, source:sdl3.Ptr, destination:sdl3.Ptr):Void;
-	@:native("hxsdl_EndGPUCopyPass") public static function EndGPUCopyPass(copy_pass:sdl3.Ptr):Void;
-	@:native("hxsdl_GenerateMipmapsForGPUTexture") public static function GenerateMipmapsForGPUTexture(command_buffer:sdl3.Ptr, texture:sdl3.Ptr):Void;
-	@:native("hxsdl_BlitGPUTexture") public static function BlitGPUTexture(command_buffer:sdl3.Ptr, info:sdl3.Ptr):Void;
-	@:native("hxsdl_WindowSupportsGPUSwapchainComposition") public static function WindowSupportsGPUSwapchainComposition(device:sdl3.Ptr, window:sdl3.Ptr, swapchain_composition:Int):Bool;
-	@:native("hxsdl_WindowSupportsGPUPresentMode") public static function WindowSupportsGPUPresentMode(device:sdl3.Ptr, window:sdl3.Ptr, present_mode:Int):Bool;
-	@:native("hxsdl_ClaimWindowForGPUDevice") public static function ClaimWindowForGPUDevice(device:sdl3.Ptr, window:sdl3.Ptr):Bool;
-	@:native("hxsdl_ReleaseWindowFromGPUDevice") public static function ReleaseWindowFromGPUDevice(device:sdl3.Ptr, window:sdl3.Ptr):Void;
-	@:native("hxsdl_SetGPUSwapchainParameters") public static function SetGPUSwapchainParameters(device:sdl3.Ptr, window:sdl3.Ptr, swapchain_composition:Int, present_mode:Int):Bool;
-	@:native("hxsdl_SetGPUAllowedFramesInFlight") public static function SetGPUAllowedFramesInFlight(device:sdl3.Ptr, allowed_frames_in_flight:Int):Bool;
-	@:native("hxsdl_GetGPUSwapchainTextureFormat") public static function GetGPUSwapchainTextureFormat(device:sdl3.Ptr, window:sdl3.Ptr):Int;
-	@:native("hxsdl_AcquireGPUSwapchainTexture") public static function AcquireGPUSwapchainTexture(command_buffer:sdl3.Ptr, window:sdl3.Ptr, swapchain_texture:sdl3.Ptr, swapchain_texture_width:sdl3.Ptr, swapchain_texture_height:sdl3.Ptr):Bool;
-	@:native("hxsdl_WaitForGPUSwapchain") public static function WaitForGPUSwapchain(device:sdl3.Ptr, window:sdl3.Ptr):Bool;
-	@:native("hxsdl_WaitAndAcquireGPUSwapchainTexture") public static function WaitAndAcquireGPUSwapchainTexture(command_buffer:sdl3.Ptr, window:sdl3.Ptr, swapchain_texture:sdl3.Ptr, swapchain_texture_width:sdl3.Ptr, swapchain_texture_height:sdl3.Ptr):Bool;
-	@:native("hxsdl_SubmitGPUCommandBuffer") public static function SubmitGPUCommandBuffer(command_buffer:sdl3.Ptr):Bool;
-	@:native("hxsdl_SubmitGPUCommandBufferAndAcquireFence") public static function SubmitGPUCommandBufferAndAcquireFence(command_buffer:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_CancelGPUCommandBuffer") public static function CancelGPUCommandBuffer(command_buffer:sdl3.Ptr):Bool;
-	@:native("hxsdl_WaitForGPUIdle") public static function WaitForGPUIdle(device:sdl3.Ptr):Bool;
-	@:native("hxsdl_WaitForGPUFences") public static function WaitForGPUFences(device:sdl3.Ptr, wait_all:Bool, fences:sdl3.Ptr, num_fences:Int):Bool;
-	@:native("hxsdl_QueryGPUFence") public static function QueryGPUFence(device:sdl3.Ptr, fence:sdl3.Ptr):Bool;
-	@:native("hxsdl_ReleaseGPUFence") public static function ReleaseGPUFence(device:sdl3.Ptr, fence:sdl3.Ptr):Void;
-	@:native("hxsdl_GPUTextureFormatTexelBlockSize") public static function GPUTextureFormatTexelBlockSize(format:Int):Int;
-	@:native("hxsdl_GPUTextureSupportsFormat") public static function GPUTextureSupportsFormat(device:sdl3.Ptr, format:Int, type:Int, usage:Int):Bool;
-	@:native("hxsdl_GPUTextureSupportsSampleCount") public static function GPUTextureSupportsSampleCount(device:sdl3.Ptr, format:Int, sample_count:Int):Bool;
-	@:native("hxsdl_CalculateGPUTextureFormatSize") public static function CalculateGPUTextureFormatSize(format:Int, width:Int, height:Int, depth_or_layer_count:Int):Int;
-	@:native("hxsdl_GetPixelFormatFromGPUTextureFormat") public static function GetPixelFormatFromGPUTextureFormat(format:Int):Int;
-	@:native("hxsdl_GetGPUTextureFormatFromPixelFormat") public static function GetGPUTextureFormatFromPixelFormat(format:Int):Int;
-	@:native("hxsdl_GetHaptics") public static function GetHaptics(count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetHapticNameForID") public static function GetHapticNameForID(instance_id:Int):sdl3.Ptr;
-	@:native("hxsdl_OpenHaptic") public static function OpenHaptic(instance_id:Int):sdl3.Ptr;
-	@:native("hxsdl_GetHapticFromID") public static function GetHapticFromID(instance_id:Int):sdl3.Ptr;
-	@:native("hxsdl_GetHapticID") public static function GetHapticID(haptic:sdl3.Ptr):Int;
-	@:native("hxsdl_GetHapticName") public static function GetHapticName(haptic:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_IsMouseHaptic") public static function IsMouseHaptic():Bool;
-	@:native("hxsdl_OpenHapticFromMouse") public static function OpenHapticFromMouse():sdl3.Ptr;
-	@:native("hxsdl_IsJoystickHaptic") public static function IsJoystickHaptic(joystick:sdl3.Ptr):Bool;
-	@:native("hxsdl_OpenHapticFromJoystick") public static function OpenHapticFromJoystick(joystick:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_CloseHaptic") public static function CloseHaptic(haptic:sdl3.Ptr):Void;
-	@:native("hxsdl_GetMaxHapticEffects") public static function GetMaxHapticEffects(haptic:sdl3.Ptr):Int;
-	@:native("hxsdl_GetMaxHapticEffectsPlaying") public static function GetMaxHapticEffectsPlaying(haptic:sdl3.Ptr):Int;
-	@:native("hxsdl_GetHapticFeatures") public static function GetHapticFeatures(haptic:sdl3.Ptr):Int;
-	@:native("hxsdl_GetNumHapticAxes") public static function GetNumHapticAxes(haptic:sdl3.Ptr):Int;
-	@:native("hxsdl_HapticEffectSupported") public static function HapticEffectSupported(haptic:sdl3.Ptr, effect:sdl3.Ptr):Bool;
-	@:native("hxsdl_CreateHapticEffect") public static function CreateHapticEffect(haptic:sdl3.Ptr, effect:sdl3.Ptr):Int;
-	@:native("hxsdl_UpdateHapticEffect") public static function UpdateHapticEffect(haptic:sdl3.Ptr, effect:Int, data:sdl3.Ptr):Bool;
-	@:native("hxsdl_RunHapticEffect") public static function RunHapticEffect(haptic:sdl3.Ptr, effect:Int, iterations:Int):Bool;
-	@:native("hxsdl_StopHapticEffect") public static function StopHapticEffect(haptic:sdl3.Ptr, effect:Int):Bool;
-	@:native("hxsdl_DestroyHapticEffect") public static function DestroyHapticEffect(haptic:sdl3.Ptr, effect:Int):Void;
-	@:native("hxsdl_GetHapticEffectStatus") public static function GetHapticEffectStatus(haptic:sdl3.Ptr, effect:Int):Bool;
-	@:native("hxsdl_SetHapticGain") public static function SetHapticGain(haptic:sdl3.Ptr, gain:Int):Bool;
-	@:native("hxsdl_SetHapticAutocenter") public static function SetHapticAutocenter(haptic:sdl3.Ptr, autocenter:Int):Bool;
-	@:native("hxsdl_PauseHaptic") public static function PauseHaptic(haptic:sdl3.Ptr):Bool;
-	@:native("hxsdl_ResumeHaptic") public static function ResumeHaptic(haptic:sdl3.Ptr):Bool;
-	@:native("hxsdl_StopHapticEffects") public static function StopHapticEffects(haptic:sdl3.Ptr):Bool;
-	@:native("hxsdl_HapticRumbleSupported") public static function HapticRumbleSupported(haptic:sdl3.Ptr):Bool;
-	@:native("hxsdl_InitHapticRumble") public static function InitHapticRumble(haptic:sdl3.Ptr):Bool;
-	@:native("hxsdl_PlayHapticRumble") public static function PlayHapticRumble(haptic:sdl3.Ptr, strength:cpp.Float32, length:Int):Bool;
-	@:native("hxsdl_StopHapticRumble") public static function StopHapticRumble(haptic:sdl3.Ptr):Bool;
-	@:native("hxsdl_hid_init") public static function hid_init():Int;
-	@:native("hxsdl_hid_exit") public static function hid_exit():Int;
-	@:native("hxsdl_hid_device_change_count") public static function hid_device_change_count():Int;
-	@:native("hxsdl_hid_enumerate") public static function hid_enumerate(vendor_id:Int, product_id:Int):sdl3.Ptr;
-	@:native("hxsdl_hid_free_enumeration") public static function hid_free_enumeration(devs:sdl3.Ptr):Void;
-	@:native("hxsdl_hid_open_path") public static function hid_open_path(path:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_hid_get_properties") public static function hid_get_properties(dev:sdl3.Ptr):Int;
-	@:native("hxsdl_hid_write") public static function hid_write(dev:sdl3.Ptr, data:sdl3.Ptr, length:cpp.Int64):Int;
-	@:native("hxsdl_hid_read_timeout") public static function hid_read_timeout(dev:sdl3.Ptr, data:sdl3.Ptr, length:cpp.Int64, milliseconds:Int):Int;
-	@:native("hxsdl_hid_read") public static function hid_read(dev:sdl3.Ptr, data:sdl3.Ptr, length:cpp.Int64):Int;
-	@:native("hxsdl_hid_set_nonblocking") public static function hid_set_nonblocking(dev:sdl3.Ptr, nonblock:Int):Int;
-	@:native("hxsdl_hid_send_feature_report") public static function hid_send_feature_report(dev:sdl3.Ptr, data:sdl3.Ptr, length:cpp.Int64):Int;
-	@:native("hxsdl_hid_get_feature_report") public static function hid_get_feature_report(dev:sdl3.Ptr, data:sdl3.Ptr, length:cpp.Int64):Int;
-	@:native("hxsdl_hid_get_input_report") public static function hid_get_input_report(dev:sdl3.Ptr, data:sdl3.Ptr, length:cpp.Int64):Int;
-	@:native("hxsdl_hid_close") public static function hid_close(dev:sdl3.Ptr):Int;
-	@:native("hxsdl_hid_get_device_info") public static function hid_get_device_info(dev:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_hid_get_report_descriptor") public static function hid_get_report_descriptor(dev:sdl3.Ptr, buf:sdl3.Ptr, buf_size:cpp.Int64):Int;
-	@:native("hxsdl_hid_ble_scan") public static function hid_ble_scan(active:Bool):Void;
-	@:native("hxsdl_SetHintWithPriority") public static function SetHintWithPriority(name:sdl3.Ptr, value:sdl3.Ptr, priority:Int):Bool;
-	@:native("hxsdl_SetHint") public static function SetHint(name:sdl3.Ptr, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_ResetHint") public static function ResetHint(name:sdl3.Ptr):Bool;
-	@:native("hxsdl_ResetHints") public static function ResetHints():Void;
-	@:native("hxsdl_GetHint") public static function GetHint(name:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetHintBoolean") public static function GetHintBoolean(name:sdl3.Ptr, default_value:Bool):Bool;
-	@:native("hxsdl_Init") public static function Init(flags:Int):Bool;
-	@:native("hxsdl_InitSubSystem") public static function InitSubSystem(flags:Int):Bool;
-	@:native("hxsdl_QuitSubSystem") public static function QuitSubSystem(flags:Int):Void;
-	@:native("hxsdl_WasInit") public static function WasInit(flags:Int):Int;
-	@:native("hxsdl_Quit") public static function Quit():Void;
-	@:native("hxsdl_IsMainThread") public static function IsMainThread():Bool;
-	@:native("hxsdl_SetAppMetadata") public static function SetAppMetadata(appname:sdl3.Ptr, appversion:sdl3.Ptr, appidentifier:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetAppMetadataProperty") public static function SetAppMetadataProperty(name:sdl3.Ptr, value:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetAppMetadataProperty") public static function GetAppMetadataProperty(name:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_LoadObject") public static function LoadObject(sofile:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_UnloadObject") public static function UnloadObject(handle:sdl3.Ptr):Void;
-	@:native("hxsdl_GetPreferredLocales") public static function GetPreferredLocales(count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_SetLogPriorities") public static function SetLogPriorities(priority:Int):Void;
-	@:native("hxsdl_SetLogPriority") public static function SetLogPriority(category:Int, priority:Int):Void;
-	@:native("hxsdl_GetLogPriority") public static function GetLogPriority(category:Int):Int;
-	@:native("hxsdl_ResetLogPriorities") public static function ResetLogPriorities():Void;
-	@:native("hxsdl_SetLogPriorityPrefix") public static function SetLogPriorityPrefix(priority:Int, prefix:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetLogOutputFunction") public static function GetLogOutputFunction(callback:sdl3.Ptr, userdata:sdl3.Ptr):Void;
-	@:native("hxsdl_ShowMessageBox") public static function ShowMessageBox(messageboxdata:sdl3.Ptr, buttonid:sdl3.Ptr):Bool;
-	@:native("hxsdl_ShowSimpleMessageBox") public static function ShowSimpleMessageBox(flags:Int, title:sdl3.Ptr, message:sdl3.Ptr, window:sdl3.Ptr):Bool;
-	@:native("hxsdl_Metal_CreateView") public static function Metal_CreateView(window:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_Metal_DestroyView") public static function Metal_DestroyView(view:sdl3.Ptr):Void;
-	@:native("hxsdl_Metal_GetLayer") public static function Metal_GetLayer(view:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_OpenURL") public static function OpenURL(url:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetPlatform") public static function GetPlatform():sdl3.Ptr;
-	@:native("hxsdl_CreateProcess") public static function CreateProcess(args:sdl3.Ptr, pipe_stdio:Bool):sdl3.Ptr;
-	@:native("hxsdl_CreateProcessWithProperties") public static function CreateProcessWithProperties(props:Int):sdl3.Ptr;
-	@:native("hxsdl_GetProcessProperties") public static function GetProcessProperties(process:sdl3.Ptr):Int;
-	@:native("hxsdl_ReadProcess") public static function ReadProcess(process:sdl3.Ptr, datasize:sdl3.Ptr, exitcode:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetProcessInput") public static function GetProcessInput(process:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetProcessOutput") public static function GetProcessOutput(process:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_KillProcess") public static function KillProcess(process:sdl3.Ptr, force:Bool):Bool;
-	@:native("hxsdl_WaitProcess") public static function WaitProcess(process:sdl3.Ptr, block:Bool, exitcode:sdl3.Ptr):Bool;
-	@:native("hxsdl_DestroyProcess") public static function DestroyProcess(process:sdl3.Ptr):Void;
-	@:native("hxsdl_GetNumRenderDrivers") public static function GetNumRenderDrivers():Int;
-	@:native("hxsdl_GetRenderDriver") public static function GetRenderDriver(index:Int):sdl3.Ptr;
-	@:native("hxsdl_CreateWindowAndRenderer") public static function CreateWindowAndRenderer(title:sdl3.Ptr, width:Int, height:Int, window_flags:cpp.Int64, window:sdl3.Ptr, renderer:sdl3.Ptr):Bool;
-	@:native("hxsdl_CreateRenderer") public static function CreateRenderer(window:sdl3.Ptr, name:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_CreateRendererWithProperties") public static function CreateRendererWithProperties(props:Int):sdl3.Ptr;
-	@:native("hxsdl_CreateGPURenderer") public static function CreateGPURenderer(device:sdl3.Ptr, window:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetGPURendererDevice") public static function GetGPURendererDevice(renderer:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_CreateSoftwareRenderer") public static function CreateSoftwareRenderer(surface:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetRenderer") public static function GetRenderer(window:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetRenderWindow") public static function GetRenderWindow(renderer:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetRendererName") public static function GetRendererName(renderer:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetRendererProperties") public static function GetRendererProperties(renderer:sdl3.Ptr):Int;
-	@:native("hxsdl_GetRenderOutputSize") public static function GetRenderOutputSize(renderer:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetCurrentRenderOutputSize") public static function GetCurrentRenderOutputSize(renderer:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr):Bool;
-	@:native("hxsdl_CreateTexture") public static function CreateTexture(renderer:sdl3.Ptr, format:Int, access:Int, w:Int, h:Int):sdl3.Ptr;
-	@:native("hxsdl_CreateTextureFromSurface") public static function CreateTextureFromSurface(renderer:sdl3.Ptr, surface:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_CreateTextureWithProperties") public static function CreateTextureWithProperties(renderer:sdl3.Ptr, props:Int):sdl3.Ptr;
-	@:native("hxsdl_GetTextureProperties") public static function GetTextureProperties(texture:sdl3.Ptr):Int;
-	@:native("hxsdl_GetRendererFromTexture") public static function GetRendererFromTexture(texture:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetTextureSize") public static function GetTextureSize(texture:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetTexturePalette") public static function SetTexturePalette(texture:sdl3.Ptr, palette:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetTexturePalette") public static function GetTexturePalette(texture:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_SetTextureColorMod") public static function SetTextureColorMod(texture:sdl3.Ptr, r:Int, g:Int, b:Int):Bool;
-	@:native("hxsdl_SetTextureColorModFloat") public static function SetTextureColorModFloat(texture:sdl3.Ptr, r:cpp.Float32, g:cpp.Float32, b:cpp.Float32):Bool;
-	@:native("hxsdl_GetTextureColorMod") public static function GetTextureColorMod(texture:sdl3.Ptr, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetTextureColorModFloat") public static function GetTextureColorModFloat(texture:sdl3.Ptr, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetTextureAlphaMod") public static function SetTextureAlphaMod(texture:sdl3.Ptr, alpha:Int):Bool;
-	@:native("hxsdl_SetTextureAlphaModFloat") public static function SetTextureAlphaModFloat(texture:sdl3.Ptr, alpha:cpp.Float32):Bool;
-	@:native("hxsdl_GetTextureAlphaMod") public static function GetTextureAlphaMod(texture:sdl3.Ptr, alpha:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetTextureAlphaModFloat") public static function GetTextureAlphaModFloat(texture:sdl3.Ptr, alpha:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetTextureBlendMode") public static function SetTextureBlendMode(texture:sdl3.Ptr, blendMode:Int):Bool;
-	@:native("hxsdl_GetTextureBlendMode") public static function GetTextureBlendMode(texture:sdl3.Ptr, blendMode:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetTextureScaleMode") public static function SetTextureScaleMode(texture:sdl3.Ptr, scaleMode:Int):Bool;
-	@:native("hxsdl_GetTextureScaleMode") public static function GetTextureScaleMode(texture:sdl3.Ptr, scaleMode:sdl3.Ptr):Bool;
-	@:native("hxsdl_UpdateTexture") public static function UpdateTexture(texture:sdl3.Ptr, rect:sdl3.Ptr, pixels:sdl3.Ptr, pitch:Int):Bool;
-	@:native("hxsdl_UpdateYUVTexture") public static function UpdateYUVTexture(texture:sdl3.Ptr, rect:sdl3.Ptr, Yplane:sdl3.Ptr, Ypitch:Int, Uplane:sdl3.Ptr, Upitch:Int, Vplane:sdl3.Ptr, Vpitch:Int):Bool;
-	@:native("hxsdl_UpdateNVTexture") public static function UpdateNVTexture(texture:sdl3.Ptr, rect:sdl3.Ptr, Yplane:sdl3.Ptr, Ypitch:Int, UVplane:sdl3.Ptr, UVpitch:Int):Bool;
-	@:native("hxsdl_LockTexture") public static function LockTexture(texture:sdl3.Ptr, rect:sdl3.Ptr, pixels:sdl3.Ptr, pitch:sdl3.Ptr):Bool;
-	@:native("hxsdl_LockTextureToSurface") public static function LockTextureToSurface(texture:sdl3.Ptr, rect:sdl3.Ptr, surface:sdl3.Ptr):Bool;
-	@:native("hxsdl_UnlockTexture") public static function UnlockTexture(texture:sdl3.Ptr):Void;
-	@:native("hxsdl_SetRenderTarget") public static function SetRenderTarget(renderer:sdl3.Ptr, texture:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetRenderTarget") public static function GetRenderTarget(renderer:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_SetRenderLogicalPresentation") public static function SetRenderLogicalPresentation(renderer:sdl3.Ptr, w:Int, h:Int, mode:Int):Bool;
-	@:native("hxsdl_GetRenderLogicalPresentation") public static function GetRenderLogicalPresentation(renderer:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr, mode:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetRenderLogicalPresentationRect") public static function GetRenderLogicalPresentationRect(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool;
-	@:native("hxsdl_RenderCoordinatesFromWindow") public static function RenderCoordinatesFromWindow(renderer:sdl3.Ptr, window_x:cpp.Float32, window_y:cpp.Float32, x:sdl3.Ptr, y:sdl3.Ptr):Bool;
-	@:native("hxsdl_RenderCoordinatesToWindow") public static function RenderCoordinatesToWindow(renderer:sdl3.Ptr, x:cpp.Float32, y:cpp.Float32, window_x:sdl3.Ptr, window_y:sdl3.Ptr):Bool;
-	@:native("hxsdl_ConvertEventToRenderCoordinates") public static function ConvertEventToRenderCoordinates(renderer:sdl3.Ptr, event:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetRenderViewport") public static function SetRenderViewport(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetRenderViewport") public static function GetRenderViewport(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool;
-	@:native("hxsdl_RenderViewportSet") public static function RenderViewportSet(renderer:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetRenderSafeArea") public static function GetRenderSafeArea(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetRenderClipRect") public static function SetRenderClipRect(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetRenderClipRect") public static function GetRenderClipRect(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool;
-	@:native("hxsdl_RenderClipEnabled") public static function RenderClipEnabled(renderer:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetRenderScale") public static function SetRenderScale(renderer:sdl3.Ptr, scaleX:cpp.Float32, scaleY:cpp.Float32):Bool;
-	@:native("hxsdl_GetRenderScale") public static function GetRenderScale(renderer:sdl3.Ptr, scaleX:sdl3.Ptr, scaleY:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetRenderDrawColor") public static function SetRenderDrawColor(renderer:sdl3.Ptr, r:Int, g:Int, b:Int, a:Int):Bool;
-	@:native("hxsdl_SetRenderDrawColorFloat") public static function SetRenderDrawColorFloat(renderer:sdl3.Ptr, r:cpp.Float32, g:cpp.Float32, b:cpp.Float32, a:cpp.Float32):Bool;
-	@:native("hxsdl_GetRenderDrawColor") public static function GetRenderDrawColor(renderer:sdl3.Ptr, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr, a:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetRenderDrawColorFloat") public static function GetRenderDrawColorFloat(renderer:sdl3.Ptr, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr, a:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetRenderColorScale") public static function SetRenderColorScale(renderer:sdl3.Ptr, scale:cpp.Float32):Bool;
-	@:native("hxsdl_GetRenderColorScale") public static function GetRenderColorScale(renderer:sdl3.Ptr, scale:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetRenderDrawBlendMode") public static function SetRenderDrawBlendMode(renderer:sdl3.Ptr, blendMode:Int):Bool;
-	@:native("hxsdl_GetRenderDrawBlendMode") public static function GetRenderDrawBlendMode(renderer:sdl3.Ptr, blendMode:sdl3.Ptr):Bool;
-	@:native("hxsdl_RenderClear") public static function RenderClear(renderer:sdl3.Ptr):Bool;
-	@:native("hxsdl_RenderPoint") public static function RenderPoint(renderer:sdl3.Ptr, x:cpp.Float32, y:cpp.Float32):Bool;
-	@:native("hxsdl_RenderPoints") public static function RenderPoints(renderer:sdl3.Ptr, points:sdl3.Ptr, count:Int):Bool;
-	@:native("hxsdl_RenderLine") public static function RenderLine(renderer:sdl3.Ptr, x1:cpp.Float32, y1:cpp.Float32, x2:cpp.Float32, y2:cpp.Float32):Bool;
-	@:native("hxsdl_RenderLines") public static function RenderLines(renderer:sdl3.Ptr, points:sdl3.Ptr, count:Int):Bool;
-	@:native("hxsdl_RenderRect") public static function RenderRect(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool;
-	@:native("hxsdl_RenderRects") public static function RenderRects(renderer:sdl3.Ptr, rects:sdl3.Ptr, count:Int):Bool;
-	@:native("hxsdl_RenderFillRect") public static function RenderFillRect(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool;
-	@:native("hxsdl_RenderFillRects") public static function RenderFillRects(renderer:sdl3.Ptr, rects:sdl3.Ptr, count:Int):Bool;
-	@:native("hxsdl_RenderTexture") public static function RenderTexture(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, dstrect:sdl3.Ptr):Bool;
-	@:native("hxsdl_RenderTextureRotated") public static function RenderTextureRotated(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, dstrect:sdl3.Ptr, angle:Float, center:sdl3.Ptr, flip:Int):Bool;
-	@:native("hxsdl_RenderTextureAffine") public static function RenderTextureAffine(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, origin:sdl3.Ptr, right:sdl3.Ptr, down:sdl3.Ptr):Bool;
-	@:native("hxsdl_RenderTextureTiled") public static function RenderTextureTiled(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, scale:cpp.Float32, dstrect:sdl3.Ptr):Bool;
-	@:native("hxsdl_RenderTexture9Grid") public static function RenderTexture9Grid(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, left_width:cpp.Float32, right_width:cpp.Float32, top_height:cpp.Float32, bottom_height:cpp.Float32, scale:cpp.Float32, dstrect:sdl3.Ptr):Bool;
-	@:native("hxsdl_RenderTexture9GridTiled") public static function RenderTexture9GridTiled(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, left_width:cpp.Float32, right_width:cpp.Float32, top_height:cpp.Float32, bottom_height:cpp.Float32, scale:cpp.Float32, dstrect:sdl3.Ptr, tileScale:cpp.Float32):Bool;
-	@:native("hxsdl_RenderGeometry") public static function RenderGeometry(renderer:sdl3.Ptr, texture:sdl3.Ptr, vertices:sdl3.Ptr, num_vertices:Int, indices:sdl3.Ptr, num_indices:Int):Bool;
-	@:native("hxsdl_RenderGeometryRaw") public static function RenderGeometryRaw(renderer:sdl3.Ptr, texture:sdl3.Ptr, xy:sdl3.Ptr, xy_stride:Int, color:sdl3.Ptr, color_stride:Int, uv:sdl3.Ptr, uv_stride:Int, num_vertices:Int, indices:sdl3.Ptr, num_indices:Int, size_indices:Int):Bool;
-	@:native("hxsdl_SetRenderTextureAddressMode") public static function SetRenderTextureAddressMode(renderer:sdl3.Ptr, u_mode:Int, v_mode:Int):Bool;
-	@:native("hxsdl_GetRenderTextureAddressMode") public static function GetRenderTextureAddressMode(renderer:sdl3.Ptr, u_mode:sdl3.Ptr, v_mode:sdl3.Ptr):Bool;
-	@:native("hxsdl_RenderReadPixels") public static function RenderReadPixels(renderer:sdl3.Ptr, rect:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_RenderPresent") public static function RenderPresent(renderer:sdl3.Ptr):Bool;
-	@:native("hxsdl_DestroyTexture") public static function DestroyTexture(texture:sdl3.Ptr):Void;
-	@:native("hxsdl_DestroyRenderer") public static function DestroyRenderer(renderer:sdl3.Ptr):Void;
-	@:native("hxsdl_FlushRenderer") public static function FlushRenderer(renderer:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetRenderMetalLayer") public static function GetRenderMetalLayer(renderer:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetRenderMetalCommandEncoder") public static function GetRenderMetalCommandEncoder(renderer:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_AddVulkanRenderSemaphores") public static function AddVulkanRenderSemaphores(renderer:sdl3.Ptr, wait_stage_mask:Int, wait_semaphore:cpp.Int64, signal_semaphore:cpp.Int64):Bool;
-	@:native("hxsdl_SetRenderVSync") public static function SetRenderVSync(renderer:sdl3.Ptr, vsync:Int):Bool;
-	@:native("hxsdl_GetRenderVSync") public static function GetRenderVSync(renderer:sdl3.Ptr, vsync:sdl3.Ptr):Bool;
-	@:native("hxsdl_RenderDebugText") public static function RenderDebugText(renderer:sdl3.Ptr, x:cpp.Float32, y:cpp.Float32, str:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetDefaultTextureScaleMode") public static function SetDefaultTextureScaleMode(renderer:sdl3.Ptr, scale_mode:Int):Bool;
-	@:native("hxsdl_GetDefaultTextureScaleMode") public static function GetDefaultTextureScaleMode(renderer:sdl3.Ptr, scale_mode:sdl3.Ptr):Bool;
-	@:native("hxsdl_CreateGPURenderState") public static function CreateGPURenderState(renderer:sdl3.Ptr, createinfo:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_SetGPURenderStateFragmentUniforms") public static function SetGPURenderStateFragmentUniforms(state:sdl3.Ptr, slot_index:Int, data:sdl3.Ptr, length:Int):Bool;
-	@:native("hxsdl_SetGPURenderState") public static function SetGPURenderState(renderer:sdl3.Ptr, state:sdl3.Ptr):Bool;
-	@:native("hxsdl_DestroyGPURenderState") public static function DestroyGPURenderState(state:sdl3.Ptr):Void;
-	@:native("hxsdl_OpenTitleStorage") public static function OpenTitleStorage(override_:sdl3.Ptr, props:Int):sdl3.Ptr;
-	@:native("hxsdl_OpenUserStorage") public static function OpenUserStorage(org:sdl3.Ptr, app:sdl3.Ptr, props:Int):sdl3.Ptr;
-	@:native("hxsdl_OpenFileStorage") public static function OpenFileStorage(path:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_OpenStorage") public static function OpenStorage(iface:sdl3.Ptr, userdata:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_CloseStorage") public static function CloseStorage(storage:sdl3.Ptr):Bool;
-	@:native("hxsdl_StorageReady") public static function StorageReady(storage:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetStorageFileSize") public static function GetStorageFileSize(storage:sdl3.Ptr, path:sdl3.Ptr, length:sdl3.Ptr):Bool;
-	@:native("hxsdl_ReadStorageFile") public static function ReadStorageFile(storage:sdl3.Ptr, path:sdl3.Ptr, destination:sdl3.Ptr, length:cpp.Int64):Bool;
-	@:native("hxsdl_WriteStorageFile") public static function WriteStorageFile(storage:sdl3.Ptr, path:sdl3.Ptr, source:sdl3.Ptr, length:cpp.Int64):Bool;
-	@:native("hxsdl_CreateStorageDirectory") public static function CreateStorageDirectory(storage:sdl3.Ptr, path:sdl3.Ptr):Bool;
-	@:native("hxsdl_RemoveStoragePath") public static function RemoveStoragePath(storage:sdl3.Ptr, path:sdl3.Ptr):Bool;
-	@:native("hxsdl_RenameStoragePath") public static function RenameStoragePath(storage:sdl3.Ptr, oldpath:sdl3.Ptr, newpath:sdl3.Ptr):Bool;
-	@:native("hxsdl_CopyStorageFile") public static function CopyStorageFile(storage:sdl3.Ptr, oldpath:sdl3.Ptr, newpath:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetStoragePathInfo") public static function GetStoragePathInfo(storage:sdl3.Ptr, path:sdl3.Ptr, info:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetStorageSpaceRemaining") public static function GetStorageSpaceRemaining(storage:sdl3.Ptr):cpp.Int64;
-	@:native("hxsdl_GlobStorageDirectory") public static function GlobStorageDirectory(storage:sdl3.Ptr, path:sdl3.Ptr, pattern:sdl3.Ptr, flags:Int, count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_IsTablet") public static function IsTablet():Bool;
-	@:native("hxsdl_IsTV") public static function IsTV():Bool;
-	@:native("hxsdl_GetSandbox") public static function GetSandbox():Int;
-	@:native("hxsdl_OnApplicationWillTerminate") public static function OnApplicationWillTerminate():Void;
-	@:native("hxsdl_OnApplicationDidReceiveMemoryWarning") public static function OnApplicationDidReceiveMemoryWarning():Void;
-	@:native("hxsdl_OnApplicationWillEnterBackground") public static function OnApplicationWillEnterBackground():Void;
-	@:native("hxsdl_OnApplicationDidEnterBackground") public static function OnApplicationDidEnterBackground():Void;
-	@:native("hxsdl_OnApplicationWillEnterForeground") public static function OnApplicationWillEnterForeground():Void;
-	@:native("hxsdl_OnApplicationDidEnterForeground") public static function OnApplicationDidEnterForeground():Void;
-	@:native("hxsdl_GetDateTimeLocalePreferences") public static function GetDateTimeLocalePreferences(dateFormat:sdl3.Ptr, timeFormat:sdl3.Ptr):Bool;
-	@:native("hxsdl_GetCurrentTime") public static function GetCurrentTime(ticks:sdl3.Ptr):Bool;
-	@:native("hxsdl_TimeToDateTime") public static function TimeToDateTime(ticks:cpp.Int64, dt:sdl3.Ptr, localTime:Bool):Bool;
-	@:native("hxsdl_DateTimeToTime") public static function DateTimeToTime(dt:sdl3.Ptr, ticks:sdl3.Ptr):Bool;
-	@:native("hxsdl_TimeToWindows") public static function TimeToWindows(ticks:cpp.Int64, dwLowDateTime:sdl3.Ptr, dwHighDateTime:sdl3.Ptr):Void;
-	@:native("hxsdl_TimeFromWindows") public static function TimeFromWindows(dwLowDateTime:Int, dwHighDateTime:Int):cpp.Int64;
-	@:native("hxsdl_GetDaysInMonth") public static function GetDaysInMonth(year:Int, month:Int):Int;
-	@:native("hxsdl_GetDayOfYear") public static function GetDayOfYear(year:Int, month:Int, day:Int):Int;
-	@:native("hxsdl_GetDayOfWeek") public static function GetDayOfWeek(year:Int, month:Int, day:Int):Int;
-	@:native("hxsdl_GetTicks") public static function GetTicks():cpp.Int64;
-	@:native("hxsdl_GetTicksNS") public static function GetTicksNS():cpp.Int64;
-	@:native("hxsdl_GetPerformanceCounter") public static function GetPerformanceCounter():cpp.Int64;
-	@:native("hxsdl_GetPerformanceFrequency") public static function GetPerformanceFrequency():cpp.Int64;
-	@:native("hxsdl_Delay") public static function Delay(ms:Int):Void;
-	@:native("hxsdl_DelayNS") public static function DelayNS(ns:cpp.Int64):Void;
-	@:native("hxsdl_DelayPrecise") public static function DelayPrecise(ns:cpp.Int64):Void;
-	@:native("hxsdl_RemoveTimer") public static function RemoveTimer(id:Int):Bool;
-	@:native("hxsdl_CreateTray") public static function CreateTray(icon:sdl3.Ptr, tooltip:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_SetTrayIcon") public static function SetTrayIcon(tray:sdl3.Ptr, icon:sdl3.Ptr):Void;
-	@:native("hxsdl_SetTrayTooltip") public static function SetTrayTooltip(tray:sdl3.Ptr, tooltip:sdl3.Ptr):Void;
-	@:native("hxsdl_CreateTrayMenu") public static function CreateTrayMenu(tray:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_CreateTraySubmenu") public static function CreateTraySubmenu(entry:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetTrayMenu") public static function GetTrayMenu(tray:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetTraySubmenu") public static function GetTraySubmenu(entry:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetTrayEntries") public static function GetTrayEntries(menu:sdl3.Ptr, count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_RemoveTrayEntry") public static function RemoveTrayEntry(entry:sdl3.Ptr):Void;
-	@:native("hxsdl_InsertTrayEntryAt") public static function InsertTrayEntryAt(menu:sdl3.Ptr, pos:Int, label:sdl3.Ptr, flags:Int):sdl3.Ptr;
-	@:native("hxsdl_SetTrayEntryLabel") public static function SetTrayEntryLabel(entry:sdl3.Ptr, label:sdl3.Ptr):Void;
-	@:native("hxsdl_GetTrayEntryLabel") public static function GetTrayEntryLabel(entry:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_SetTrayEntryChecked") public static function SetTrayEntryChecked(entry:sdl3.Ptr, checked:Bool):Void;
-	@:native("hxsdl_GetTrayEntryChecked") public static function GetTrayEntryChecked(entry:sdl3.Ptr):Bool;
-	@:native("hxsdl_SetTrayEntryEnabled") public static function SetTrayEntryEnabled(entry:sdl3.Ptr, enabled:Bool):Void;
-	@:native("hxsdl_GetTrayEntryEnabled") public static function GetTrayEntryEnabled(entry:sdl3.Ptr):Bool;
-	@:native("hxsdl_ClickTrayEntry") public static function ClickTrayEntry(entry:sdl3.Ptr):Void;
-	@:native("hxsdl_DestroyTray") public static function DestroyTray(tray:sdl3.Ptr):Void;
-	@:native("hxsdl_GetTrayEntryParent") public static function GetTrayEntryParent(entry:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetTrayMenuParentEntry") public static function GetTrayMenuParentEntry(menu:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_GetTrayMenuParentTray") public static function GetTrayMenuParentTray(menu:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_UpdateTrays") public static function UpdateTrays():Void;
-	@:native("hxsdl_GetVersion") public static function GetVersion():Int;
-	@:native("hxsdl_GetRevision") public static function GetRevision():sdl3.Ptr;
-	@:native("hxsdl_SetMainReady") public static function SetMainReady():Void;
-	@:native("hxsdl_Vulkan_LoadLibrary") public static function Vulkan_LoadLibrary(path:sdl3.Ptr):Bool;
-	@:native("hxsdl_Vulkan_UnloadLibrary") public static function Vulkan_UnloadLibrary():Void;
-	@:native("hxsdl_Vulkan_GetInstanceExtensions") public static function Vulkan_GetInstanceExtensions(count:sdl3.Ptr):sdl3.Ptr;
-	@:native("hxsdl_Vulkan_DestroySurface") public static function Vulkan_DestroySurface(instance:sdl3.Ptr, surface:sdl3.Ptr, allocator:sdl3.Ptr):Void;
-	@:native("hxsdl_Vulkan_GetPresentationSupport") public static function Vulkan_GetPresentationSupport(instance:sdl3.Ptr, physicalDevice:sdl3.Ptr, queueFamilyIndex:Int):Bool;
+	@:native("hxsdl3_malloc") public static function malloc(size:sdl3._native.I64):sdl3.Ptr;
+	@:native("hxsdl3_calloc") public static function calloc(nmemb:sdl3._native.I64, size:sdl3._native.I64):sdl3.Ptr;
+	@:native("hxsdl3_realloc") public static function realloc(mem:sdl3.Ptr, size:sdl3._native.I64):sdl3.Ptr;
+	@:native("hxsdl3_free") public static function free(mem:sdl3.Ptr):Void;
+	@:native("hxsdl3_aligned_alloc") public static function aligned_alloc(alignment:sdl3._native.I64, size:sdl3._native.I64):sdl3.Ptr;
+	@:native("hxsdl3_aligned_free") public static function aligned_free(mem:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetNumAllocations") public static function GetNumAllocations():Int;
+	@:native("hxsdl3_GetEnvironment") public static function GetEnvironment():sdl3.Ptr;
+	@:native("hxsdl3_CreateEnvironment") public static function CreateEnvironment(populated:Bool):sdl3.Ptr;
+	@:native("hxsdl3_GetEnvironmentVariable") public static function GetEnvironmentVariable(env:sdl3.Ptr, name:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetEnvironmentVariables") public static function GetEnvironmentVariables(env:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetEnvironmentVariable") public static function SetEnvironmentVariable(env:sdl3.Ptr, name:sdl3.Ptr, value:sdl3.Ptr, overwrite:Bool):Bool;
+	@:native("hxsdl3_UnsetEnvironmentVariable") public static function UnsetEnvironmentVariable(env:sdl3.Ptr, name:sdl3.Ptr):Bool;
+	@:native("hxsdl3_DestroyEnvironment") public static function DestroyEnvironment(env:sdl3.Ptr):Void;
+	@:native("hxsdl3_getenv") public static function getenv(name:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_setenv_unsafe") public static function setenv_unsafe(name:sdl3.Ptr, value:sdl3.Ptr, overwrite:Int):Int;
+	@:native("hxsdl3_unsetenv_unsafe") public static function unsetenv_unsafe(name:sdl3.Ptr):Int;
+	@:native("hxsdl3_crc16") public static function crc16(crc:Int, data:sdl3.Ptr, len:sdl3._native.I64):Int;
+	@:native("hxsdl3_crc32") public static function crc32(crc:Int, data:sdl3.Ptr, len:sdl3._native.I64):Int;
+	@:native("hxsdl3_murmur3_32") public static function murmur3_32(data:sdl3.Ptr, len:sdl3._native.I64, seed:Int):Int;
+	@:native("hxsdl3_memset") public static function memset(dst:sdl3.Ptr, c:Int, len:sdl3._native.I64):sdl3.Ptr;
+	@:native("hxsdl3_srand") public static function srand(seed:sdl3._native.I64):Void;
+	@:native("hxsdl3_rand") public static function rand(n:Int):Int;
+	@:native("hxsdl3_randf") public static function randf():sdl3._native.F32;
+	@:native("hxsdl3_rand_bits") public static function rand_bits():Int;
+	@:native("hxsdl3_rand_r") public static function rand_r(state:sdl3.Ptr, n:Int):Int;
+	@:native("hxsdl3_randf_r") public static function randf_r(state:sdl3.Ptr):sdl3._native.F32;
+	@:native("hxsdl3_rand_bits_r") public static function rand_bits_r(state:sdl3.Ptr):Int;
+	@:native("hxsdl3_ReportAssertion") public static function ReportAssertion(data:sdl3.Ptr, func:sdl3.Ptr, file:sdl3.Ptr, line:Int):Int;
+	@:native("hxsdl3_SetAssertionHandler") public static function SetAssertionHandler(slot:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetDefaultAssertionHandler") public static function GetDefaultAssertionHandler():sdl3.Ptr;
+	@:native("hxsdl3_GetAssertionHandler") public static function GetAssertionHandler(puserdata:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetAssertionReport") public static function GetAssertionReport():sdl3.Ptr;
+	@:native("hxsdl3_ResetAssertionReport") public static function ResetAssertionReport():Void;
+	@:native("hxsdl3_AsyncIOFromFile") public static function AsyncIOFromFile(file:sdl3.Ptr, mode:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetAsyncIOSize") public static function GetAsyncIOSize(asyncio:sdl3.Ptr):sdl3._native.I64;
+	@:native("hxsdl3_ReadAsyncIO") public static function ReadAsyncIO(asyncio:sdl3.Ptr, ptr:sdl3.Ptr, offset:sdl3._native.I64, size:sdl3._native.I64, queue:sdl3.Ptr, userdata:sdl3.Ptr):Bool;
+	@:native("hxsdl3_WriteAsyncIO") public static function WriteAsyncIO(asyncio:sdl3.Ptr, ptr:sdl3.Ptr, offset:sdl3._native.I64, size:sdl3._native.I64, queue:sdl3.Ptr, userdata:sdl3.Ptr):Bool;
+	@:native("hxsdl3_CloseAsyncIO") public static function CloseAsyncIO(asyncio:sdl3.Ptr, flush:Bool, queue:sdl3.Ptr, userdata:sdl3.Ptr):Bool;
+	@:native("hxsdl3_CreateAsyncIOQueue") public static function CreateAsyncIOQueue():sdl3.Ptr;
+	@:native("hxsdl3_DestroyAsyncIOQueue") public static function DestroyAsyncIOQueue(queue:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetAsyncIOResult") public static function GetAsyncIOResult(queue:sdl3.Ptr, outcome:sdl3.Ptr):Bool;
+	@:native("hxsdl3_WaitAsyncIOResult") public static function WaitAsyncIOResult(queue:sdl3.Ptr, outcome:sdl3.Ptr, timeoutMS:Int):Bool;
+	@:native("hxsdl3_SignalAsyncIOQueue") public static function SignalAsyncIOQueue(queue:sdl3.Ptr):Void;
+	@:native("hxsdl3_LoadFileAsync") public static function LoadFileAsync(file:sdl3.Ptr, queue:sdl3.Ptr, userdata:sdl3.Ptr):Bool;
+	@:native("hxsdl3_TryLockSpinlock") public static function TryLockSpinlock(lock:sdl3.Ptr):Bool;
+	@:native("hxsdl3_LockSpinlock") public static function LockSpinlock(lock:sdl3.Ptr):Void;
+	@:native("hxsdl3_UnlockSpinlock") public static function UnlockSpinlock(lock:sdl3.Ptr):Void;
+	@:native("hxsdl3_MemoryBarrierReleaseFunction") public static function MemoryBarrierReleaseFunction():Void;
+	@:native("hxsdl3_MemoryBarrierAcquireFunction") public static function MemoryBarrierAcquireFunction():Void;
+	@:native("hxsdl3_CompareAndSwapAtomicInt") public static function CompareAndSwapAtomicInt(a:sdl3.Ptr, oldval:Int, newval:Int):Bool;
+	@:native("hxsdl3_SetAtomicInt") public static function SetAtomicInt(a:sdl3.Ptr, v:Int):Int;
+	@:native("hxsdl3_GetAtomicInt") public static function GetAtomicInt(a:sdl3.Ptr):Int;
+	@:native("hxsdl3_AddAtomicInt") public static function AddAtomicInt(a:sdl3.Ptr, v:Int):Int;
+	@:native("hxsdl3_CompareAndSwapAtomicU32") public static function CompareAndSwapAtomicU32(a:sdl3.Ptr, oldval:Int, newval:Int):Bool;
+	@:native("hxsdl3_SetAtomicU32") public static function SetAtomicU32(a:sdl3.Ptr, v:Int):Int;
+	@:native("hxsdl3_GetAtomicU32") public static function GetAtomicU32(a:sdl3.Ptr):Int;
+	@:native("hxsdl3_AddAtomicU32") public static function AddAtomicU32(a:sdl3.Ptr, v:Int):Int;
+	@:native("hxsdl3_CompareAndSwapAtomicPointer") public static function CompareAndSwapAtomicPointer(a:sdl3.Ptr, oldval:sdl3.Ptr, newval:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetAtomicPointer") public static function SetAtomicPointer(a:sdl3.Ptr, v:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetAtomicPointer") public static function GetAtomicPointer(a:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetError") public static function SetError(message:sdl3.Ptr):Bool;
+	@:native("hxsdl3_OutOfMemory") public static function OutOfMemory():Bool;
+	@:native("hxsdl3_GetError") public static function GetError():sdl3.Ptr;
+	@:native("hxsdl3_ClearError") public static function ClearError():Bool;
+	@:native("hxsdl3_GetGlobalProperties") public static function GetGlobalProperties():Int;
+	@:native("hxsdl3_CreateProperties") public static function CreateProperties():Int;
+	@:native("hxsdl3_CopyProperties") public static function CopyProperties(src:Int, dst:Int):Bool;
+	@:native("hxsdl3_LockProperties") public static function LockProperties(props:Int):Bool;
+	@:native("hxsdl3_UnlockProperties") public static function UnlockProperties(props:Int):Void;
+	@:native("hxsdl3_SetPointerPropertyWithCleanup") public static function SetPointerPropertyWithCleanup(props:Int, name:sdl3.Ptr, value:sdl3.Ptr, slot:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetPointerProperty") public static function SetPointerProperty(props:Int, name:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetStringProperty") public static function SetStringProperty(props:Int, name:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetNumberProperty") public static function SetNumberProperty(props:Int, name:sdl3.Ptr, value:sdl3._native.I64):Bool;
+	@:native("hxsdl3_SetFloatProperty") public static function SetFloatProperty(props:Int, name:sdl3.Ptr, value:sdl3._native.F32):Bool;
+	@:native("hxsdl3_SetBooleanProperty") public static function SetBooleanProperty(props:Int, name:sdl3.Ptr, value:Bool):Bool;
+	@:native("hxsdl3_HasProperty") public static function HasProperty(props:Int, name:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetPropertyType") public static function GetPropertyType(props:Int, name:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetPointerProperty") public static function GetPointerProperty(props:Int, name:sdl3.Ptr, default_value:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetStringProperty") public static function GetStringProperty(props:Int, name:sdl3.Ptr, default_value:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetNumberProperty") public static function GetNumberProperty(props:Int, name:sdl3.Ptr, default_value:sdl3._native.I64):sdl3._native.I64;
+	@:native("hxsdl3_GetFloatProperty") public static function GetFloatProperty(props:Int, name:sdl3.Ptr, default_value:sdl3._native.F32):sdl3._native.F32;
+	@:native("hxsdl3_GetBooleanProperty") public static function GetBooleanProperty(props:Int, name:sdl3.Ptr, default_value:Bool):Bool;
+	@:native("hxsdl3_ClearProperty") public static function ClearProperty(props:Int, name:sdl3.Ptr):Bool;
+	@:native("hxsdl3_EnumerateProperties") public static function EnumerateProperties(props:Int, slot:sdl3.Ptr):Bool;
+	@:native("hxsdl3_DestroyProperties") public static function DestroyProperties(props:Int):Void;
+	@:native("hxsdl3_GetThreadName") public static function GetThreadName(thread:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetCurrentThreadID") public static function GetCurrentThreadID():sdl3._native.I64;
+	@:native("hxsdl3_GetThreadID") public static function GetThreadID(thread:sdl3.Ptr):sdl3._native.I64;
+	@:native("hxsdl3_SetCurrentThreadPriority") public static function SetCurrentThreadPriority(priority:Int):Bool;
+	@:native("hxsdl3_WaitThread") public static function WaitThread(thread:sdl3.Ptr, status:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetThreadState") public static function GetThreadState(thread:sdl3.Ptr):Int;
+	@:native("hxsdl3_DetachThread") public static function DetachThread(thread:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetTLS") public static function GetTLS(id:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetTLS") public static function SetTLS(id:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_CleanupTLS") public static function CleanupTLS():Void;
+	@:native("hxsdl3_CreateMutex") public static function CreateMutex():sdl3.Ptr;
+	@:native("hxsdl3_LockMutex") public static function LockMutex(mutex:sdl3.Ptr):Void;
+	@:native("hxsdl3_TryLockMutex") public static function TryLockMutex(mutex:sdl3.Ptr):Bool;
+	@:native("hxsdl3_UnlockMutex") public static function UnlockMutex(mutex:sdl3.Ptr):Void;
+	@:native("hxsdl3_DestroyMutex") public static function DestroyMutex(mutex:sdl3.Ptr):Void;
+	@:native("hxsdl3_CreateRWLock") public static function CreateRWLock():sdl3.Ptr;
+	@:native("hxsdl3_LockRWLockForReading") public static function LockRWLockForReading(rwlock:sdl3.Ptr):Void;
+	@:native("hxsdl3_LockRWLockForWriting") public static function LockRWLockForWriting(rwlock:sdl3.Ptr):Void;
+	@:native("hxsdl3_TryLockRWLockForReading") public static function TryLockRWLockForReading(rwlock:sdl3.Ptr):Bool;
+	@:native("hxsdl3_TryLockRWLockForWriting") public static function TryLockRWLockForWriting(rwlock:sdl3.Ptr):Bool;
+	@:native("hxsdl3_UnlockRWLock") public static function UnlockRWLock(rwlock:sdl3.Ptr):Void;
+	@:native("hxsdl3_DestroyRWLock") public static function DestroyRWLock(rwlock:sdl3.Ptr):Void;
+	@:native("hxsdl3_CreateSemaphore") public static function CreateSemaphore(initial_value:Int):sdl3.Ptr;
+	@:native("hxsdl3_DestroySemaphore") public static function DestroySemaphore(sem:sdl3.Ptr):Void;
+	@:native("hxsdl3_WaitSemaphore") public static function WaitSemaphore(sem:sdl3.Ptr):Void;
+	@:native("hxsdl3_TryWaitSemaphore") public static function TryWaitSemaphore(sem:sdl3.Ptr):Bool;
+	@:native("hxsdl3_WaitSemaphoreTimeout") public static function WaitSemaphoreTimeout(sem:sdl3.Ptr, timeoutMS:Int):Bool;
+	@:native("hxsdl3_SignalSemaphore") public static function SignalSemaphore(sem:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetSemaphoreValue") public static function GetSemaphoreValue(sem:sdl3.Ptr):Int;
+	@:native("hxsdl3_CreateCondition") public static function CreateCondition():sdl3.Ptr;
+	@:native("hxsdl3_DestroyCondition") public static function DestroyCondition(cond:sdl3.Ptr):Void;
+	@:native("hxsdl3_SignalCondition") public static function SignalCondition(cond:sdl3.Ptr):Void;
+	@:native("hxsdl3_BroadcastCondition") public static function BroadcastCondition(cond:sdl3.Ptr):Void;
+	@:native("hxsdl3_WaitCondition") public static function WaitCondition(cond:sdl3.Ptr, mutex:sdl3.Ptr):Void;
+	@:native("hxsdl3_WaitConditionTimeout") public static function WaitConditionTimeout(cond:sdl3.Ptr, mutex:sdl3.Ptr, timeoutMS:Int):Bool;
+	@:native("hxsdl3_ShouldInit") public static function ShouldInit(state:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ShouldQuit") public static function ShouldQuit(state:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetInitialized") public static function SetInitialized(state:sdl3.Ptr, initialized:Bool):Void;
+	@:native("hxsdl3_IOFromFile") public static function IOFromFile(file:sdl3.Ptr, mode:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_IOFromMem") public static function IOFromMem(mem:sdl3.Ptr, size:sdl3._native.I64):sdl3.Ptr;
+	@:native("hxsdl3_IOFromConstMem") public static function IOFromConstMem(mem:sdl3.Ptr, size:sdl3._native.I64):sdl3.Ptr;
+	@:native("hxsdl3_IOFromDynamicMem") public static function IOFromDynamicMem():sdl3.Ptr;
+	@:native("hxsdl3_OpenIO") public static function OpenIO(iface:sdl3.Ptr, slot:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_CloseIO") public static function CloseIO(context:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetIOProperties") public static function GetIOProperties(context:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetIOStatus") public static function GetIOStatus(context:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetIOSize") public static function GetIOSize(context:sdl3.Ptr):sdl3._native.I64;
+	@:native("hxsdl3_SeekIO") public static function SeekIO(context:sdl3.Ptr, offset:sdl3._native.I64, whence:Int):sdl3._native.I64;
+	@:native("hxsdl3_TellIO") public static function TellIO(context:sdl3.Ptr):sdl3._native.I64;
+	@:native("hxsdl3_ReadIO") public static function ReadIO(context:sdl3.Ptr, ptr:sdl3.Ptr, size:sdl3._native.I64):sdl3._native.I64;
+	@:native("hxsdl3_WriteIO") public static function WriteIO(context:sdl3.Ptr, ptr:sdl3.Ptr, size:sdl3._native.I64):sdl3._native.I64;
+	@:native("hxsdl3_IOprintf") public static function IOprintf(context:sdl3.Ptr, text:sdl3.Ptr):sdl3._native.I64;
+	@:native("hxsdl3_FlushIO") public static function FlushIO(context:sdl3.Ptr):Bool;
+	@:native("hxsdl3_LoadFile_IO") public static function LoadFile_IO(src:sdl3.Ptr, datasize:sdl3.Ptr, closeio:Bool):sdl3.Ptr;
+	@:native("hxsdl3_LoadFile") public static function LoadFile(file:sdl3.Ptr, datasize:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SaveFile_IO") public static function SaveFile_IO(src:sdl3.Ptr, data:sdl3.Ptr, datasize:sdl3._native.I64, closeio:Bool):Bool;
+	@:native("hxsdl3_SaveFile") public static function SaveFile(file:sdl3.Ptr, data:sdl3.Ptr, datasize:sdl3._native.I64):Bool;
+	@:native("hxsdl3_ReadU8") public static function ReadU8(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ReadS8") public static function ReadS8(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ReadU16LE") public static function ReadU16LE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ReadS16LE") public static function ReadS16LE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ReadU16BE") public static function ReadU16BE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ReadS16BE") public static function ReadS16BE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ReadU32LE") public static function ReadU32LE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ReadS32LE") public static function ReadS32LE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ReadU32BE") public static function ReadU32BE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ReadS32BE") public static function ReadS32BE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ReadU64LE") public static function ReadU64LE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ReadS64LE") public static function ReadS64LE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ReadU64BE") public static function ReadU64BE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ReadS64BE") public static function ReadS64BE(src:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_WriteU8") public static function WriteU8(dst:sdl3.Ptr, value:Int):Bool;
+	@:native("hxsdl3_WriteS8") public static function WriteS8(dst:sdl3.Ptr, value:Int):Bool;
+	@:native("hxsdl3_WriteU16LE") public static function WriteU16LE(dst:sdl3.Ptr, value:Int):Bool;
+	@:native("hxsdl3_WriteS16LE") public static function WriteS16LE(dst:sdl3.Ptr, value:Int):Bool;
+	@:native("hxsdl3_WriteU16BE") public static function WriteU16BE(dst:sdl3.Ptr, value:Int):Bool;
+	@:native("hxsdl3_WriteS16BE") public static function WriteS16BE(dst:sdl3.Ptr, value:Int):Bool;
+	@:native("hxsdl3_WriteU32LE") public static function WriteU32LE(dst:sdl3.Ptr, value:Int):Bool;
+	@:native("hxsdl3_WriteS32LE") public static function WriteS32LE(dst:sdl3.Ptr, value:Int):Bool;
+	@:native("hxsdl3_WriteU32BE") public static function WriteU32BE(dst:sdl3.Ptr, value:Int):Bool;
+	@:native("hxsdl3_WriteS32BE") public static function WriteS32BE(dst:sdl3.Ptr, value:Int):Bool;
+	@:native("hxsdl3_WriteU64LE") public static function WriteU64LE(dst:sdl3.Ptr, value:sdl3._native.I64):Bool;
+	@:native("hxsdl3_WriteS64LE") public static function WriteS64LE(dst:sdl3.Ptr, value:sdl3._native.I64):Bool;
+	@:native("hxsdl3_WriteU64BE") public static function WriteU64BE(dst:sdl3.Ptr, value:sdl3._native.I64):Bool;
+	@:native("hxsdl3_WriteS64BE") public static function WriteS64BE(dst:sdl3.Ptr, value:sdl3._native.I64):Bool;
+	@:native("hxsdl3_GetNumAudioDrivers") public static function GetNumAudioDrivers():Int;
+	@:native("hxsdl3_GetAudioDriver") public static function GetAudioDriver(index:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetCurrentAudioDriver") public static function GetCurrentAudioDriver():sdl3.Ptr;
+	@:native("hxsdl3_GetAudioPlaybackDevices") public static function GetAudioPlaybackDevices(count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetAudioRecordingDevices") public static function GetAudioRecordingDevices(count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetAudioDeviceName") public static function GetAudioDeviceName(devid:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetAudioDeviceFormat") public static function GetAudioDeviceFormat(devid:Int, spec:sdl3.Ptr, sample_frames:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetAudioDeviceChannelMap") public static function GetAudioDeviceChannelMap(devid:Int, count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_OpenAudioDevice") public static function OpenAudioDevice(devid:Int, spec:sdl3.Ptr):Int;
+	@:native("hxsdl3_IsAudioDevicePhysical") public static function IsAudioDevicePhysical(devid:Int):Bool;
+	@:native("hxsdl3_IsAudioDevicePlayback") public static function IsAudioDevicePlayback(devid:Int):Bool;
+	@:native("hxsdl3_PauseAudioDevice") public static function PauseAudioDevice(devid:Int):Bool;
+	@:native("hxsdl3_ResumeAudioDevice") public static function ResumeAudioDevice(devid:Int):Bool;
+	@:native("hxsdl3_AudioDevicePaused") public static function AudioDevicePaused(devid:Int):Bool;
+	@:native("hxsdl3_GetAudioDeviceGain") public static function GetAudioDeviceGain(devid:Int):sdl3._native.F32;
+	@:native("hxsdl3_SetAudioDeviceGain") public static function SetAudioDeviceGain(devid:Int, gain:sdl3._native.F32):Bool;
+	@:native("hxsdl3_CloseAudioDevice") public static function CloseAudioDevice(devid:Int):Void;
+	@:native("hxsdl3_BindAudioStreams") public static function BindAudioStreams(devid:Int, streams:sdl3.Ptr, num_streams:Int):Bool;
+	@:native("hxsdl3_BindAudioStream") public static function BindAudioStream(devid:Int, stream:sdl3.Ptr):Bool;
+	@:native("hxsdl3_UnbindAudioStreams") public static function UnbindAudioStreams(streams:sdl3.Ptr, num_streams:Int):Void;
+	@:native("hxsdl3_UnbindAudioStream") public static function UnbindAudioStream(stream:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetAudioStreamDevice") public static function GetAudioStreamDevice(stream:sdl3.Ptr):Int;
+	@:native("hxsdl3_CreateAudioStream") public static function CreateAudioStream(src_spec:sdl3.Ptr, dst_spec:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetAudioStreamProperties") public static function GetAudioStreamProperties(stream:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetAudioStreamFormat") public static function GetAudioStreamFormat(stream:sdl3.Ptr, src_spec:sdl3.Ptr, dst_spec:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetAudioStreamFormat") public static function SetAudioStreamFormat(stream:sdl3.Ptr, src_spec:sdl3.Ptr, dst_spec:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetAudioStreamFrequencyRatio") public static function GetAudioStreamFrequencyRatio(stream:sdl3.Ptr):sdl3._native.F32;
+	@:native("hxsdl3_SetAudioStreamFrequencyRatio") public static function SetAudioStreamFrequencyRatio(stream:sdl3.Ptr, ratio:sdl3._native.F32):Bool;
+	@:native("hxsdl3_GetAudioStreamGain") public static function GetAudioStreamGain(stream:sdl3.Ptr):sdl3._native.F32;
+	@:native("hxsdl3_SetAudioStreamGain") public static function SetAudioStreamGain(stream:sdl3.Ptr, gain:sdl3._native.F32):Bool;
+	@:native("hxsdl3_GetAudioStreamInputChannelMap") public static function GetAudioStreamInputChannelMap(stream:sdl3.Ptr, count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetAudioStreamOutputChannelMap") public static function GetAudioStreamOutputChannelMap(stream:sdl3.Ptr, count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetAudioStreamInputChannelMap") public static function SetAudioStreamInputChannelMap(stream:sdl3.Ptr, chmap:sdl3.Ptr, count:Int):Bool;
+	@:native("hxsdl3_SetAudioStreamOutputChannelMap") public static function SetAudioStreamOutputChannelMap(stream:sdl3.Ptr, chmap:sdl3.Ptr, count:Int):Bool;
+	@:native("hxsdl3_PutAudioStreamData") public static function PutAudioStreamData(stream:sdl3.Ptr, buf:sdl3.Ptr, len:Int):Bool;
+	@:native("hxsdl3_PutAudioStreamDataNoCopy") public static function PutAudioStreamDataNoCopy(stream:sdl3.Ptr, buf:sdl3.Ptr, len:Int, slot:sdl3.Ptr):Bool;
+	@:native("hxsdl3_PutAudioStreamPlanarData") public static function PutAudioStreamPlanarData(stream:sdl3.Ptr, channel_buffers:sdl3.Ptr, num_channels:Int, num_samples:Int):Bool;
+	@:native("hxsdl3_GetAudioStreamData") public static function GetAudioStreamData(stream:sdl3.Ptr, buf:sdl3.Ptr, len:Int):Int;
+	@:native("hxsdl3_GetAudioStreamAvailable") public static function GetAudioStreamAvailable(stream:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetAudioStreamQueued") public static function GetAudioStreamQueued(stream:sdl3.Ptr):Int;
+	@:native("hxsdl3_FlushAudioStream") public static function FlushAudioStream(stream:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ClearAudioStream") public static function ClearAudioStream(stream:sdl3.Ptr):Bool;
+	@:native("hxsdl3_PauseAudioStreamDevice") public static function PauseAudioStreamDevice(stream:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ResumeAudioStreamDevice") public static function ResumeAudioStreamDevice(stream:sdl3.Ptr):Bool;
+	@:native("hxsdl3_AudioStreamDevicePaused") public static function AudioStreamDevicePaused(stream:sdl3.Ptr):Bool;
+	@:native("hxsdl3_LockAudioStream") public static function LockAudioStream(stream:sdl3.Ptr):Bool;
+	@:native("hxsdl3_UnlockAudioStream") public static function UnlockAudioStream(stream:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetAudioStreamGetCallback") public static function SetAudioStreamGetCallback(stream:sdl3.Ptr, slot:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetAudioStreamPutCallback") public static function SetAudioStreamPutCallback(stream:sdl3.Ptr, slot:sdl3.Ptr):Bool;
+	@:native("hxsdl3_DestroyAudioStream") public static function DestroyAudioStream(stream:sdl3.Ptr):Void;
+	@:native("hxsdl3_OpenAudioDeviceStream") public static function OpenAudioDeviceStream(devid:Int, spec:sdl3.Ptr, slot:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetAudioPostmixCallback") public static function SetAudioPostmixCallback(devid:Int, slot:sdl3.Ptr):Bool;
+	@:native("hxsdl3_LoadWAV_IO") public static function LoadWAV_IO(src:sdl3.Ptr, closeio:Bool, spec:sdl3.Ptr, audio_buf:sdl3.Ptr, audio_len:sdl3.Ptr):Bool;
+	@:native("hxsdl3_LoadWAV") public static function LoadWAV(path:sdl3.Ptr, spec:sdl3.Ptr, audio_buf:sdl3.Ptr, audio_len:sdl3.Ptr):Bool;
+	@:native("hxsdl3_MixAudio") public static function MixAudio(dst:sdl3.Ptr, src:sdl3.Ptr, format:Int, len:Int, volume:sdl3._native.F32):Bool;
+	@:native("hxsdl3_ConvertAudioSamples") public static function ConvertAudioSamples(src_spec:sdl3.Ptr, src_data:sdl3.Ptr, src_len:Int, dst_spec:sdl3.Ptr, dst_data:sdl3.Ptr, dst_len:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetAudioFormatName") public static function GetAudioFormatName(format:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetSilenceValueForFormat") public static function GetSilenceValueForFormat(format:Int):Int;
+	@:native("hxsdl3_ComposeCustomBlendMode") public static function ComposeCustomBlendMode(srcColorFactor:Int, dstColorFactor:Int, colorOperation:Int, srcAlphaFactor:Int, dstAlphaFactor:Int, alphaOperation:Int):Int;
+	@:native("hxsdl3_GetPixelFormatName") public static function GetPixelFormatName(format:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetMasksForPixelFormat") public static function GetMasksForPixelFormat(format:Int, bpp:sdl3.Ptr, Rmask:sdl3.Ptr, Gmask:sdl3.Ptr, Bmask:sdl3.Ptr, Amask:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetPixelFormatForMasks") public static function GetPixelFormatForMasks(bpp:Int, Rmask:Int, Gmask:Int, Bmask:Int, Amask:Int):Int;
+	@:native("hxsdl3_GetPixelFormatDetails") public static function GetPixelFormatDetails(format:Int):sdl3.Ptr;
+	@:native("hxsdl3_CreatePalette") public static function CreatePalette(ncolors:Int):sdl3.Ptr;
+	@:native("hxsdl3_SetPaletteColors") public static function SetPaletteColors(palette:sdl3.Ptr, colors:sdl3.Ptr, firstcolor:Int, ncolors:Int):Bool;
+	@:native("hxsdl3_DestroyPalette") public static function DestroyPalette(palette:sdl3.Ptr):Void;
+	@:native("hxsdl3_MapRGB") public static function MapRGB(format:sdl3.Ptr, palette:sdl3.Ptr, r:Int, g:Int, b:Int):Int;
+	@:native("hxsdl3_MapRGBA") public static function MapRGBA(format:sdl3.Ptr, palette:sdl3.Ptr, r:Int, g:Int, b:Int, a:Int):Int;
+	@:native("hxsdl3_GetRGB") public static function GetRGB(pixelvalue:Int, format:sdl3.Ptr, palette:sdl3.Ptr, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetRGBA") public static function GetRGBA(pixelvalue:Int, format:sdl3.Ptr, palette:sdl3.Ptr, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr, a:sdl3.Ptr):Void;
+	@:native("hxsdl3_RectToFRect") public static function RectToFRect(rect:sdl3.Ptr, frect:sdl3.Ptr):Void;
+	@:native("hxsdl3_PointInRect") public static function PointInRect(p:sdl3.Ptr, r:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RectEmpty") public static function RectEmpty(r:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RectsEqual") public static function RectsEqual(a:sdl3.Ptr, b:sdl3.Ptr):Bool;
+	@:native("hxsdl3_HasRectIntersection") public static function HasRectIntersection(A:sdl3.Ptr, B:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetRectIntersection") public static function GetRectIntersection(A:sdl3.Ptr, B:sdl3.Ptr, result:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetRectUnion") public static function GetRectUnion(A:sdl3.Ptr, B:sdl3.Ptr, result:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetRectEnclosingPoints") public static function GetRectEnclosingPoints(points:sdl3.Ptr, count:Int, clip:sdl3.Ptr, result:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetRectAndLineIntersection") public static function GetRectAndLineIntersection(rect:sdl3.Ptr, X1:sdl3.Ptr, Y1:sdl3.Ptr, X2:sdl3.Ptr, Y2:sdl3.Ptr):Bool;
+	@:native("hxsdl3_PointInRectFloat") public static function PointInRectFloat(p:sdl3.Ptr, r:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RectEmptyFloat") public static function RectEmptyFloat(r:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RectsEqualEpsilon") public static function RectsEqualEpsilon(a:sdl3.Ptr, b:sdl3.Ptr, epsilon:sdl3._native.F32):Bool;
+	@:native("hxsdl3_RectsEqualFloat") public static function RectsEqualFloat(a:sdl3.Ptr, b:sdl3.Ptr):Bool;
+	@:native("hxsdl3_HasRectIntersectionFloat") public static function HasRectIntersectionFloat(A:sdl3.Ptr, B:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetRectIntersectionFloat") public static function GetRectIntersectionFloat(A:sdl3.Ptr, B:sdl3.Ptr, result:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetRectUnionFloat") public static function GetRectUnionFloat(A:sdl3.Ptr, B:sdl3.Ptr, result:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetRectEnclosingPointsFloat") public static function GetRectEnclosingPointsFloat(points:sdl3.Ptr, count:Int, clip:sdl3.Ptr, result:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetRectAndLineIntersectionFloat") public static function GetRectAndLineIntersectionFloat(rect:sdl3.Ptr, X1:sdl3.Ptr, Y1:sdl3.Ptr, X2:sdl3.Ptr, Y2:sdl3.Ptr):Bool;
+	@:native("hxsdl3_CreateSurface") public static function CreateSurface(width:Int, height:Int, format:Int):sdl3.Ptr;
+	@:native("hxsdl3_CreateSurfaceFrom") public static function CreateSurfaceFrom(width:Int, height:Int, format:Int, pixels:sdl3.Ptr, pitch:Int):sdl3.Ptr;
+	@:native("hxsdl3_DestroySurface") public static function DestroySurface(surface:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetSurfaceProperties") public static function GetSurfaceProperties(surface:sdl3.Ptr):Int;
+	@:native("hxsdl3_SetSurfaceColorspace") public static function SetSurfaceColorspace(surface:sdl3.Ptr, colorspace:Int):Bool;
+	@:native("hxsdl3_GetSurfaceColorspace") public static function GetSurfaceColorspace(surface:sdl3.Ptr):Int;
+	@:native("hxsdl3_CreateSurfacePalette") public static function CreateSurfacePalette(surface:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetSurfacePalette") public static function SetSurfacePalette(surface:sdl3.Ptr, palette:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetSurfacePalette") public static function GetSurfacePalette(surface:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_AddSurfaceAlternateImage") public static function AddSurfaceAlternateImage(surface:sdl3.Ptr, image:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SurfaceHasAlternateImages") public static function SurfaceHasAlternateImages(surface:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetSurfaceImages") public static function GetSurfaceImages(surface:sdl3.Ptr, count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_RemoveSurfaceAlternateImages") public static function RemoveSurfaceAlternateImages(surface:sdl3.Ptr):Void;
+	@:native("hxsdl3_LockSurface") public static function LockSurface(surface:sdl3.Ptr):Bool;
+	@:native("hxsdl3_UnlockSurface") public static function UnlockSurface(surface:sdl3.Ptr):Void;
+	@:native("hxsdl3_LoadSurface_IO") public static function LoadSurface_IO(src:sdl3.Ptr, closeio:Bool):sdl3.Ptr;
+	@:native("hxsdl3_LoadSurface") public static function LoadSurface(file:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_LoadBMP_IO") public static function LoadBMP_IO(src:sdl3.Ptr, closeio:Bool):sdl3.Ptr;
+	@:native("hxsdl3_LoadBMP") public static function LoadBMP(file:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SaveBMP_IO") public static function SaveBMP_IO(surface:sdl3.Ptr, dst:sdl3.Ptr, closeio:Bool):Bool;
+	@:native("hxsdl3_SaveBMP") public static function SaveBMP(surface:sdl3.Ptr, file:sdl3.Ptr):Bool;
+	@:native("hxsdl3_LoadPNG_IO") public static function LoadPNG_IO(src:sdl3.Ptr, closeio:Bool):sdl3.Ptr;
+	@:native("hxsdl3_LoadPNG") public static function LoadPNG(file:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SavePNG_IO") public static function SavePNG_IO(surface:sdl3.Ptr, dst:sdl3.Ptr, closeio:Bool):Bool;
+	@:native("hxsdl3_SavePNG") public static function SavePNG(surface:sdl3.Ptr, file:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetSurfaceRLE") public static function SetSurfaceRLE(surface:sdl3.Ptr, enabled:Bool):Bool;
+	@:native("hxsdl3_SurfaceHasRLE") public static function SurfaceHasRLE(surface:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetSurfaceColorKey") public static function SetSurfaceColorKey(surface:sdl3.Ptr, enabled:Bool, key:Int):Bool;
+	@:native("hxsdl3_SurfaceHasColorKey") public static function SurfaceHasColorKey(surface:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetSurfaceColorKey") public static function GetSurfaceColorKey(surface:sdl3.Ptr, key:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetSurfaceColorMod") public static function SetSurfaceColorMod(surface:sdl3.Ptr, r:Int, g:Int, b:Int):Bool;
+	@:native("hxsdl3_GetSurfaceColorMod") public static function GetSurfaceColorMod(surface:sdl3.Ptr, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetSurfaceAlphaMod") public static function SetSurfaceAlphaMod(surface:sdl3.Ptr, alpha:Int):Bool;
+	@:native("hxsdl3_GetSurfaceAlphaMod") public static function GetSurfaceAlphaMod(surface:sdl3.Ptr, alpha:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetSurfaceBlendMode") public static function SetSurfaceBlendMode(surface:sdl3.Ptr, blendMode:Int):Bool;
+	@:native("hxsdl3_GetSurfaceBlendMode") public static function GetSurfaceBlendMode(surface:sdl3.Ptr, blendMode:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetSurfaceClipRect") public static function SetSurfaceClipRect(surface:sdl3.Ptr, rect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetSurfaceClipRect") public static function GetSurfaceClipRect(surface:sdl3.Ptr, rect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_FlipSurface") public static function FlipSurface(surface:sdl3.Ptr, flip:Int):Bool;
+	@:native("hxsdl3_RotateSurface") public static function RotateSurface(surface:sdl3.Ptr, angle:sdl3._native.F32):sdl3.Ptr;
+	@:native("hxsdl3_DuplicateSurface") public static function DuplicateSurface(surface:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_ScaleSurface") public static function ScaleSurface(surface:sdl3.Ptr, width:Int, height:Int, scaleMode:Int):sdl3.Ptr;
+	@:native("hxsdl3_ConvertSurface") public static function ConvertSurface(surface:sdl3.Ptr, format:Int):sdl3.Ptr;
+	@:native("hxsdl3_ConvertSurfaceAndColorspace") public static function ConvertSurfaceAndColorspace(surface:sdl3.Ptr, format:Int, palette:sdl3.Ptr, colorspace:Int, props:Int):sdl3.Ptr;
+	@:native("hxsdl3_ConvertPixels") public static function ConvertPixels(width:Int, height:Int, src_format:Int, src:sdl3.Ptr, src_pitch:Int, dst_format:Int, dst:sdl3.Ptr, dst_pitch:Int):Bool;
+	@:native("hxsdl3_ConvertPixelsAndColorspace") public static function ConvertPixelsAndColorspace(width:Int, height:Int, src_format:Int, src_colorspace:Int, src_properties:Int, src:sdl3.Ptr, src_pitch:Int, dst_format:Int, dst_colorspace:Int, dst_properties:Int, dst:sdl3.Ptr, dst_pitch:Int):Bool;
+	@:native("hxsdl3_PremultiplyAlpha") public static function PremultiplyAlpha(width:Int, height:Int, src_format:Int, src:sdl3.Ptr, src_pitch:Int, dst_format:Int, dst:sdl3.Ptr, dst_pitch:Int, linear:Bool):Bool;
+	@:native("hxsdl3_PremultiplySurfaceAlpha") public static function PremultiplySurfaceAlpha(surface:sdl3.Ptr, linear:Bool):Bool;
+	@:native("hxsdl3_ClearSurface") public static function ClearSurface(surface:sdl3.Ptr, r:sdl3._native.F32, g:sdl3._native.F32, b:sdl3._native.F32, a:sdl3._native.F32):Bool;
+	@:native("hxsdl3_FillSurfaceRect") public static function FillSurfaceRect(dst:sdl3.Ptr, rect:sdl3.Ptr, color:Int):Bool;
+	@:native("hxsdl3_FillSurfaceRects") public static function FillSurfaceRects(dst:sdl3.Ptr, rects:sdl3.Ptr, count:Int, color:Int):Bool;
+	@:native("hxsdl3_BlitSurface") public static function BlitSurface(src:sdl3.Ptr, srcrect:sdl3.Ptr, dst:sdl3.Ptr, dstrect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_BlitSurfaceUnchecked") public static function BlitSurfaceUnchecked(src:sdl3.Ptr, srcrect:sdl3.Ptr, dst:sdl3.Ptr, dstrect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_BlitSurfaceScaled") public static function BlitSurfaceScaled(src:sdl3.Ptr, srcrect:sdl3.Ptr, dst:sdl3.Ptr, dstrect:sdl3.Ptr, scaleMode:Int):Bool;
+	@:native("hxsdl3_BlitSurfaceUncheckedScaled") public static function BlitSurfaceUncheckedScaled(src:sdl3.Ptr, srcrect:sdl3.Ptr, dst:sdl3.Ptr, dstrect:sdl3.Ptr, scaleMode:Int):Bool;
+	@:native("hxsdl3_StretchSurface") public static function StretchSurface(src:sdl3.Ptr, srcrect:sdl3.Ptr, dst:sdl3.Ptr, dstrect:sdl3.Ptr, scaleMode:Int):Bool;
+	@:native("hxsdl3_BlitSurfaceTiled") public static function BlitSurfaceTiled(src:sdl3.Ptr, srcrect:sdl3.Ptr, dst:sdl3.Ptr, dstrect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_BlitSurfaceTiledWithScale") public static function BlitSurfaceTiledWithScale(src:sdl3.Ptr, srcrect:sdl3.Ptr, scale:sdl3._native.F32, scaleMode:Int, dst:sdl3.Ptr, dstrect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_BlitSurface9Grid") public static function BlitSurface9Grid(src:sdl3.Ptr, srcrect:sdl3.Ptr, left_width:Int, right_width:Int, top_height:Int, bottom_height:Int, scale:sdl3._native.F32, scaleMode:Int, dst:sdl3.Ptr, dstrect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_MapSurfaceRGB") public static function MapSurfaceRGB(surface:sdl3.Ptr, r:Int, g:Int, b:Int):Int;
+	@:native("hxsdl3_MapSurfaceRGBA") public static function MapSurfaceRGBA(surface:sdl3.Ptr, r:Int, g:Int, b:Int, a:Int):Int;
+	@:native("hxsdl3_ReadSurfacePixel") public static function ReadSurfacePixel(surface:sdl3.Ptr, x:Int, y:Int, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr, a:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ReadSurfacePixelFloat") public static function ReadSurfacePixelFloat(surface:sdl3.Ptr, x:Int, y:Int, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr, a:sdl3.Ptr):Bool;
+	@:native("hxsdl3_WriteSurfacePixel") public static function WriteSurfacePixel(surface:sdl3.Ptr, x:Int, y:Int, r:Int, g:Int, b:Int, a:Int):Bool;
+	@:native("hxsdl3_WriteSurfacePixelFloat") public static function WriteSurfacePixelFloat(surface:sdl3.Ptr, x:Int, y:Int, r:sdl3._native.F32, g:sdl3._native.F32, b:sdl3._native.F32, a:sdl3._native.F32):Bool;
+	@:native("hxsdl3_GetNumCameraDrivers") public static function GetNumCameraDrivers():Int;
+	@:native("hxsdl3_GetCameraDriver") public static function GetCameraDriver(index:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetCurrentCameraDriver") public static function GetCurrentCameraDriver():sdl3.Ptr;
+	@:native("hxsdl3_GetCameras") public static function GetCameras(count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetCameraSupportedFormats") public static function GetCameraSupportedFormats(instance_id:Int, count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetCameraName") public static function GetCameraName(instance_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetCameraPosition") public static function GetCameraPosition(instance_id:Int):Int;
+	@:native("hxsdl3_OpenCamera") public static function OpenCamera(instance_id:Int, spec:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetCameraPermissionState") public static function GetCameraPermissionState(camera:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetCameraID") public static function GetCameraID(camera:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetCameraProperties") public static function GetCameraProperties(camera:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetCameraFormat") public static function GetCameraFormat(camera:sdl3.Ptr, spec:sdl3.Ptr):Bool;
+	@:native("hxsdl3_AcquireCameraFrame") public static function AcquireCameraFrame(camera:sdl3.Ptr, timestampNS:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_ReleaseCameraFrame") public static function ReleaseCameraFrame(camera:sdl3.Ptr, frame:sdl3.Ptr):Void;
+	@:native("hxsdl3_CloseCamera") public static function CloseCamera(camera:sdl3.Ptr):Void;
+	@:native("hxsdl3_SetClipboardText") public static function SetClipboardText(text:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetClipboardText") public static function GetClipboardText():sdl3.Ptr;
+	@:native("hxsdl3_HasClipboardText") public static function HasClipboardText():Bool;
+	@:native("hxsdl3_SetPrimarySelectionText") public static function SetPrimarySelectionText(text:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetPrimarySelectionText") public static function GetPrimarySelectionText():sdl3.Ptr;
+	@:native("hxsdl3_HasPrimarySelectionText") public static function HasPrimarySelectionText():Bool;
+	@:native("hxsdl3_SetClipboardData") public static function SetClipboardData(mime_types:sdl3.Ptr, num_mime_types:sdl3._native.I64, slot:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ClearClipboardData") public static function ClearClipboardData():Bool;
+	@:native("hxsdl3_GetClipboardData") public static function GetClipboardData(mime_type:sdl3.Ptr, size:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_HasClipboardData") public static function HasClipboardData(mime_type:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetClipboardMimeTypes") public static function GetClipboardMimeTypes(num_mime_types:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetNumLogicalCPUCores") public static function GetNumLogicalCPUCores():Int;
+	@:native("hxsdl3_GetCPUCacheLineSize") public static function GetCPUCacheLineSize():Int;
+	@:native("hxsdl3_HasAltiVec") public static function HasAltiVec():Bool;
+	@:native("hxsdl3_HasMMX") public static function HasMMX():Bool;
+	@:native("hxsdl3_HasSSE") public static function HasSSE():Bool;
+	@:native("hxsdl3_HasSSE2") public static function HasSSE2():Bool;
+	@:native("hxsdl3_HasSSE3") public static function HasSSE3():Bool;
+	@:native("hxsdl3_HasSSE41") public static function HasSSE41():Bool;
+	@:native("hxsdl3_HasSSE42") public static function HasSSE42():Bool;
+	@:native("hxsdl3_HasAVX") public static function HasAVX():Bool;
+	@:native("hxsdl3_HasAVX2") public static function HasAVX2():Bool;
+	@:native("hxsdl3_HasAVX512F") public static function HasAVX512F():Bool;
+	@:native("hxsdl3_HasARMSIMD") public static function HasARMSIMD():Bool;
+	@:native("hxsdl3_HasNEON") public static function HasNEON():Bool;
+	@:native("hxsdl3_HasLSX") public static function HasLSX():Bool;
+	@:native("hxsdl3_HasLASX") public static function HasLASX():Bool;
+	@:native("hxsdl3_GetSystemRAM") public static function GetSystemRAM():Int;
+	@:native("hxsdl3_GetSIMDAlignment") public static function GetSIMDAlignment():sdl3._native.I64;
+	@:native("hxsdl3_GetSystemPageSize") public static function GetSystemPageSize():Int;
+	@:native("hxsdl3_GetNumVideoDrivers") public static function GetNumVideoDrivers():Int;
+	@:native("hxsdl3_GetVideoDriver") public static function GetVideoDriver(index:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetCurrentVideoDriver") public static function GetCurrentVideoDriver():sdl3.Ptr;
+	@:native("hxsdl3_GetSystemTheme") public static function GetSystemTheme():Int;
+	@:native("hxsdl3_GetDisplays") public static function GetDisplays(count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetPrimaryDisplay") public static function GetPrimaryDisplay():Int;
+	@:native("hxsdl3_GetDisplayProperties") public static function GetDisplayProperties(displayID:Int):Int;
+	@:native("hxsdl3_GetDisplayName") public static function GetDisplayName(displayID:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetDisplayBounds") public static function GetDisplayBounds(displayID:Int, rect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetDisplayUsableBounds") public static function GetDisplayUsableBounds(displayID:Int, rect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetNaturalDisplayOrientation") public static function GetNaturalDisplayOrientation(displayID:Int):Int;
+	@:native("hxsdl3_GetCurrentDisplayOrientation") public static function GetCurrentDisplayOrientation(displayID:Int):Int;
+	@:native("hxsdl3_GetDisplayContentScale") public static function GetDisplayContentScale(displayID:Int):sdl3._native.F32;
+	@:native("hxsdl3_GetFullscreenDisplayModes") public static function GetFullscreenDisplayModes(displayID:Int, count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetClosestFullscreenDisplayMode") public static function GetClosestFullscreenDisplayMode(displayID:Int, w:Int, h:Int, refresh_rate:sdl3._native.F32, include_high_density_modes:Bool, closest:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetDesktopDisplayMode") public static function GetDesktopDisplayMode(displayID:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetCurrentDisplayMode") public static function GetCurrentDisplayMode(displayID:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetDisplayForPoint") public static function GetDisplayForPoint(point:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetDisplayForRect") public static function GetDisplayForRect(rect:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetDisplayForWindow") public static function GetDisplayForWindow(window:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetWindowPixelDensity") public static function GetWindowPixelDensity(window:sdl3.Ptr):sdl3._native.F32;
+	@:native("hxsdl3_GetWindowDisplayScale") public static function GetWindowDisplayScale(window:sdl3.Ptr):sdl3._native.F32;
+	@:native("hxsdl3_SetWindowFullscreenMode") public static function SetWindowFullscreenMode(window:sdl3.Ptr, mode:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetWindowFullscreenMode") public static function GetWindowFullscreenMode(window:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetWindowICCProfile") public static function GetWindowICCProfile(window:sdl3.Ptr, size:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetWindowPixelFormat") public static function GetWindowPixelFormat(window:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetWindows") public static function GetWindows(count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_CreateWindow") public static function CreateWindow(title:sdl3.Ptr, w:Int, h:Int, flags:sdl3._native.I64):sdl3.Ptr;
+	@:native("hxsdl3_CreatePopupWindow") public static function CreatePopupWindow(parent:sdl3.Ptr, offset_x:Int, offset_y:Int, w:Int, h:Int, flags:sdl3._native.I64):sdl3.Ptr;
+	@:native("hxsdl3_CreateWindowWithProperties") public static function CreateWindowWithProperties(props:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetWindowID") public static function GetWindowID(window:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetWindowFromID") public static function GetWindowFromID(id:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetWindowParent") public static function GetWindowParent(window:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetWindowProperties") public static function GetWindowProperties(window:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetWindowFlags") public static function GetWindowFlags(window:sdl3.Ptr):sdl3._native.I64;
+	@:native("hxsdl3_SetWindowTitle") public static function SetWindowTitle(window:sdl3.Ptr, title:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetWindowTitle") public static function GetWindowTitle(window:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetWindowIcon") public static function SetWindowIcon(window:sdl3.Ptr, icon:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetWindowPosition") public static function SetWindowPosition(window:sdl3.Ptr, x:Int, y:Int):Bool;
+	@:native("hxsdl3_GetWindowPosition") public static function GetWindowPosition(window:sdl3.Ptr, x:sdl3.Ptr, y:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetWindowSize") public static function SetWindowSize(window:sdl3.Ptr, w:Int, h:Int):Bool;
+	@:native("hxsdl3_GetWindowSize") public static function GetWindowSize(window:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetWindowSafeArea") public static function GetWindowSafeArea(window:sdl3.Ptr, rect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetWindowAspectRatio") public static function SetWindowAspectRatio(window:sdl3.Ptr, min_aspect:sdl3._native.F32, max_aspect:sdl3._native.F32):Bool;
+	@:native("hxsdl3_GetWindowAspectRatio") public static function GetWindowAspectRatio(window:sdl3.Ptr, min_aspect:sdl3.Ptr, max_aspect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetWindowBordersSize") public static function GetWindowBordersSize(window:sdl3.Ptr, top:sdl3.Ptr, left:sdl3.Ptr, bottom:sdl3.Ptr, right:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetWindowSizeInPixels") public static function GetWindowSizeInPixels(window:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetWindowMinimumSize") public static function SetWindowMinimumSize(window:sdl3.Ptr, min_w:Int, min_h:Int):Bool;
+	@:native("hxsdl3_GetWindowMinimumSize") public static function GetWindowMinimumSize(window:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetWindowMaximumSize") public static function SetWindowMaximumSize(window:sdl3.Ptr, max_w:Int, max_h:Int):Bool;
+	@:native("hxsdl3_GetWindowMaximumSize") public static function GetWindowMaximumSize(window:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetWindowBordered") public static function SetWindowBordered(window:sdl3.Ptr, bordered:Bool):Bool;
+	@:native("hxsdl3_SetWindowResizable") public static function SetWindowResizable(window:sdl3.Ptr, resizable:Bool):Bool;
+	@:native("hxsdl3_SetWindowAlwaysOnTop") public static function SetWindowAlwaysOnTop(window:sdl3.Ptr, on_top:Bool):Bool;
+	@:native("hxsdl3_SetWindowFillDocument") public static function SetWindowFillDocument(window:sdl3.Ptr, fill:Bool):Bool;
+	@:native("hxsdl3_ShowWindow") public static function ShowWindow(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_HideWindow") public static function HideWindow(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RaiseWindow") public static function RaiseWindow(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_MaximizeWindow") public static function MaximizeWindow(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_MinimizeWindow") public static function MinimizeWindow(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RestoreWindow") public static function RestoreWindow(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetWindowFullscreen") public static function SetWindowFullscreen(window:sdl3.Ptr, fullscreen:Bool):Bool;
+	@:native("hxsdl3_SyncWindow") public static function SyncWindow(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_WindowHasSurface") public static function WindowHasSurface(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetWindowSurface") public static function GetWindowSurface(window:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetWindowSurfaceVSync") public static function SetWindowSurfaceVSync(window:sdl3.Ptr, vsync:Int):Bool;
+	@:native("hxsdl3_GetWindowSurfaceVSync") public static function GetWindowSurfaceVSync(window:sdl3.Ptr, vsync:sdl3.Ptr):Bool;
+	@:native("hxsdl3_UpdateWindowSurface") public static function UpdateWindowSurface(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_UpdateWindowSurfaceRects") public static function UpdateWindowSurfaceRects(window:sdl3.Ptr, rects:sdl3.Ptr, numrects:Int):Bool;
+	@:native("hxsdl3_DestroyWindowSurface") public static function DestroyWindowSurface(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetWindowKeyboardGrab") public static function SetWindowKeyboardGrab(window:sdl3.Ptr, grabbed:Bool):Bool;
+	@:native("hxsdl3_SetWindowMouseGrab") public static function SetWindowMouseGrab(window:sdl3.Ptr, grabbed:Bool):Bool;
+	@:native("hxsdl3_GetWindowKeyboardGrab") public static function GetWindowKeyboardGrab(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetWindowMouseGrab") public static function GetWindowMouseGrab(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetGrabbedWindow") public static function GetGrabbedWindow():sdl3.Ptr;
+	@:native("hxsdl3_SetWindowMouseRect") public static function SetWindowMouseRect(window:sdl3.Ptr, rect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetWindowMouseRect") public static function GetWindowMouseRect(window:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetWindowOpacity") public static function SetWindowOpacity(window:sdl3.Ptr, opacity:sdl3._native.F32):Bool;
+	@:native("hxsdl3_GetWindowOpacity") public static function GetWindowOpacity(window:sdl3.Ptr):sdl3._native.F32;
+	@:native("hxsdl3_SetWindowParent") public static function SetWindowParent(window:sdl3.Ptr, parent:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetWindowModal") public static function SetWindowModal(window:sdl3.Ptr, modal:Bool):Bool;
+	@:native("hxsdl3_SetWindowFocusable") public static function SetWindowFocusable(window:sdl3.Ptr, focusable:Bool):Bool;
+	@:native("hxsdl3_ShowWindowSystemMenu") public static function ShowWindowSystemMenu(window:sdl3.Ptr, x:Int, y:Int):Bool;
+	@:native("hxsdl3_SetWindowHitTest") public static function SetWindowHitTest(window:sdl3.Ptr, slot:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetWindowShape") public static function SetWindowShape(window:sdl3.Ptr, shape:sdl3.Ptr):Bool;
+	@:native("hxsdl3_FlashWindow") public static function FlashWindow(window:sdl3.Ptr, operation:Int):Bool;
+	@:native("hxsdl3_SetWindowProgressState") public static function SetWindowProgressState(window:sdl3.Ptr, state:Int):Bool;
+	@:native("hxsdl3_GetWindowProgressState") public static function GetWindowProgressState(window:sdl3.Ptr):Int;
+	@:native("hxsdl3_SetWindowProgressValue") public static function SetWindowProgressValue(window:sdl3.Ptr, value:sdl3._native.F32):Bool;
+	@:native("hxsdl3_GetWindowProgressValue") public static function GetWindowProgressValue(window:sdl3.Ptr):sdl3._native.F32;
+	@:native("hxsdl3_DestroyWindow") public static function DestroyWindow(window:sdl3.Ptr):Void;
+	@:native("hxsdl3_ScreenSaverEnabled") public static function ScreenSaverEnabled():Bool;
+	@:native("hxsdl3_EnableScreenSaver") public static function EnableScreenSaver():Bool;
+	@:native("hxsdl3_DisableScreenSaver") public static function DisableScreenSaver():Bool;
+	@:native("hxsdl3_GL_LoadLibrary") public static function GL_LoadLibrary(path:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GL_GetProcAddress") public static function GL_GetProcAddress(proc:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_EGL_GetProcAddress") public static function EGL_GetProcAddress(proc:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GL_UnloadLibrary") public static function GL_UnloadLibrary():Void;
+	@:native("hxsdl3_GL_ExtensionSupported") public static function GL_ExtensionSupported(extension:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GL_ResetAttributes") public static function GL_ResetAttributes():Void;
+	@:native("hxsdl3_GL_SetAttribute") public static function GL_SetAttribute(attr:Int, value:Int):Bool;
+	@:native("hxsdl3_GL_GetAttribute") public static function GL_GetAttribute(attr:Int, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GL_CreateContext") public static function GL_CreateContext(window:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GL_MakeCurrent") public static function GL_MakeCurrent(window:sdl3.Ptr, context:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GL_GetCurrentWindow") public static function GL_GetCurrentWindow():sdl3.Ptr;
+	@:native("hxsdl3_GL_GetCurrentContext") public static function GL_GetCurrentContext():sdl3.Ptr;
+	@:native("hxsdl3_EGL_GetCurrentDisplay") public static function EGL_GetCurrentDisplay():sdl3.Ptr;
+	@:native("hxsdl3_EGL_GetCurrentConfig") public static function EGL_GetCurrentConfig():sdl3.Ptr;
+	@:native("hxsdl3_EGL_GetWindowSurface") public static function EGL_GetWindowSurface(window:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_EGL_SetAttributeCallbacks") public static function EGL_SetAttributeCallbacks(slot:sdl3.Ptr):Void;
+	@:native("hxsdl3_GL_SetSwapInterval") public static function GL_SetSwapInterval(interval:Int):Bool;
+	@:native("hxsdl3_GL_GetSwapInterval") public static function GL_GetSwapInterval(interval:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GL_SwapWindow") public static function GL_SwapWindow(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GL_DestroyContext") public static function GL_DestroyContext(context:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ShowOpenFileDialog") public static function ShowOpenFileDialog(window:sdl3.Ptr, filters:sdl3.Ptr, nfilters:Int, default_location:sdl3.Ptr, allow_many:Bool, slot:sdl3.Ptr):Void;
+	@:native("hxsdl3_ShowSaveFileDialog") public static function ShowSaveFileDialog(window:sdl3.Ptr, filters:sdl3.Ptr, nfilters:Int, default_location:sdl3.Ptr, slot:sdl3.Ptr):Void;
+	@:native("hxsdl3_ShowOpenFolderDialog") public static function ShowOpenFolderDialog(window:sdl3.Ptr, default_location:sdl3.Ptr, allow_many:Bool, slot:sdl3.Ptr):Void;
+	@:native("hxsdl3_ShowFileDialogWithProperties") public static function ShowFileDialogWithProperties(type:Int, props:Int, slot:sdl3.Ptr):Void;
+	@:native("hxsdl3_GUIDToString") public static function GUIDToString(guid:sdl3.Ptr, pszGUID:sdl3.Ptr, cbGUID:Int):Void;
+	@:native("hxsdl3_StringToGUID") public static function StringToGUID(pchGUID:sdl3.Ptr, result:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetPowerInfo") public static function GetPowerInfo(seconds:sdl3.Ptr, percent:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetSensors") public static function GetSensors(count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetSensorNameForID") public static function GetSensorNameForID(instance_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetSensorTypeForID") public static function GetSensorTypeForID(instance_id:Int):Int;
+	@:native("hxsdl3_GetSensorNonPortableTypeForID") public static function GetSensorNonPortableTypeForID(instance_id:Int):Int;
+	@:native("hxsdl3_OpenSensor") public static function OpenSensor(instance_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetSensorFromID") public static function GetSensorFromID(instance_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetSensorProperties") public static function GetSensorProperties(sensor:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetSensorName") public static function GetSensorName(sensor:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetSensorType") public static function GetSensorType(sensor:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetSensorNonPortableType") public static function GetSensorNonPortableType(sensor:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetSensorID") public static function GetSensorID(sensor:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetSensorData") public static function GetSensorData(sensor:sdl3.Ptr, data:sdl3.Ptr, num_values:Int):Bool;
+	@:native("hxsdl3_CloseSensor") public static function CloseSensor(sensor:sdl3.Ptr):Void;
+	@:native("hxsdl3_UpdateSensors") public static function UpdateSensors():Void;
+	@:native("hxsdl3_LockJoysticks") public static function LockJoysticks():Void;
+	@:native("hxsdl3_UnlockJoysticks") public static function UnlockJoysticks():Void;
+	@:native("hxsdl3_HasJoystick") public static function HasJoystick():Bool;
+	@:native("hxsdl3_GetJoysticks") public static function GetJoysticks(count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetJoystickNameForID") public static function GetJoystickNameForID(instance_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetJoystickPathForID") public static function GetJoystickPathForID(instance_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetJoystickPlayerIndexForID") public static function GetJoystickPlayerIndexForID(instance_id:Int):Int;
+	@:native("hxsdl3_GetJoystickGUIDForID") public static function GetJoystickGUIDForID(instance_id:Int, result:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetJoystickVendorForID") public static function GetJoystickVendorForID(instance_id:Int):Int;
+	@:native("hxsdl3_GetJoystickProductForID") public static function GetJoystickProductForID(instance_id:Int):Int;
+	@:native("hxsdl3_GetJoystickProductVersionForID") public static function GetJoystickProductVersionForID(instance_id:Int):Int;
+	@:native("hxsdl3_GetJoystickTypeForID") public static function GetJoystickTypeForID(instance_id:Int):Int;
+	@:native("hxsdl3_OpenJoystick") public static function OpenJoystick(instance_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetJoystickFromID") public static function GetJoystickFromID(instance_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetJoystickFromPlayerIndex") public static function GetJoystickFromPlayerIndex(player_index:Int):sdl3.Ptr;
+	@:native("hxsdl3_AttachVirtualJoystick") public static function AttachVirtualJoystick(desc:sdl3.Ptr):Int;
+	@:native("hxsdl3_DetachVirtualJoystick") public static function DetachVirtualJoystick(instance_id:Int):Bool;
+	@:native("hxsdl3_IsJoystickVirtual") public static function IsJoystickVirtual(instance_id:Int):Bool;
+	@:native("hxsdl3_SetJoystickVirtualAxis") public static function SetJoystickVirtualAxis(joystick:sdl3.Ptr, axis:Int, value:Int):Bool;
+	@:native("hxsdl3_SetJoystickVirtualBall") public static function SetJoystickVirtualBall(joystick:sdl3.Ptr, ball:Int, xrel:Int, yrel:Int):Bool;
+	@:native("hxsdl3_SetJoystickVirtualButton") public static function SetJoystickVirtualButton(joystick:sdl3.Ptr, button:Int, down:Bool):Bool;
+	@:native("hxsdl3_SetJoystickVirtualHat") public static function SetJoystickVirtualHat(joystick:sdl3.Ptr, hat:Int, value:Int):Bool;
+	@:native("hxsdl3_SetJoystickVirtualTouchpad") public static function SetJoystickVirtualTouchpad(joystick:sdl3.Ptr, touchpad:Int, finger:Int, down:Bool, x:sdl3._native.F32, y:sdl3._native.F32, pressure:sdl3._native.F32):Bool;
+	@:native("hxsdl3_SendJoystickVirtualSensorData") public static function SendJoystickVirtualSensorData(joystick:sdl3.Ptr, type:Int, sensor_timestamp:sdl3._native.I64, data:sdl3.Ptr, num_values:Int):Bool;
+	@:native("hxsdl3_GetJoystickProperties") public static function GetJoystickProperties(joystick:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetJoystickName") public static function GetJoystickName(joystick:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetJoystickPath") public static function GetJoystickPath(joystick:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetJoystickPlayerIndex") public static function GetJoystickPlayerIndex(joystick:sdl3.Ptr):Int;
+	@:native("hxsdl3_SetJoystickPlayerIndex") public static function SetJoystickPlayerIndex(joystick:sdl3.Ptr, player_index:Int):Bool;
+	@:native("hxsdl3_GetJoystickGUID") public static function GetJoystickGUID(joystick:sdl3.Ptr, result:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetJoystickVendor") public static function GetJoystickVendor(joystick:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetJoystickProduct") public static function GetJoystickProduct(joystick:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetJoystickProductVersion") public static function GetJoystickProductVersion(joystick:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetJoystickFirmwareVersion") public static function GetJoystickFirmwareVersion(joystick:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetJoystickSerial") public static function GetJoystickSerial(joystick:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetJoystickType") public static function GetJoystickType(joystick:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetJoystickGUIDInfo") public static function GetJoystickGUIDInfo(guid:sdl3.Ptr, vendor:sdl3.Ptr, product:sdl3.Ptr, version:sdl3.Ptr, crc16:sdl3.Ptr):Void;
+	@:native("hxsdl3_JoystickConnected") public static function JoystickConnected(joystick:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetJoystickID") public static function GetJoystickID(joystick:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetNumJoystickAxes") public static function GetNumJoystickAxes(joystick:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetNumJoystickBalls") public static function GetNumJoystickBalls(joystick:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetNumJoystickHats") public static function GetNumJoystickHats(joystick:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetNumJoystickButtons") public static function GetNumJoystickButtons(joystick:sdl3.Ptr):Int;
+	@:native("hxsdl3_SetJoystickEventsEnabled") public static function SetJoystickEventsEnabled(enabled:Bool):Void;
+	@:native("hxsdl3_JoystickEventsEnabled") public static function JoystickEventsEnabled():Bool;
+	@:native("hxsdl3_UpdateJoysticks") public static function UpdateJoysticks():Void;
+	@:native("hxsdl3_GetJoystickAxis") public static function GetJoystickAxis(joystick:sdl3.Ptr, axis:Int):Int;
+	@:native("hxsdl3_GetJoystickAxisInitialState") public static function GetJoystickAxisInitialState(joystick:sdl3.Ptr, axis:Int, state:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetJoystickBall") public static function GetJoystickBall(joystick:sdl3.Ptr, ball:Int, dx:sdl3.Ptr, dy:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetJoystickHat") public static function GetJoystickHat(joystick:sdl3.Ptr, hat:Int):Int;
+	@:native("hxsdl3_GetJoystickButton") public static function GetJoystickButton(joystick:sdl3.Ptr, button:Int):Bool;
+	@:native("hxsdl3_RumbleJoystick") public static function RumbleJoystick(joystick:sdl3.Ptr, low_frequency_rumble:Int, high_frequency_rumble:Int, duration_ms:Int):Bool;
+	@:native("hxsdl3_RumbleJoystickTriggers") public static function RumbleJoystickTriggers(joystick:sdl3.Ptr, left_rumble:Int, right_rumble:Int, duration_ms:Int):Bool;
+	@:native("hxsdl3_SetJoystickLED") public static function SetJoystickLED(joystick:sdl3.Ptr, red:Int, green:Int, blue:Int):Bool;
+	@:native("hxsdl3_SendJoystickEffect") public static function SendJoystickEffect(joystick:sdl3.Ptr, data:sdl3.Ptr, size:Int):Bool;
+	@:native("hxsdl3_CloseJoystick") public static function CloseJoystick(joystick:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetJoystickConnectionState") public static function GetJoystickConnectionState(joystick:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetJoystickPowerInfo") public static function GetJoystickPowerInfo(joystick:sdl3.Ptr, percent:sdl3.Ptr):Int;
+	@:native("hxsdl3_AddGamepadMapping") public static function AddGamepadMapping(mapping:sdl3.Ptr):Int;
+	@:native("hxsdl3_AddGamepadMappingsFromIO") public static function AddGamepadMappingsFromIO(src:sdl3.Ptr, closeio:Bool):Int;
+	@:native("hxsdl3_AddGamepadMappingsFromFile") public static function AddGamepadMappingsFromFile(file:sdl3.Ptr):Int;
+	@:native("hxsdl3_ReloadGamepadMappings") public static function ReloadGamepadMappings():Bool;
+	@:native("hxsdl3_GetGamepadMappings") public static function GetGamepadMappings(count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetGamepadMappingForGUID") public static function GetGamepadMappingForGUID(guid:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetGamepadMapping") public static function GetGamepadMapping(gamepad:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetGamepadMapping") public static function SetGamepadMapping(instance_id:Int, mapping:sdl3.Ptr):Bool;
+	@:native("hxsdl3_HasGamepad") public static function HasGamepad():Bool;
+	@:native("hxsdl3_GetGamepads") public static function GetGamepads(count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_IsGamepad") public static function IsGamepad(instance_id:Int):Bool;
+	@:native("hxsdl3_GetGamepadNameForID") public static function GetGamepadNameForID(instance_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetGamepadPathForID") public static function GetGamepadPathForID(instance_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetGamepadPlayerIndexForID") public static function GetGamepadPlayerIndexForID(instance_id:Int):Int;
+	@:native("hxsdl3_GetGamepadGUIDForID") public static function GetGamepadGUIDForID(instance_id:Int, result:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetGamepadVendorForID") public static function GetGamepadVendorForID(instance_id:Int):Int;
+	@:native("hxsdl3_GetGamepadProductForID") public static function GetGamepadProductForID(instance_id:Int):Int;
+	@:native("hxsdl3_GetGamepadProductVersionForID") public static function GetGamepadProductVersionForID(instance_id:Int):Int;
+	@:native("hxsdl3_GetGamepadTypeForID") public static function GetGamepadTypeForID(instance_id:Int):Int;
+	@:native("hxsdl3_GetRealGamepadTypeForID") public static function GetRealGamepadTypeForID(instance_id:Int):Int;
+	@:native("hxsdl3_GetGamepadMappingForID") public static function GetGamepadMappingForID(instance_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_OpenGamepad") public static function OpenGamepad(instance_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetGamepadFromID") public static function GetGamepadFromID(instance_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetGamepadFromPlayerIndex") public static function GetGamepadFromPlayerIndex(player_index:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetGamepadProperties") public static function GetGamepadProperties(gamepad:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetGamepadID") public static function GetGamepadID(gamepad:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetGamepadName") public static function GetGamepadName(gamepad:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetGamepadPath") public static function GetGamepadPath(gamepad:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetGamepadType") public static function GetGamepadType(gamepad:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetRealGamepadType") public static function GetRealGamepadType(gamepad:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetGamepadPlayerIndex") public static function GetGamepadPlayerIndex(gamepad:sdl3.Ptr):Int;
+	@:native("hxsdl3_SetGamepadPlayerIndex") public static function SetGamepadPlayerIndex(gamepad:sdl3.Ptr, player_index:Int):Bool;
+	@:native("hxsdl3_GetGamepadVendor") public static function GetGamepadVendor(gamepad:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetGamepadProduct") public static function GetGamepadProduct(gamepad:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetGamepadProductVersion") public static function GetGamepadProductVersion(gamepad:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetGamepadFirmwareVersion") public static function GetGamepadFirmwareVersion(gamepad:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetGamepadSerial") public static function GetGamepadSerial(gamepad:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetGamepadSteamHandle") public static function GetGamepadSteamHandle(gamepad:sdl3.Ptr):sdl3._native.I64;
+	@:native("hxsdl3_GetGamepadConnectionState") public static function GetGamepadConnectionState(gamepad:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetGamepadPowerInfo") public static function GetGamepadPowerInfo(gamepad:sdl3.Ptr, percent:sdl3.Ptr):Int;
+	@:native("hxsdl3_GamepadConnected") public static function GamepadConnected(gamepad:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetGamepadJoystick") public static function GetGamepadJoystick(gamepad:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetGamepadEventsEnabled") public static function SetGamepadEventsEnabled(enabled:Bool):Void;
+	@:native("hxsdl3_GamepadEventsEnabled") public static function GamepadEventsEnabled():Bool;
+	@:native("hxsdl3_GetGamepadBindings") public static function GetGamepadBindings(gamepad:sdl3.Ptr, count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_UpdateGamepads") public static function UpdateGamepads():Void;
+	@:native("hxsdl3_GetGamepadTypeFromString") public static function GetGamepadTypeFromString(str:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetGamepadStringForType") public static function GetGamepadStringForType(type:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetGamepadAxisFromString") public static function GetGamepadAxisFromString(str:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetGamepadStringForAxis") public static function GetGamepadStringForAxis(axis:Int):sdl3.Ptr;
+	@:native("hxsdl3_GamepadHasAxis") public static function GamepadHasAxis(gamepad:sdl3.Ptr, axis:Int):Bool;
+	@:native("hxsdl3_GetGamepadAxis") public static function GetGamepadAxis(gamepad:sdl3.Ptr, axis:Int):Int;
+	@:native("hxsdl3_GetGamepadButtonFromString") public static function GetGamepadButtonFromString(str:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetGamepadStringForButton") public static function GetGamepadStringForButton(button:Int):sdl3.Ptr;
+	@:native("hxsdl3_GamepadHasButton") public static function GamepadHasButton(gamepad:sdl3.Ptr, button:Int):Bool;
+	@:native("hxsdl3_GetGamepadButton") public static function GetGamepadButton(gamepad:sdl3.Ptr, button:Int):Bool;
+	@:native("hxsdl3_GetGamepadButtonLabelForType") public static function GetGamepadButtonLabelForType(type:Int, button:Int):Int;
+	@:native("hxsdl3_GetGamepadButtonLabel") public static function GetGamepadButtonLabel(gamepad:sdl3.Ptr, button:Int):Int;
+	@:native("hxsdl3_GetNumGamepadTouchpads") public static function GetNumGamepadTouchpads(gamepad:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetNumGamepadTouchpadFingers") public static function GetNumGamepadTouchpadFingers(gamepad:sdl3.Ptr, touchpad:Int):Int;
+	@:native("hxsdl3_GetGamepadTouchpadFinger") public static function GetGamepadTouchpadFinger(gamepad:sdl3.Ptr, touchpad:Int, finger:Int, down:sdl3.Ptr, x:sdl3.Ptr, y:sdl3.Ptr, pressure:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GamepadHasSensor") public static function GamepadHasSensor(gamepad:sdl3.Ptr, type:Int):Bool;
+	@:native("hxsdl3_SetGamepadSensorEnabled") public static function SetGamepadSensorEnabled(gamepad:sdl3.Ptr, type:Int, enabled:Bool):Bool;
+	@:native("hxsdl3_GamepadSensorEnabled") public static function GamepadSensorEnabled(gamepad:sdl3.Ptr, type:Int):Bool;
+	@:native("hxsdl3_GetGamepadSensorDataRate") public static function GetGamepadSensorDataRate(gamepad:sdl3.Ptr, type:Int):sdl3._native.F32;
+	@:native("hxsdl3_GetGamepadSensorData") public static function GetGamepadSensorData(gamepad:sdl3.Ptr, type:Int, data:sdl3.Ptr, num_values:Int):Bool;
+	@:native("hxsdl3_RumbleGamepad") public static function RumbleGamepad(gamepad:sdl3.Ptr, low_frequency_rumble:Int, high_frequency_rumble:Int, duration_ms:Int):Bool;
+	@:native("hxsdl3_RumbleGamepadTriggers") public static function RumbleGamepadTriggers(gamepad:sdl3.Ptr, left_rumble:Int, right_rumble:Int, duration_ms:Int):Bool;
+	@:native("hxsdl3_SetGamepadLED") public static function SetGamepadLED(gamepad:sdl3.Ptr, red:Int, green:Int, blue:Int):Bool;
+	@:native("hxsdl3_SendGamepadEffect") public static function SendGamepadEffect(gamepad:sdl3.Ptr, data:sdl3.Ptr, size:Int):Bool;
+	@:native("hxsdl3_CloseGamepad") public static function CloseGamepad(gamepad:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetGamepadAppleSFSymbolsNameForButton") public static function GetGamepadAppleSFSymbolsNameForButton(gamepad:sdl3.Ptr, button:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetGamepadAppleSFSymbolsNameForAxis") public static function GetGamepadAppleSFSymbolsNameForAxis(gamepad:sdl3.Ptr, axis:Int):sdl3.Ptr;
+	@:native("hxsdl3_HasKeyboard") public static function HasKeyboard():Bool;
+	@:native("hxsdl3_GetKeyboards") public static function GetKeyboards(count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetKeyboardNameForID") public static function GetKeyboardNameForID(instance_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetKeyboardFocus") public static function GetKeyboardFocus():sdl3.Ptr;
+	@:native("hxsdl3_GetKeyboardState") public static function GetKeyboardState(numkeys:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_ResetKeyboard") public static function ResetKeyboard():Void;
+	@:native("hxsdl3_GetModState") public static function GetModState():Int;
+	@:native("hxsdl3_SetModState") public static function SetModState(modstate:Int):Void;
+	@:native("hxsdl3_GetKeyFromScancode") public static function GetKeyFromScancode(scancode:Int, modstate:Int, key_event:Bool):Int;
+	@:native("hxsdl3_GetScancodeFromKey") public static function GetScancodeFromKey(key:Int, modstate:sdl3.Ptr):Int;
+	@:native("hxsdl3_SetScancodeName") public static function SetScancodeName(scancode:Int, name:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetScancodeName") public static function GetScancodeName(scancode:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetScancodeFromName") public static function GetScancodeFromName(name:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetKeyName") public static function GetKeyName(key:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetKeyFromName") public static function GetKeyFromName(name:sdl3.Ptr):Int;
+	@:native("hxsdl3_StartTextInput") public static function StartTextInput(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_StartTextInputWithProperties") public static function StartTextInputWithProperties(window:sdl3.Ptr, props:Int):Bool;
+	@:native("hxsdl3_TextInputActive") public static function TextInputActive(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_StopTextInput") public static function StopTextInput(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ClearComposition") public static function ClearComposition(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetTextInputArea") public static function SetTextInputArea(window:sdl3.Ptr, rect:sdl3.Ptr, cursor:Int):Bool;
+	@:native("hxsdl3_GetTextInputArea") public static function GetTextInputArea(window:sdl3.Ptr, rect:sdl3.Ptr, cursor:sdl3.Ptr):Bool;
+	@:native("hxsdl3_HasScreenKeyboardSupport") public static function HasScreenKeyboardSupport():Bool;
+	@:native("hxsdl3_ScreenKeyboardShown") public static function ScreenKeyboardShown(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_HasMouse") public static function HasMouse():Bool;
+	@:native("hxsdl3_GetMice") public static function GetMice(count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetMouseNameForID") public static function GetMouseNameForID(instance_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetMouseFocus") public static function GetMouseFocus():sdl3.Ptr;
+	@:native("hxsdl3_GetMouseState") public static function GetMouseState(x:sdl3.Ptr, y:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetGlobalMouseState") public static function GetGlobalMouseState(x:sdl3.Ptr, y:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetRelativeMouseState") public static function GetRelativeMouseState(x:sdl3.Ptr, y:sdl3.Ptr):Int;
+	@:native("hxsdl3_WarpMouseInWindow") public static function WarpMouseInWindow(window:sdl3.Ptr, x:sdl3._native.F32, y:sdl3._native.F32):Void;
+	@:native("hxsdl3_WarpMouseGlobal") public static function WarpMouseGlobal(x:sdl3._native.F32, y:sdl3._native.F32):Bool;
+	@:native("hxsdl3_SetRelativeMouseTransform") public static function SetRelativeMouseTransform(slot:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetWindowRelativeMouseMode") public static function SetWindowRelativeMouseMode(window:sdl3.Ptr, enabled:Bool):Bool;
+	@:native("hxsdl3_GetWindowRelativeMouseMode") public static function GetWindowRelativeMouseMode(window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_CaptureMouse") public static function CaptureMouse(enabled:Bool):Bool;
+	@:native("hxsdl3_CreateCursor") public static function CreateCursor(data:sdl3.Ptr, mask:sdl3.Ptr, w:Int, h:Int, hot_x:Int, hot_y:Int):sdl3.Ptr;
+	@:native("hxsdl3_CreateColorCursor") public static function CreateColorCursor(surface:sdl3.Ptr, hot_x:Int, hot_y:Int):sdl3.Ptr;
+	@:native("hxsdl3_CreateAnimatedCursor") public static function CreateAnimatedCursor(frames:sdl3.Ptr, frame_count:Int, hot_x:Int, hot_y:Int):sdl3.Ptr;
+	@:native("hxsdl3_CreateSystemCursor") public static function CreateSystemCursor(id:Int):sdl3.Ptr;
+	@:native("hxsdl3_SetCursor") public static function SetCursor(cursor:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetCursor") public static function GetCursor():sdl3.Ptr;
+	@:native("hxsdl3_GetDefaultCursor") public static function GetDefaultCursor():sdl3.Ptr;
+	@:native("hxsdl3_DestroyCursor") public static function DestroyCursor(cursor:sdl3.Ptr):Void;
+	@:native("hxsdl3_ShowCursor") public static function ShowCursor():Bool;
+	@:native("hxsdl3_HideCursor") public static function HideCursor():Bool;
+	@:native("hxsdl3_CursorVisible") public static function CursorVisible():Bool;
+	@:native("hxsdl3_GetTouchDevices") public static function GetTouchDevices(count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetTouchDeviceName") public static function GetTouchDeviceName(touchID:sdl3._native.I64):sdl3.Ptr;
+	@:native("hxsdl3_GetTouchDeviceType") public static function GetTouchDeviceType(touchID:sdl3._native.I64):Int;
+	@:native("hxsdl3_GetTouchFingers") public static function GetTouchFingers(touchID:sdl3._native.I64, count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetPenDeviceType") public static function GetPenDeviceType(instance_id:Int):Int;
+	@:native("hxsdl3_PumpEvents") public static function PumpEvents():Void;
+	@:native("hxsdl3_PeepEvents") public static function PeepEvents(events:sdl3.Ptr, numevents:Int, action:Int, minType:Int, maxType:Int):Int;
+	@:native("hxsdl3_HasEvent") public static function HasEvent(type:Int):Bool;
+	@:native("hxsdl3_HasEvents") public static function HasEvents(minType:Int, maxType:Int):Bool;
+	@:native("hxsdl3_FlushEvent") public static function FlushEvent(type:Int):Void;
+	@:native("hxsdl3_FlushEvents") public static function FlushEvents(minType:Int, maxType:Int):Void;
+	@:native("hxsdl3_PollEvent") public static function PollEvent(event:sdl3.Ptr):Bool;
+	@:native("hxsdl3_WaitEvent") public static function WaitEvent(event:sdl3.Ptr):Bool;
+	@:native("hxsdl3_WaitEventTimeout") public static function WaitEventTimeout(event:sdl3.Ptr, timeoutMS:Int):Bool;
+	@:native("hxsdl3_PushEvent") public static function PushEvent(event:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetEventFilter") public static function SetEventFilter(slot:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetEventFilter") public static function GetEventFilter(filter:sdl3.Ptr, userdata:sdl3.Ptr):Bool;
+	@:native("hxsdl3_AddEventWatch") public static function AddEventWatch(slot:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RemoveEventWatch") public static function RemoveEventWatch(slot:sdl3.Ptr):Void;
+	@:native("hxsdl3_FilterEvents") public static function FilterEvents(slot:sdl3.Ptr):Void;
+	@:native("hxsdl3_SetEventEnabled") public static function SetEventEnabled(type:Int, enabled:Bool):Void;
+	@:native("hxsdl3_EventEnabled") public static function EventEnabled(type:Int):Bool;
+	@:native("hxsdl3_RegisterEvents") public static function RegisterEvents(numevents:Int):Int;
+	@:native("hxsdl3_GetWindowFromEvent") public static function GetWindowFromEvent(event:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetEventDescription") public static function GetEventDescription(event:sdl3.Ptr, buf:sdl3.Ptr, buflen:Int):Int;
+	@:native("hxsdl3_GetBasePath") public static function GetBasePath():sdl3.Ptr;
+	@:native("hxsdl3_GetPrefPath") public static function GetPrefPath(org:sdl3.Ptr, app:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetUserFolder") public static function GetUserFolder(folder:Int):sdl3.Ptr;
+	@:native("hxsdl3_CreateDirectory") public static function CreateDirectory(path:sdl3.Ptr):Bool;
+	@:native("hxsdl3_EnumerateDirectory") public static function EnumerateDirectory(path:sdl3.Ptr, slot:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RemovePath") public static function RemovePath(path:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RenamePath") public static function RenamePath(oldpath:sdl3.Ptr, newpath:sdl3.Ptr):Bool;
+	@:native("hxsdl3_CopyFile") public static function CopyFile(oldpath:sdl3.Ptr, newpath:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetPathInfo") public static function GetPathInfo(path:sdl3.Ptr, info:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GlobDirectory") public static function GlobDirectory(path:sdl3.Ptr, pattern:sdl3.Ptr, flags:Int, count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetCurrentDirectory") public static function GetCurrentDirectory():sdl3.Ptr;
+	@:native("hxsdl3_GPUSupportsShaderFormats") public static function GPUSupportsShaderFormats(format_flags:Int, name:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GPUSupportsProperties") public static function GPUSupportsProperties(props:Int):Bool;
+	@:native("hxsdl3_CreateGPUDevice") public static function CreateGPUDevice(format_flags:Int, debug_mode:Bool, name:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_CreateGPUDeviceWithProperties") public static function CreateGPUDeviceWithProperties(props:Int):sdl3.Ptr;
+	@:native("hxsdl3_DestroyGPUDevice") public static function DestroyGPUDevice(device:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetNumGPUDrivers") public static function GetNumGPUDrivers():Int;
+	@:native("hxsdl3_GetGPUDriver") public static function GetGPUDriver(index:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetGPUDeviceDriver") public static function GetGPUDeviceDriver(device:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetGPUShaderFormats") public static function GetGPUShaderFormats(device:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetGPUDeviceProperties") public static function GetGPUDeviceProperties(device:sdl3.Ptr):Int;
+	@:native("hxsdl3_CreateGPUComputePipeline") public static function CreateGPUComputePipeline(device:sdl3.Ptr, createinfo:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_CreateGPUGraphicsPipeline") public static function CreateGPUGraphicsPipeline(device:sdl3.Ptr, createinfo:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_CreateGPUSampler") public static function CreateGPUSampler(device:sdl3.Ptr, createinfo:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_CreateGPUShader") public static function CreateGPUShader(device:sdl3.Ptr, createinfo:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_CreateGPUTexture") public static function CreateGPUTexture(device:sdl3.Ptr, createinfo:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_CreateGPUBuffer") public static function CreateGPUBuffer(device:sdl3.Ptr, createinfo:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_CreateGPUTransferBuffer") public static function CreateGPUTransferBuffer(device:sdl3.Ptr, createinfo:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetGPUBufferName") public static function SetGPUBufferName(device:sdl3.Ptr, buffer:sdl3.Ptr, text:sdl3.Ptr):Void;
+	@:native("hxsdl3_SetGPUTextureName") public static function SetGPUTextureName(device:sdl3.Ptr, texture:sdl3.Ptr, text:sdl3.Ptr):Void;
+	@:native("hxsdl3_InsertGPUDebugLabel") public static function InsertGPUDebugLabel(command_buffer:sdl3.Ptr, text:sdl3.Ptr):Void;
+	@:native("hxsdl3_PushGPUDebugGroup") public static function PushGPUDebugGroup(command_buffer:sdl3.Ptr, name:sdl3.Ptr):Void;
+	@:native("hxsdl3_PopGPUDebugGroup") public static function PopGPUDebugGroup(command_buffer:sdl3.Ptr):Void;
+	@:native("hxsdl3_ReleaseGPUTexture") public static function ReleaseGPUTexture(device:sdl3.Ptr, texture:sdl3.Ptr):Void;
+	@:native("hxsdl3_ReleaseGPUSampler") public static function ReleaseGPUSampler(device:sdl3.Ptr, sampler:sdl3.Ptr):Void;
+	@:native("hxsdl3_ReleaseGPUBuffer") public static function ReleaseGPUBuffer(device:sdl3.Ptr, buffer:sdl3.Ptr):Void;
+	@:native("hxsdl3_ReleaseGPUTransferBuffer") public static function ReleaseGPUTransferBuffer(device:sdl3.Ptr, transfer_buffer:sdl3.Ptr):Void;
+	@:native("hxsdl3_ReleaseGPUComputePipeline") public static function ReleaseGPUComputePipeline(device:sdl3.Ptr, compute_pipeline:sdl3.Ptr):Void;
+	@:native("hxsdl3_ReleaseGPUShader") public static function ReleaseGPUShader(device:sdl3.Ptr, shader:sdl3.Ptr):Void;
+	@:native("hxsdl3_ReleaseGPUGraphicsPipeline") public static function ReleaseGPUGraphicsPipeline(device:sdl3.Ptr, graphics_pipeline:sdl3.Ptr):Void;
+	@:native("hxsdl3_AcquireGPUCommandBuffer") public static function AcquireGPUCommandBuffer(device:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_PushGPUVertexUniformData") public static function PushGPUVertexUniformData(command_buffer:sdl3.Ptr, slot_index:Int, data:sdl3.Ptr, length:Int):Void;
+	@:native("hxsdl3_PushGPUFragmentUniformData") public static function PushGPUFragmentUniformData(command_buffer:sdl3.Ptr, slot_index:Int, data:sdl3.Ptr, length:Int):Void;
+	@:native("hxsdl3_PushGPUComputeUniformData") public static function PushGPUComputeUniformData(command_buffer:sdl3.Ptr, slot_index:Int, data:sdl3.Ptr, length:Int):Void;
+	@:native("hxsdl3_BeginGPURenderPass") public static function BeginGPURenderPass(command_buffer:sdl3.Ptr, color_target_infos:sdl3.Ptr, num_color_targets:Int, depth_stencil_target_info:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_BindGPUGraphicsPipeline") public static function BindGPUGraphicsPipeline(render_pass:sdl3.Ptr, graphics_pipeline:sdl3.Ptr):Void;
+	@:native("hxsdl3_SetGPUViewport") public static function SetGPUViewport(render_pass:sdl3.Ptr, viewport:sdl3.Ptr):Void;
+	@:native("hxsdl3_SetGPUScissor") public static function SetGPUScissor(render_pass:sdl3.Ptr, scissor:sdl3.Ptr):Void;
+	@:native("hxsdl3_SetGPUBlendConstants") public static function SetGPUBlendConstants(render_pass:sdl3.Ptr, blend_constants:sdl3.Ptr):Void;
+	@:native("hxsdl3_SetGPUStencilReference") public static function SetGPUStencilReference(render_pass:sdl3.Ptr, reference:Int):Void;
+	@:native("hxsdl3_BindGPUVertexBuffers") public static function BindGPUVertexBuffers(render_pass:sdl3.Ptr, first_slot:Int, bindings:sdl3.Ptr, num_bindings:Int):Void;
+	@:native("hxsdl3_BindGPUIndexBuffer") public static function BindGPUIndexBuffer(render_pass:sdl3.Ptr, binding:sdl3.Ptr, index_element_size:Int):Void;
+	@:native("hxsdl3_BindGPUVertexSamplers") public static function BindGPUVertexSamplers(render_pass:sdl3.Ptr, first_slot:Int, texture_sampler_bindings:sdl3.Ptr, num_bindings:Int):Void;
+	@:native("hxsdl3_BindGPUVertexStorageTextures") public static function BindGPUVertexStorageTextures(render_pass:sdl3.Ptr, first_slot:Int, storage_textures:sdl3.Ptr, num_bindings:Int):Void;
+	@:native("hxsdl3_BindGPUVertexStorageBuffers") public static function BindGPUVertexStorageBuffers(render_pass:sdl3.Ptr, first_slot:Int, storage_buffers:sdl3.Ptr, num_bindings:Int):Void;
+	@:native("hxsdl3_BindGPUFragmentSamplers") public static function BindGPUFragmentSamplers(render_pass:sdl3.Ptr, first_slot:Int, texture_sampler_bindings:sdl3.Ptr, num_bindings:Int):Void;
+	@:native("hxsdl3_BindGPUFragmentStorageTextures") public static function BindGPUFragmentStorageTextures(render_pass:sdl3.Ptr, first_slot:Int, storage_textures:sdl3.Ptr, num_bindings:Int):Void;
+	@:native("hxsdl3_BindGPUFragmentStorageBuffers") public static function BindGPUFragmentStorageBuffers(render_pass:sdl3.Ptr, first_slot:Int, storage_buffers:sdl3.Ptr, num_bindings:Int):Void;
+	@:native("hxsdl3_DrawGPUIndexedPrimitives") public static function DrawGPUIndexedPrimitives(render_pass:sdl3.Ptr, num_indices:Int, num_instances:Int, first_index:Int, vertex_offset:Int, first_instance:Int):Void;
+	@:native("hxsdl3_DrawGPUPrimitives") public static function DrawGPUPrimitives(render_pass:sdl3.Ptr, num_vertices:Int, num_instances:Int, first_vertex:Int, first_instance:Int):Void;
+	@:native("hxsdl3_DrawGPUPrimitivesIndirect") public static function DrawGPUPrimitivesIndirect(render_pass:sdl3.Ptr, buffer:sdl3.Ptr, offset:Int, draw_count:Int):Void;
+	@:native("hxsdl3_DrawGPUIndexedPrimitivesIndirect") public static function DrawGPUIndexedPrimitivesIndirect(render_pass:sdl3.Ptr, buffer:sdl3.Ptr, offset:Int, draw_count:Int):Void;
+	@:native("hxsdl3_EndGPURenderPass") public static function EndGPURenderPass(render_pass:sdl3.Ptr):Void;
+	@:native("hxsdl3_BeginGPUComputePass") public static function BeginGPUComputePass(command_buffer:sdl3.Ptr, storage_texture_bindings:sdl3.Ptr, num_storage_texture_bindings:Int, storage_buffer_bindings:sdl3.Ptr, num_storage_buffer_bindings:Int):sdl3.Ptr;
+	@:native("hxsdl3_BindGPUComputePipeline") public static function BindGPUComputePipeline(compute_pass:sdl3.Ptr, compute_pipeline:sdl3.Ptr):Void;
+	@:native("hxsdl3_BindGPUComputeSamplers") public static function BindGPUComputeSamplers(compute_pass:sdl3.Ptr, first_slot:Int, texture_sampler_bindings:sdl3.Ptr, num_bindings:Int):Void;
+	@:native("hxsdl3_BindGPUComputeStorageTextures") public static function BindGPUComputeStorageTextures(compute_pass:sdl3.Ptr, first_slot:Int, storage_textures:sdl3.Ptr, num_bindings:Int):Void;
+	@:native("hxsdl3_BindGPUComputeStorageBuffers") public static function BindGPUComputeStorageBuffers(compute_pass:sdl3.Ptr, first_slot:Int, storage_buffers:sdl3.Ptr, num_bindings:Int):Void;
+	@:native("hxsdl3_DispatchGPUCompute") public static function DispatchGPUCompute(compute_pass:sdl3.Ptr, groupcount_x:Int, groupcount_y:Int, groupcount_z:Int):Void;
+	@:native("hxsdl3_DispatchGPUComputeIndirect") public static function DispatchGPUComputeIndirect(compute_pass:sdl3.Ptr, buffer:sdl3.Ptr, offset:Int):Void;
+	@:native("hxsdl3_EndGPUComputePass") public static function EndGPUComputePass(compute_pass:sdl3.Ptr):Void;
+	@:native("hxsdl3_MapGPUTransferBuffer") public static function MapGPUTransferBuffer(device:sdl3.Ptr, transfer_buffer:sdl3.Ptr, cycle:Bool):sdl3.Ptr;
+	@:native("hxsdl3_UnmapGPUTransferBuffer") public static function UnmapGPUTransferBuffer(device:sdl3.Ptr, transfer_buffer:sdl3.Ptr):Void;
+	@:native("hxsdl3_BeginGPUCopyPass") public static function BeginGPUCopyPass(command_buffer:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_UploadToGPUTexture") public static function UploadToGPUTexture(copy_pass:sdl3.Ptr, source:sdl3.Ptr, destination:sdl3.Ptr, cycle:Bool):Void;
+	@:native("hxsdl3_UploadToGPUBuffer") public static function UploadToGPUBuffer(copy_pass:sdl3.Ptr, source:sdl3.Ptr, destination:sdl3.Ptr, cycle:Bool):Void;
+	@:native("hxsdl3_CopyGPUTextureToTexture") public static function CopyGPUTextureToTexture(copy_pass:sdl3.Ptr, source:sdl3.Ptr, destination:sdl3.Ptr, w:Int, h:Int, d:Int, cycle:Bool):Void;
+	@:native("hxsdl3_CopyGPUBufferToBuffer") public static function CopyGPUBufferToBuffer(copy_pass:sdl3.Ptr, source:sdl3.Ptr, destination:sdl3.Ptr, size:Int, cycle:Bool):Void;
+	@:native("hxsdl3_DownloadFromGPUTexture") public static function DownloadFromGPUTexture(copy_pass:sdl3.Ptr, source:sdl3.Ptr, destination:sdl3.Ptr):Void;
+	@:native("hxsdl3_DownloadFromGPUBuffer") public static function DownloadFromGPUBuffer(copy_pass:sdl3.Ptr, source:sdl3.Ptr, destination:sdl3.Ptr):Void;
+	@:native("hxsdl3_EndGPUCopyPass") public static function EndGPUCopyPass(copy_pass:sdl3.Ptr):Void;
+	@:native("hxsdl3_GenerateMipmapsForGPUTexture") public static function GenerateMipmapsForGPUTexture(command_buffer:sdl3.Ptr, texture:sdl3.Ptr):Void;
+	@:native("hxsdl3_BlitGPUTexture") public static function BlitGPUTexture(command_buffer:sdl3.Ptr, info:sdl3.Ptr):Void;
+	@:native("hxsdl3_WindowSupportsGPUSwapchainComposition") public static function WindowSupportsGPUSwapchainComposition(device:sdl3.Ptr, window:sdl3.Ptr, swapchain_composition:Int):Bool;
+	@:native("hxsdl3_WindowSupportsGPUPresentMode") public static function WindowSupportsGPUPresentMode(device:sdl3.Ptr, window:sdl3.Ptr, present_mode:Int):Bool;
+	@:native("hxsdl3_ClaimWindowForGPUDevice") public static function ClaimWindowForGPUDevice(device:sdl3.Ptr, window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ReleaseWindowFromGPUDevice") public static function ReleaseWindowFromGPUDevice(device:sdl3.Ptr, window:sdl3.Ptr):Void;
+	@:native("hxsdl3_SetGPUSwapchainParameters") public static function SetGPUSwapchainParameters(device:sdl3.Ptr, window:sdl3.Ptr, swapchain_composition:Int, present_mode:Int):Bool;
+	@:native("hxsdl3_SetGPUAllowedFramesInFlight") public static function SetGPUAllowedFramesInFlight(device:sdl3.Ptr, allowed_frames_in_flight:Int):Bool;
+	@:native("hxsdl3_GetGPUSwapchainTextureFormat") public static function GetGPUSwapchainTextureFormat(device:sdl3.Ptr, window:sdl3.Ptr):Int;
+	@:native("hxsdl3_AcquireGPUSwapchainTexture") public static function AcquireGPUSwapchainTexture(command_buffer:sdl3.Ptr, window:sdl3.Ptr, swapchain_texture:sdl3.Ptr, swapchain_texture_width:sdl3.Ptr, swapchain_texture_height:sdl3.Ptr):Bool;
+	@:native("hxsdl3_WaitForGPUSwapchain") public static function WaitForGPUSwapchain(device:sdl3.Ptr, window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_WaitAndAcquireGPUSwapchainTexture") public static function WaitAndAcquireGPUSwapchainTexture(command_buffer:sdl3.Ptr, window:sdl3.Ptr, swapchain_texture:sdl3.Ptr, swapchain_texture_width:sdl3.Ptr, swapchain_texture_height:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SubmitGPUCommandBuffer") public static function SubmitGPUCommandBuffer(command_buffer:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SubmitGPUCommandBufferAndAcquireFence") public static function SubmitGPUCommandBufferAndAcquireFence(command_buffer:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_CancelGPUCommandBuffer") public static function CancelGPUCommandBuffer(command_buffer:sdl3.Ptr):Bool;
+	@:native("hxsdl3_WaitForGPUIdle") public static function WaitForGPUIdle(device:sdl3.Ptr):Bool;
+	@:native("hxsdl3_WaitForGPUFences") public static function WaitForGPUFences(device:sdl3.Ptr, wait_all:Bool, fences:sdl3.Ptr, num_fences:Int):Bool;
+	@:native("hxsdl3_QueryGPUFence") public static function QueryGPUFence(device:sdl3.Ptr, fence:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ReleaseGPUFence") public static function ReleaseGPUFence(device:sdl3.Ptr, fence:sdl3.Ptr):Void;
+	@:native("hxsdl3_GPUTextureFormatTexelBlockSize") public static function GPUTextureFormatTexelBlockSize(format:Int):Int;
+	@:native("hxsdl3_GPUTextureSupportsFormat") public static function GPUTextureSupportsFormat(device:sdl3.Ptr, format:Int, type:Int, usage:Int):Bool;
+	@:native("hxsdl3_GPUTextureSupportsSampleCount") public static function GPUTextureSupportsSampleCount(device:sdl3.Ptr, format:Int, sample_count:Int):Bool;
+	@:native("hxsdl3_CalculateGPUTextureFormatSize") public static function CalculateGPUTextureFormatSize(format:Int, width:Int, height:Int, depth_or_layer_count:Int):Int;
+	@:native("hxsdl3_GetPixelFormatFromGPUTextureFormat") public static function GetPixelFormatFromGPUTextureFormat(format:Int):Int;
+	@:native("hxsdl3_GetGPUTextureFormatFromPixelFormat") public static function GetGPUTextureFormatFromPixelFormat(format:Int):Int;
+	@:native("hxsdl3_GetHaptics") public static function GetHaptics(count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetHapticNameForID") public static function GetHapticNameForID(instance_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_OpenHaptic") public static function OpenHaptic(instance_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetHapticFromID") public static function GetHapticFromID(instance_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetHapticID") public static function GetHapticID(haptic:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetHapticName") public static function GetHapticName(haptic:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_IsMouseHaptic") public static function IsMouseHaptic():Bool;
+	@:native("hxsdl3_OpenHapticFromMouse") public static function OpenHapticFromMouse():sdl3.Ptr;
+	@:native("hxsdl3_IsJoystickHaptic") public static function IsJoystickHaptic(joystick:sdl3.Ptr):Bool;
+	@:native("hxsdl3_OpenHapticFromJoystick") public static function OpenHapticFromJoystick(joystick:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_CloseHaptic") public static function CloseHaptic(haptic:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetMaxHapticEffects") public static function GetMaxHapticEffects(haptic:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetMaxHapticEffectsPlaying") public static function GetMaxHapticEffectsPlaying(haptic:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetHapticFeatures") public static function GetHapticFeatures(haptic:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetNumHapticAxes") public static function GetNumHapticAxes(haptic:sdl3.Ptr):Int;
+	@:native("hxsdl3_HapticEffectSupported") public static function HapticEffectSupported(haptic:sdl3.Ptr, effect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_CreateHapticEffect") public static function CreateHapticEffect(haptic:sdl3.Ptr, effect:sdl3.Ptr):Int;
+	@:native("hxsdl3_UpdateHapticEffect") public static function UpdateHapticEffect(haptic:sdl3.Ptr, effect:Int, data:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RunHapticEffect") public static function RunHapticEffect(haptic:sdl3.Ptr, effect:Int, iterations:Int):Bool;
+	@:native("hxsdl3_StopHapticEffect") public static function StopHapticEffect(haptic:sdl3.Ptr, effect:Int):Bool;
+	@:native("hxsdl3_DestroyHapticEffect") public static function DestroyHapticEffect(haptic:sdl3.Ptr, effect:Int):Void;
+	@:native("hxsdl3_GetHapticEffectStatus") public static function GetHapticEffectStatus(haptic:sdl3.Ptr, effect:Int):Bool;
+	@:native("hxsdl3_SetHapticGain") public static function SetHapticGain(haptic:sdl3.Ptr, gain:Int):Bool;
+	@:native("hxsdl3_SetHapticAutocenter") public static function SetHapticAutocenter(haptic:sdl3.Ptr, autocenter:Int):Bool;
+	@:native("hxsdl3_PauseHaptic") public static function PauseHaptic(haptic:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ResumeHaptic") public static function ResumeHaptic(haptic:sdl3.Ptr):Bool;
+	@:native("hxsdl3_StopHapticEffects") public static function StopHapticEffects(haptic:sdl3.Ptr):Bool;
+	@:native("hxsdl3_HapticRumbleSupported") public static function HapticRumbleSupported(haptic:sdl3.Ptr):Bool;
+	@:native("hxsdl3_InitHapticRumble") public static function InitHapticRumble(haptic:sdl3.Ptr):Bool;
+	@:native("hxsdl3_PlayHapticRumble") public static function PlayHapticRumble(haptic:sdl3.Ptr, strength:sdl3._native.F32, length:Int):Bool;
+	@:native("hxsdl3_StopHapticRumble") public static function StopHapticRumble(haptic:sdl3.Ptr):Bool;
+	@:native("hxsdl3_hid_init") public static function hid_init():Int;
+	@:native("hxsdl3_hid_exit") public static function hid_exit():Int;
+	@:native("hxsdl3_hid_device_change_count") public static function hid_device_change_count():Int;
+	@:native("hxsdl3_hid_enumerate") public static function hid_enumerate(vendor_id:Int, product_id:Int):sdl3.Ptr;
+	@:native("hxsdl3_hid_free_enumeration") public static function hid_free_enumeration(devs:sdl3.Ptr):Void;
+	@:native("hxsdl3_hid_open") public static function hid_open(vendor_id:Int, product_id:Int, serial_number:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_hid_open_path") public static function hid_open_path(path:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_hid_get_properties") public static function hid_get_properties(dev:sdl3.Ptr):Int;
+	@:native("hxsdl3_hid_write") public static function hid_write(dev:sdl3.Ptr, data:sdl3.Ptr, length:sdl3._native.I64):Int;
+	@:native("hxsdl3_hid_read_timeout") public static function hid_read_timeout(dev:sdl3.Ptr, data:sdl3.Ptr, length:sdl3._native.I64, milliseconds:Int):Int;
+	@:native("hxsdl3_hid_read") public static function hid_read(dev:sdl3.Ptr, data:sdl3.Ptr, length:sdl3._native.I64):Int;
+	@:native("hxsdl3_hid_set_nonblocking") public static function hid_set_nonblocking(dev:sdl3.Ptr, nonblock:Int):Int;
+	@:native("hxsdl3_hid_send_feature_report") public static function hid_send_feature_report(dev:sdl3.Ptr, data:sdl3.Ptr, length:sdl3._native.I64):Int;
+	@:native("hxsdl3_hid_get_feature_report") public static function hid_get_feature_report(dev:sdl3.Ptr, data:sdl3.Ptr, length:sdl3._native.I64):Int;
+	@:native("hxsdl3_hid_get_input_report") public static function hid_get_input_report(dev:sdl3.Ptr, data:sdl3.Ptr, length:sdl3._native.I64):Int;
+	@:native("hxsdl3_hid_close") public static function hid_close(dev:sdl3.Ptr):Int;
+	@:native("hxsdl3_hid_get_manufacturer_string") public static function hid_get_manufacturer_string(dev:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_hid_get_product_string") public static function hid_get_product_string(dev:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_hid_get_serial_number_string") public static function hid_get_serial_number_string(dev:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_hid_get_indexed_string") public static function hid_get_indexed_string(dev:sdl3.Ptr, string_index:Int):sdl3.Ptr;
+	@:native("hxsdl3_hid_get_device_info") public static function hid_get_device_info(dev:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_hid_get_report_descriptor") public static function hid_get_report_descriptor(dev:sdl3.Ptr, buf:sdl3.Ptr, buf_size:sdl3._native.I64):Int;
+	@:native("hxsdl3_hid_ble_scan") public static function hid_ble_scan(active:Bool):Void;
+	@:native("hxsdl3_SetHintWithPriority") public static function SetHintWithPriority(name:sdl3.Ptr, value:sdl3.Ptr, priority:Int):Bool;
+	@:native("hxsdl3_SetHint") public static function SetHint(name:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ResetHint") public static function ResetHint(name:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ResetHints") public static function ResetHints():Void;
+	@:native("hxsdl3_GetHint") public static function GetHint(name:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetHintBoolean") public static function GetHintBoolean(name:sdl3.Ptr, default_value:Bool):Bool;
+	@:native("hxsdl3_AddHintCallback") public static function AddHintCallback(name:sdl3.Ptr, slot:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RemoveHintCallback") public static function RemoveHintCallback(name:sdl3.Ptr, slot:sdl3.Ptr):Void;
+	@:native("hxsdl3_Init") public static function Init(flags:Int):Bool;
+	@:native("hxsdl3_InitSubSystem") public static function InitSubSystem(flags:Int):Bool;
+	@:native("hxsdl3_QuitSubSystem") public static function QuitSubSystem(flags:Int):Void;
+	@:native("hxsdl3_WasInit") public static function WasInit(flags:Int):Int;
+	@:native("hxsdl3_Quit") public static function Quit():Void;
+	@:native("hxsdl3_IsMainThread") public static function IsMainThread():Bool;
+	@:native("hxsdl3_RunOnMainThread") public static function RunOnMainThread(wait_complete:Bool, slot:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetAppMetadata") public static function SetAppMetadata(appname:sdl3.Ptr, appversion:sdl3.Ptr, appidentifier:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetAppMetadataProperty") public static function SetAppMetadataProperty(name:sdl3.Ptr, value:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetAppMetadataProperty") public static function GetAppMetadataProperty(name:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_LoadObject") public static function LoadObject(sofile:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_LoadFunction") public static function LoadFunction(handle:sdl3.Ptr, name:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_UnloadObject") public static function UnloadObject(handle:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetPreferredLocales") public static function GetPreferredLocales(count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetLogPriorities") public static function SetLogPriorities(priority:Int):Void;
+	@:native("hxsdl3_SetLogPriority") public static function SetLogPriority(category:Int, priority:Int):Void;
+	@:native("hxsdl3_GetLogPriority") public static function GetLogPriority(category:Int):Int;
+	@:native("hxsdl3_ResetLogPriorities") public static function ResetLogPriorities():Void;
+	@:native("hxsdl3_SetLogPriorityPrefix") public static function SetLogPriorityPrefix(priority:Int, prefix:sdl3.Ptr):Bool;
+	@:native("hxsdl3_Log") public static function Log(message:sdl3.Ptr):Void;
+	@:native("hxsdl3_LogTrace") public static function LogTrace(category:Int, message:sdl3.Ptr):Void;
+	@:native("hxsdl3_LogVerbose") public static function LogVerbose(category:Int, message:sdl3.Ptr):Void;
+	@:native("hxsdl3_LogDebug") public static function LogDebug(category:Int, message:sdl3.Ptr):Void;
+	@:native("hxsdl3_LogInfo") public static function LogInfo(category:Int, message:sdl3.Ptr):Void;
+	@:native("hxsdl3_LogWarn") public static function LogWarn(category:Int, message:sdl3.Ptr):Void;
+	@:native("hxsdl3_LogError") public static function LogError(category:Int, message:sdl3.Ptr):Void;
+	@:native("hxsdl3_LogCritical") public static function LogCritical(category:Int, message:sdl3.Ptr):Void;
+	@:native("hxsdl3_LogMessage") public static function LogMessage(category:Int, priority:Int, message:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetDefaultLogOutputFunction") public static function GetDefaultLogOutputFunction():sdl3.Ptr;
+	@:native("hxsdl3_GetLogOutputFunction") public static function GetLogOutputFunction(callback:sdl3.Ptr, userdata:sdl3.Ptr):Void;
+	@:native("hxsdl3_SetLogOutputFunction") public static function SetLogOutputFunction(slot:sdl3.Ptr):Void;
+	@:native("hxsdl3_ShowMessageBox") public static function ShowMessageBox(messageboxdata:sdl3.Ptr, buttonid:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ShowSimpleMessageBox") public static function ShowSimpleMessageBox(flags:Int, title:sdl3.Ptr, message:sdl3.Ptr, window:sdl3.Ptr):Bool;
+	@:native("hxsdl3_Metal_CreateView") public static function Metal_CreateView(window:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_Metal_DestroyView") public static function Metal_DestroyView(view:sdl3.Ptr):Void;
+	@:native("hxsdl3_Metal_GetLayer") public static function Metal_GetLayer(view:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_OpenURL") public static function OpenURL(url:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetPlatform") public static function GetPlatform():sdl3.Ptr;
+	@:native("hxsdl3_CreateProcess") public static function CreateProcess(args:sdl3.Ptr, pipe_stdio:Bool):sdl3.Ptr;
+	@:native("hxsdl3_CreateProcessWithProperties") public static function CreateProcessWithProperties(props:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetProcessProperties") public static function GetProcessProperties(process:sdl3.Ptr):Int;
+	@:native("hxsdl3_ReadProcess") public static function ReadProcess(process:sdl3.Ptr, datasize:sdl3.Ptr, exitcode:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetProcessInput") public static function GetProcessInput(process:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetProcessOutput") public static function GetProcessOutput(process:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_KillProcess") public static function KillProcess(process:sdl3.Ptr, force:Bool):Bool;
+	@:native("hxsdl3_WaitProcess") public static function WaitProcess(process:sdl3.Ptr, block:Bool, exitcode:sdl3.Ptr):Bool;
+	@:native("hxsdl3_DestroyProcess") public static function DestroyProcess(process:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetNumRenderDrivers") public static function GetNumRenderDrivers():Int;
+	@:native("hxsdl3_GetRenderDriver") public static function GetRenderDriver(index:Int):sdl3.Ptr;
+	@:native("hxsdl3_CreateWindowAndRenderer") public static function CreateWindowAndRenderer(title:sdl3.Ptr, width:Int, height:Int, window_flags:sdl3._native.I64, window:sdl3.Ptr, renderer:sdl3.Ptr):Bool;
+	@:native("hxsdl3_CreateRenderer") public static function CreateRenderer(window:sdl3.Ptr, name:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_CreateRendererWithProperties") public static function CreateRendererWithProperties(props:Int):sdl3.Ptr;
+	@:native("hxsdl3_CreateGPURenderer") public static function CreateGPURenderer(device:sdl3.Ptr, window:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetGPURendererDevice") public static function GetGPURendererDevice(renderer:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_CreateSoftwareRenderer") public static function CreateSoftwareRenderer(surface:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetRenderer") public static function GetRenderer(window:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetRenderWindow") public static function GetRenderWindow(renderer:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetRendererName") public static function GetRendererName(renderer:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetRendererProperties") public static function GetRendererProperties(renderer:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetRenderOutputSize") public static function GetRenderOutputSize(renderer:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetCurrentRenderOutputSize") public static function GetCurrentRenderOutputSize(renderer:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr):Bool;
+	@:native("hxsdl3_CreateTexture") public static function CreateTexture(renderer:sdl3.Ptr, format:Int, access:Int, w:Int, h:Int):sdl3.Ptr;
+	@:native("hxsdl3_CreateTextureFromSurface") public static function CreateTextureFromSurface(renderer:sdl3.Ptr, surface:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_CreateTextureWithProperties") public static function CreateTextureWithProperties(renderer:sdl3.Ptr, props:Int):sdl3.Ptr;
+	@:native("hxsdl3_GetTextureProperties") public static function GetTextureProperties(texture:sdl3.Ptr):Int;
+	@:native("hxsdl3_GetRendererFromTexture") public static function GetRendererFromTexture(texture:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetTextureSize") public static function GetTextureSize(texture:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetTexturePalette") public static function SetTexturePalette(texture:sdl3.Ptr, palette:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetTexturePalette") public static function GetTexturePalette(texture:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetTextureColorMod") public static function SetTextureColorMod(texture:sdl3.Ptr, r:Int, g:Int, b:Int):Bool;
+	@:native("hxsdl3_SetTextureColorModFloat") public static function SetTextureColorModFloat(texture:sdl3.Ptr, r:sdl3._native.F32, g:sdl3._native.F32, b:sdl3._native.F32):Bool;
+	@:native("hxsdl3_GetTextureColorMod") public static function GetTextureColorMod(texture:sdl3.Ptr, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetTextureColorModFloat") public static function GetTextureColorModFloat(texture:sdl3.Ptr, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetTextureAlphaMod") public static function SetTextureAlphaMod(texture:sdl3.Ptr, alpha:Int):Bool;
+	@:native("hxsdl3_SetTextureAlphaModFloat") public static function SetTextureAlphaModFloat(texture:sdl3.Ptr, alpha:sdl3._native.F32):Bool;
+	@:native("hxsdl3_GetTextureAlphaMod") public static function GetTextureAlphaMod(texture:sdl3.Ptr, alpha:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetTextureAlphaModFloat") public static function GetTextureAlphaModFloat(texture:sdl3.Ptr, alpha:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetTextureBlendMode") public static function SetTextureBlendMode(texture:sdl3.Ptr, blendMode:Int):Bool;
+	@:native("hxsdl3_GetTextureBlendMode") public static function GetTextureBlendMode(texture:sdl3.Ptr, blendMode:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetTextureScaleMode") public static function SetTextureScaleMode(texture:sdl3.Ptr, scaleMode:Int):Bool;
+	@:native("hxsdl3_GetTextureScaleMode") public static function GetTextureScaleMode(texture:sdl3.Ptr, scaleMode:sdl3.Ptr):Bool;
+	@:native("hxsdl3_UpdateTexture") public static function UpdateTexture(texture:sdl3.Ptr, rect:sdl3.Ptr, pixels:sdl3.Ptr, pitch:Int):Bool;
+	@:native("hxsdl3_UpdateYUVTexture") public static function UpdateYUVTexture(texture:sdl3.Ptr, rect:sdl3.Ptr, Yplane:sdl3.Ptr, Ypitch:Int, Uplane:sdl3.Ptr, Upitch:Int, Vplane:sdl3.Ptr, Vpitch:Int):Bool;
+	@:native("hxsdl3_UpdateNVTexture") public static function UpdateNVTexture(texture:sdl3.Ptr, rect:sdl3.Ptr, Yplane:sdl3.Ptr, Ypitch:Int, UVplane:sdl3.Ptr, UVpitch:Int):Bool;
+	@:native("hxsdl3_LockTexture") public static function LockTexture(texture:sdl3.Ptr, rect:sdl3.Ptr, pixels:sdl3.Ptr, pitch:sdl3.Ptr):Bool;
+	@:native("hxsdl3_LockTextureToSurface") public static function LockTextureToSurface(texture:sdl3.Ptr, rect:sdl3.Ptr, surface:sdl3.Ptr):Bool;
+	@:native("hxsdl3_UnlockTexture") public static function UnlockTexture(texture:sdl3.Ptr):Void;
+	@:native("hxsdl3_SetRenderTarget") public static function SetRenderTarget(renderer:sdl3.Ptr, texture:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetRenderTarget") public static function GetRenderTarget(renderer:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetRenderLogicalPresentation") public static function SetRenderLogicalPresentation(renderer:sdl3.Ptr, w:Int, h:Int, mode:Int):Bool;
+	@:native("hxsdl3_GetRenderLogicalPresentation") public static function GetRenderLogicalPresentation(renderer:sdl3.Ptr, w:sdl3.Ptr, h:sdl3.Ptr, mode:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetRenderLogicalPresentationRect") public static function GetRenderLogicalPresentationRect(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RenderCoordinatesFromWindow") public static function RenderCoordinatesFromWindow(renderer:sdl3.Ptr, window_x:sdl3._native.F32, window_y:sdl3._native.F32, x:sdl3.Ptr, y:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RenderCoordinatesToWindow") public static function RenderCoordinatesToWindow(renderer:sdl3.Ptr, x:sdl3._native.F32, y:sdl3._native.F32, window_x:sdl3.Ptr, window_y:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ConvertEventToRenderCoordinates") public static function ConvertEventToRenderCoordinates(renderer:sdl3.Ptr, event:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetRenderViewport") public static function SetRenderViewport(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetRenderViewport") public static function GetRenderViewport(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RenderViewportSet") public static function RenderViewportSet(renderer:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetRenderSafeArea") public static function GetRenderSafeArea(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetRenderClipRect") public static function SetRenderClipRect(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetRenderClipRect") public static function GetRenderClipRect(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RenderClipEnabled") public static function RenderClipEnabled(renderer:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetRenderScale") public static function SetRenderScale(renderer:sdl3.Ptr, scaleX:sdl3._native.F32, scaleY:sdl3._native.F32):Bool;
+	@:native("hxsdl3_GetRenderScale") public static function GetRenderScale(renderer:sdl3.Ptr, scaleX:sdl3.Ptr, scaleY:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetRenderDrawColor") public static function SetRenderDrawColor(renderer:sdl3.Ptr, r:Int, g:Int, b:Int, a:Int):Bool;
+	@:native("hxsdl3_SetRenderDrawColorFloat") public static function SetRenderDrawColorFloat(renderer:sdl3.Ptr, r:sdl3._native.F32, g:sdl3._native.F32, b:sdl3._native.F32, a:sdl3._native.F32):Bool;
+	@:native("hxsdl3_GetRenderDrawColor") public static function GetRenderDrawColor(renderer:sdl3.Ptr, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr, a:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetRenderDrawColorFloat") public static function GetRenderDrawColorFloat(renderer:sdl3.Ptr, r:sdl3.Ptr, g:sdl3.Ptr, b:sdl3.Ptr, a:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetRenderColorScale") public static function SetRenderColorScale(renderer:sdl3.Ptr, scale:sdl3._native.F32):Bool;
+	@:native("hxsdl3_GetRenderColorScale") public static function GetRenderColorScale(renderer:sdl3.Ptr, scale:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetRenderDrawBlendMode") public static function SetRenderDrawBlendMode(renderer:sdl3.Ptr, blendMode:Int):Bool;
+	@:native("hxsdl3_GetRenderDrawBlendMode") public static function GetRenderDrawBlendMode(renderer:sdl3.Ptr, blendMode:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RenderClear") public static function RenderClear(renderer:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RenderPoint") public static function RenderPoint(renderer:sdl3.Ptr, x:sdl3._native.F32, y:sdl3._native.F32):Bool;
+	@:native("hxsdl3_RenderPoints") public static function RenderPoints(renderer:sdl3.Ptr, points:sdl3.Ptr, count:Int):Bool;
+	@:native("hxsdl3_RenderLine") public static function RenderLine(renderer:sdl3.Ptr, x1:sdl3._native.F32, y1:sdl3._native.F32, x2:sdl3._native.F32, y2:sdl3._native.F32):Bool;
+	@:native("hxsdl3_RenderLines") public static function RenderLines(renderer:sdl3.Ptr, points:sdl3.Ptr, count:Int):Bool;
+	@:native("hxsdl3_RenderRect") public static function RenderRect(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RenderRects") public static function RenderRects(renderer:sdl3.Ptr, rects:sdl3.Ptr, count:Int):Bool;
+	@:native("hxsdl3_RenderFillRect") public static function RenderFillRect(renderer:sdl3.Ptr, rect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RenderFillRects") public static function RenderFillRects(renderer:sdl3.Ptr, rects:sdl3.Ptr, count:Int):Bool;
+	@:native("hxsdl3_RenderTexture") public static function RenderTexture(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, dstrect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RenderTextureRotated") public static function RenderTextureRotated(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, dstrect:sdl3.Ptr, angle:Float, center:sdl3.Ptr, flip:Int):Bool;
+	@:native("hxsdl3_RenderTextureAffine") public static function RenderTextureAffine(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, origin:sdl3.Ptr, right:sdl3.Ptr, down:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RenderTextureTiled") public static function RenderTextureTiled(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, scale:sdl3._native.F32, dstrect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RenderTexture9Grid") public static function RenderTexture9Grid(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, left_width:sdl3._native.F32, right_width:sdl3._native.F32, top_height:sdl3._native.F32, bottom_height:sdl3._native.F32, scale:sdl3._native.F32, dstrect:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RenderTexture9GridTiled") public static function RenderTexture9GridTiled(renderer:sdl3.Ptr, texture:sdl3.Ptr, srcrect:sdl3.Ptr, left_width:sdl3._native.F32, right_width:sdl3._native.F32, top_height:sdl3._native.F32, bottom_height:sdl3._native.F32, scale:sdl3._native.F32, dstrect:sdl3.Ptr, tileScale:sdl3._native.F32):Bool;
+	@:native("hxsdl3_RenderGeometry") public static function RenderGeometry(renderer:sdl3.Ptr, texture:sdl3.Ptr, vertices:sdl3.Ptr, num_vertices:Int, indices:sdl3.Ptr, num_indices:Int):Bool;
+	@:native("hxsdl3_RenderGeometryRaw") public static function RenderGeometryRaw(renderer:sdl3.Ptr, texture:sdl3.Ptr, xy:sdl3.Ptr, xy_stride:Int, color:sdl3.Ptr, color_stride:Int, uv:sdl3.Ptr, uv_stride:Int, num_vertices:Int, indices:sdl3.Ptr, num_indices:Int, size_indices:Int):Bool;
+	@:native("hxsdl3_SetRenderTextureAddressMode") public static function SetRenderTextureAddressMode(renderer:sdl3.Ptr, u_mode:Int, v_mode:Int):Bool;
+	@:native("hxsdl3_GetRenderTextureAddressMode") public static function GetRenderTextureAddressMode(renderer:sdl3.Ptr, u_mode:sdl3.Ptr, v_mode:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RenderReadPixels") public static function RenderReadPixels(renderer:sdl3.Ptr, rect:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_RenderPresent") public static function RenderPresent(renderer:sdl3.Ptr):Bool;
+	@:native("hxsdl3_DestroyTexture") public static function DestroyTexture(texture:sdl3.Ptr):Void;
+	@:native("hxsdl3_DestroyRenderer") public static function DestroyRenderer(renderer:sdl3.Ptr):Void;
+	@:native("hxsdl3_FlushRenderer") public static function FlushRenderer(renderer:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetRenderMetalLayer") public static function GetRenderMetalLayer(renderer:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetRenderMetalCommandEncoder") public static function GetRenderMetalCommandEncoder(renderer:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_AddVulkanRenderSemaphores") public static function AddVulkanRenderSemaphores(renderer:sdl3.Ptr, wait_stage_mask:Int, wait_semaphore:sdl3._native.I64, signal_semaphore:sdl3._native.I64):Bool;
+	@:native("hxsdl3_SetRenderVSync") public static function SetRenderVSync(renderer:sdl3.Ptr, vsync:Int):Bool;
+	@:native("hxsdl3_GetRenderVSync") public static function GetRenderVSync(renderer:sdl3.Ptr, vsync:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RenderDebugText") public static function RenderDebugText(renderer:sdl3.Ptr, x:sdl3._native.F32, y:sdl3._native.F32, str:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RenderDebugTextFormat") public static function RenderDebugTextFormat(renderer:sdl3.Ptr, x:sdl3._native.F32, y:sdl3._native.F32, text:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetDefaultTextureScaleMode") public static function SetDefaultTextureScaleMode(renderer:sdl3.Ptr, scale_mode:Int):Bool;
+	@:native("hxsdl3_GetDefaultTextureScaleMode") public static function GetDefaultTextureScaleMode(renderer:sdl3.Ptr, scale_mode:sdl3.Ptr):Bool;
+	@:native("hxsdl3_CreateGPURenderState") public static function CreateGPURenderState(renderer:sdl3.Ptr, createinfo:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetGPURenderStateFragmentUniforms") public static function SetGPURenderStateFragmentUniforms(state:sdl3.Ptr, slot_index:Int, data:sdl3.Ptr, length:Int):Bool;
+	@:native("hxsdl3_SetGPURenderState") public static function SetGPURenderState(renderer:sdl3.Ptr, state:sdl3.Ptr):Bool;
+	@:native("hxsdl3_DestroyGPURenderState") public static function DestroyGPURenderState(state:sdl3.Ptr):Void;
+	@:native("hxsdl3_OpenTitleStorage") public static function OpenTitleStorage(override_:sdl3.Ptr, props:Int):sdl3.Ptr;
+	@:native("hxsdl3_OpenUserStorage") public static function OpenUserStorage(org:sdl3.Ptr, app:sdl3.Ptr, props:Int):sdl3.Ptr;
+	@:native("hxsdl3_OpenFileStorage") public static function OpenFileStorage(path:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_OpenStorage") public static function OpenStorage(iface:sdl3.Ptr, slot:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_CloseStorage") public static function CloseStorage(storage:sdl3.Ptr):Bool;
+	@:native("hxsdl3_StorageReady") public static function StorageReady(storage:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetStorageFileSize") public static function GetStorageFileSize(storage:sdl3.Ptr, path:sdl3.Ptr, length:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ReadStorageFile") public static function ReadStorageFile(storage:sdl3.Ptr, path:sdl3.Ptr, destination:sdl3.Ptr, length:sdl3._native.I64):Bool;
+	@:native("hxsdl3_WriteStorageFile") public static function WriteStorageFile(storage:sdl3.Ptr, path:sdl3.Ptr, source:sdl3.Ptr, length:sdl3._native.I64):Bool;
+	@:native("hxsdl3_CreateStorageDirectory") public static function CreateStorageDirectory(storage:sdl3.Ptr, path:sdl3.Ptr):Bool;
+	@:native("hxsdl3_EnumerateStorageDirectory") public static function EnumerateStorageDirectory(storage:sdl3.Ptr, path:sdl3.Ptr, slot:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RemoveStoragePath") public static function RemoveStoragePath(storage:sdl3.Ptr, path:sdl3.Ptr):Bool;
+	@:native("hxsdl3_RenameStoragePath") public static function RenameStoragePath(storage:sdl3.Ptr, oldpath:sdl3.Ptr, newpath:sdl3.Ptr):Bool;
+	@:native("hxsdl3_CopyStorageFile") public static function CopyStorageFile(storage:sdl3.Ptr, oldpath:sdl3.Ptr, newpath:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetStoragePathInfo") public static function GetStoragePathInfo(storage:sdl3.Ptr, path:sdl3.Ptr, info:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetStorageSpaceRemaining") public static function GetStorageSpaceRemaining(storage:sdl3.Ptr):sdl3._native.I64;
+	@:native("hxsdl3_GlobStorageDirectory") public static function GlobStorageDirectory(storage:sdl3.Ptr, path:sdl3.Ptr, pattern:sdl3.Ptr, flags:Int, count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetX11EventHook") public static function SetX11EventHook(slot:sdl3.Ptr):Void;
+	@:native("hxsdl3_IsTablet") public static function IsTablet():Bool;
+	@:native("hxsdl3_IsTV") public static function IsTV():Bool;
+	@:native("hxsdl3_GetSandbox") public static function GetSandbox():Int;
+	@:native("hxsdl3_OnApplicationWillTerminate") public static function OnApplicationWillTerminate():Void;
+	@:native("hxsdl3_OnApplicationDidReceiveMemoryWarning") public static function OnApplicationDidReceiveMemoryWarning():Void;
+	@:native("hxsdl3_OnApplicationWillEnterBackground") public static function OnApplicationWillEnterBackground():Void;
+	@:native("hxsdl3_OnApplicationDidEnterBackground") public static function OnApplicationDidEnterBackground():Void;
+	@:native("hxsdl3_OnApplicationWillEnterForeground") public static function OnApplicationWillEnterForeground():Void;
+	@:native("hxsdl3_OnApplicationDidEnterForeground") public static function OnApplicationDidEnterForeground():Void;
+	@:native("hxsdl3_GetDateTimeLocalePreferences") public static function GetDateTimeLocalePreferences(dateFormat:sdl3.Ptr, timeFormat:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetCurrentTime") public static function GetCurrentTime(ticks:sdl3.Ptr):Bool;
+	@:native("hxsdl3_TimeToDateTime") public static function TimeToDateTime(ticks:sdl3._native.I64, dt:sdl3.Ptr, localTime:Bool):Bool;
+	@:native("hxsdl3_DateTimeToTime") public static function DateTimeToTime(dt:sdl3.Ptr, ticks:sdl3.Ptr):Bool;
+	@:native("hxsdl3_TimeToWindows") public static function TimeToWindows(ticks:sdl3._native.I64, dwLowDateTime:sdl3.Ptr, dwHighDateTime:sdl3.Ptr):Void;
+	@:native("hxsdl3_TimeFromWindows") public static function TimeFromWindows(dwLowDateTime:Int, dwHighDateTime:Int):sdl3._native.I64;
+	@:native("hxsdl3_GetDaysInMonth") public static function GetDaysInMonth(year:Int, month:Int):Int;
+	@:native("hxsdl3_GetDayOfYear") public static function GetDayOfYear(year:Int, month:Int, day:Int):Int;
+	@:native("hxsdl3_GetDayOfWeek") public static function GetDayOfWeek(year:Int, month:Int, day:Int):Int;
+	@:native("hxsdl3_GetTicks") public static function GetTicks():sdl3._native.I64;
+	@:native("hxsdl3_GetTicksNS") public static function GetTicksNS():sdl3._native.I64;
+	@:native("hxsdl3_GetPerformanceCounter") public static function GetPerformanceCounter():sdl3._native.I64;
+	@:native("hxsdl3_GetPerformanceFrequency") public static function GetPerformanceFrequency():sdl3._native.I64;
+	@:native("hxsdl3_Delay") public static function Delay(ms:Int):Void;
+	@:native("hxsdl3_DelayNS") public static function DelayNS(ns:sdl3._native.I64):Void;
+	@:native("hxsdl3_DelayPrecise") public static function DelayPrecise(ns:sdl3._native.I64):Void;
+	@:native("hxsdl3_AddTimer") public static function AddTimer(interval:Int, slot:sdl3.Ptr):Int;
+	@:native("hxsdl3_AddTimerNS") public static function AddTimerNS(interval:sdl3._native.I64, slot:sdl3.Ptr):Int;
+	@:native("hxsdl3_RemoveTimer") public static function RemoveTimer(id:Int):Bool;
+	@:native("hxsdl3_CreateTray") public static function CreateTray(icon:sdl3.Ptr, tooltip:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetTrayIcon") public static function SetTrayIcon(tray:sdl3.Ptr, icon:sdl3.Ptr):Void;
+	@:native("hxsdl3_SetTrayTooltip") public static function SetTrayTooltip(tray:sdl3.Ptr, tooltip:sdl3.Ptr):Void;
+	@:native("hxsdl3_CreateTrayMenu") public static function CreateTrayMenu(tray:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_CreateTraySubmenu") public static function CreateTraySubmenu(entry:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetTrayMenu") public static function GetTrayMenu(tray:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetTraySubmenu") public static function GetTraySubmenu(entry:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetTrayEntries") public static function GetTrayEntries(menu:sdl3.Ptr, count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_RemoveTrayEntry") public static function RemoveTrayEntry(entry:sdl3.Ptr):Void;
+	@:native("hxsdl3_InsertTrayEntryAt") public static function InsertTrayEntryAt(menu:sdl3.Ptr, pos:Int, label:sdl3.Ptr, flags:Int):sdl3.Ptr;
+	@:native("hxsdl3_SetTrayEntryLabel") public static function SetTrayEntryLabel(entry:sdl3.Ptr, label:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetTrayEntryLabel") public static function GetTrayEntryLabel(entry:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_SetTrayEntryChecked") public static function SetTrayEntryChecked(entry:sdl3.Ptr, checked:Bool):Void;
+	@:native("hxsdl3_GetTrayEntryChecked") public static function GetTrayEntryChecked(entry:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetTrayEntryEnabled") public static function SetTrayEntryEnabled(entry:sdl3.Ptr, enabled:Bool):Void;
+	@:native("hxsdl3_GetTrayEntryEnabled") public static function GetTrayEntryEnabled(entry:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetTrayEntryCallback") public static function SetTrayEntryCallback(entry:sdl3.Ptr, slot:sdl3.Ptr):Void;
+	@:native("hxsdl3_ClickTrayEntry") public static function ClickTrayEntry(entry:sdl3.Ptr):Void;
+	@:native("hxsdl3_DestroyTray") public static function DestroyTray(tray:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetTrayEntryParent") public static function GetTrayEntryParent(entry:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetTrayMenuParentEntry") public static function GetTrayMenuParentEntry(menu:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_GetTrayMenuParentTray") public static function GetTrayMenuParentTray(menu:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_UpdateTrays") public static function UpdateTrays():Void;
+	@:native("hxsdl3_GetVersion") public static function GetVersion():Int;
+	@:native("hxsdl3_GetRevision") public static function GetRevision():sdl3.Ptr;
+	@:native("hxsdl3_SetMainReady") public static function SetMainReady():Void;
+	@:native("hxsdl3_RunApp") public static function RunApp(argc:Int, argv:sdl3.Ptr, reserved:sdl3.Ptr, slot:sdl3.Ptr):Int;
+	@:native("hxsdl3_EnterAppMainCallbacks") public static function EnterAppMainCallbacks(argc:Int, argv:sdl3.Ptr, slot:sdl3.Ptr):Int;
+	@:native("hxsdl3_GDKSuspendComplete") public static function GDKSuspendComplete():Void;
+	@:native("hxsdl3_Vulkan_LoadLibrary") public static function Vulkan_LoadLibrary(path:sdl3.Ptr):Bool;
+	@:native("hxsdl3_Vulkan_GetVkGetInstanceProcAddr") public static function Vulkan_GetVkGetInstanceProcAddr():sdl3.Ptr;
+	@:native("hxsdl3_Vulkan_UnloadLibrary") public static function Vulkan_UnloadLibrary():Void;
+	@:native("hxsdl3_Vulkan_GetInstanceExtensions") public static function Vulkan_GetInstanceExtensions(count:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_Vulkan_CreateSurface") public static function Vulkan_CreateSurface(window:sdl3.Ptr, instance:sdl3.Ptr, allocator:sdl3.Ptr, surface:sdl3.Ptr):Bool;
+	@:native("hxsdl3_Vulkan_DestroySurface") public static function Vulkan_DestroySurface(instance:sdl3.Ptr, surface:sdl3.Ptr, allocator:sdl3.Ptr):Void;
+	@:native("hxsdl3_Vulkan_GetPresentationSupport") public static function Vulkan_GetPresentationSupport(instance:sdl3.Ptr, physicalDevice:sdl3.Ptr, queueFamilyIndex:Int):Bool;
+	@:native("hxsdl3_GDKSuspendGPU") public static function GDKSuspendGPU(device:sdl3.Ptr):Void;
+	@:native("hxsdl3_GDKResumeGPU") public static function GDKResumeGPU(device:sdl3.Ptr):Void;
+	@:native("hxsdl3_RegisterApp") public static function RegisterApp(name:sdl3.Ptr, style:Int, hInst:sdl3.Ptr):Bool;
+	@:native("hxsdl3_UnregisterApp") public static function UnregisterApp():Void;
+	@:native("hxsdl3_SetWindowsMessageHook") public static function SetWindowsMessageHook(slot:sdl3.Ptr):Void;
+	@:native("hxsdl3_GetDirect3D9AdapterIndex") public static function GetDirect3D9AdapterIndex(displayID:Int):Int;
+	@:native("hxsdl3_GetDXGIOutputInfo") public static function GetDXGIOutputInfo(displayID:Int, adapterIndex:sdl3.Ptr, outputIndex:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetLinuxThreadPriority") public static function SetLinuxThreadPriority(threadID:sdl3._native.I64, priority:Int):Bool;
+	@:native("hxsdl3_SetLinuxThreadPriorityAndPolicy") public static function SetLinuxThreadPriorityAndPolicy(threadID:sdl3._native.I64, sdlPriority:Int, schedPolicy:Int):Bool;
+	@:native("hxsdl3_SetiOSAnimationCallback") public static function SetiOSAnimationCallback(window:sdl3.Ptr, interval:Int, callbackParam:sdl3.Ptr, slot:sdl3.Ptr):Bool;
+	@:native("hxsdl3_SetiOSEventPump") public static function SetiOSEventPump(enabled:Bool):Void;
+	@:native("hxsdl3_GetAndroidJNIEnv") public static function GetAndroidJNIEnv():sdl3.Ptr;
+	@:native("hxsdl3_GetAndroidActivity") public static function GetAndroidActivity():sdl3.Ptr;
+	@:native("hxsdl3_GetAndroidSDKVersion") public static function GetAndroidSDKVersion():Int;
+	@:native("hxsdl3_IsChromebook") public static function IsChromebook():Bool;
+	@:native("hxsdl3_IsDeXMode") public static function IsDeXMode():Bool;
+	@:native("hxsdl3_SendAndroidBackButton") public static function SendAndroidBackButton():Void;
+	@:native("hxsdl3_GetAndroidInternalStoragePath") public static function GetAndroidInternalStoragePath():sdl3.Ptr;
+	@:native("hxsdl3_GetAndroidExternalStorageState") public static function GetAndroidExternalStorageState():Int;
+	@:native("hxsdl3_GetAndroidExternalStoragePath") public static function GetAndroidExternalStoragePath():sdl3.Ptr;
+	@:native("hxsdl3_GetAndroidCachePath") public static function GetAndroidCachePath():sdl3.Ptr;
+	@:native("hxsdl3_RequestAndroidPermission") public static function RequestAndroidPermission(permission:sdl3.Ptr, slot:sdl3.Ptr):Bool;
+	@:native("hxsdl3_ShowAndroidToast") public static function ShowAndroidToast(message:sdl3.Ptr, duration:Int, gravity:Int, xoffset:Int, yoffset:Int):Bool;
+	@:native("hxsdl3_SendAndroidMessage") public static function SendAndroidMessage(command:Int, param:Int):Bool;
+	@:native("hxsdl3_OnApplicationDidChangeStatusBarOrientation") public static function OnApplicationDidChangeStatusBarOrientation():Void;
+	@:native("hxsdl3_GetGDKTaskQueue") public static function GetGDKTaskQueue(outTaskQueue:sdl3.Ptr):Bool;
+	@:native("hxsdl3_GetGDKDefaultUser") public static function GetGDKDefaultUser(outUserHandle:sdl3.Ptr):Bool;
+	@:native("hxsdl3_CreateThread") public static function CreateThread(name:sdl3.Ptr, slot:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_CreateThreadWithProperties") public static function CreateThreadWithProperties(props:Int, slot:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_CallEnumerateDirectoryCallback") public static function CallEnumerateDirectoryCallback(callback:sdl3.Ptr, context:sdl3.Ptr, dirname:sdl3.Ptr, fname:sdl3.Ptr):Int;
+	@:native("hxsdl3_WideToUTF8") public static function WideToUTF8(wide:sdl3.Ptr):sdl3.Ptr;
+	@:native("hxsdl3_StorageInterface_close") public static function StorageInterface_close(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_StorageInterface_ready") public static function StorageInterface_ready(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_StorageInterface_enumerate") public static function StorageInterface_enumerate(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_StorageInterface_info") public static function StorageInterface_info(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_StorageInterface_read_file") public static function StorageInterface_read_file(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_StorageInterface_write_file") public static function StorageInterface_write_file(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_StorageInterface_mkdir") public static function StorageInterface_mkdir(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_StorageInterface_remove") public static function StorageInterface_remove(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_StorageInterface_rename") public static function StorageInterface_rename(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_StorageInterface_copy") public static function StorageInterface_copy(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_StorageInterface_space_remaining") public static function StorageInterface_space_remaining(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_VirtualJoystickDesc_Update") public static function VirtualJoystickDesc_Update(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_VirtualJoystickDesc_SetPlayerIndex") public static function VirtualJoystickDesc_SetPlayerIndex(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_VirtualJoystickDesc_Rumble") public static function VirtualJoystickDesc_Rumble(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_VirtualJoystickDesc_RumbleTriggers") public static function VirtualJoystickDesc_RumbleTriggers(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_VirtualJoystickDesc_SetLED") public static function VirtualJoystickDesc_SetLED(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_VirtualJoystickDesc_SendEffect") public static function VirtualJoystickDesc_SendEffect(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_VirtualJoystickDesc_SetSensorsEnabled") public static function VirtualJoystickDesc_SetSensorsEnabled(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_VirtualJoystickDesc_Cleanup") public static function VirtualJoystickDesc_Cleanup(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_IOStreamInterface_size") public static function IOStreamInterface_size(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_IOStreamInterface_seek") public static function IOStreamInterface_seek(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_IOStreamInterface_read") public static function IOStreamInterface_read(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_IOStreamInterface_write") public static function IOStreamInterface_write(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_IOStreamInterface_flush") public static function IOStreamInterface_flush(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_IOStreamInterface_close") public static function IOStreamInterface_close(self:sdl3.Ptr, on:Bool):Void;
 }
 #else
 #error "hxsdl3 needs HashLink or hxcpp"

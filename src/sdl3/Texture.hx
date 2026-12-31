@@ -5,14 +5,14 @@ class Texture extends sdl3.Mem {
 	public static inline final SIZE = 16;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 16);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):Texture return view(new Texture(0), index * SIZE);
 
-	public var format(get, set):PixelFormat;
-	inline function get_format():PixelFormat return getI32(0);
-	inline function set_format(v:PixelFormat):PixelFormat { setI32(0, v); return v; }
+	public var format(get, set):sdl3.PixelFormat;
+	inline function get_format():sdl3.PixelFormat return getI32(0);
+	inline function set_format(v:sdl3.PixelFormat):sdl3.PixelFormat { setI32(0, v); return v; }
 	public var w(get, set):Int;
 	inline function get_w():Int return getI32(4);
 	inline function set_w(v:Int):Int { setI32(4, v); return v; }

@@ -6,23 +6,23 @@ class TouchFingerEvent extends sdl3.Mem {
 	public static inline final SIZE = 56;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 56);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):TouchFingerEvent return view(new TouchFingerEvent(0), index * SIZE);
 
-	public var type(get, set):EventType;
-	inline function get_type():EventType return getI32(0);
-	inline function set_type(v:EventType):EventType { setI32(0, v); return v; }
+	public var type(get, set):sdl3.EventType;
+	inline function get_type():sdl3.EventType return getI32(0);
+	inline function set_type(v:sdl3.EventType):sdl3.EventType { setI32(0, v); return v; }
 	public var timestamp(get, set):haxe.Int64;
 	inline function get_timestamp():haxe.Int64 return getI64(8);
 	inline function set_timestamp(v:haxe.Int64):haxe.Int64 { setI64(8, v); return v; }
-	public var touchID(get, set):TouchID;
-	inline function get_touchID():TouchID return getI64(16);
-	inline function set_touchID(v:TouchID):TouchID { setI64(16, v); return v; }
-	public var fingerID(get, set):FingerID;
-	inline function get_fingerID():FingerID return getI64(24);
-	inline function set_fingerID(v:FingerID):FingerID { setI64(24, v); return v; }
+	public var touchID(get, set):sdl3.TouchID;
+	inline function get_touchID():sdl3.TouchID return getI64(16);
+	inline function set_touchID(v:sdl3.TouchID):sdl3.TouchID { setI64(16, v); return v; }
+	public var fingerID(get, set):sdl3.FingerID;
+	inline function get_fingerID():sdl3.FingerID return getI64(24);
+	inline function set_fingerID(v:sdl3.FingerID):sdl3.FingerID { setI64(24, v); return v; }
 	public var x(get, set):Float;
 	inline function get_x():Float return getF32(32);
 	inline function set_x(v:Float):Float { setF32(32, v); return v; }
@@ -38,7 +38,7 @@ class TouchFingerEvent extends sdl3.Mem {
 	public var pressure(get, set):Float;
 	inline function get_pressure():Float return getF32(48);
 	inline function set_pressure(v:Float):Float { setF32(48, v); return v; }
-	public var windowID(get, set):WindowID;
-	inline function get_windowID():WindowID return getI32(52);
-	inline function set_windowID(v:WindowID):WindowID { setI32(52, v); return v; }
+	public var windowID(get, set):sdl3.WindowID;
+	inline function get_windowID():sdl3.WindowID return getI32(52);
+	inline function set_windowID(v:sdl3.WindowID):sdl3.WindowID { setI32(52, v); return v; }
 }

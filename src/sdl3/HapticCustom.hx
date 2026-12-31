@@ -3,19 +3,20 @@ package sdl3;
 
 /** A structure containing a template for the SDL_HAPTIC_CUSTOM effect. **/
 class HapticCustom extends sdl3.Mem {
-	public static inline final SIZE = 56;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(56, 48, 48);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(56, 48, 48));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):HapticCustom return view(new HapticCustom(0), index * SIZE);
 
-	public var type(get, set):HapticEffectType;
-	inline function get_type():HapticEffectType return getU16(0);
-	inline function set_type(v:HapticEffectType):HapticEffectType { setU16(0, v); return v; }
-	public var direction(get, never):HapticDirection;
-	inline function get_direction():HapticDirection return view(new HapticDirection(0), 4);
+	public var type(get, set):sdl3.HapticEffectType;
+	inline function get_type():sdl3.HapticEffectType return getU16(0);
+	inline function set_type(v:sdl3.HapticEffectType):sdl3.HapticEffectType { setU16(0, v); return v; }
+	public var direction(get, never):sdl3.HapticDirection;
+	inline function get_direction():sdl3.HapticDirection return view(new sdl3.HapticDirection(0), 4);
 	public var length(get, set):Int;
 	inline function get_length():Int return getI32(20);
 	inline function set_length(v:Int):Int { setI32(20, v); return v; }
@@ -38,18 +39,18 @@ class HapticCustom extends sdl3.Mem {
 	inline function get_samples():Int return getU16(34);
 	inline function set_samples(v:Int):Int { setU16(34, v); return v; }
 	public var data(get, set):Null<sdl3.UInt16Ref>;
-	inline function get_data():Null<sdl3.UInt16Ref> { final address = getPtr(40); return address == null ? null : sdl3.Mem.wrap(new sdl3.UInt16Ref(0), address); }
-	inline function set_data(v:Null<sdl3.UInt16Ref>):Null<sdl3.UInt16Ref> { setMem(40, v); return v; }
+	inline function get_data():Null<sdl3.UInt16Ref> return sdl3.Mem.wrap(new sdl3.UInt16Ref(0), getPtr(sdl3._native.Memory.pick(40, 36, 36)));
+	inline function set_data(v:Null<sdl3.UInt16Ref>):Null<sdl3.UInt16Ref> { setMem(sdl3._native.Memory.pick(40, 36, 36), v); return v; }
 	public var attack_length(get, set):Int;
-	inline function get_attack_length():Int return getU16(48);
-	inline function set_attack_length(v:Int):Int { setU16(48, v); return v; }
+	inline function get_attack_length():Int return getU16(sdl3._native.Memory.pick(48, 40, 40));
+	inline function set_attack_length(v:Int):Int { setU16(sdl3._native.Memory.pick(48, 40, 40), v); return v; }
 	public var attack_level(get, set):Int;
-	inline function get_attack_level():Int return getU16(50);
-	inline function set_attack_level(v:Int):Int { setU16(50, v); return v; }
+	inline function get_attack_level():Int return getU16(sdl3._native.Memory.pick(50, 42, 42));
+	inline function set_attack_level(v:Int):Int { setU16(sdl3._native.Memory.pick(50, 42, 42), v); return v; }
 	public var fade_length(get, set):Int;
-	inline function get_fade_length():Int return getU16(52);
-	inline function set_fade_length(v:Int):Int { setU16(52, v); return v; }
+	inline function get_fade_length():Int return getU16(sdl3._native.Memory.pick(52, 44, 44));
+	inline function set_fade_length(v:Int):Int { setU16(sdl3._native.Memory.pick(52, 44, 44), v); return v; }
 	public var fade_level(get, set):Int;
-	inline function get_fade_level():Int return getU16(54);
-	inline function set_fade_level(v:Int):Int { setU16(54, v); return v; }
+	inline function get_fade_level():Int return getU16(sdl3._native.Memory.pick(54, 46, 46));
+	inline function set_fade_level(v:Int):Int { setU16(sdl3._native.Memory.pick(54, 46, 46), v); return v; }
 }

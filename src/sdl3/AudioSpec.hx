@@ -5,14 +5,14 @@ class AudioSpec extends sdl3.Mem {
 	public static inline final SIZE = 12;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 12);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):AudioSpec return view(new AudioSpec(0), index * SIZE);
 
-	public var format(get, set):AudioFormat;
-	inline function get_format():AudioFormat return getI32(0);
-	inline function set_format(v:AudioFormat):AudioFormat { setI32(0, v); return v; }
+	public var format(get, set):sdl3.AudioFormat;
+	inline function get_format():sdl3.AudioFormat return getI32(0);
+	inline function set_format(v:sdl3.AudioFormat):sdl3.AudioFormat { setI32(0, v); return v; }
 	public var channels(get, set):Int;
 	inline function get_channels():Int return getI32(4);
 	inline function set_channels(v:Int):Int { setI32(4, v); return v; }

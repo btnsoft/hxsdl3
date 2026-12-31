@@ -2,17 +2,18 @@
 package sdl3;
 
 class MessageBoxButtonData extends sdl3.Mem {
-	public static inline final SIZE = 16;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(16, 12, 12);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(16, 12, 12));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):MessageBoxButtonData return view(new MessageBoxButtonData(0), index * SIZE);
 
-	public var flags(get, set):MessageBoxButtonFlags;
-	inline function get_flags():MessageBoxButtonFlags return getI32(0);
-	inline function set_flags(v:MessageBoxButtonFlags):MessageBoxButtonFlags { setI32(0, v); return v; }
+	public var flags(get, set):sdl3.MessageBoxButtonFlags;
+	inline function get_flags():sdl3.MessageBoxButtonFlags return getI32(0);
+	inline function set_flags(v:sdl3.MessageBoxButtonFlags):sdl3.MessageBoxButtonFlags { setI32(0, v); return v; }
 	public var buttonID(get, set):Int;
 	inline function get_buttonID():Int return getI32(4);
 	inline function set_buttonID(v:Int):Int { setI32(4, v); return v; }

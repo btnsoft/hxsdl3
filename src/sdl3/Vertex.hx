@@ -5,15 +5,15 @@ class Vertex extends sdl3.Mem {
 	public static inline final SIZE = 32;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 32);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):Vertex return view(new Vertex(0), index * SIZE);
 
-	public var position(get, never):FPoint;
-	inline function get_position():FPoint return view(new FPoint(0), 0);
-	public var color(get, never):FColor;
-	inline function get_color():FColor return view(new FColor(0), 8);
-	public var tex_coord(get, never):FPoint;
-	inline function get_tex_coord():FPoint return view(new FPoint(0), 24);
+	public var position(get, never):sdl3.FPoint;
+	inline function get_position():sdl3.FPoint return view(new sdl3.FPoint(0), 0);
+	public var color(get, never):sdl3.FColor;
+	inline function get_color():sdl3.FColor return view(new sdl3.FColor(0), 8);
+	public var tex_coord(get, never):sdl3.FPoint;
+	inline function get_tex_coord():sdl3.FPoint return view(new sdl3.FPoint(0), 24);
 }

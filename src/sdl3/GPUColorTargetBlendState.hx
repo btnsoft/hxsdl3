@@ -6,32 +6,32 @@ class GPUColorTargetBlendState extends sdl3.Mem {
 	public static inline final SIZE = 32;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 32);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUColorTargetBlendState return view(new GPUColorTargetBlendState(0), index * SIZE);
 
-	public var src_color_blendfactor(get, set):GPUBlendFactor;
-	inline function get_src_color_blendfactor():GPUBlendFactor return getI32(0);
-	inline function set_src_color_blendfactor(v:GPUBlendFactor):GPUBlendFactor { setI32(0, v); return v; }
-	public var dst_color_blendfactor(get, set):GPUBlendFactor;
-	inline function get_dst_color_blendfactor():GPUBlendFactor return getI32(4);
-	inline function set_dst_color_blendfactor(v:GPUBlendFactor):GPUBlendFactor { setI32(4, v); return v; }
-	public var color_blend_op(get, set):GPUBlendOp;
-	inline function get_color_blend_op():GPUBlendOp return getI32(8);
-	inline function set_color_blend_op(v:GPUBlendOp):GPUBlendOp { setI32(8, v); return v; }
-	public var src_alpha_blendfactor(get, set):GPUBlendFactor;
-	inline function get_src_alpha_blendfactor():GPUBlendFactor return getI32(12);
-	inline function set_src_alpha_blendfactor(v:GPUBlendFactor):GPUBlendFactor { setI32(12, v); return v; }
-	public var dst_alpha_blendfactor(get, set):GPUBlendFactor;
-	inline function get_dst_alpha_blendfactor():GPUBlendFactor return getI32(16);
-	inline function set_dst_alpha_blendfactor(v:GPUBlendFactor):GPUBlendFactor { setI32(16, v); return v; }
-	public var alpha_blend_op(get, set):GPUBlendOp;
-	inline function get_alpha_blend_op():GPUBlendOp return getI32(20);
-	inline function set_alpha_blend_op(v:GPUBlendOp):GPUBlendOp { setI32(20, v); return v; }
-	public var color_write_mask(get, set):GPUColorComponentFlags;
-	inline function get_color_write_mask():GPUColorComponentFlags return getU8(24);
-	inline function set_color_write_mask(v:GPUColorComponentFlags):GPUColorComponentFlags { setU8(24, v); return v; }
+	public var src_color_blendfactor(get, set):sdl3.GPUBlendFactor;
+	inline function get_src_color_blendfactor():sdl3.GPUBlendFactor return getI32(0);
+	inline function set_src_color_blendfactor(v:sdl3.GPUBlendFactor):sdl3.GPUBlendFactor { setI32(0, v); return v; }
+	public var dst_color_blendfactor(get, set):sdl3.GPUBlendFactor;
+	inline function get_dst_color_blendfactor():sdl3.GPUBlendFactor return getI32(4);
+	inline function set_dst_color_blendfactor(v:sdl3.GPUBlendFactor):sdl3.GPUBlendFactor { setI32(4, v); return v; }
+	public var color_blend_op(get, set):sdl3.GPUBlendOp;
+	inline function get_color_blend_op():sdl3.GPUBlendOp return getI32(8);
+	inline function set_color_blend_op(v:sdl3.GPUBlendOp):sdl3.GPUBlendOp { setI32(8, v); return v; }
+	public var src_alpha_blendfactor(get, set):sdl3.GPUBlendFactor;
+	inline function get_src_alpha_blendfactor():sdl3.GPUBlendFactor return getI32(12);
+	inline function set_src_alpha_blendfactor(v:sdl3.GPUBlendFactor):sdl3.GPUBlendFactor { setI32(12, v); return v; }
+	public var dst_alpha_blendfactor(get, set):sdl3.GPUBlendFactor;
+	inline function get_dst_alpha_blendfactor():sdl3.GPUBlendFactor return getI32(16);
+	inline function set_dst_alpha_blendfactor(v:sdl3.GPUBlendFactor):sdl3.GPUBlendFactor { setI32(16, v); return v; }
+	public var alpha_blend_op(get, set):sdl3.GPUBlendOp;
+	inline function get_alpha_blend_op():sdl3.GPUBlendOp return getI32(20);
+	inline function set_alpha_blend_op(v:sdl3.GPUBlendOp):sdl3.GPUBlendOp { setI32(20, v); return v; }
+	public var color_write_mask(get, set):sdl3.GPUColorComponentFlags;
+	inline function get_color_write_mask():sdl3.GPUColorComponentFlags return getU8(24);
+	inline function set_color_write_mask(v:sdl3.GPUColorComponentFlags):sdl3.GPUColorComponentFlags { setU8(24, v); return v; }
 	public var enable_blend(get, set):Bool;
 	inline function get_enable_blend():Bool return getBool(25);
 	inline function set_enable_blend(v:Bool):Bool { setBool(25, v); return v; }

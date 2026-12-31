@@ -6,14 +6,14 @@ class HapticLeftRight extends sdl3.Mem {
 	public static inline final SIZE = 12;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 12);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):HapticLeftRight return view(new HapticLeftRight(0), index * SIZE);
 
-	public var type(get, set):HapticEffectType;
-	inline function get_type():HapticEffectType return getU16(0);
-	inline function set_type(v:HapticEffectType):HapticEffectType { setU16(0, v); return v; }
+	public var type(get, set):sdl3.HapticEffectType;
+	inline function get_type():sdl3.HapticEffectType return getU16(0);
+	inline function set_type(v:sdl3.HapticEffectType):sdl3.HapticEffectType { setU16(0, v); return v; }
 	public var length(get, set):Int;
 	inline function get_length():Int return getI32(4);
 	inline function set_length(v:Int):Int { setI32(4, v); return v; }

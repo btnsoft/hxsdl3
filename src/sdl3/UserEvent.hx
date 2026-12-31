@@ -3,10 +3,11 @@ package sdl3;
 
 /** A user-defined event type (event.user.*) **/
 class UserEvent extends sdl3.Mem {
-	public static inline final SIZE = 40;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(40, 32, 32);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(40, 32, 32));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):UserEvent return view(new UserEvent(0), index * SIZE);
@@ -17,16 +18,16 @@ class UserEvent extends sdl3.Mem {
 	public var timestamp(get, set):haxe.Int64;
 	inline function get_timestamp():haxe.Int64 return getI64(8);
 	inline function set_timestamp(v:haxe.Int64):haxe.Int64 { setI64(8, v); return v; }
-	public var windowID(get, set):WindowID;
-	inline function get_windowID():WindowID return getI32(16);
-	inline function set_windowID(v:WindowID):WindowID { setI32(16, v); return v; }
+	public var windowID(get, set):sdl3.WindowID;
+	inline function get_windowID():sdl3.WindowID return getI32(16);
+	inline function set_windowID(v:sdl3.WindowID):sdl3.WindowID { setI32(16, v); return v; }
 	public var code(get, set):Int;
 	inline function get_code():Int return getI32(20);
 	inline function set_code(v:Int):Int { setI32(20, v); return v; }
 	public var data1(get, set):Null<sdl3.Data>;
-	inline function get_data1():Null<sdl3.Data> { final address = getPtr(24); return address == null ? null : sdl3.Mem.wrap(new sdl3.Mem(0), address); }
+	inline function get_data1():Null<sdl3.Data> return sdl3.Mem.wrap(new sdl3.Mem(0), getPtr(24));
 	inline function set_data1(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(24, v); return v; }
 	public var data2(get, set):Null<sdl3.Data>;
-	inline function get_data2():Null<sdl3.Data> { final address = getPtr(32); return address == null ? null : sdl3.Mem.wrap(new sdl3.Mem(0), address); }
-	inline function set_data2(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(32, v); return v; }
+	inline function get_data2():Null<sdl3.Data> return sdl3.Mem.wrap(new sdl3.Mem(0), getPtr(sdl3._native.Memory.pick(32, 28, 28)));
+	inline function set_data2(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(sdl3._native.Memory.pick(32, 28, 28), v); return v; }
 }

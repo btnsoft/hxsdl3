@@ -6,21 +6,21 @@ class GPUStencilOpState extends sdl3.Mem {
 	public static inline final SIZE = 16;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 16);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUStencilOpState return view(new GPUStencilOpState(0), index * SIZE);
 
-	public var fail_op(get, set):GPUStencilOp;
-	inline function get_fail_op():GPUStencilOp return getI32(0);
-	inline function set_fail_op(v:GPUStencilOp):GPUStencilOp { setI32(0, v); return v; }
-	public var pass_op(get, set):GPUStencilOp;
-	inline function get_pass_op():GPUStencilOp return getI32(4);
-	inline function set_pass_op(v:GPUStencilOp):GPUStencilOp { setI32(4, v); return v; }
-	public var depth_fail_op(get, set):GPUStencilOp;
-	inline function get_depth_fail_op():GPUStencilOp return getI32(8);
-	inline function set_depth_fail_op(v:GPUStencilOp):GPUStencilOp { setI32(8, v); return v; }
-	public var compare_op(get, set):GPUCompareOp;
-	inline function get_compare_op():GPUCompareOp return getI32(12);
-	inline function set_compare_op(v:GPUCompareOp):GPUCompareOp { setI32(12, v); return v; }
+	public var fail_op(get, set):sdl3.GPUStencilOp;
+	inline function get_fail_op():sdl3.GPUStencilOp return getI32(0);
+	inline function set_fail_op(v:sdl3.GPUStencilOp):sdl3.GPUStencilOp { setI32(0, v); return v; }
+	public var pass_op(get, set):sdl3.GPUStencilOp;
+	inline function get_pass_op():sdl3.GPUStencilOp return getI32(4);
+	inline function set_pass_op(v:sdl3.GPUStencilOp):sdl3.GPUStencilOp { setI32(4, v); return v; }
+	public var depth_fail_op(get, set):sdl3.GPUStencilOp;
+	inline function get_depth_fail_op():sdl3.GPUStencilOp return getI32(8);
+	inline function set_depth_fail_op(v:sdl3.GPUStencilOp):sdl3.GPUStencilOp { setI32(8, v); return v; }
+	public var compare_op(get, set):sdl3.GPUCompareOp;
+	inline function get_compare_op():sdl3.GPUCompareOp return getI32(12);
+	inline function set_compare_op(v:sdl3.GPUCompareOp):sdl3.GPUCompareOp { setI32(12, v); return v; }
 }

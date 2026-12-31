@@ -6,16 +6,16 @@ class HapticConstant extends sdl3.Mem {
 	public static inline final SIZE = 40;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 40);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):HapticConstant return view(new HapticConstant(0), index * SIZE);
 
-	public var type(get, set):HapticEffectType;
-	inline function get_type():HapticEffectType return getU16(0);
-	inline function set_type(v:HapticEffectType):HapticEffectType { setU16(0, v); return v; }
-	public var direction(get, never):HapticDirection;
-	inline function get_direction():HapticDirection return view(new HapticDirection(0), 4);
+	public var type(get, set):sdl3.HapticEffectType;
+	inline function get_type():sdl3.HapticEffectType return getU16(0);
+	inline function set_type(v:sdl3.HapticEffectType):sdl3.HapticEffectType { setU16(0, v); return v; }
+	public var direction(get, never):sdl3.HapticDirection;
+	inline function get_direction():sdl3.HapticDirection return view(new sdl3.HapticDirection(0), 4);
 	public var length(get, set):Int;
 	inline function get_length():Int return getI32(20);
 	inline function set_length(v:Int):Int { setI32(20, v); return v; }
