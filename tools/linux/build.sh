@@ -44,7 +44,7 @@ step_sdl() {
 	# the codecs are separate libraries, loaded when a file needs them, as in the official Windows archives
 	cmake_library SDL3_image -DSDLIMAGE_VENDORED=ON -DSDLIMAGE_DEPS_SHARED=ON -DSDLIMAGE_SAMPLES=OFF -DSDLIMAGE_TESTS=OFF \
 		-DSDLIMAGE_INSTALL=OFF -DSDLIMAGE_STRICT=ON -DSDLIMAGE_JXL=OFF
-	install SDL3_image libavif.so libpng16.so libtiff.so libwebp.so libwebpdemux.so libwebpmux.so
+	install SDL3_image libavif.so libaom.so libdav1d.so libpng16.so libtiff.so libwebp.so libwebpdemux.so libwebpmux.so
 	license SDL3_image avif libavif/LICENSE
 	license SDL3_image aom aom/LICENSE
 	license SDL3_image dav1d dav1d/COPYING
