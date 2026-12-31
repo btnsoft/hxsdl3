@@ -341,56 +341,6 @@ static Uint64 SDLCALL hxsdl_cb_StorageInterface_space_remaining(void *userdata) 
 	HXSDL_LEAVE(result == 0)
 	return (Uint64)result;
 }
-static void SDLCALL hxsdl_cb_VirtualJoystickDesc_Update(void *userdata) {
-	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
-	c();
-	HXSDL_LEAVE(0)
-}
-static void SDLCALL hxsdl_cb_VirtualJoystickDesc_SetPlayerIndex(void *userdata, int player_index) {
-	HXSDL_ENTER((hxsdl_slot *)userdata, 1)
-	c(::Dynamic((int)player_index));
-	HXSDL_LEAVE(0)
-}
-static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_Rumble(void *userdata, Uint16 low_frequency_rumble, Uint16 high_frequency_rumble) {
-	bool result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 2)
-	::Dynamic value = c(::Dynamic((int)low_frequency_rumble), ::Dynamic((int)high_frequency_rumble)); result = value->__ToInt() != 0;
-	HXSDL_LEAVE(result == 0)
-	return (bool)result;
-}
-static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_RumbleTriggers(void *userdata, Uint16 left_rumble, Uint16 right_rumble) {
-	bool result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 3)
-	::Dynamic value = c(::Dynamic((int)left_rumble), ::Dynamic((int)right_rumble)); result = value->__ToInt() != 0;
-	HXSDL_LEAVE(result == 0)
-	return (bool)result;
-}
-static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_SetLED(void *userdata, Uint8 red, Uint8 green, Uint8 blue) {
-	bool result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 4)
-	::Dynamic value = c(::Dynamic((int)red), ::Dynamic((int)green), ::Dynamic((int)blue)); result = value->__ToInt() != 0;
-	HXSDL_LEAVE(result == 0)
-	return (bool)result;
-}
-static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_SendEffect(void *userdata, const void *data, int size) {
-	bool result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 5)
-	::Dynamic value = c(::Dynamic((int)size)); result = value->__ToInt() != 0;
-	HXSDL_LEAVE(result == 0)
-	return (bool)result;
-}
-static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_SetSensorsEnabled(void *userdata, bool enabled) {
-	bool result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 6)
-	::Dynamic value = c(::Dynamic((bool)enabled)); result = value->__ToInt() != 0;
-	HXSDL_LEAVE(result == 0)
-	return (bool)result;
-}
-static void SDLCALL hxsdl_cb_VirtualJoystickDesc_Cleanup(void *userdata) {
-	HXSDL_ENTER((hxsdl_slot *)userdata, 7)
-	c();
-	HXSDL_LEAVE(0)
-}
 static Sint64 SDLCALL hxsdl_cb_IOStreamInterface_size(void *userdata) {
 	int64_t result = 0;
 	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
@@ -432,4 +382,54 @@ static bool SDLCALL hxsdl_cb_IOStreamInterface_close(void *userdata) {
 	::Dynamic value = c(); result = value->__ToInt() != 0;
 	HXSDL_LEAVE(result == 0)
 	return (bool)result;
+}
+static void SDLCALL hxsdl_cb_VirtualJoystickDesc_Update(void *userdata) {
+	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
+	c();
+	HXSDL_LEAVE(0)
+}
+static void SDLCALL hxsdl_cb_VirtualJoystickDesc_SetPlayerIndex(void *userdata, int player_index) {
+	HXSDL_ENTER((hxsdl_slot *)userdata, 1)
+	c(::Dynamic((int)player_index));
+	HXSDL_LEAVE(0)
+}
+static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_Rumble(void *userdata, Uint16 low_frequency_rumble, Uint16 high_frequency_rumble) {
+	bool result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 2)
+	::Dynamic value = c(::Dynamic((int)low_frequency_rumble), ::Dynamic((int)high_frequency_rumble)); result = value->__ToInt() != 0;
+	HXSDL_LEAVE(result == 0)
+	return (bool)result;
+}
+static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_RumbleTriggers(void *userdata, Uint16 left_rumble, Uint16 right_rumble) {
+	bool result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 3)
+	::Dynamic value = c(::Dynamic((int)left_rumble), ::Dynamic((int)right_rumble)); result = value->__ToInt() != 0;
+	HXSDL_LEAVE(result == 0)
+	return (bool)result;
+}
+static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_SetLED(void *userdata, Uint8 red, Uint8 green, Uint8 blue) {
+	bool result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 4)
+	::Dynamic value = c(::Dynamic((int)red), ::Dynamic((int)green), ::Dynamic((int)blue)); result = value->__ToInt() != 0;
+	HXSDL_LEAVE(result == 0)
+	return (bool)result;
+}
+static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_SendEffect(void *userdata, const void *data, int size) {
+	bool result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 5)
+	::Dynamic value = c(hxsdl_box((void *)data), ::Dynamic((int)size)); result = value->__ToInt() != 0;
+	HXSDL_LEAVE(result == 0)
+	return (bool)result;
+}
+static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_SetSensorsEnabled(void *userdata, bool enabled) {
+	bool result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 6)
+	::Dynamic value = c(::Dynamic((bool)enabled)); result = value->__ToInt() != 0;
+	HXSDL_LEAVE(result == 0)
+	return (bool)result;
+}
+static void SDLCALL hxsdl_cb_VirtualJoystickDesc_Cleanup(void *userdata) {
+	HXSDL_ENTER((hxsdl_slot *)userdata, 7)
+	c();
+	HXSDL_LEAVE(0)
 }

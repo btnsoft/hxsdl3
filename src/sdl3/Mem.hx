@@ -113,6 +113,11 @@ class Mem {
 			_root._kept.remove(_offset + at);
 	}
 
+	/** Reads this memory itself as C text up to its `NUL`, for functions that return text as `void *`. **/
+	public function asString():Null<String>
+		return Convert.fromUtf8(ptr);
+
+	/** Reads the C string that a `char *` stored at `at` points to. **/
 	public function getString(at:Int):Null<String>
 		return Convert.fromUtf8(getPtr(at));
 

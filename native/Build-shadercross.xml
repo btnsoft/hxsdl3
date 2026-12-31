@@ -4,4 +4,15 @@
 	<set name="HXSDL3_LINK" value="SDL3_shadercross" />
 	<set name="HXSDL3_PART" value="shadercross" />
 	<include name="${haxelib:hxsdl3}/native/Library.xml" />
+
+	<!-- What the library itself loads, by platform. -->
+	<copyFile name="libspirv-cross-c-shared.dylib" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libspirv-cross-c-shared.dylib" />
+	<copyFile name="libdxcompiler.dylib" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libdxcompiler.dylib" />
+	<copyFile name="libdxil.dylib" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libdxil.dylib" />
+	<copyFile name="libspirv-cross-c-shared.so.0" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libspirv-cross-c-shared.so.0" />
+	<copyFile name="libdxcompiler.so" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libdxcompiler.so" />
+	<copyFile name="libdxil.so" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libdxil.so" />
+	<copyFile name="spirv-cross-c-shared.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/spirv-cross-c-shared.dll" />
+	<copyFile name="dxcompiler.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/dxcompiler.dll" />
+	<copyFile name="dxil.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/dxil.dll" />
 </xml>

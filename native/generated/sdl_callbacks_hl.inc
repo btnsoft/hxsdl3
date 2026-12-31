@@ -395,64 +395,6 @@ static Uint64 SDLCALL hxsdl_cb_StorageInterface_space_remaining(void *userdata) 
 	HXSDL_LEAVE(result == 0)
 	return (Uint64)result;
 }
-static void SDLCALL hxsdl_cb_VirtualJoystickDesc_Update(void *userdata) {
-	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
-	if (c->hasValue) ((void (*)(void *))c->fun)(c->value);
-	else ((void (*)(void))c->fun)();
-	HXSDL_LEAVE(0)
-}
-static void SDLCALL hxsdl_cb_VirtualJoystickDesc_SetPlayerIndex(void *userdata, int player_index) {
-	HXSDL_ENTER((hxsdl_slot *)userdata, 1)
-	if (c->hasValue) ((void (*)(void *, int))c->fun)(c->value, (int)player_index);
-	else ((void (*)(int))c->fun)((int)player_index);
-	HXSDL_LEAVE(0)
-}
-static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_Rumble(void *userdata, Uint16 low_frequency_rumble, Uint16 high_frequency_rumble) {
-	volatile bool result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 2)
-	if (c->hasValue) result = ((bool (*)(void *, int, int))c->fun)(c->value, (int)low_frequency_rumble, (int)high_frequency_rumble);
-	else result = ((bool (*)(int, int))c->fun)((int)low_frequency_rumble, (int)high_frequency_rumble);
-	HXSDL_LEAVE(result == 0)
-	return (bool)result;
-}
-static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_RumbleTriggers(void *userdata, Uint16 left_rumble, Uint16 right_rumble) {
-	volatile bool result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 3)
-	if (c->hasValue) result = ((bool (*)(void *, int, int))c->fun)(c->value, (int)left_rumble, (int)right_rumble);
-	else result = ((bool (*)(int, int))c->fun)((int)left_rumble, (int)right_rumble);
-	HXSDL_LEAVE(result == 0)
-	return (bool)result;
-}
-static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_SetLED(void *userdata, Uint8 red, Uint8 green, Uint8 blue) {
-	volatile bool result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 4)
-	if (c->hasValue) result = ((bool (*)(void *, int, int, int))c->fun)(c->value, (int)red, (int)green, (int)blue);
-	else result = ((bool (*)(int, int, int))c->fun)((int)red, (int)green, (int)blue);
-	HXSDL_LEAVE(result == 0)
-	return (bool)result;
-}
-static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_SendEffect(void *userdata, const void *data, int size) {
-	volatile bool result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 5)
-	if (c->hasValue) result = ((bool (*)(void *, int))c->fun)(c->value, (int)size);
-	else result = ((bool (*)(int))c->fun)((int)size);
-	HXSDL_LEAVE(result == 0)
-	return (bool)result;
-}
-static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_SetSensorsEnabled(void *userdata, bool enabled) {
-	volatile bool result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 6)
-	if (c->hasValue) result = ((bool (*)(void *, bool))c->fun)(c->value, (bool)enabled);
-	else result = ((bool (*)(bool))c->fun)((bool)enabled);
-	HXSDL_LEAVE(result == 0)
-	return (bool)result;
-}
-static void SDLCALL hxsdl_cb_VirtualJoystickDesc_Cleanup(void *userdata) {
-	HXSDL_ENTER((hxsdl_slot *)userdata, 7)
-	if (c->hasValue) ((void (*)(void *))c->fun)(c->value);
-	else ((void (*)(void))c->fun)();
-	HXSDL_LEAVE(0)
-}
 static Sint64 SDLCALL hxsdl_cb_IOStreamInterface_size(void *userdata) {
 	volatile int64_t result = 0;
 	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
@@ -500,4 +442,62 @@ static bool SDLCALL hxsdl_cb_IOStreamInterface_close(void *userdata) {
 	else result = ((bool (*)(void))c->fun)();
 	HXSDL_LEAVE(result == 0)
 	return (bool)result;
+}
+static void SDLCALL hxsdl_cb_VirtualJoystickDesc_Update(void *userdata) {
+	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
+	if (c->hasValue) ((void (*)(void *))c->fun)(c->value);
+	else ((void (*)(void))c->fun)();
+	HXSDL_LEAVE(0)
+}
+static void SDLCALL hxsdl_cb_VirtualJoystickDesc_SetPlayerIndex(void *userdata, int player_index) {
+	HXSDL_ENTER((hxsdl_slot *)userdata, 1)
+	if (c->hasValue) ((void (*)(void *, int))c->fun)(c->value, (int)player_index);
+	else ((void (*)(int))c->fun)((int)player_index);
+	HXSDL_LEAVE(0)
+}
+static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_Rumble(void *userdata, Uint16 low_frequency_rumble, Uint16 high_frequency_rumble) {
+	volatile bool result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 2)
+	if (c->hasValue) result = ((bool (*)(void *, int, int))c->fun)(c->value, (int)low_frequency_rumble, (int)high_frequency_rumble);
+	else result = ((bool (*)(int, int))c->fun)((int)low_frequency_rumble, (int)high_frequency_rumble);
+	HXSDL_LEAVE(result == 0)
+	return (bool)result;
+}
+static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_RumbleTriggers(void *userdata, Uint16 left_rumble, Uint16 right_rumble) {
+	volatile bool result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 3)
+	if (c->hasValue) result = ((bool (*)(void *, int, int))c->fun)(c->value, (int)left_rumble, (int)right_rumble);
+	else result = ((bool (*)(int, int))c->fun)((int)left_rumble, (int)right_rumble);
+	HXSDL_LEAVE(result == 0)
+	return (bool)result;
+}
+static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_SetLED(void *userdata, Uint8 red, Uint8 green, Uint8 blue) {
+	volatile bool result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 4)
+	if (c->hasValue) result = ((bool (*)(void *, int, int, int))c->fun)(c->value, (int)red, (int)green, (int)blue);
+	else result = ((bool (*)(int, int, int))c->fun)((int)red, (int)green, (int)blue);
+	HXSDL_LEAVE(result == 0)
+	return (bool)result;
+}
+static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_SendEffect(void *userdata, const void *data, int size) {
+	volatile bool result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 5)
+	if (c->hasValue) result = ((bool (*)(void *, void *, int))c->fun)(c->value, (void *)data, (int)size);
+	else result = ((bool (*)(void *, int))c->fun)((void *)data, (int)size);
+	HXSDL_LEAVE(result == 0)
+	return (bool)result;
+}
+static bool SDLCALL hxsdl_cb_VirtualJoystickDesc_SetSensorsEnabled(void *userdata, bool enabled) {
+	volatile bool result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 6)
+	if (c->hasValue) result = ((bool (*)(void *, bool))c->fun)(c->value, (bool)enabled);
+	else result = ((bool (*)(bool))c->fun)((bool)enabled);
+	HXSDL_LEAVE(result == 0)
+	return (bool)result;
+}
+static void SDLCALL hxsdl_cb_VirtualJoystickDesc_Cleanup(void *userdata) {
+	HXSDL_ENTER((hxsdl_slot *)userdata, 7)
+	if (c->hasValue) ((void (*)(void *))c->fun)(c->value);
+	else ((void (*)(void))c->fun)();
+	HXSDL_LEAVE(0)
 }

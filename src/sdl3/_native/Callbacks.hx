@@ -81,8 +81,18 @@ class Timer {
 	public function start(closure:Dynamic):Ptr
 		return slot = Callbacks.slot([closure], 0, true);
 
-	/** Called by the timer's closure before it returns 0. **/
-	public function end():Void {
+	/** Passes on what the closure returned: the next interval, or 0 to end the timer. **/
+	public overload extern inline function next(interval:Int):Int {
+		if (interval == 0) end();
+		return interval;
+	}
+
+	public overload extern inline function next(interval:I64):I64 {
+		if (Convert.fromNative64(interval) == 0) end();
+		return interval;
+	}
+
+	function end():Void {
 		mutex.acquire();
 		ended = true;
 		if (id != 0) running.remove(id);
