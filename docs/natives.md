@@ -77,7 +77,7 @@ The Windows files and the other Android files are the original ones.
 | SDL_ttf on Linux, Android 64-bit | `SDLTTF_VENDORED=ON`, `SDLTTF_STRICT=ON`; Android: `-z max-page-size=16384`, C++ runtime linked in | as above |
 | SDL_mixer on Linux | `SDLMIXER_VENDORED=ON`, `SDLMIXER_STRICT=ON`, `SDLMIXER_FLAC_LIBFLAC=OFF`, `SDLMIXER_MP3_MPG123=OFF`, `SDLMIXER_VORBIS_VORBISFILE=OFF` | the decoders inside SDL_mixer read these formats, as in the official Windows files |
 | SDL_net on Linux | none | |
-| SDL_shadercross | `SDLSHADERCROSS_STATIC=OFF`, `SDLSHADERCROSS_CLI=OFF`; `SDLSHADERCROSS_VENDORED=ON` except on Windows | only the shared library is used |
+| SDL_shadercross | `SDLSHADERCROSS_STATIC=OFF`, `SDLSHADERCROSS_CLI=OFF`; `SDLSHADERCROSS_VENDORED=ON` except on Windows; macOS: arm64 and x86_64 for macOS 11; Windows: C++ runtime linked in | only the shared library is used |
 | SPIRV-Cross | shared; Windows: C++ runtime linked in | no Visual C++ redistributable needed |
-| DXC on macOS and Linux | the options that SDL_shadercross sets | |
+| DXC on macOS and Linux | the options that SDL_shadercross sets; linux-arm64 takes the code generator (tablegen) from a separate x64 build | it is a cross build |
 | DXC on Windows | not built: Microsoft's release 1.9.2602, the one that SDL_shadercross pins | |
