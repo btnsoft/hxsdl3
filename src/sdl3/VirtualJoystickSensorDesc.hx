@@ -6,14 +6,14 @@ class VirtualJoystickSensorDesc extends sdl3.Mem {
 	public static inline final SIZE = 8;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 8);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):VirtualJoystickSensorDesc return view(new VirtualJoystickSensorDesc(0), index * SIZE);
 
-	public var type(get, set):SensorType;
-	inline function get_type():SensorType return getI32(0);
-	inline function set_type(v:SensorType):SensorType { setI32(0, v); return v; }
+	public var type(get, set):sdl3.SensorType;
+	inline function get_type():sdl3.SensorType return getI32(0);
+	inline function set_type(v:sdl3.SensorType):sdl3.SensorType { setI32(0, v); return v; }
 	public var rate(get, set):Float;
 	inline function get_rate():Float return getF32(4);
 	inline function set_rate(v:Float):Float { setF32(4, v); return v; }

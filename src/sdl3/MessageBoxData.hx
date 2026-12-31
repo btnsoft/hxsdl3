@@ -3,33 +3,34 @@ package sdl3;
 
 /** MessageBox structure containing title, text, window, etc. **/
 class MessageBoxData extends sdl3.Mem {
-	public static inline final SIZE = 56;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(56, 28, 28);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(56, 28, 28));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):MessageBoxData return view(new MessageBoxData(0), index * SIZE);
 
-	public var flags(get, set):MessageBoxFlags;
-	inline function get_flags():MessageBoxFlags return getI32(0);
-	inline function set_flags(v:MessageBoxFlags):MessageBoxFlags { setI32(0, v); return v; }
-	public var window(get, set):Window;
-	inline function get_window():Window return new Window(getPtr(8));
-	inline function set_window(v:Window):Window { setPtr(8, v.ptr); return v; }
+	public var flags(get, set):sdl3.MessageBoxFlags;
+	inline function get_flags():sdl3.MessageBoxFlags return getI32(0);
+	inline function set_flags(v:sdl3.MessageBoxFlags):sdl3.MessageBoxFlags { setI32(0, v); return v; }
+	public var window(get, set):sdl3.Window;
+	inline function get_window():sdl3.Window return new sdl3.Window(getPtr(sdl3._native.Memory.pick(8, 4, 4)));
+	inline function set_window(v:sdl3.Window):sdl3.Window { setPtr(sdl3._native.Memory.pick(8, 4, 4), v.ptr); return v; }
 	public var title(get, set):Null<String>;
-	inline function get_title():Null<String> return getString(16);
-	inline function set_title(v:Null<String>):Null<String> { setString(16, v); return v; }
+	inline function get_title():Null<String> return getString(sdl3._native.Memory.pick(16, 8, 8));
+	inline function set_title(v:Null<String>):Null<String> { setString(sdl3._native.Memory.pick(16, 8, 8), v); return v; }
 	public var message(get, set):Null<String>;
-	inline function get_message():Null<String> return getString(24);
-	inline function set_message(v:Null<String>):Null<String> { setString(24, v); return v; }
+	inline function get_message():Null<String> return getString(sdl3._native.Memory.pick(24, 12, 12));
+	inline function set_message(v:Null<String>):Null<String> { setString(sdl3._native.Memory.pick(24, 12, 12), v); return v; }
 	public var numbuttons(get, set):Int;
-	inline function get_numbuttons():Int return getI32(32);
-	inline function set_numbuttons(v:Int):Int { setI32(32, v); return v; }
-	public var buttons(get, set):Null<MessageBoxButtonData>;
-	inline function get_buttons():Null<MessageBoxButtonData> { final address = getPtr(40); return address == null ? null : sdl3.Mem.wrap(new MessageBoxButtonData(0), address); }
-	inline function set_buttons(v:Null<MessageBoxButtonData>):Null<MessageBoxButtonData> { setMem(40, v); return v; }
-	public var colorScheme(get, set):Null<MessageBoxColorScheme>;
-	inline function get_colorScheme():Null<MessageBoxColorScheme> { final address = getPtr(48); return address == null ? null : sdl3.Mem.wrap(new MessageBoxColorScheme(0), address); }
-	inline function set_colorScheme(v:Null<MessageBoxColorScheme>):Null<MessageBoxColorScheme> { setMem(48, v); return v; }
+	inline function get_numbuttons():Int return getI32(sdl3._native.Memory.pick(32, 16, 16));
+	inline function set_numbuttons(v:Int):Int { setI32(sdl3._native.Memory.pick(32, 16, 16), v); return v; }
+	public var buttons(get, set):Null<sdl3.MessageBoxButtonData>;
+	inline function get_buttons():Null<sdl3.MessageBoxButtonData> return sdl3.Mem.wrap(new sdl3.MessageBoxButtonData(0), getPtr(sdl3._native.Memory.pick(40, 20, 20)));
+	inline function set_buttons(v:Null<sdl3.MessageBoxButtonData>):Null<sdl3.MessageBoxButtonData> { setMem(sdl3._native.Memory.pick(40, 20, 20), v); return v; }
+	public var colorScheme(get, set):Null<sdl3.MessageBoxColorScheme>;
+	inline function get_colorScheme():Null<sdl3.MessageBoxColorScheme> return sdl3.Mem.wrap(new sdl3.MessageBoxColorScheme(0), getPtr(sdl3._native.Memory.pick(48, 24, 24)));
+	inline function set_colorScheme(v:Null<sdl3.MessageBoxColorScheme>):Null<sdl3.MessageBoxColorScheme> { setMem(sdl3._native.Memory.pick(48, 24, 24), v); return v; }
 }

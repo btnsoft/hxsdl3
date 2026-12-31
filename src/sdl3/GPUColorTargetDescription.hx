@@ -6,14 +6,14 @@ class GPUColorTargetDescription extends sdl3.Mem {
 	public static inline final SIZE = 36;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 36);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUColorTargetDescription return view(new GPUColorTargetDescription(0), index * SIZE);
 
-	public var format(get, set):GPUTextureFormat;
-	inline function get_format():GPUTextureFormat return getI32(0);
-	inline function set_format(v:GPUTextureFormat):GPUTextureFormat { setI32(0, v); return v; }
-	public var blend_state(get, never):GPUColorTargetBlendState;
-	inline function get_blend_state():GPUColorTargetBlendState return view(new GPUColorTargetBlendState(0), 4);
+	public var format(get, set):sdl3.GPUTextureFormat;
+	inline function get_format():sdl3.GPUTextureFormat return getI32(0);
+	inline function set_format(v:sdl3.GPUTextureFormat):sdl3.GPUTextureFormat { setI32(0, v); return v; }
+	public var blend_state(get, never):sdl3.GPUColorTargetBlendState;
+	inline function get_blend_state():sdl3.GPUColorTargetBlendState return view(new sdl3.GPUColorTargetBlendState(0), 4);
 }

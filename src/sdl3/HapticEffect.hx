@@ -3,27 +3,28 @@ package sdl3;
 
 /** The generic template for any haptic effect. **/
 class HapticEffect extends sdl3.Mem {
-	public static inline final SIZE = 72;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(72, 68, 68);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(72, 68, 68));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):HapticEffect return view(new HapticEffect(0), index * SIZE);
 
-	public var type(get, set):HapticEffectType;
-	inline function get_type():HapticEffectType return getU16(0);
-	inline function set_type(v:HapticEffectType):HapticEffectType { setU16(0, v); return v; }
-	public var constant(get, never):HapticConstant;
-	inline function get_constant():HapticConstant return view(new HapticConstant(0), 0);
-	public var periodic(get, never):HapticPeriodic;
-	inline function get_periodic():HapticPeriodic return view(new HapticPeriodic(0), 0);
-	public var condition(get, never):HapticCondition;
-	inline function get_condition():HapticCondition return view(new HapticCondition(0), 0);
-	public var ramp(get, never):HapticRamp;
-	inline function get_ramp():HapticRamp return view(new HapticRamp(0), 0);
-	public var leftright(get, never):HapticLeftRight;
-	inline function get_leftright():HapticLeftRight return view(new HapticLeftRight(0), 0);
-	public var custom(get, never):HapticCustom;
-	inline function get_custom():HapticCustom return view(new HapticCustom(0), 0);
+	public var type(get, set):sdl3.HapticEffectType;
+	inline function get_type():sdl3.HapticEffectType return getU16(0);
+	inline function set_type(v:sdl3.HapticEffectType):sdl3.HapticEffectType { setU16(0, v); return v; }
+	public var constant(get, never):sdl3.HapticConstant;
+	inline function get_constant():sdl3.HapticConstant return view(new sdl3.HapticConstant(0), 0);
+	public var periodic(get, never):sdl3.HapticPeriodic;
+	inline function get_periodic():sdl3.HapticPeriodic return view(new sdl3.HapticPeriodic(0), 0);
+	public var condition(get, never):sdl3.HapticCondition;
+	inline function get_condition():sdl3.HapticCondition return view(new sdl3.HapticCondition(0), 0);
+	public var ramp(get, never):sdl3.HapticRamp;
+	inline function get_ramp():sdl3.HapticRamp return view(new sdl3.HapticRamp(0), 0);
+	public var leftright(get, never):sdl3.HapticLeftRight;
+	inline function get_leftright():sdl3.HapticLeftRight return view(new sdl3.HapticLeftRight(0), 0);
+	public var custom(get, never):sdl3.HapticCustom;
+	inline function get_custom():sdl3.HapticCustom return view(new sdl3.HapticCustom(0), 0);
 }

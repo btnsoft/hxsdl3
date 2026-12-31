@@ -3,24 +3,25 @@ package sdl3;
 
 /** A structure specifying the parameters of a graphics pipeline vertex input state. **/
 class GPUVertexInputState extends sdl3.Mem {
-	public static inline final SIZE = 32;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(32, 16, 16);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(32, 16, 16));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUVertexInputState return view(new GPUVertexInputState(0), index * SIZE);
 
-	public var vertex_buffer_descriptions(get, set):Null<GPUVertexBufferDescription>;
-	inline function get_vertex_buffer_descriptions():Null<GPUVertexBufferDescription> { final address = getPtr(0); return address == null ? null : sdl3.Mem.wrap(new GPUVertexBufferDescription(0), address); }
-	inline function set_vertex_buffer_descriptions(v:Null<GPUVertexBufferDescription>):Null<GPUVertexBufferDescription> { setMem(0, v); return v; }
+	public var vertex_buffer_descriptions(get, set):Null<sdl3.GPUVertexBufferDescription>;
+	inline function get_vertex_buffer_descriptions():Null<sdl3.GPUVertexBufferDescription> return sdl3.Mem.wrap(new sdl3.GPUVertexBufferDescription(0), getPtr(0));
+	inline function set_vertex_buffer_descriptions(v:Null<sdl3.GPUVertexBufferDescription>):Null<sdl3.GPUVertexBufferDescription> { setMem(0, v); return v; }
 	public var num_vertex_buffers(get, set):Int;
-	inline function get_num_vertex_buffers():Int return getI32(8);
-	inline function set_num_vertex_buffers(v:Int):Int { setI32(8, v); return v; }
-	public var vertex_attributes(get, set):Null<GPUVertexAttribute>;
-	inline function get_vertex_attributes():Null<GPUVertexAttribute> { final address = getPtr(16); return address == null ? null : sdl3.Mem.wrap(new GPUVertexAttribute(0), address); }
-	inline function set_vertex_attributes(v:Null<GPUVertexAttribute>):Null<GPUVertexAttribute> { setMem(16, v); return v; }
+	inline function get_num_vertex_buffers():Int return getI32(sdl3._native.Memory.pick(8, 4, 4));
+	inline function set_num_vertex_buffers(v:Int):Int { setI32(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
+	public var vertex_attributes(get, set):Null<sdl3.GPUVertexAttribute>;
+	inline function get_vertex_attributes():Null<sdl3.GPUVertexAttribute> return sdl3.Mem.wrap(new sdl3.GPUVertexAttribute(0), getPtr(sdl3._native.Memory.pick(16, 8, 8)));
+	inline function set_vertex_attributes(v:Null<sdl3.GPUVertexAttribute>):Null<sdl3.GPUVertexAttribute> { setMem(sdl3._native.Memory.pick(16, 8, 8), v); return v; }
 	public var num_vertex_attributes(get, set):Int;
-	inline function get_num_vertex_attributes():Int return getI32(24);
-	inline function set_num_vertex_attributes(v:Int):Int { setI32(24, v); return v; }
+	inline function get_num_vertex_attributes():Int return getI32(sdl3._native.Memory.pick(24, 12, 12));
+	inline function set_num_vertex_attributes(v:Int):Int { setI32(sdl3._native.Memory.pick(24, 12, 12), v); return v; }
 }

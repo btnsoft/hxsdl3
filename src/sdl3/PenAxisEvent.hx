@@ -6,39 +6,39 @@ class PenAxisEvent extends sdl3.Mem {
 	public static inline final SIZE = 48;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 48);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):PenAxisEvent return view(new PenAxisEvent(0), index * SIZE);
 
-	public var type(get, set):EventType;
-	inline function get_type():EventType return getI32(0);
-	inline function set_type(v:EventType):EventType { setI32(0, v); return v; }
+	public var type(get, set):sdl3.EventType;
+	inline function get_type():sdl3.EventType return getI32(0);
+	inline function set_type(v:sdl3.EventType):sdl3.EventType { setI32(0, v); return v; }
 	public var timestamp(get, set):haxe.Int64;
 	inline function get_timestamp():haxe.Int64 return getI64(8);
 	inline function set_timestamp(v:haxe.Int64):haxe.Int64 { setI64(8, v); return v; }
-	public var windowID(get, set):WindowID;
-	inline function get_windowID():WindowID return getI32(16);
-	inline function set_windowID(v:WindowID):WindowID { setI32(16, v); return v; }
-	public var which(get, set):PenID;
-	inline function get_which():PenID return getI32(20);
-	inline function set_which(v:PenID):PenID { setI32(20, v); return v; }
-	public var pen_state(get, set):PenInputFlags;
-	inline function get_pen_state():PenInputFlags return getI32(24);
-	inline function set_pen_state(v:PenInputFlags):PenInputFlags { setI32(24, v); return v; }
+	public var windowID(get, set):sdl3.WindowID;
+	inline function get_windowID():sdl3.WindowID return getI32(16);
+	inline function set_windowID(v:sdl3.WindowID):sdl3.WindowID { setI32(16, v); return v; }
+	public var which(get, set):sdl3.PenID;
+	inline function get_which():sdl3.PenID return getI32(20);
+	inline function set_which(v:sdl3.PenID):sdl3.PenID { setI32(20, v); return v; }
+	public var pen_state(get, set):sdl3.PenInputFlags;
+	inline function get_pen_state():sdl3.PenInputFlags return getI32(24);
+	inline function set_pen_state(v:sdl3.PenInputFlags):sdl3.PenInputFlags { setI32(24, v); return v; }
 	public var x(get, set):Float;
 	inline function get_x():Float return getF32(28);
 	inline function set_x(v:Float):Float { setF32(28, v); return v; }
 	public var y(get, set):Float;
 	inline function get_y():Float return getF32(32);
 	inline function set_y(v:Float):Float { setF32(32, v); return v; }
-	public var axis(get, set):PenAxis;
-	inline function get_axis():PenAxis return getI32(36);
-	inline function set_axis(v:PenAxis):PenAxis { setI32(36, v); return v; }
+	public var axis(get, set):sdl3.PenAxis;
+	inline function get_axis():sdl3.PenAxis return getI32(36);
+	inline function set_axis(v:sdl3.PenAxis):sdl3.PenAxis { setI32(36, v); return v; }
 	public var value(get, set):Float;
 	inline function get_value():Float return getF32(40);
 	inline function set_value(v:Float):Float { setF32(40, v); return v; }
-	public var device_type(get, set):PenDeviceType;
-	inline function get_device_type():PenDeviceType return getI32(44);
-	inline function set_device_type(v:PenDeviceType):PenDeviceType { setI32(44, v); return v; }
+	public var device_type(get, set):sdl3.PenDeviceType;
+	inline function get_device_type():sdl3.PenDeviceType return getI32(44);
+	inline function set_device_type(v:sdl3.PenDeviceType):sdl3.PenDeviceType { setI32(44, v); return v; }
 }

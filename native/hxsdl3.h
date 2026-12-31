@@ -10,10 +10,24 @@
 struct hxsdl_opaque { unsigned char byte; };
 inline bool operator==(const ::cpp::Pointer<hxsdl_opaque> &a, const ::cpp::Pointer<hxsdl_opaque> &b) { return a.ptr == b.ptr; }
 
-#define HXSDL_NAME(name) hxsdl_##name
+/* Offsets that differ between 64-bit, 32-bit, and 32-bit x86 outside Windows. */
+#if defined(__LP64__) || defined(_WIN64) || defined(__aarch64__) || defined(__x86_64__)
+#define HXSDL_PICK(wide, narrow, x86) (wide)
+#elif defined(__i386__) && !defined(_WIN32)
+#define HXSDL_PICK(wide, narrow, x86) (x86)
+#else
+#define HXSDL_PICK(wide, narrow, x86) (narrow)
+#endif
+
+#define HXSDL_NAME(name) hxsdl3_##name
 #define HXSDL_API extern "C"
-#include "generated/functions.h"
+#include "generated/sdl_functions.h"
 #undef HXSDL_API
+#undef HXSDL_NAME
+
+extern "C" void *hxsdl3_slot_create(int count, int final, bool until_zero);
+void hxsdl3_slot_set(void *slot, int index, ::Dynamic closure);
+extern "C" void hxsdl3_slot_release(void *slot);
 
 static inline void *hxsdl_mem_alloc(int size) { return calloc(1, (size_t)size); }
 static inline void hxsdl_mem_free(void *p) { free(p); }
@@ -30,6 +44,19 @@ HXSDL_ACCESS(f32, float, double)
 HXSDL_ACCESS(f64, double, double)
 HXSDL_ACCESS(ptr, void *, void *)
 #undef HXSDL_ACCESS
+
+static inline ::cpp::Int64 hxsdl_mem_get_size(void *p, int at) { size_t v; memcpy(&v, (char *)p + at, sizeof(v)); return (::cpp::Int64)v; }
+static inline void hxsdl_mem_set_size(void *p, int at, ::cpp::Int64 x) { size_t v = (size_t)x; memcpy((char *)p + at, &v, sizeof(v)); }
+static inline ::cpp::Int64 hxsdl_mem_address(void *p) { return (::cpp::Int64)(intptr_t)p; }
+
+/* Makes the compiler hold on to an object until here, so that the collector sees it on the stack. */
+#if defined(_MSC_VER)
+#include <intrin.h>
+static __forceinline void hxsdl_keep_pointer(const void *p) { const void *volatile kept = p; (void)kept; _ReadWriteBarrier(); }
+#else
+static inline void hxsdl_keep_pointer(const void *p) { __asm__ volatile("" : : "r"(p) : "memory"); }
+#endif
+static inline void hxsdl_keep(const ::Dynamic &object) { hxsdl_keep_pointer(object.mPtr); }
 
 static inline void *hxsdl_mem_of_array(::Array<unsigned char> a) { return a->length ? (void *)a->Pointer() : 0; }
 static inline void *hxsdl_to_utf8(::String s) { return s.raw_ptr() ? (void *)s.utf8_str() : 0; }

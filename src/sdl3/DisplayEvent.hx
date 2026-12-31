@@ -3,23 +3,24 @@ package sdl3;
 
 /** Display state change event data (event.display.*) **/
 class DisplayEvent extends sdl3.Mem {
-	public static inline final SIZE = 32;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(32, 32, 28);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(32, 32, 28));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):DisplayEvent return view(new DisplayEvent(0), index * SIZE);
 
-	public var type(get, set):EventType;
-	inline function get_type():EventType return getI32(0);
-	inline function set_type(v:EventType):EventType { setI32(0, v); return v; }
+	public var type(get, set):sdl3.EventType;
+	inline function get_type():sdl3.EventType return getI32(0);
+	inline function set_type(v:sdl3.EventType):sdl3.EventType { setI32(0, v); return v; }
 	public var timestamp(get, set):haxe.Int64;
 	inline function get_timestamp():haxe.Int64 return getI64(8);
 	inline function set_timestamp(v:haxe.Int64):haxe.Int64 { setI64(8, v); return v; }
-	public var displayID(get, set):DisplayID;
-	inline function get_displayID():DisplayID return getI32(16);
-	inline function set_displayID(v:DisplayID):DisplayID { setI32(16, v); return v; }
+	public var displayID(get, set):sdl3.DisplayID;
+	inline function get_displayID():sdl3.DisplayID return getI32(16);
+	inline function set_displayID(v:sdl3.DisplayID):sdl3.DisplayID { setI32(16, v); return v; }
 	public var data1(get, set):Int;
 	inline function get_data1():Int return getI32(20);
 	inline function set_data1(v:Int):Int { setI32(20, v); return v; }

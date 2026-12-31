@@ -3,39 +3,40 @@ package sdl3;
 
 /** A structure specifying a region of a texture. **/
 class GPUTextureRegion extends sdl3.Mem {
-	public static inline final SIZE = 40;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(40, 36, 36);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(40, 36, 36));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUTextureRegion return view(new GPUTextureRegion(0), index * SIZE);
 
-	public var texture(get, set):GPUTexture;
-	inline function get_texture():GPUTexture return new GPUTexture(getPtr(0));
-	inline function set_texture(v:GPUTexture):GPUTexture { setPtr(0, v.ptr); return v; }
+	public var texture(get, set):sdl3.GPUTexture;
+	inline function get_texture():sdl3.GPUTexture return new sdl3.GPUTexture(getPtr(0));
+	inline function set_texture(v:sdl3.GPUTexture):sdl3.GPUTexture { setPtr(0, v.ptr); return v; }
 	public var mip_level(get, set):Int;
-	inline function get_mip_level():Int return getI32(8);
-	inline function set_mip_level(v:Int):Int { setI32(8, v); return v; }
+	inline function get_mip_level():Int return getI32(sdl3._native.Memory.pick(8, 4, 4));
+	inline function set_mip_level(v:Int):Int { setI32(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
 	public var layer(get, set):Int;
-	inline function get_layer():Int return getI32(12);
-	inline function set_layer(v:Int):Int { setI32(12, v); return v; }
+	inline function get_layer():Int return getI32(sdl3._native.Memory.pick(12, 8, 8));
+	inline function set_layer(v:Int):Int { setI32(sdl3._native.Memory.pick(12, 8, 8), v); return v; }
 	public var x(get, set):Int;
-	inline function get_x():Int return getI32(16);
-	inline function set_x(v:Int):Int { setI32(16, v); return v; }
+	inline function get_x():Int return getI32(sdl3._native.Memory.pick(16, 12, 12));
+	inline function set_x(v:Int):Int { setI32(sdl3._native.Memory.pick(16, 12, 12), v); return v; }
 	public var y(get, set):Int;
-	inline function get_y():Int return getI32(20);
-	inline function set_y(v:Int):Int { setI32(20, v); return v; }
+	inline function get_y():Int return getI32(sdl3._native.Memory.pick(20, 16, 16));
+	inline function set_y(v:Int):Int { setI32(sdl3._native.Memory.pick(20, 16, 16), v); return v; }
 	public var z(get, set):Int;
-	inline function get_z():Int return getI32(24);
-	inline function set_z(v:Int):Int { setI32(24, v); return v; }
+	inline function get_z():Int return getI32(sdl3._native.Memory.pick(24, 20, 20));
+	inline function set_z(v:Int):Int { setI32(sdl3._native.Memory.pick(24, 20, 20), v); return v; }
 	public var w(get, set):Int;
-	inline function get_w():Int return getI32(28);
-	inline function set_w(v:Int):Int { setI32(28, v); return v; }
+	inline function get_w():Int return getI32(sdl3._native.Memory.pick(28, 24, 24));
+	inline function set_w(v:Int):Int { setI32(sdl3._native.Memory.pick(28, 24, 24), v); return v; }
 	public var h(get, set):Int;
-	inline function get_h():Int return getI32(32);
-	inline function set_h(v:Int):Int { setI32(32, v); return v; }
+	inline function get_h():Int return getI32(sdl3._native.Memory.pick(32, 28, 28));
+	inline function set_h(v:Int):Int { setI32(sdl3._native.Memory.pick(32, 28, 28), v); return v; }
 	public var d(get, set):Int;
-	inline function get_d():Int return getI32(36);
-	inline function set_d(v:Int):Int { setI32(36, v); return v; }
+	inline function get_d():Int return getI32(sdl3._native.Memory.pick(36, 32, 32));
+	inline function set_d(v:Int):Int { setI32(sdl3._native.Memory.pick(36, 32, 32), v); return v; }
 }

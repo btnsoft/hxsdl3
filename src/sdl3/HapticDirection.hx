@@ -6,14 +6,14 @@ class HapticDirection extends sdl3.Mem {
 	public static inline final SIZE = 16;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 16);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):HapticDirection return view(new HapticDirection(0), index * SIZE);
 
-	public var type(get, set):HapticDirectionType;
-	inline function get_type():HapticDirectionType return getU8(0);
-	inline function set_type(v:HapticDirectionType):HapticDirectionType { setU8(0, v); return v; }
+	public var type(get, set):sdl3.HapticDirectionType;
+	inline function get_type():sdl3.HapticDirectionType return getU8(0);
+	inline function set_type(v:sdl3.HapticDirectionType):sdl3.HapticDirectionType { setU8(0, v); return v; }
 	public var dir(get, never):sdl3.Int32Ref;
 	inline function get_dir():sdl3.Int32Ref return view(new sdl3.Int32Ref(0), 4);
 }

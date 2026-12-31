@@ -1,0 +1,7 @@
+<xml>
+	<include name="${haxelib:hxsdl3}/native/Build.xml" />
+	<set name="HXSDL3_GLUE" value="hxsdl3_ttf" />
+	<set name="HXSDL3_LINK" value="SDL3_ttf" />
+	<set name="HXSDL3_PART" value="ttf" />
+	<include name="${haxelib:hxsdl3}/native/Library.xml" />
+</xml>

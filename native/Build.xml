@@ -1,36 +1,9 @@
 <xml>
-	<set name="HXSDL3" value="${haxelib:hxsdl3}/native" />
-	<set name="SDL3_LIB" value="${HXSDL3}/lib" unless="SDL3_LIB" />
-	<files id="haxe">
-		<compilerflag value="-I${HXSDL3}" />
-	</files>
-	<files id="__main__">
-		<compilerflag value="-I${HXSDL3}" />
-	</files>
-	<files id="__lib__">
-		<compilerflag value="-I${HXSDL3}" />
-	</files>
-	<files id="hxsdl3">
-		<compilerflag value="-I${HXSDL3}" />
-		<compilerflag value="-I${HXSDL3}/include" />
-		<compilerflag value="-Iinclude" />
-		<file name="${HXSDL3}/hxsdl3_cpp.cpp" />
-	</files>
-	<target id="haxe">
-		<files id="hxsdl3" />
-		<section if="windows">
-			<lib name="${SDL3_LIB}/SDL3.lib" />
-		</section>
-		<section unless="windows">
-			<vflag name="-L" value="${SDL3_LIB}" />
-			<lib name="-lSDL3" />
-		</section>
-		<section if="macos">
-			<vflag name="-Wl,-rpath,@executable_path" value="" />
-			<vflag name="-Wl,-rpath,${SDL3_LIB}" value="" />
-		</section>
-		<section if="linux">
-			<flag value="-Wl,-rpath,$ORIGIN" />
-		</section>
-	</target>
+	<section unless="HXSDL3_CORE">
+		<set name="HXSDL3_CORE" value="1" />
+		<set name="HXSDL3_GLUE" value="hxsdl3" />
+		<set name="HXSDL3_LINK" value="SDL3" />
+		<set name="HXSDL3_PART" value="sdl" />
+		<include name="${haxelib:hxsdl3}/native/Library.xml" />
+	</section>
 </xml>

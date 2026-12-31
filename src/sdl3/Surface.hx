@@ -2,20 +2,21 @@
 package sdl3;
 
 class Surface extends sdl3.Mem {
-	public static inline final SIZE = 48;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(48, 32, 32);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(48, 32, 32));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):Surface return view(new Surface(0), index * SIZE);
 
-	public var flags(get, set):SurfaceFlags;
-	inline function get_flags():SurfaceFlags return getI32(0);
-	inline function set_flags(v:SurfaceFlags):SurfaceFlags { setI32(0, v); return v; }
-	public var format(get, set):PixelFormat;
-	inline function get_format():PixelFormat return getI32(4);
-	inline function set_format(v:PixelFormat):PixelFormat { setI32(4, v); return v; }
+	public var flags(get, set):sdl3.SurfaceFlags;
+	inline function get_flags():sdl3.SurfaceFlags return getI32(0);
+	inline function set_flags(v:sdl3.SurfaceFlags):sdl3.SurfaceFlags { setI32(0, v); return v; }
+	public var format(get, set):sdl3.PixelFormat;
+	inline function get_format():sdl3.PixelFormat return getI32(4);
+	inline function set_format(v:sdl3.PixelFormat):sdl3.PixelFormat { setI32(4, v); return v; }
 	public var w(get, set):Int;
 	inline function get_w():Int return getI32(8);
 	inline function set_w(v:Int):Int { setI32(8, v); return v; }
@@ -26,9 +27,9 @@ class Surface extends sdl3.Mem {
 	inline function get_pitch():Int return getI32(16);
 	inline function set_pitch(v:Int):Int { setI32(16, v); return v; }
 	public var pixels(get, set):Null<sdl3.Data>;
-	inline function get_pixels():Null<sdl3.Data> { final address = getPtr(24); return address == null ? null : sdl3.Mem.wrap(new sdl3.Mem(0), address); }
-	inline function set_pixels(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(24, v); return v; }
+	inline function get_pixels():Null<sdl3.Data> return sdl3.Mem.wrap(new sdl3.Mem(0), getPtr(sdl3._native.Memory.pick(24, 20, 20)));
+	inline function set_pixels(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(sdl3._native.Memory.pick(24, 20, 20), v); return v; }
 	public var refcount(get, set):Int;
-	inline function get_refcount():Int return getI32(32);
-	inline function set_refcount(v:Int):Int { setI32(32, v); return v; }
+	inline function get_refcount():Int return getI32(sdl3._native.Memory.pick(32, 24, 24));
+	inline function set_refcount(v:Int):Int { setI32(sdl3._native.Memory.pick(32, 24, 24), v); return v; }
 }

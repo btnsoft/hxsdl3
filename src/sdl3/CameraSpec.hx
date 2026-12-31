@@ -6,17 +6,17 @@ class CameraSpec extends sdl3.Mem {
 	public static inline final SIZE = 24;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 24);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):CameraSpec return view(new CameraSpec(0), index * SIZE);
 
-	public var format(get, set):PixelFormat;
-	inline function get_format():PixelFormat return getI32(0);
-	inline function set_format(v:PixelFormat):PixelFormat { setI32(0, v); return v; }
-	public var colorspace(get, set):Colorspace;
-	inline function get_colorspace():Colorspace return getI32(4);
-	inline function set_colorspace(v:Colorspace):Colorspace { setI32(4, v); return v; }
+	public var format(get, set):sdl3.PixelFormat;
+	inline function get_format():sdl3.PixelFormat return getI32(0);
+	inline function set_format(v:sdl3.PixelFormat):sdl3.PixelFormat { setI32(0, v); return v; }
+	public var colorspace(get, set):sdl3.Colorspace;
+	inline function get_colorspace():sdl3.Colorspace return getI32(4);
+	inline function set_colorspace(v:sdl3.Colorspace):sdl3.Colorspace { setI32(4, v); return v; }
 	public var width(get, set):Int;
 	inline function get_width():Int return getI32(8);
 	inline function set_width(v:Int):Int { setI32(8, v); return v; }

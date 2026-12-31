@@ -6,20 +6,20 @@ class GPURasterizerState extends sdl3.Mem {
 	public static inline final SIZE = 28;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 28);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPURasterizerState return view(new GPURasterizerState(0), index * SIZE);
 
-	public var fill_mode(get, set):GPUFillMode;
-	inline function get_fill_mode():GPUFillMode return getI32(0);
-	inline function set_fill_mode(v:GPUFillMode):GPUFillMode { setI32(0, v); return v; }
-	public var cull_mode(get, set):GPUCullMode;
-	inline function get_cull_mode():GPUCullMode return getI32(4);
-	inline function set_cull_mode(v:GPUCullMode):GPUCullMode { setI32(4, v); return v; }
-	public var front_face(get, set):GPUFrontFace;
-	inline function get_front_face():GPUFrontFace return getI32(8);
-	inline function set_front_face(v:GPUFrontFace):GPUFrontFace { setI32(8, v); return v; }
+	public var fill_mode(get, set):sdl3.GPUFillMode;
+	inline function get_fill_mode():sdl3.GPUFillMode return getI32(0);
+	inline function set_fill_mode(v:sdl3.GPUFillMode):sdl3.GPUFillMode { setI32(0, v); return v; }
+	public var cull_mode(get, set):sdl3.GPUCullMode;
+	inline function get_cull_mode():sdl3.GPUCullMode return getI32(4);
+	inline function set_cull_mode(v:sdl3.GPUCullMode):sdl3.GPUCullMode { setI32(4, v); return v; }
+	public var front_face(get, set):sdl3.GPUFrontFace;
+	inline function get_front_face():sdl3.GPUFrontFace return getI32(8);
+	inline function set_front_face(v:sdl3.GPUFrontFace):sdl3.GPUFrontFace { setI32(8, v); return v; }
 	public var depth_bias_constant_factor(get, set):Float;
 	inline function get_depth_bias_constant_factor():Float return getF32(12);
 	inline function set_depth_bias_constant_factor(v:Float):Float { setF32(12, v); return v; }

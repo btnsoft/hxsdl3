@@ -6,7 +6,7 @@ class FRect extends sdl3.Mem {
 	public static inline final SIZE = 16;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 16);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):FRect return view(new FRect(0), index * SIZE);

@@ -6,14 +6,14 @@ class PixelFormatDetails extends sdl3.Mem {
 	public static inline final SIZE = 32;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 32);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):PixelFormatDetails return view(new PixelFormatDetails(0), index * SIZE);
 
-	public var format(get, set):PixelFormat;
-	inline function get_format():PixelFormat return getI32(0);
-	inline function set_format(v:PixelFormat):PixelFormat { setI32(0, v); return v; }
+	public var format(get, set):sdl3.PixelFormat;
+	inline function get_format():sdl3.PixelFormat return getI32(0);
+	inline function set_format(v:sdl3.PixelFormat):sdl3.PixelFormat { setI32(0, v); return v; }
 	public var bits_per_pixel(get, set):Int;
 	inline function get_bits_per_pixel():Int return getU8(4);
 	inline function set_bits_per_pixel(v:Int):Int { setU8(4, v); return v; }

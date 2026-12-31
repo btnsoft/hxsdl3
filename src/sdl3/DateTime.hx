@@ -6,7 +6,7 @@ class DateTime extends sdl3.Mem {
 	public static inline final SIZE = 36;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 36);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):DateTime return view(new DateTime(0), index * SIZE);

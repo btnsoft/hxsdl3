@@ -1,4 +1,5 @@
 -cp tests
 -lib hxsdl3
+-resource tests/boxes.ttf@font
 -main Test
--hl build/hl/test.hl
+-hl build/test.hl

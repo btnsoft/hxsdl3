@@ -1,0 +1,7 @@
+<xml>
+	<include name="${haxelib:hxsdl3}/native/Build.xml" />
+	<set name="HXSDL3_GLUE" value="hxsdl3_shadercross" />
+	<set name="HXSDL3_LINK" value="SDL3_shadercross" />
+	<set name="HXSDL3_PART" value="shadercross" />
+	<include name="${haxelib:hxsdl3}/native/Library.xml" />
+</xml>
