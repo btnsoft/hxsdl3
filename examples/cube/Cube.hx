@@ -3,7 +3,7 @@ import sdl3.*;
 /**
 	A spinning cube drawn with SDL_GPU, straight on the SDL API.
 
-	Left stick or arrow keys turn it, South or Space plays a tone, Escape quits.
+	Left stick or arrow keys turn it, South or Space plays a tone, Escape quits. On a touch screen, drag and tap.
 	With CUBE_SHOT=file.bmp it draws one frame without a window, saves it and quits.
 **/
 class Cube {
@@ -17,7 +17,7 @@ class Cube {
 		final shot = Sys.getEnv("CUBE_SHOT");
 		if (shot != null) SDL.SetHint(SDL.HINT_AUDIO_DRIVER, "dummy");
 		ok(SDL.Init(InitFlags.VIDEO | InitFlags.AUDIO | InitFlags.GAMEPAD), "SDL_Init");
-		final gpu = SDL.CreateGPUDevice(GPUShaderFormat.MSL | GPUShaderFormat.DXIL | GPUShaderFormat.SPIRV, false, null);
+		final gpu = createDevice();
 		ok(gpu != null, "SDL_CreateGPUDevice");
 		Sys.println('GPU driver: ${SDL.GetGPUDeviceDriver(gpu)}');
 
@@ -52,6 +52,19 @@ class Cube {
 		SDL.Quit();
 	}
 
+	/** Like SDL.CreateGPUDevice, but without the features that many phones and tablets do not have. **/
+	static function createDevice():GPUDevice {
+		final props = SDL.CreateProperties();
+		for (shaders in [SDL.PROP_GPU_DEVICE_CREATE_SHADERS_MSL_BOOLEAN, SDL.PROP_GPU_DEVICE_CREATE_SHADERS_DXIL_BOOLEAN,
+			SDL.PROP_GPU_DEVICE_CREATE_SHADERS_SPIRV_BOOLEAN]) SDL.SetBooleanProperty(props, shaders, true);
+		for (feature in [SDL.PROP_GPU_DEVICE_CREATE_FEATURE_CLIP_DISTANCE_BOOLEAN, SDL.PROP_GPU_DEVICE_CREATE_FEATURE_DEPTH_CLAMPING_BOOLEAN,
+			SDL.PROP_GPU_DEVICE_CREATE_FEATURE_INDIRECT_DRAW_FIRST_INSTANCE_BOOLEAN, SDL.PROP_GPU_DEVICE_CREATE_FEATURE_ANISOTROPY_BOOLEAN])
+			SDL.SetBooleanProperty(props, feature, false);
+		final gpu = SDL.CreateGPUDeviceWithProperties(props);
+		SDL.DestroyProperties(props);
+		return gpu;
+	}
+
 	static function run(window:Window, gpu:GPUDevice, pipeline:GPUGraphicsPipeline, vertices:GPUBuffer, tone:Tone) {
 		final event = new Event();
 		final swapchain = new PtrRef(), width = new Int32Ref(), height = new Int32Ref();
@@ -68,6 +81,11 @@ class Cube {
 					return;
 				case KEY_DOWN if (event.key.key == Keycode.SPACE && !event.key.repeat):
 					tone.play();
+				case FINGER_DOWN:
+					tone.play();
+				case FINGER_MOTION:
+					yaw += event.tfinger.dx * 4;
+					pitch += event.tfinger.dy * 4;
 				case GAMEPAD_BUTTON_DOWN if (event.gbutton.button == GamepadButton.SOUTH):
 					tone.play();
 				case GAMEPAD_ADDED if (pad == null):
@@ -91,6 +109,13 @@ class Cube {
 			yaw += (0.6 + x * 3) * seconds;
 			pitch += y * 3 * seconds;
 
+			#if android
+			// In the background there is no surface. SDL 3.4 crashes when it is asked for one twice (SDL issue 16878).
+			if (SDL.GetPointerProperty(SDL.GetWindowProperties(window), SDL.PROP_WINDOW_ANDROID_WINDOW_POINTER, null) == null) {
+				SDL.Delay(10);
+				continue;
+			}
+			#end
 			final commands = SDL.AcquireGPUCommandBuffer(gpu);
 			ok(SDL.WaitAndAcquireGPUSwapchainTexture(commands, window, swapchain, width, height), "swapchain");
 			final target = new GPUTexture(swapchain.value);
@@ -183,6 +208,7 @@ class Cube {
 		info.vertex_input_state.vertex_attributes = attributes;
 		info.vertex_input_state.num_vertex_attributes = 2;
 		info.depth_stencil_state.enable_depth_test = true;
+		info.rasterizer_state.enable_depth_clip = true; // needed because the device has no depth clamping
 		info.depth_stencil_state.enable_depth_write = true;
 		info.depth_stencil_state.compare_op = GPUCompareOp.LESS;
 		info.target_info.color_target_descriptions = color;

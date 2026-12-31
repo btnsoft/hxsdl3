@@ -33,7 +33,7 @@ The other SDL libraries are separate classes, and a program only needs the ones 
 | SDL_ttf 3.2.2 | `sdl3.ttf.TTF` |
 | SDL_mixer 3.2.6 | `sdl3.mixer.MIX` |
 | SDL_net 3.2.0 | `sdl3.net.NET` |
-| SDL_shadercross 3.0.0 | `sdl3.shadercross.ShaderCross` |
+| SDL_shadercross 3.0.0 (a development tool for desktop) | `sdl3.shadercross.ShaderCross` |
 
 There are 49 [examples](examples/README.md), most of them ports of SDL's own. `python3 examples/run.py renderer/geometry`
 runs one.
@@ -46,6 +46,7 @@ Early. Everything is generated from the SDL headers: 1500 functions, 140 structs
 |---|---|---|
 | macOS (Apple silicon) | tested | tested |
 | Windows, Linux | not tested yet | not tested yet |
+| Android | no | tested on one arm64 tablet with Android 16 |
 
 [`docs/coverage.md`](docs/coverage.md) lists everything that is not bound, with the reason.
 
@@ -94,12 +95,25 @@ SDL, HashLink and hxcpp are used as they are published. This is everything that 
   hxcpp installation is not modified. This can go once hxcpp is fixed.
 - **HashLink on Windows** (`native/delayload.c`). `hl.exe` comes with an `SDL3.dll` of its own, often an older one, which
   Windows would load first. The `.hdll` files load the SDL libraries next to them instead.
+- **SDL_ttf on 64-bit Android** (`tools/android_ttf.sh`). The official library is not aligned for devices with 16 KB
+  memory pages, so it is built again from the same source with that alignment.
 - **Functions that differ from C** (`native/hxsdl3_shims.h`):
   - The functions with a format and `...` (`Log`, `SetError`, `IOprintf`, ...) take one finished string.
   - `SetLogOutputFunction(null)` brings back the default output. In C it turns logging off.
   - `SetTLS` has no destructor.
   - `wchar_t` strings of the `hid_` functions are normal strings.
   - `CallEnumerateDirectoryCallback` and `WideToUTF8` are extra.
+
+## Android
+
+`python3 tools/android.py examples/cube/cpp.hxml --id org.example.cube --name Cube --install` builds an .apk without
+Gradle and starts it on the connected device. It needs `ANDROID_HOME`, `ANDROID_NDK_ROOT` and `JAVA_HOME`.
+
+- `CreateGPUDevice` asks for features that many devices lack, clip distance for example, and then finds no driver. Use
+  `CreateGPUDeviceWithProperties` and turn off what you do not need, and set `enable_depth_clip` in your pipelines.
+- SDL 3.4.22 can crash in `WaitAndAcquireGPUSwapchainTexture` when the app was in the background
+  ([SDL issue 16878](https://github.com/libsdl-org/SDL/issues/16878)). We do not patch SDL. Draw nothing while the
+  window has no `SDL.PROP_WINDOW_ANDROID_WINDOW_POINTER`. The [cube](examples/cube/Cube.hx) shows both.
 
 ## Development
 
