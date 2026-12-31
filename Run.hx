@@ -34,7 +34,7 @@ Platforms: ";
 		final caller = Sys.getEnv("HAXELIB_RUN") == "1" ? args.pop() : Sys.getCwd();
 		try {
 			switch args.shift() {
-				case "install": install(args);
+				case "install": install(caller, args);
 				case "copy" if (args.length > 0): copy(caller, args);
 				case _:
 					Sys.println(USAGE + list(packs().packs.keys()));
@@ -79,9 +79,10 @@ Platforms: ";
 
 	// install
 
-	static function install(platforms:Array<String>) {
+	static function install(caller:String, platforms:Array<String>) {
 		final manifest = packs();
 		final source = Sys.getEnv("HXSDL3_PACKS") ?? 'https://github.com/btnsoft/hxsdl3/releases/download/${manifest.release}';
+		final folder = !isUrl(source) && !Path.isAbsolute(source) ? Path.join([caller, source]) : source;
 		if (platforms.length == 0)
 			platforms.push(host());
 		for (platform in platforms) {
@@ -91,7 +92,7 @@ Platforms: ";
 			final file = 'native/lib/.${pack.file}';
 			FileSystem.createDirectory("native/lib");
 			try {
-				fetch(source, pack.file, file, manifest.release);
+				fetch(folder, pack.file, file, manifest.release);
 				final size = FileSystem.stat(file).size;
 				final hash = sha256(file);
 				if (size != pack.size || hash != pack.sha256)
@@ -107,8 +108,11 @@ Platforms: ";
 		}
 	}
 
+	static function isUrl(source:String):Bool
+		return ~/^[a-z]+:\/\//i.match(source);
+
 	static function fetch(source:String, name:String, target:String, release:String) {
-		if (!~/^[a-z]+:\/\//i.match(source)) {
+		if (!isUrl(source)) {
 			final path = Path.join([source, name]);
 			if (!FileSystem.exists(path))
 				throw 'there is no $path';
@@ -185,26 +189,30 @@ Platforms: ";
 				names.push(prefix + name);
 		final parts = [for (name in libraries) for (part in PARTS[name]) part];
 		final files = FileSystem.readDirectory(folder);
-		var count = 0;
-		FileSystem.createDirectory(target);
+		final found = new Map<String, String>();
 		for (file in files) {
 			// libname.so.0, name-0.dll, libname.dylib, name.hdll. A .so next to a .so.0 is only for the linker.
 			final name = ~/^(?:lib)?(.+?)(?:-\d+)?\.(?:dll|dylib|hdll|so|so\.\d+)$/;
 			if (!name.match(file) || (file.endsWith(".so") && files.filter(f -> f.startsWith('$file.')).length > 0))
 				continue;
-			if (names.contains(name.matched(1)) || parts.contains(name.matched(1))) {
-				replace('$target/$file', File.getBytes('$folder/$file'));
-				count++;
-			}
+			if (names.contains(name.matched(1)) || parts.contains(name.matched(1)))
+				found[file] = name.matched(1);
 		}
+		// Not every platform has HashLink files, and without a list the libraries that are there are enough.
+		final there = [for (name in found) name];
+		final asked = args.length > 1 ? names : ["SDL3"];
+		final missing = [for (name in asked) if (!there.contains(name) && (name.startsWith("SDL3") || there.contains("hxsdl3"))) name];
+		if (missing.length > 0)
+			throw '$folder has no ${list(missing)}. Run "haxelib run hxsdl3 install $platform" first.';
+		FileSystem.createDirectory(target);
+		for (file in found.keys())
+			replace('$target/$file', File.getBytes('$folder/$file'));
 		if (FileSystem.exists('$folder/licenses')) {
 			FileSystem.createDirectory('$target/licenses');
 			for (file in FileSystem.readDirectory('$folder/licenses'))
 				if (names.contains(file.split(".")[0]))
 					replace('$target/licenses/$file', File.getBytes('$folder/licenses/$file'));
 		}
-		if (count == 0)
-			throw 'there are no libraries in $folder. Run "haxelib run hxsdl3 install $platform" first.';
-		Sys.println('$count files of $platform in ${FileSystem.fullPath(target)}');
+		Sys.println('${there.length} files of $platform in ${FileSystem.fullPath(target)}');
 	}
 }

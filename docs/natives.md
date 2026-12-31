@@ -9,8 +9,9 @@ haxelib run hxsdl3 copy bin image mixer         # SDL3, SDL3_image and SDL3_mixe
 ```
 
 `install` downloads a pack from the GitHub release and compares it with the SHA-256 in `native/packs.json`. Set
-`HXSDL3_PACKS` to a folder or URL to take the packs from somewhere else; the hash still has to match. `copy` without
-library names copies everything, and `--platform` selects another platform. SDL_shadercross is large because of
+`HXSDL3_PACKS` to a folder or URL to take the packs from somewhere else; the hash still has to match, and a relative
+folder starts where you call `haxelib`. `copy` fails when a library that you name is not installed. Without names it copies
+everything, and `--platform` selects another platform. SDL_shadercross is large because of
 Microsoft's shader compiler, so leave it out when you compile your shaders beforehand.
 
 ## What there is

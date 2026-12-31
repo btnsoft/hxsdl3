@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import build_hdll
+import pack
 
 BUILD = ROOT / "build"
 WINDOWS = platform.system() == "Windows"
@@ -124,13 +125,17 @@ def test(target, cube):
 
 def unpack():
     """Puts the pack of this platform in the place where `haxelib run hxsdl3 install` puts it."""
-    pack = BUILD / "packs" / f"hxsdl3-{build_hdll.host()}.zip"
+    file = BUILD / "packs" / f"hxsdl3-{build_hdll.host()}.zip"
     folder = ROOT / "native" / "lib" / build_hdll.host()
-    if not pack.exists():
-        raise SystemExit(f"there is no {pack}: run tools/pack.py {build_hdll.host()}")
+    if not file.exists():
+        raise SystemExit(f"there is no {file}: run tools/pack.py {build_hdll.host()}")
     shutil.rmtree(folder, ignore_errors=True)
-    with zipfile.ZipFile(pack) as archive:
+    with zipfile.ZipFile(file) as archive:
         archive.extractall(folder)
+    missing = [name for name in pack.expected(build_hdll.host()) if not (folder / name).exists()]
+    if missing:
+        raise SystemExit(f"{file} has no {', '.join(missing)}")
+    os.environ.pop("SDL3_LIB", None)  # it would hide what the pack does not have
 
 
 def main():
