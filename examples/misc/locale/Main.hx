@@ -45,10 +45,9 @@ class Main {
 			return ['unknown: ${SDL.GetError()}'];
 		final names = [];
 		for (i in 0...count.value) {
-			// each entry points to an SDL_Locale: two strings, language and country. The country can be missing.
-			final locale = Mem.wrap(new Mem(0), list.get(i));
-			final language = locale.getString(0), country = locale.getString(8);
-			names.push(country == null ? language : '${language}_$country');
+			// the country can be missing.
+			final locale = Mem.wrap(new Locale(0), list.get(i));
+			names.push(locale.country == null ? locale.language : '${locale.language}_${locale.country}');
 		}
 		SDL.free(list);
 		return names;

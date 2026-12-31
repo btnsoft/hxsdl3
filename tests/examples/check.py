@@ -24,12 +24,13 @@ SHOTS = run.ROOT / "build" / "shots"
 INPUT = {
     "audio/planar-data": "click-left", "misc/clipboard": "copy-paste", "pen/drawing-lines": "pen",
     "demo/snake": "down", "demo/woodeneye-008": "players", "camera/read-and-draw": "camera", "camera/vhs-camera": "camera",
-    "input/joystick-polling": "pad", "input/joystick-events": "pad", "input/gamepad-polling": "pad",
+    "dialogs/file-dialog": "open", "ttf/text": "type", "input/joystick-polling": "pad", "input/joystick-events": "pad", "input/gamepad-polling": "pad",
     "input/gamepad-events": "pad", "input/gamepad-rumble": "pad",
 }
+TIME = {"audio/planar-data": "400"}  # its sound is short
 DUMMY_VIDEO = {"misc/clipboard", "demo/woodeneye-008"}
 ARGUMENTS = {"demo/bytepusher": lambda: [bytepusher()]}
-NO_PICTURE = {"camera/list", "dialogs/message-box"}  # these only print
+NO_PICTURE = {"camera/list", "dialogs/message-box", "net/echo"}  # these only print
 
 
 def bytepusher():
@@ -71,12 +72,14 @@ def check(job):
 
     picture = SHOTS / f"{name.replace('/', '-')}-{target}.bmp"
     picture.unlink(missing_ok=True)
-    command, env = run.hashlink(out / "main.hl") if target == "hl" else ([str(out / "Main")], dict(os.environ))
+    command, env = run.command(target, out)
     command += ARGUMENTS.get(name, list)()
     env.update(SDL_AUDIO_DRIVER="dummy", SDL_MAC_BACKGROUND_APP="1", HXSDL3_SHOT=str(picture),
                HXSDL3_SHOT_CAMERA=str(run.EXAMPLES / "assets" / "sample.png"))
     if name in INPUT:
         env["HXSDL3_SHOT_INPUT"] = INPUT[name]
+    if name in TIME:
+        env["HXSDL3_SHOT_MS"] = TIME[name]
     if name in DUMMY_VIDEO:
         env["SDL_VIDEO_DRIVER"] = "dummy"
     try:

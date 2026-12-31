@@ -188,6 +188,11 @@ class Shot {
 			e -> key(e, EventType.KEY_DOWN, Keycode.W, 2),
 			e -> key(e, EventType.KEY_DOWN, Keycode.D, 2)
 		],
+		"open" => [e -> key(e, EventType.KEY_DOWN, Keycode.O, 0)],
+		"type" => [e -> {
+			e.type = EventType.TEXT_INPUT;
+			e.text.text = "Merhaba dünya, Γειά σου, Привет";
+		}],
 		"down" => [e -> key(e, EventType.KEY_DOWN, Keycode.DOWN, 0)],
 	];
 
@@ -265,6 +270,11 @@ class Shot {
 		SDL.DestroySurface(picture);
 
 	// ---- dialogs: print what they would show ----
+
+	static function ShowOpenFileDialog(callback:Null<(filelist:Null<PtrRef>, filter:Int) -> Void>, window:Window, filters:Null<DialogFileFilter>, nfilters:Int, default_location:Null<String>, allow_many:Bool):Void {
+		final names = [for (i in 0...nfilters) '${filters.at(i).name} (${filters.at(i).pattern})'];
+		callback(PtrRef.ofStrings(["/one.png", "/two.txt"].concat(names)), 0);
+	}
 
 	static function ShowSimpleMessageBox(flags:MessageBoxFlags, title:String, message:String, window:Window):Bool {
 		Sys.println('message box: $title / $message');

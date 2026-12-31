@@ -31,7 +31,7 @@ class Main {
 
 		// The audio data: raw PCM samples (Uint8, 1 channel, 4000Hz), in files next to the program.
 		final folder = Path.directory(Sys.programPath());
-		final leftLength = new Int64Ref(), rightLength = new Int64Ref();
+		final leftLength = new SizeRef(), rightLength = new SizeRef();
 		final left = SDL.LoadFile(Path.join([folder, "left.pcm"]), leftLength);
 		final right = SDL.LoadFile(Path.join([folder, "right.pcm"]), rightLength);
 		if (left == null || right == null)
