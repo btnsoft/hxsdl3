@@ -134,6 +134,8 @@ class Shot {
 	}
 
 	static function SubmitGPUCommandBuffer(commands:GPUCommandBuffer):Bool {
+		if (target == null) // then a renderer shows the window
+			return SDL._SubmitGPUCommandBuffer(commands);
 		frame++;
 		if (!due())
 			return SDL._SubmitGPUCommandBuffer(commands);
@@ -194,7 +196,29 @@ class Shot {
 			e.text.text = "Merhaba dünya, Γειά σου, Привет";
 		}],
 		"down" => [e -> key(e, EventType.KEY_DOWN, Keycode.DOWN, 0)],
+		// every key of the scene but the ones for the clipboard, the full screen and the end
+		"island" => [for (_ in 0...30) nothing].concat([for (code in [Keycode.P, Keycode.P, Keycode.H, Keycode.H, Keycode.S, Keycode.B, Keycode.O,
+			Keycode.V, Keycode.RETURN]) e -> key(e, EventType.KEY_DOWN, code, 0)]).concat([
+			e -> {
+				e.type = EventType.TEXT_INPUT;
+				e.text.text = "Merhaba ada";
+			},
+			e -> key(e, EventType.KEY_DOWN, Keycode.RETURN, 0),
+			e -> {
+				e.type = EventType.MOUSE_WHEEL;
+				e.wheel.y = 3;
+			},
+			e -> {
+				e.type = EventType.MOUSE_MOTION;
+				e.motion.state = MouseButtonFlags.LMASK;
+				e.motion.xrel = 60;
+				e.motion.yrel = 25;
+			}
+		]).concat([for (_ in 0...200) nothing]).concat([for (i in 0...800) i % 40 > 0 ? nothing : e -> key(e, EventType.KEY_DOWN, Keycode.SPACE, 0)]),
 	];
+
+	static function nothing(event:Event)
+		event.type = EventType.USER;
 
 	static function mouse(event:Event, type:EventType, x:Float, y:Float) {
 		event.type = type;
@@ -250,7 +274,7 @@ class Shot {
 	static var picture:Surface = null;
 
 	static function GetCameras(count:Int32Ref):Int32Ref
-		return input == "camera" ? SDL.GetDisplays(count) /* any list with an id */ : SDL._GetCameras(count);
+		return input == "camera" || input == "island" ? SDL.GetDisplays(count) /* any list with an id */ : SDL._GetCameras(count);
 
 	static function OpenCamera(id:CameraID, spec:CameraSpec):Camera {
 		final loaded = SDL.ConvertSurface(SDL.LoadPNG(Sys.getEnv("HXSDL3_SHOT_CAMERA")), PixelFormat.RGBA32);
@@ -273,7 +297,7 @@ class Shot {
 
 	static function ShowOpenFileDialog(callback:Null<(filelist:Null<PtrRef>, filter:Int) -> Void>, window:Window, filters:Null<DialogFileFilter>, nfilters:Int, default_location:Null<String>, allow_many:Bool):Void {
 		final names = [for (i in 0...nfilters) '${filters.at(i).name} (${filters.at(i).pattern})'];
-		callback(PtrRef.ofStrings(["/one.png", "/two.txt"].concat(names)), 0);
+		callback(PtrRef.ofStrings((input == "island" ? [Sys.getEnv("HXSDL3_SHOT_CAMERA")] : ["/one.png", "/two.txt"]).concat(names)), 0);
 	}
 
 	static function ShowSimpleMessageBox(flags:MessageBoxFlags, title:String, message:String, window:Window):Bool {

@@ -78,6 +78,7 @@ the app callbacks. The ones marked with a star are ours.
 | [clipboard](misc/clipboard/Main.hx) | copies and pastes text |
 | [locale](misc/locale/Main.hx) * | the languages that the user prefers |
 | **demo** | |
+| [showcase](demo/showcase/Main.hx) * | everything at once: SDL_GPU with shaders made at the start, text, pictures, sound, network, and a list of what works on your computer |
 | [snake](demo/snake/Main.hx) | the Snake game |
 | [woodeneye-008](demo/woodeneye-008/Main.hx) | a split screen shooter for up to four mice and keyboards |
 | [infinite-monkeys](demo/infinite-monkeys/Main.hx) | monkeys hit random keys until they have typed a poem |

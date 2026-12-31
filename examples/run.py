@@ -37,9 +37,12 @@ def build(name, target, out, extra=()):
     subprocess.run(args, check=True, cwd=ROOT, shell=WINDOWS)  # haxe can be a .cmd on Windows
 
     # The files that the example loads go next to the program.
-    code = (source / "Main.hx").read_text(encoding="utf-8")
+    code = "".join(file.read_text(encoding="utf-8") for file in source.glob("*.hx"))
     for asset in (EXAMPLES / "assets").iterdir():
-        if f'"{asset.name}"' in code:
+        if f'"{asset.name}"' in code or f"/{asset.name}'" in code:
+            shutil.copy(asset, out)
+    for asset in source.iterdir():
+        if asset.suffix != ".hx":
             shutil.copy(asset, out)
 
 

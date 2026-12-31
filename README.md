@@ -35,8 +35,10 @@ The other SDL libraries are separate classes, and a program only needs the ones 
 | SDL_net 3.2.0 | `sdl3.net.NET` |
 | SDL_shadercross 3.0.0 | `sdl3.shadercross.ShaderCross` |
 
-There are 49 [examples](examples/README.md), most of them ports of SDL's own. `python3 examples/run.py renderer/geometry`
-runs one.
+![The showcase](docs/showcase.webp)
+
+There are 50 [examples](examples/README.md), most of them ports of SDL's own. `python3 examples/run.py demo/showcase` runs
+the one in the picture. It uses all the libraries at once and lists what works on your computer.
 
 ## Status
 
@@ -104,6 +106,15 @@ SDL, HashLink and hxcpp are used as they are published. This is everything that 
   - `SetTLS` has no destructor.
   - `wchar_t` strings of the `hid_` functions are normal strings.
   - `CallEnumerateDirectoryCallback` and `WideToUTF8` are extra.
+
+## Bugs in the libraries
+
+We found these while testing and do not patch them:
+
+- **SDL_mixer 3.2.6:** `MIX.CreateSineWaveAudio` with a length plays garbage at its end. Make it endless (`-1`) and set
+  `MIX.PROP_PLAY_MAX_MILLISECONDS_NUMBER` when you play it.
+- **SDL 3.4.22:** `GlobDirectory` with `CASEINSENSITIVE` finds nothing when the path has a letter that gets longer or
+  shorter in lower case, such as `İ`.
 
 ## Development
 

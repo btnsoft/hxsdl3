@@ -24,12 +24,14 @@ SHOTS = run.ROOT / "build" / "shots"
 
 # Faked input, see Shot.hx. A few run on SDL's dummy video driver, which has its own clipboard and mouse.
 INPUT = {
+    "demo/showcase": "island",
     "audio/planar-data": "click-left", "misc/clipboard": "copy-paste", "pen/drawing-lines": "pen",
     "demo/snake": "down", "demo/woodeneye-008": "players", "camera/read-and-draw": "camera", "camera/vhs-camera": "camera",
     "dialogs/file-dialog": "open", "ttf/text": "type", "input/joystick-polling": "pad", "input/joystick-events": "pad", "input/gamepad-polling": "pad",
     "input/gamepad-events": "pad", "input/gamepad-rumble": "pad",
 }
-TIME = {"audio/planar-data": "400"}  # its sound is short
+TIME = {"audio/planar-data": "400",  # its sound is short
+        "demo/showcase": "5000"}
 DUMMY_VIDEO = {"misc/clipboard", "demo/woodeneye-008"}
 ARGUMENTS = {"demo/bytepusher": lambda: [bytepusher()]}
 # hxcpp shares a precompiled header between builds here, and must not write it in one while another reads it.
@@ -80,7 +82,7 @@ def check(job):
     picture.unlink(missing_ok=True)
     command, env = run.command(target, out)
     command += ARGUMENTS.get(name, list)()
-    env.update(SDL_AUDIO_DRIVER="dummy", SDL_MAC_BACKGROUND_APP="1", HXSDL3_SHOT=str(picture),
+    env.update(SDL_AUDIO_DRIVER="dummy", SDL_ASSERT="abort", SDL_MAC_BACKGROUND_APP="1", HXSDL3_SHOT=str(picture),
                HXSDL3_SHOT_CAMERA=str(run.EXAMPLES / "assets" / "sample.png"))
     if name in INPUT:
         env["HXSDL3_SHOT_INPUT"] = INPUT[name]
