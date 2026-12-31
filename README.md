@@ -74,7 +74,7 @@ haxelib run hxsdl3 install         # downloads the SDL libraries for this comput
 ```
 
 - **hxcpp:** nothing else. The glue is compiled with your program and the libraries are copied next to it. Use
-  hxcpp 4.3.184 or newer on Apple silicon.
+  hxcpp 4.3.184 or newer on Apple silicon. OpenFL's libhxcpp works too.
 - **HashLink:** `haxelib run hxsdl3 copy <folder>` puts the `.hdll` files and the SDL libraries next to your `.hl` file.
 
 `install` needs the first release, which is not out yet. Until then, [`docs/natives.md`](docs/natives.md) tells how to

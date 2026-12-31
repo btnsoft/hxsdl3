@@ -21,6 +21,10 @@ env:
   HXCPP_URL: https://github.com/HaxeFoundation/hxcpp/releases/download/v4.3.184/hxcpp-4.3.184.zip
   HXCPP_SHA256: 2b3c53ffbebae544a83bf3dec3f74a77157305fcb95cc099d902925ad75f409d
   SDL_AUDIO_DRIVER: dummy
+  # a virtual screen, the libraries that SDL loads for it, and Vulkan without a GPU
+  LINUX_DISPLAY: >-
+    xvfb xauth mesa-vulkan-drivers libvulkan1 libxcursor1 libxi6 libxrandr2 libxss1 libxtst6 libxfixes3 libxkbcommon0
+    libegl1 libgl1
 
 jobs:
   macos:
@@ -32,8 +36,24 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: python3 tools/natives.py macos
-      - run: brew install ninja
-      - run: tools/shadercross.sh macos
+      # The shader compiler takes most of the time, so it is only built when something it is made from changes.
+      - id: shadercross
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: &shadercross |
+            native/lib/macos/libSDL3_shadercross.dylib
+            native/lib/macos/libspirv-cross-c-shared.dylib
+            native/lib/macos/libdxcompiler.dylib
+            native/lib/macos/libdxil.dylib
+            native/lib/macos/licenses/SDL3_shadercross*
+          key: shadercross-macos-${{ hashFiles('tools/shadercross.sh', 'tools/sources.sh', 'tools/natives.py', 'tools/cmake/**') }}
+      - if: steps.shadercross.outputs.cache-hit != 'true'
+        run: brew install ninja && tools/shadercross.sh macos
+      - if: steps.shadercross.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: *shadercross
+          key: ${{ steps.shadercross.outputs.cache-primary-key }}
       - name: HashLink
         run: |
           curl -sfL -o hl.tar.gz "$HASHLINK_URL-darwin.tar.gz"
@@ -117,7 +137,21 @@ jobs:
         arch: [x64, arm64]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: tools/linux/run.sh ${{ matrix.arch }}
+      - id: libraries
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: native/lib/linux-${{ matrix.arch }}
+          key: linux-${{ matrix.arch }}-${{ hashFiles('tools/shadercross.sh', 'tools/sources.sh', 'tools/linux/**', 'tools/cmake/**', 'tools/licenses/**') }}
+      - if: steps.libraries.outputs.cache-hit != 'true'
+        run: |
+          tools/linux/run.sh ${{ matrix.arch }} sdl shadercross
+          sudo chown -R "$(id -u)" build native/lib
+      - if: steps.libraries.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: native/lib/linux-${{ matrix.arch }}
+          key: ${{ steps.libraries.outputs.cache-primary-key }}
+      - run: tools/linux/run.sh ${{ matrix.arch }} hdll
       - run: sudo chown -R "$(id -u)" build native/lib
       - run: python3 tools/pack.py linux-${{ matrix.arch }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -140,15 +174,13 @@ jobs:
           echo "$HXCPP_SHA256  hxcpp.zip" | sha256sum -c -
           haxelib newrepo && haxelib install hxcpp.zip --quiet && haxelib dev hxsdl3 .
           echo "HASHLINK=$PWD/hashlink" >> "$GITHUB_ENV"
-          HASHLINK="$PWD/hashlink" python3 tests/run.py
+          sudo apt-get update && sudo apt-get install -y $LINUX_DISPLAY
+          HASHLINK="$PWD/hashlink" xvfb-run -a python3 tests/run.py
       - name: Examples
         if: matrix.arch == 'x64'
         env:
           HXCPP_CACHE_MB: 0 # parallel builds would delete each other's cache folders
-        run: |
-          sudo apt-get update && sudo apt-get install -y xvfb xauth mesa-vulkan-drivers libvulkan1 libxcursor1 libxi6 \
-            libxrandr2 libxss1 libxtst6 libxfixes3 libxkbcommon0 libegl1 libgl1
-          xvfb-run -a python3 tests/examples/check.py
+        run: xvfb-run -a python3 tests/examples/check.py
 
   # hxcpp only: HashLink 1.16 has no release for Linux on arm64
   linux-arm64-test:
@@ -164,11 +196,11 @@ jobs:
       - name: Test
         run: |
           mkdir -p native/lib/linux-arm64 && unzip -q build/packs/hxsdl3-linux-arm64.zip -d native/lib/linux-arm64
-          sudo apt-get update && sudo apt-get install -y haxe g++
+          sudo apt-get update && sudo apt-get install -y haxe g++ $LINUX_DISPLAY
           curl -sfL -o hxcpp.zip "$HXCPP_URL"
           echo "$HXCPP_SHA256  hxcpp.zip" | sha256sum -c -
           haxelib newrepo && haxelib install hxcpp.zip --quiet && haxelib dev hxsdl3 .
-          python3 tests/run.py cpp
+          xvfb-run -a python3 tests/run.py cpp
 
   packs:
     needs: [macos, windows, linux, linux-arm64-test]

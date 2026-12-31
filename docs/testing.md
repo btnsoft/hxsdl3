@@ -9,11 +9,14 @@ hidden window, a silent sound device and faked input.
 | macOS, Intel | not run | not run | not tested |
 | Windows x64 | 1.12 to 1.16 and nightly | yes | Direct3D 12 and Vulkan, on an Intel GPU |
 | Linux x64 | 1.16 | yes | Vulkan in software, in a container with Xvfb |
-| Linux arm64 | not tested | in an emulator | not tested |
+| Linux arm64 | not tested | yes | not tested, only to a texture with Vulkan in software |
 | Windows arm64 | no `.hdll` files | not run | not tested |
 
 The showcase was also used by hand on macOS (both targets) and Windows (HashLink), on Windows with sound, camera, dialogs
 and full screen.
+
+The hxcpp column is hxcpp 4.3.184. On macOS the tests also pass with OpenFL's [libhxcpp](https://github.com/openfl/libhxcpp)
+6.2.2.
 
 A nightly build of HashLink 2.0 (458d8cc) crashed at random in the garbage collector test on Linux. The reason is not
 known yet.
