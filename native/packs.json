@@ -3,28 +3,29 @@
 	"packs": {
 		"macos": {
 			"file": "hxsdl3-macos.zip",
-			"size": 32508664,
-			"sha256": "eba7fc7568ed5c733fc009c1ae8ee7a90a14814b3af1ecae5487cf37ea8b120b"
+			"size": 32511433,
+			"sha256": "a3d5c7c197dd451c2c61b48e72aeb75cf12e8a72c47792b06459c340814eab00"
 		},
 		"linux-x64": {
 			"file": "hxsdl3-linux-x64.zip",
-			"size": 20849116,
-			"sha256": "f9f7948e1cc61ecef284b2f50987d922675b7329c225909425e7b36e5d8b7a04"
+			"size": 20848853,
+			"sha256": "82a2a4aa0625e90867a42bb46a5b5a88861f7eca79595937f35288313a30b690"
 		},
 		"linux-arm64": {
 			"file": "hxsdl3-linux-arm64.zip",
-			"size": 18587416,
-			"sha256": "6e96fc783e37fe6654329bd4823e17d520e3745b7eea3556ae492e92b8ee5657"
+			"size": 18587420,
+			"sha256": "11b63f9278ff355eb13f250a56b4782452e5d02b41c89182ff23989411c34ae3"
 		},
 		"windows-x64": {
 			"file": "hxsdl3-windows-x64.zip",
-			"size": 17198712,
-			"sha256": "e018c97a933444e3ae6fe4ccb79d9a36f8cc65dbcbbdf1019e5975715008e81a"
+			"size": 17194237,
+			"sha256": "27f39532a3b3e23bec3b0fb6b78e6dc0a717b6fc4e094230ca611598ea7c691c"
 		},
 		"windows-arm64": {
 			"file": "hxsdl3-windows-arm64.zip",
-			"size": 19083551,
-			"sha256": "fafab2fe16c14598f4d75ad8efe197c1fd3b8d1753ed476712babc6b8e27b73a"
+			"size": 19084560,
+			"sha256": "b14944255fb1c76cb442bab8169cb5d0cb5fca84ac99707bd483ae68795b7a1a"
 		}
-	}
+	},
+	"run": 52999299973
 }

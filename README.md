@@ -82,8 +82,7 @@ haxelib run hxsdl3 install         # downloads the SDL libraries for this comput
   libraries are copied next to it. hxcpp works too, on Apple silicon from 4.3.184 on.
 - **HashLink:** `haxelib run hxsdl3 copy <folder>` puts the `.hdll` files and the SDL libraries next to your `.hl` file.
 
-`install` needs the first release, which is not out yet. Until then, [`docs/natives.md`](docs/natives.md) tells how to
-build the libraries.
+To build the libraries yourself, see [`docs/natives.md`](docs/natives.md).
 
 ## Documentation
 
