@@ -3,6 +3,7 @@
 #define HXSDL3_RUNTIME_HL_H
 #include <hl.h>
 #include <stddef.h>
+#include <stdio.h>
 #include "hxsdl3_slot.h"
 
 #define HXSDL_NAME(name) HL_NAME(name)
@@ -21,6 +22,17 @@
    expanded, so the function is exported under its real name. */
 #undef DEFINE_PRIM
 #define DEFINE_PRIM(t, name, args) EXPORT void *hlp_##name(const char **sign) { *sign = _FUN(t, args); return (void *)&HL_NAME(name); }
+#endif
+
+#if HL_VERSION < 0x011000
+/* HashLink before 1.16 has this only inside its own program. */
+static inline void hl_print_uncaught_exception(vdynamic *exception)
+{
+	varray *calls = hl_exception_stack();
+	uprintf(USTR("Uncaught exception: %s\n"), hl_to_string(exception));
+	for (int i = 0; i < calls->size; i++) uprintf(USTR("Called from %s\n"), hl_aptr(calls, uchar *)[i]);
+	fflush(stdout);
+}
 #endif
 
 typedef struct {
