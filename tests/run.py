@@ -4,7 +4,7 @@
     python3 tests/run.py [hl] [cpp] [--cube] [haxe arguments]
 
 HashLink is found like in tools/build_hdll.py: set HASHLINK, or have hl in PATH. --cube also draws one frame of
-examples/cube to build/<target>-cube.bmp; it needs a GPU driver, but no visible window. The full output is in
+examples/cube to build/<target>-cube.bmp; it needs a GPU driver, but no window. The full output is in
 build/<target>.log.
 """
 import os
@@ -127,6 +127,7 @@ def main():
     names = [a for a in args if a in kinds] or list(kinds)
     haxe_args = [a for a in args if a not in kinds and a != "--cube"]
     BUILD.mkdir(exist_ok=True)
+    sys.stdout.reconfigure(errors="replace")
     targets = [kinds[name](name, haxe_args) for name in names]
     with ThreadPoolExecutor() as pool:
         ok = all(list(pool.map(lambda t: test(t, cube), targets)))

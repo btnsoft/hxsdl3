@@ -29,9 +29,11 @@ class Test {
 		surface();
 		Callbacks.run();
 		Libraries.run();
+		Stress.run();
 		SDL.Quit();
 		say('$passed passed, $failed failed (${#if hl "HashLink" #else "hxcpp" #end}, ${SDL.GetPlatform()}, SDL ${SDL.GetRevision()})');
-		Sys.exit(failed == 0 ? 0 : 1);
+		// Android aborts a program that exits while the system still draws its window: there, main returns.
+		#if !android Sys.exit(failed == 0 ? 0 : 1); #end
 	}
 
 	public static function collect() {
@@ -98,7 +100,8 @@ class Test {
 		check("window flags", SDL.GetWindowFlags(w).has(WindowFlags.HIDDEN) && !SDL.GetWindowFlags(w).has(WindowFlags.FULLSCREEN));
 		check("title", SDL.SetWindowTitle(w, "oyun") && SDL.GetWindowTitle(w) == "oyun");
 		final x = new Int32Ref(), y = new Int32Ref();
-		check("out parameters", SDL.GetWindowSize(w, x, y) && x.value == 320 && y.value == 200);
+		// On Android a window always has the size of the screen.
+		check("out parameters", SDL.GetWindowSize(w, x, y) && #if android x.value > 320 && y.value > 200 #else x.value == 320 && y.value == 200 #end);
 		check("same handle", SDL.GetWindowFromID(SDL.GetWindowID(w)) == w);
 		final list = [w, null];
 		check("handle in array", list[0] == w);

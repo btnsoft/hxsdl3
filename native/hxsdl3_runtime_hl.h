@@ -16,6 +16,13 @@
 #define HXSDL_BLOCKING_BEGIN hl_blocking(true);
 #define HXSDL_BLOCKING_END hl_blocking(false);
 
+#if defined(_WIN32) && !defined(LIBHL_STATIC)
+/* HashLink before 1.16 includes windows.h, where CreateWindow and others are macros. Here hlp_##name is not
+   expanded, so the function is exported under its real name. */
+#undef DEFINE_PRIM
+#define DEFINE_PRIM(t, name, args) EXPORT void *hlp_##name(const char **sign) { *sign = _FUN(t, args); return (void *)&HL_NAME(name); }
+#endif
+
 typedef struct {
 	bool registered; /* by us: a thread HashLink does not know */
 	int blocked;     /* how often hl_blocking(true) was active */
@@ -38,13 +45,11 @@ static inline void hxsdl_leave(hxsdl_scope *scope)
 	if (scope->registered) hl_unregister_thread();
 }
 
-/* The arguments of the C callback have to be above the registered top of the stack, so the frame
-   address is not enough: some room is added. Everything there belongs to this thread's stack. */
 #define HXSDL_ENTER(source, index) \
 	hxsdl_slot *slot = source; \
 	const int slot_index = index; \
 	hxsdl_scope scope; \
-	hxsdl_enter(&scope, (void **)&scope + 16); \
+	hxsdl_enter(&scope, HXSDL_STACK_TOP); \
 	{ \
 		vclosure *volatile c = slot ? (vclosure *)slot->closures[slot_index] : NULL; \
 		if (c) { \

@@ -10,8 +10,10 @@ For a game that goes to a store, use SDL's Gradle project instead: it needs the 
 """
 import argparse
 import os
+import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -58,11 +60,12 @@ def main():
     parser.add_argument("--id", default="org.hxsdl3.app")
     parser.add_argument("--name", default="hxsdl3")
     parser.add_argument("--abi", default="arm64-v8a", choices=ABIS)
-    parser.add_argument("--assets", type=Path)
+    parser.add_argument("--assets", type=Path, help="a folder to add; its files open as folder/file, as on a desktop")
     parser.add_argument("--cwd", type=Path, help="the folder to run haxe in; default: that of the hxml")
     parser.add_argument("--install", action="store_true")
-    parser.add_argument("haxe", nargs="*")
-    args = parser.parse_args()
+    # argparse of older Pythons does not split at -- by itself.
+    split = sys.argv.index("--") if "--" in sys.argv else len(sys.argv)
+    args, haxe_args = parser.parse_args(sys.argv[1:split]), sys.argv[split + 1:]
     sdk, ndk, java = folder("ANDROID_HOME"), folder("ANDROID_NDK_ROOT"), folder("JAVA_HOME")
     tools = max((sdk / "build-tools").iterdir(), key=lambda p: [int(n) for n in p.name.split("-")[0].split(".")])
     platform = max((p for p in (sdk / "platforms").glob("android-*") if p.name[8:].isdigit()), key=lambda p: int(p.name[8:]))
@@ -72,8 +75,12 @@ def main():
     define, triple = ABIS[args.abi]
     cpp = build / f"cpp-{args.abi}"
     env = {**os.environ, "JAVA_HOME": str(java), "PATH": f"{java / 'bin'}{os.pathsep}{os.environ['PATH']}"}
-    run("haxe", "--cwd", (args.cwd or args.hxml.parent).resolve(), args.hxml.resolve(), "-D", "android", "-D", define,
-        "-D", f"HXCPP_ANDROID_PLATFORM={MIN_SDK}", *args.haxe, "-cpp", cpp, env=env)
+    # Haxe allows one output folder only: this one takes the place of the one in the hxml.
+    build.mkdir(parents=True, exist_ok=True)
+    hxml = build / "build.hxml"
+    hxml.write_text(re.sub(r"^--?cpp\s.*$", "", args.hxml.read_text(), flags=re.M))
+    run("haxe", "--cwd", (args.cwd or args.hxml.parent).resolve(), hxml, "-D", "android", "-D", define,
+        "-D", f"HXCPP_ANDROID_PLATFORM={MIN_SDK}", *haxe_args, "-cpp", cpp, env=env)
 
     apk = build / "apk"
     shutil.rmtree(apk, ignore_errors=True)
@@ -90,10 +97,14 @@ def main():
     if "libc++_shared.so" in needed:
         shutil.copy(host / "sysroot" / "usr" / "lib" / triple / "libc++_shared.so", lib)
 
+    assets = apk / "assets"
+    if args.assets:
+        shutil.copytree(args.assets, assets / args.assets.resolve().name)
+
     manifest, raw, packed = build / "AndroidManifest.xml", build / "raw.apk", build / f"{args.name}.apk"
     manifest.write_text(MANIFEST.format(id=args.id, name=args.name))
     run(tools / "aapt2", "link", "-o", raw, "--manifest", manifest, "-I", platform / "android.jar", "--min-sdk-version", MIN_SDK,
-        "--target-sdk-version", platform.name[8:], *(["-A", args.assets.resolve()] if args.assets else []))
+        "--target-sdk-version", platform.name[8:], *(["-A", assets] if args.assets else []))
     run(tools / "d8", "--release", "--min-api", MIN_SDK, "--lib", platform / "android.jar", "--output", apk, libraries / "SDL3.jar", env=env)
     run(java / "bin" / "jar", "--update", "--no-compress", "--file", raw, "-C", apk, "classes.dex", "-C", apk, "lib")
     run(tools / "zipalign", "-f", "-P", "16", "4", raw, packed)

@@ -22,6 +22,14 @@ typedef struct hxsdl_slot {
 	void (*release)(struct hxsdl_slot *slot);
 } hxsdl_slot;
 
+/* An address above everything in the current function's frame: the collector scans from there down. */
+#ifdef _MSC_VER
+#include <intrin.h>
+#define HXSDL_STACK_TOP ((void **)_AddressOfReturnAddress() + 5) /* the callee may keep things in its 4 home slots */
+#else
+#define HXSDL_STACK_TOP ((void **)__builtin_dwarf_cfa())
+#endif
+
 static inline bool hxsdl_has(void *slot, int index) { return slot && ((hxsdl_slot *)slot)->closures[index]; }
 
 static inline bool hxsdl_done(hxsdl_slot *slot, int index, bool zero)
