@@ -7,6 +7,7 @@
 Platforms: windows-x64, windows-arm64, windows-x86, android-arm64-v8a, android-armeabi-v7a, android-x86,
 android-x86_64, and on a Mac only (the .dmg files need hdiutil): macos, ios, tvos.
 Linux has no official binaries, see tools/linux. SDL_shadercross has no releases, see tools/shadercross.sh.
+The official SDL3_ttf for 64-bit Android needs tools/android_ttf.sh afterwards.
 Versions and SHA-256 hashes are pinned in tools/natives.json. Downloads are kept in build/natives."""
 
 import hashlib, io, json, os, plistlib, re, shutil, subprocess, sys, tempfile, urllib.request, zipfile

@@ -7,7 +7,7 @@
 
 The same files always give the same zip."""
 
-import hashlib, json, os, re, sys, zipfile
+import hashlib, json, os, re, struct, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.path.join(ROOT, "native", "lib")
@@ -31,11 +31,25 @@ def expected(platform):
 	return files
 
 
+def alignment(path):
+	"""The smallest alignment of the loaded segments of a 64-bit ELF file."""
+	with open(path, "rb") as f:
+		data = f.read()
+	offset, = struct.unpack_from("<Q", data, 32)
+	size, count = struct.unpack_from("<HH", data, 54)
+	headers = [struct.unpack_from("<IIQQQQQQ", data, offset + size * i) for i in range(count)]
+	return min(h[7] for h in headers if h[0] == 1)
+
+
 def pack(platform):
 	folder = os.path.join(LIB, platform)
 	missing = [name for name in expected(platform) if not os.path.exists(os.path.join(folder, name))]
 	if missing:
 		sys.exit("native/lib/%s has no %s" % (platform, ", ".join(missing)))
+	if platform in ("android-arm64-v8a", "android-x86_64"):
+		for name in expected(platform):
+			if alignment(os.path.join(folder, name)) < 0x4000:
+				sys.exit("%s/%s does not load on devices with 16 KB pages, see tools/android_ttf.sh" % (platform, name))
 	names = []
 	for path, dirs, files in os.walk(folder):
 		dirs[:] = [d for d in dirs if not d.startswith(".")]
