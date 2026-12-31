@@ -3,8 +3,13 @@
 	"packs": {
 		"macos": {
 			"file": "hxsdl3-macos.zip",
-			"size": 32508998,
-			"sha256": "fef39e90b271b10cb41767015be19fab6e83a904473a119f397c322cdf82602f"
+			"size": 32508664,
+			"sha256": "eba7fc7568ed5c733fc009c1ae8ee7a90a14814b3af1ecae5487cf37ea8b120b"
+		},
+		"windows-x64": {
+			"file": "hxsdl3-windows-x64.zip",
+			"size": 17198712,
+			"sha256": "2986ef524e4f4ae07104be5fcb0ae874dac5d42a840899b7d85d02f4ac0a20d8"
 		},
 		"windows-arm64": {
 			"file": "hxsdl3-windows-arm64.zip",
@@ -18,23 +23,23 @@
 		},
 		"android-arm64-v8a": {
 			"file": "hxsdl3-android-arm64-v8a.zip",
-			"size": 7007550,
-			"sha256": "b63f2a647aadb8c8329a72ef390f0ff17f906a928bbf1355dbbe0d1f6dd8a75a"
+			"size": 5758709,
+			"sha256": "c7c4f5ac861be780e426401e237c8280dbafa2f353d5caee228566202adcbcca"
 		},
 		"android-armeabi-v7a": {
 			"file": "hxsdl3-android-armeabi-v7a.zip",
-			"size": 11011798,
-			"sha256": "94f03eec6a923e429b02bc87914f6ef6e67de3d388894a749b2609f06b8599ce"
+			"size": 9869547,
+			"sha256": "c76b6cc3db79ecb5556fd30c10e0000e5541934d8e409d822b5c52a561de8697"
 		},
 		"android-x86": {
 			"file": "hxsdl3-android-x86.zip",
-			"size": 11735231,
-			"sha256": "58554af3ff202d111466954073d1f8712fc0ab7ca792edb53796ca47ca5a1454"
+			"size": 10379155,
+			"sha256": "1bf4e817cb88758837f079a0ceae08eb182abdced6dacb07545924f301e84829"
 		},
 		"android-x86_64": {
 			"file": "hxsdl3-android-x86_64.zip",
-			"size": 7356381,
-			"sha256": "2ae53ec416a3eb6537af45a11f04e123c0cd1eb3da2fb764828098d08e1696f5"
+			"size": 6038104,
+			"sha256": "de3fd69915526b057d3106b45a4dc42f4183eb668743b0861e166e8688eacc25"
 		},
 		"ios": {
 			"file": "hxsdl3-ios.zip",
