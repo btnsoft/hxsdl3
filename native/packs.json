@@ -16,6 +16,26 @@
 			"size": 14024100,
 			"sha256": "bc63a7de771ddbbe25b47eadfbd50c54960804cbf3cc70cbe920cdd737a981d1"
 		},
+		"android-arm64-v8a": {
+			"file": "hxsdl3-android-arm64-v8a.zip",
+			"size": 7007550,
+			"sha256": "b63f2a647aadb8c8329a72ef390f0ff17f906a928bbf1355dbbe0d1f6dd8a75a"
+		},
+		"android-armeabi-v7a": {
+			"file": "hxsdl3-android-armeabi-v7a.zip",
+			"size": 11011798,
+			"sha256": "94f03eec6a923e429b02bc87914f6ef6e67de3d388894a749b2609f06b8599ce"
+		},
+		"android-x86": {
+			"file": "hxsdl3-android-x86.zip",
+			"size": 11735231,
+			"sha256": "58554af3ff202d111466954073d1f8712fc0ab7ca792edb53796ca47ca5a1454"
+		},
+		"android-x86_64": {
+			"file": "hxsdl3-android-x86_64.zip",
+			"size": 7356381,
+			"sha256": "2ae53ec416a3eb6537af45a11f04e123c0cd1eb3da2fb764828098d08e1696f5"
+		},
 		"ios": {
 			"file": "hxsdl3-ios.zip",
 			"size": 14367648,
