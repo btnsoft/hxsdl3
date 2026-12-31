@@ -47,6 +47,7 @@ class Main {
 			lines.push(message);
 			if (lines.length > 7) lines.shift();
 		});
+		SDL.SetHint(SDL.HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1"); // the gamepad check must not depend on the focus
 		if (!SDL.Init(InitFlags.VIDEO | InitFlags.AUDIO | InitFlags.GAMEPAD | InitFlags.SENSOR | InitFlags.HAPTIC | InitFlags.CAMERA)) {
 			// Not every system has all of it.
 			if (!SDL.Init(InitFlags.VIDEO | InitFlags.AUDIO | InitFlags.GAMEPAD)) throw 'SDL: ${SDL.GetError()}';
