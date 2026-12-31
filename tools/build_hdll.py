@@ -99,7 +99,7 @@ def build(source, env):
             command = [shutil.which("cl", path=env["PATH"]), "/nologo", "/std:c11", "/utf-8", "/O2", "/MT", "/LD", *flags,
                        f"/I{NATIVE}", f"/I{NATIVE / 'include'}", f"/I{header}", str(source), str(NATIVE / "delayload.c"),
                        f"/Fo{temp}\\", f"/Fe{temp}\\{name}.hdll", "/link", f"/IMPLIB:{temp}\\{name}.lib",
-                       *files, libhl, "delayimp.lib", *[f"/DELAYLOAD:{lib}.dll" for lib in libraries]]
+                       *files, libhl, "delayimp.lib", "/IGNORE:4199", *[f"/DELAYLOAD:{lib}.dll" for lib in libraries]]
         else:
             command = [*os.environ.get("CC", "cc").split(), "-O2", "-fPIC", "-shared", *flags,
                        f"-I{NATIVE}", f"-I{NATIVE / 'include'}", f"-I{header}", str(source), "-o", f"{temp}/{name}.hdll", *files]
