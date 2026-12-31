@@ -32,7 +32,8 @@ class Test {
 		Stress.run();
 		SDL.Quit();
 		say('$passed passed, $failed failed (${#if hl "HashLink" #else "hxcpp" #end}, ${SDL.GetPlatform()}, SDL ${SDL.GetRevision()})');
-		Sys.exit(failed == 0 ? 0 : 1);
+		// Android aborts a program that exits while the system still draws its window: there, main returns.
+		#if !android Sys.exit(failed == 0 ? 0 : 1); #end
 	}
 
 	public static function collect() {
@@ -67,6 +68,23 @@ class Test {
 		collect();
 		check("kept alive", info.vertex_input_state.vertex_attributes.at(1).offset == 1234);
 
+		// The same through a pointer to an array element, which must not mix up the fields of that array.
+		final outer = new GPUGraphicsPipelineCreateInfo();
+		(function() {
+			final buffers = new GPUVertexInputState(2);
+			buffers.at(0).vertex_attributes = new GPUVertexAttribute(1);
+			buffers.at(0).vertex_attributes.offset = 11;
+			final holder = new PtrRef();
+			holder.setMem(0, buffers.at(1));
+			final second = holder.getMem(0, new GPUVertexInputState(0));
+			second.vertex_attributes = new GPUVertexAttribute(1);
+			second.vertex_attributes.offset = 22;
+			outer.vertex_input_state.vertex_attributes = buffers.at(0).vertex_attributes;
+			info.vertex_input_state.vertex_attributes = second.vertex_attributes;
+		})();
+		collect();
+		check("kept through elements", outer.vertex_input_state.vertex_attributes.offset == 11 && info.vertex_input_state.vertex_attributes.offset == 22);
+
 		final wide = new Int64Ref();
 		wide.value = Int64.make(0x12345678, 0x9ABCDEF0);
 		check("int64", wide.value == Int64.make(0x12345678, 0x9ABCDEF0));
@@ -99,7 +117,8 @@ class Test {
 		check("window flags", SDL.GetWindowFlags(w).has(WindowFlags.HIDDEN) && !SDL.GetWindowFlags(w).has(WindowFlags.FULLSCREEN));
 		check("title", SDL.SetWindowTitle(w, "oyun") && SDL.GetWindowTitle(w) == "oyun");
 		final x = new Int32Ref(), y = new Int32Ref();
-		check("out parameters", SDL.GetWindowSize(w, x, y) && x.value == 320 && y.value == 200);
+		// On Android a window always has the size of the screen.
+		check("out parameters", SDL.GetWindowSize(w, x, y) && #if android x.value > 320 && y.value > 200 #else x.value == 320 && y.value == 200 #end);
 		check("same handle", SDL.GetWindowFromID(SDL.GetWindowID(w)) == w);
 		final list = [w, null];
 		check("handle in array", list[0] == w);

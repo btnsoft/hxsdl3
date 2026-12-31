@@ -25,6 +25,6 @@ class ClipboardEvent extends sdl3.Mem {
 	inline function get_num_mime_types():Int return getI32(20);
 	inline function set_num_mime_types(v:Int):Int { setI32(20, v); return v; }
 	public var mime_types(get, set):Null<sdl3.PtrRef>;
-	inline function get_mime_types():Null<sdl3.PtrRef> return sdl3.Mem.wrap(new sdl3.PtrRef(0), getPtr(24));
+	inline function get_mime_types():Null<sdl3.PtrRef> return getMem(24, new sdl3.PtrRef(0));
 	inline function set_mime_types(v:Null<sdl3.PtrRef>):Null<sdl3.PtrRef> { setMem(24, v); return v; }
 }

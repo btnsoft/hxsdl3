@@ -16,7 +16,7 @@ class TextEngine extends sdl3.Mem {
 	inline function get_version():Int return getI32(0);
 	inline function set_version(v:Int):Int { setI32(0, v); return v; }
 	public var userdata(get, set):Null<sdl3.Data>;
-	inline function get_userdata():Null<sdl3.Data> return sdl3.Mem.wrap(new sdl3.Mem(0), getPtr(sdl3._native.Memory.pick(8, 4, 4)));
+	inline function get_userdata():Null<sdl3.Data> return getMem(sdl3._native.Memory.pick(8, 4, 4), new sdl3.Mem(0));
 	inline function set_userdata(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var CreateText(never, set):Null<(text:Null<sdl3.ttf.Text>) -> Bool>;

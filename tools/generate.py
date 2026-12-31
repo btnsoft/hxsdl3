@@ -143,7 +143,7 @@ HAXE_RESERVED = {
     "macro", "new", "null", "operator", "overload", "override", "package", "private", "public", "return", "static",
     "super", "switch", "this", "throw", "true", "try", "typedef", "untyped", "using", "var", "while",
 }
-MEM_MEMBERS = {"ptr", "at", "SIZE", "view", "as", "open", "closure"}
+MEM_MEMBERS = {"ptr", "at", "SIZE", "view", "as", "open", "closure", "getMem", "setMem"}
 USERDATA = {"userdata", "data", "appstate"}
 
 T = collections.namedtuple("T", "kind scalar haxe name")
@@ -939,7 +939,7 @@ class Generator:
                 lines.append(f"\tinline function set_{safe}(v:{shown}):{shown} {{ setString({offset}, v); return v; }}")
             else:
                 target = "sdl3.Mem" if t.kind == "data" else t.haxe
-                lines.append(f"\tinline function get_{safe}():{shown} return sdl3.Mem.wrap(new {target}(0), getPtr({offset}));")
+                lines.append(f"\tinline function get_{safe}():{shown} return getMem({offset}, new {target}(0));")
                 lines.append(f"\tinline function set_{safe}(v:{shown}):{shown} {{ setMem({offset}, v); return v; }}")
         start = f"super(count * {self.layout.haxe(size)});"
         if callbacks:

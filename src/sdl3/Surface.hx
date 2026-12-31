@@ -27,7 +27,7 @@ class Surface extends sdl3.Mem {
 	inline function get_pitch():Int return getI32(16);
 	inline function set_pitch(v:Int):Int { setI32(16, v); return v; }
 	public var pixels(get, set):Null<sdl3.Data>;
-	inline function get_pixels():Null<sdl3.Data> return sdl3.Mem.wrap(new sdl3.Mem(0), getPtr(sdl3._native.Memory.pick(24, 20, 20)));
+	inline function get_pixels():Null<sdl3.Data> return getMem(sdl3._native.Memory.pick(24, 20, 20), new sdl3.Mem(0));
 	inline function set_pixels(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(sdl3._native.Memory.pick(24, 20, 20), v); return v; }
 	public var refcount(get, set):Int;
 	inline function get_refcount():Int return getI32(sdl3._native.Memory.pick(32, 24, 24));

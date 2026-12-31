@@ -18,12 +18,12 @@ class GraphicsShaderMetadata extends sdl3.Mem {
 	inline function get_num_inputs():Int return getI32(16);
 	inline function set_num_inputs(v:Int):Int { setI32(16, v); return v; }
 	public var inputs(get, set):Null<sdl3.shadercross.IOVarMetadata>;
-	inline function get_inputs():Null<sdl3.shadercross.IOVarMetadata> return sdl3.Mem.wrap(new sdl3.shadercross.IOVarMetadata(0), getPtr(sdl3._native.Memory.pick(24, 20, 20)));
+	inline function get_inputs():Null<sdl3.shadercross.IOVarMetadata> return getMem(sdl3._native.Memory.pick(24, 20, 20), new sdl3.shadercross.IOVarMetadata(0));
 	inline function set_inputs(v:Null<sdl3.shadercross.IOVarMetadata>):Null<sdl3.shadercross.IOVarMetadata> { setMem(sdl3._native.Memory.pick(24, 20, 20), v); return v; }
 	public var num_outputs(get, set):Int;
 	inline function get_num_outputs():Int return getI32(sdl3._native.Memory.pick(32, 24, 24));
 	inline function set_num_outputs(v:Int):Int { setI32(sdl3._native.Memory.pick(32, 24, 24), v); return v; }
 	public var outputs(get, set):Null<sdl3.shadercross.IOVarMetadata>;
-	inline function get_outputs():Null<sdl3.shadercross.IOVarMetadata> return sdl3.Mem.wrap(new sdl3.shadercross.IOVarMetadata(0), getPtr(sdl3._native.Memory.pick(40, 28, 28)));
+	inline function get_outputs():Null<sdl3.shadercross.IOVarMetadata> return getMem(sdl3._native.Memory.pick(40, 28, 28), new sdl3.shadercross.IOVarMetadata(0));
 	inline function set_outputs(v:Null<sdl3.shadercross.IOVarMetadata>):Null<sdl3.shadercross.IOVarMetadata> { setMem(sdl3._native.Memory.pick(40, 28, 28), v); return v; }
 }

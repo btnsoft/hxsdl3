@@ -19,7 +19,7 @@ class Datagram extends sdl3.Mem {
 	inline function get_port():Int return getU16(sdl3._native.Memory.pick(8, 4, 4));
 	inline function set_port(v:Int):Int { setU16(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
 	public var buf(get, set):Null<sdl3.UInt8Ref>;
-	inline function get_buf():Null<sdl3.UInt8Ref> return sdl3.Mem.wrap(new sdl3.UInt8Ref(0), getPtr(sdl3._native.Memory.pick(16, 8, 8)));
+	inline function get_buf():Null<sdl3.UInt8Ref> return getMem(sdl3._native.Memory.pick(16, 8, 8), new sdl3.UInt8Ref(0));
 	inline function set_buf(v:Null<sdl3.UInt8Ref>):Null<sdl3.UInt8Ref> { setMem(sdl3._native.Memory.pick(16, 8, 8), v); return v; }
 	public var buflen(get, set):Int;
 	inline function get_buflen():Int return getI32(sdl3._native.Memory.pick(24, 12, 12));

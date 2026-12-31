@@ -22,6 +22,6 @@ class Text extends sdl3.Mem {
 	inline function get_refcount():Int return getI32(sdl3._native.Memory.pick(12, 8, 8));
 	inline function set_refcount(v:Int):Int { setI32(sdl3._native.Memory.pick(12, 8, 8), v); return v; }
 	public var internal(get, set):Null<sdl3.ttf.TextData>;
-	inline function get_internal():Null<sdl3.ttf.TextData> return sdl3.Mem.wrap(new sdl3.ttf.TextData(0), getPtr(sdl3._native.Memory.pick(16, 12, 12)));
+	inline function get_internal():Null<sdl3.ttf.TextData> return getMem(sdl3._native.Memory.pick(16, 12, 12), new sdl3.ttf.TextData(0));
 	inline function set_internal(v:Null<sdl3.ttf.TextData>):Null<sdl3.ttf.TextData> { setMem(sdl3._native.Memory.pick(16, 12, 12), v); return v; }
 }

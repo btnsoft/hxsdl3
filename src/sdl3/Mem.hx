@@ -119,8 +119,13 @@ class Mem {
 		What `setMem` stored there stays alive with `target`, also without this struct. **/
 	public function getMem<M:Mem>(at:Int, target:M):Null<M> {
 		final kept = _root._kept == null ? null : _root._kept.get(_offset + at);
-		if (kept != null) target._root = kept;
-		return wrap(target, getPtr(at));
+		final address = getPtr(at);
+		if (kept != null) {
+			target._root = kept;
+			// The pointer may be to the middle, such as an element of an array.
+			target._offset = Int64.sub(Memory.address(address), Memory.address(kept.ptr)).low;
+		}
+		return wrap(target, address);
 	}
 
 	/** Reads this memory itself as C text up to its `NUL`, for functions that return text as `void *`. **/

@@ -1299,12 +1299,6 @@ HXSDL_API void * HXSDL_NAME(CreateThread)(void * name, void * slot) { HXSDL_BLOC
 HXSDL_API void * HXSDL_NAME(CreateThreadWithProperties)(int props, void * slot) { HXSDL_BLOCKING_BEGIN void * result_ = (void *)hxshim_SDL_CreateThreadWithProperties(hxsdl_has(slot, 0) ? hxsdl_cb_CreateThreadWithProperties_fn : NULL, (SDL_PropertiesID)props, slot); HXSDL_BLOCKING_END return result_; }
 HXSDL_API int HXSDL_NAME(CallEnumerateDirectoryCallback)(void * callback, void * context, void * dirname, void * fname) { return (int)hxshim_SDL_CallEnumerateDirectoryCallback((void *)callback, (void *)context, (const char *)dirname, (const char *)fname); }
 HXSDL_API void * HXSDL_NAME(WideToUTF8)(void * wide) { return (void *)hxshim_SDL_WideToUTF8((const void *)wide); }
-HXSDL_API void HXSDL_NAME(IOStreamInterface_size)(void * self, bool on) { ((SDL_IOStreamInterface *)self)->size = on ? hxsdl_cb_IOStreamInterface_size : NULL; }
-HXSDL_API void HXSDL_NAME(IOStreamInterface_seek)(void * self, bool on) { ((SDL_IOStreamInterface *)self)->seek = on ? hxsdl_cb_IOStreamInterface_seek : NULL; }
-HXSDL_API void HXSDL_NAME(IOStreamInterface_read)(void * self, bool on) { ((SDL_IOStreamInterface *)self)->read = on ? hxsdl_cb_IOStreamInterface_read : NULL; }
-HXSDL_API void HXSDL_NAME(IOStreamInterface_write)(void * self, bool on) { ((SDL_IOStreamInterface *)self)->write = on ? hxsdl_cb_IOStreamInterface_write : NULL; }
-HXSDL_API void HXSDL_NAME(IOStreamInterface_flush)(void * self, bool on) { ((SDL_IOStreamInterface *)self)->flush = on ? hxsdl_cb_IOStreamInterface_flush : NULL; }
-HXSDL_API void HXSDL_NAME(IOStreamInterface_close)(void * self, bool on) { ((SDL_IOStreamInterface *)self)->close = on ? hxsdl_cb_IOStreamInterface_close : NULL; }
 HXSDL_API void HXSDL_NAME(StorageInterface_close)(void * self, bool on) { ((SDL_StorageInterface *)self)->close = on ? hxsdl_cb_StorageInterface_close : NULL; }
 HXSDL_API void HXSDL_NAME(StorageInterface_ready)(void * self, bool on) { ((SDL_StorageInterface *)self)->ready = on ? hxsdl_cb_StorageInterface_ready : NULL; }
 HXSDL_API void HXSDL_NAME(StorageInterface_enumerate)(void * self, bool on) { ((SDL_StorageInterface *)self)->enumerate = on ? hxsdl_cb_StorageInterface_enumerate : NULL; }
@@ -1316,6 +1310,12 @@ HXSDL_API void HXSDL_NAME(StorageInterface_remove)(void * self, bool on) { ((SDL
 HXSDL_API void HXSDL_NAME(StorageInterface_rename)(void * self, bool on) { ((SDL_StorageInterface *)self)->rename = on ? hxsdl_cb_StorageInterface_rename : NULL; }
 HXSDL_API void HXSDL_NAME(StorageInterface_copy)(void * self, bool on) { ((SDL_StorageInterface *)self)->copy = on ? hxsdl_cb_StorageInterface_copy : NULL; }
 HXSDL_API void HXSDL_NAME(StorageInterface_space_remaining)(void * self, bool on) { ((SDL_StorageInterface *)self)->space_remaining = on ? hxsdl_cb_StorageInterface_space_remaining : NULL; }
+HXSDL_API void HXSDL_NAME(IOStreamInterface_size)(void * self, bool on) { ((SDL_IOStreamInterface *)self)->size = on ? hxsdl_cb_IOStreamInterface_size : NULL; }
+HXSDL_API void HXSDL_NAME(IOStreamInterface_seek)(void * self, bool on) { ((SDL_IOStreamInterface *)self)->seek = on ? hxsdl_cb_IOStreamInterface_seek : NULL; }
+HXSDL_API void HXSDL_NAME(IOStreamInterface_read)(void * self, bool on) { ((SDL_IOStreamInterface *)self)->read = on ? hxsdl_cb_IOStreamInterface_read : NULL; }
+HXSDL_API void HXSDL_NAME(IOStreamInterface_write)(void * self, bool on) { ((SDL_IOStreamInterface *)self)->write = on ? hxsdl_cb_IOStreamInterface_write : NULL; }
+HXSDL_API void HXSDL_NAME(IOStreamInterface_flush)(void * self, bool on) { ((SDL_IOStreamInterface *)self)->flush = on ? hxsdl_cb_IOStreamInterface_flush : NULL; }
+HXSDL_API void HXSDL_NAME(IOStreamInterface_close)(void * self, bool on) { ((SDL_IOStreamInterface *)self)->close = on ? hxsdl_cb_IOStreamInterface_close : NULL; }
 HXSDL_API void HXSDL_NAME(VirtualJoystickDesc_Update)(void * self, bool on) { ((SDL_VirtualJoystickDesc *)self)->Update = on ? hxsdl_cb_VirtualJoystickDesc_Update : NULL; }
 HXSDL_API void HXSDL_NAME(VirtualJoystickDesc_SetPlayerIndex)(void * self, bool on) { ((SDL_VirtualJoystickDesc *)self)->SetPlayerIndex = on ? hxsdl_cb_VirtualJoystickDesc_SetPlayerIndex : NULL; }
 HXSDL_API void HXSDL_NAME(VirtualJoystickDesc_Rumble)(void * self, bool on) { ((SDL_VirtualJoystickDesc *)self)->Rumble = on ? hxsdl_cb_VirtualJoystickDesc_Rumble : NULL; }

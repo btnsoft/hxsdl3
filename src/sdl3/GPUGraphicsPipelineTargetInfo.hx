@@ -13,7 +13,7 @@ class GPUGraphicsPipelineTargetInfo extends sdl3.Mem {
 	public inline function at(index:Int):GPUGraphicsPipelineTargetInfo return view(new GPUGraphicsPipelineTargetInfo(0), index * SIZE);
 
 	public var color_target_descriptions(get, set):Null<sdl3.GPUColorTargetDescription>;
-	inline function get_color_target_descriptions():Null<sdl3.GPUColorTargetDescription> return sdl3.Mem.wrap(new sdl3.GPUColorTargetDescription(0), getPtr(0));
+	inline function get_color_target_descriptions():Null<sdl3.GPUColorTargetDescription> return getMem(0, new sdl3.GPUColorTargetDescription(0));
 	inline function set_color_target_descriptions(v:Null<sdl3.GPUColorTargetDescription>):Null<sdl3.GPUColorTargetDescription> { setMem(0, v); return v; }
 	public var num_color_targets(get, set):Int;
 	inline function get_num_color_targets():Int return getI32(sdl3._native.Memory.pick(8, 4, 4));

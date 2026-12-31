@@ -39,7 +39,7 @@ class HapticCustom extends sdl3.Mem {
 	inline function get_samples():Int return getU16(34);
 	inline function set_samples(v:Int):Int { setU16(34, v); return v; }
 	public var data(get, set):Null<sdl3.UInt16Ref>;
-	inline function get_data():Null<sdl3.UInt16Ref> return sdl3.Mem.wrap(new sdl3.UInt16Ref(0), getPtr(sdl3._native.Memory.pick(40, 36, 36)));
+	inline function get_data():Null<sdl3.UInt16Ref> return getMem(sdl3._native.Memory.pick(40, 36, 36), new sdl3.UInt16Ref(0));
 	inline function set_data(v:Null<sdl3.UInt16Ref>):Null<sdl3.UInt16Ref> { setMem(sdl3._native.Memory.pick(40, 36, 36), v); return v; }
 	public var attack_length(get, set):Int;
 	inline function get_attack_length():Int return getU16(sdl3._native.Memory.pick(48, 40, 40));
