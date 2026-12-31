@@ -11,6 +11,8 @@
   what they share with the main thread needs a mutex or an `AtomicInt`.
 - **`void *`** accepts structs, refs, `Mem` and `haxe.io.Bytes`.
 - **Handles** (`Window`, `GPUDevice`, ...) are plain pointers. You destroy them, as in C.
+  `Texture`, `Surface` and `Palette` have fields, so they are structs: `==` compares the Haxe objects. To ask whether SDL
+  returned the same one, compare `Mem.address(a) == Mem.address(b)`.
 - **Strings** are converted for you, and strings SDL allocates for the caller are freed for you. Arrays it
   allocates are not: call `SDL.free`.
 - `Uint32` is `Int`, so values above 2^31 look negative. 64-bit integers are `haxe.Int64`.

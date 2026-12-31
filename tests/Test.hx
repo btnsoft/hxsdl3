@@ -24,6 +24,7 @@ class Test {
 		audio();
 		surface();
 		Behaviour.run();
+		Bindings.run();
 		Callbacks.run();
 		Libraries.run();
 		Stress.run();

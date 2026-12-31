@@ -178,6 +178,7 @@ jobs:
           echo "HASHLINK=$PWD/hashlink" >> "$GITHUB_ENV"
           sudo apt-get update && sudo apt-get install -y $LINUX_DISPLAY
           HASHLINK="$PWD/hashlink" xvfb-run -a python3 tests/run.py
+          SDL_VIDEO_DRIVER=dummy HASHLINK="$PWD/hashlink" python3 tests/run.py # has a clipboard of its own
       - name: Examples
         if: matrix.arch == 'x64'
         env:
