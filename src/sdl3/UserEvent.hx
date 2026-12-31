@@ -3,11 +3,10 @@ package sdl3;
 
 /** A user-defined event type (event.user.*) **/
 class UserEvent extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(40, 32, 32);
+	public static inline final SIZE = 40;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(40, 32, 32));
+	public function new(count = 1) super(count * 40);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):UserEvent return view(new UserEvent(0), index * SIZE);
@@ -28,6 +27,6 @@ class UserEvent extends sdl3.Mem {
 	inline function get_data1():Null<sdl3.Data> return getMem(24, new sdl3.Mem(0));
 	inline function set_data1(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(24, v); return v; }
 	public var data2(get, set):Null<sdl3.Data>;
-	inline function get_data2():Null<sdl3.Data> return getMem(sdl3._native.Memory.pick(32, 28, 28), new sdl3.Mem(0));
-	inline function set_data2(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(sdl3._native.Memory.pick(32, 28, 28), v); return v; }
+	inline function get_data2():Null<sdl3.Data> return getMem(32, new sdl3.Mem(0));
+	inline function set_data2(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(32, v); return v; }
 }

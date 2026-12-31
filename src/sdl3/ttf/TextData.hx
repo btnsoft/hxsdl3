@@ -3,11 +3,10 @@ package sdl3.ttf;
 
 /** Internal data for TTF_Text **/
 class TextData extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(112, 76, 76);
+	public static inline final SIZE = 112;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(112, 76, 76));
+	public function new(count = 1) super(count * 112);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):TextData return view(new TextData(0), index * SIZE);
@@ -16,47 +15,47 @@ class TextData extends sdl3.Mem {
 	inline function get_font():sdl3.ttf.Font return new sdl3.ttf.Font(getPtr(0));
 	inline function set_font(v:sdl3.ttf.Font):sdl3.ttf.Font { setPtr(0, v.ptr); return v; }
 	public var color(get, never):sdl3.FColor;
-	inline function get_color():sdl3.FColor return view(new sdl3.FColor(0), sdl3._native.Memory.pick(8, 4, 4));
+	inline function get_color():sdl3.FColor return view(new sdl3.FColor(0), 8);
 	public var needs_layout_update(get, set):Bool;
-	inline function get_needs_layout_update():Bool return getBool(sdl3._native.Memory.pick(24, 20, 20));
-	inline function set_needs_layout_update(v:Bool):Bool { setBool(sdl3._native.Memory.pick(24, 20, 20), v); return v; }
+	inline function get_needs_layout_update():Bool return getBool(24);
+	inline function set_needs_layout_update(v:Bool):Bool { setBool(24, v); return v; }
 	public var layout(get, set):sdl3.ttf.TextLayout;
-	inline function get_layout():sdl3.ttf.TextLayout return new sdl3.ttf.TextLayout(getPtr(sdl3._native.Memory.pick(32, 24, 24)));
-	inline function set_layout(v:sdl3.ttf.TextLayout):sdl3.ttf.TextLayout { setPtr(sdl3._native.Memory.pick(32, 24, 24), v.ptr); return v; }
+	inline function get_layout():sdl3.ttf.TextLayout return new sdl3.ttf.TextLayout(getPtr(32));
+	inline function set_layout(v:sdl3.ttf.TextLayout):sdl3.ttf.TextLayout { setPtr(32, v.ptr); return v; }
 	public var x(get, set):Int;
-	inline function get_x():Int return getI32(sdl3._native.Memory.pick(40, 28, 28));
-	inline function set_x(v:Int):Int { setI32(sdl3._native.Memory.pick(40, 28, 28), v); return v; }
+	inline function get_x():Int return getI32(40);
+	inline function set_x(v:Int):Int { setI32(40, v); return v; }
 	public var y(get, set):Int;
-	inline function get_y():Int return getI32(sdl3._native.Memory.pick(44, 32, 32));
-	inline function set_y(v:Int):Int { setI32(sdl3._native.Memory.pick(44, 32, 32), v); return v; }
+	inline function get_y():Int return getI32(44);
+	inline function set_y(v:Int):Int { setI32(44, v); return v; }
 	public var w(get, set):Int;
-	inline function get_w():Int return getI32(sdl3._native.Memory.pick(48, 36, 36));
-	inline function set_w(v:Int):Int { setI32(sdl3._native.Memory.pick(48, 36, 36), v); return v; }
+	inline function get_w():Int return getI32(48);
+	inline function set_w(v:Int):Int { setI32(48, v); return v; }
 	public var h(get, set):Int;
-	inline function get_h():Int return getI32(sdl3._native.Memory.pick(52, 40, 40));
-	inline function set_h(v:Int):Int { setI32(sdl3._native.Memory.pick(52, 40, 40), v); return v; }
+	inline function get_h():Int return getI32(52);
+	inline function set_h(v:Int):Int { setI32(52, v); return v; }
 	public var num_ops(get, set):Int;
-	inline function get_num_ops():Int return getI32(sdl3._native.Memory.pick(56, 44, 44));
-	inline function set_num_ops(v:Int):Int { setI32(sdl3._native.Memory.pick(56, 44, 44), v); return v; }
+	inline function get_num_ops():Int return getI32(56);
+	inline function set_num_ops(v:Int):Int { setI32(56, v); return v; }
 	public var ops(get, set):Null<sdl3.ttf.DrawOperation>;
-	inline function get_ops():Null<sdl3.ttf.DrawOperation> return getMem(sdl3._native.Memory.pick(64, 48, 48), new sdl3.ttf.DrawOperation(0));
-	inline function set_ops(v:Null<sdl3.ttf.DrawOperation>):Null<sdl3.ttf.DrawOperation> { setMem(sdl3._native.Memory.pick(64, 48, 48), v); return v; }
+	inline function get_ops():Null<sdl3.ttf.DrawOperation> return getMem(64, new sdl3.ttf.DrawOperation(0));
+	inline function set_ops(v:Null<sdl3.ttf.DrawOperation>):Null<sdl3.ttf.DrawOperation> { setMem(64, v); return v; }
 	public var num_clusters(get, set):Int;
-	inline function get_num_clusters():Int return getI32(sdl3._native.Memory.pick(72, 52, 52));
-	inline function set_num_clusters(v:Int):Int { setI32(sdl3._native.Memory.pick(72, 52, 52), v); return v; }
+	inline function get_num_clusters():Int return getI32(72);
+	inline function set_num_clusters(v:Int):Int { setI32(72, v); return v; }
 	public var clusters(get, set):Null<sdl3.ttf.SubString>;
-	inline function get_clusters():Null<sdl3.ttf.SubString> return getMem(sdl3._native.Memory.pick(80, 56, 56), new sdl3.ttf.SubString(0));
-	inline function set_clusters(v:Null<sdl3.ttf.SubString>):Null<sdl3.ttf.SubString> { setMem(sdl3._native.Memory.pick(80, 56, 56), v); return v; }
+	inline function get_clusters():Null<sdl3.ttf.SubString> return getMem(80, new sdl3.ttf.SubString(0));
+	inline function set_clusters(v:Null<sdl3.ttf.SubString>):Null<sdl3.ttf.SubString> { setMem(80, v); return v; }
 	public var props(get, set):sdl3.PropertiesID;
-	inline function get_props():sdl3.PropertiesID return getI32(sdl3._native.Memory.pick(88, 60, 60));
-	inline function set_props(v:sdl3.PropertiesID):sdl3.PropertiesID { setI32(sdl3._native.Memory.pick(88, 60, 60), v); return v; }
+	inline function get_props():sdl3.PropertiesID return getI32(88);
+	inline function set_props(v:sdl3.PropertiesID):sdl3.PropertiesID { setI32(88, v); return v; }
 	public var needs_engine_update(get, set):Bool;
-	inline function get_needs_engine_update():Bool return getBool(sdl3._native.Memory.pick(92, 64, 64));
-	inline function set_needs_engine_update(v:Bool):Bool { setBool(sdl3._native.Memory.pick(92, 64, 64), v); return v; }
+	inline function get_needs_engine_update():Bool return getBool(92);
+	inline function set_needs_engine_update(v:Bool):Bool { setBool(92, v); return v; }
 	public var engine(get, set):Null<sdl3.ttf.TextEngine>;
-	inline function get_engine():Null<sdl3.ttf.TextEngine> return getMem(sdl3._native.Memory.pick(96, 68, 68), new sdl3.ttf.TextEngine(0));
-	inline function set_engine(v:Null<sdl3.ttf.TextEngine>):Null<sdl3.ttf.TextEngine> { setMem(sdl3._native.Memory.pick(96, 68, 68), v); return v; }
+	inline function get_engine():Null<sdl3.ttf.TextEngine> return getMem(96, new sdl3.ttf.TextEngine(0));
+	inline function set_engine(v:Null<sdl3.ttf.TextEngine>):Null<sdl3.ttf.TextEngine> { setMem(96, v); return v; }
 	public var engine_text(get, set):Null<sdl3.Data>;
-	inline function get_engine_text():Null<sdl3.Data> return getMem(sdl3._native.Memory.pick(104, 72, 72), new sdl3.Mem(0));
-	inline function set_engine_text(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(sdl3._native.Memory.pick(104, 72, 72), v); return v; }
+	inline function get_engine_text():Null<sdl3.Data> return getMem(104, new sdl3.Mem(0));
+	inline function set_engine_text(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(104, v); return v; }
 }

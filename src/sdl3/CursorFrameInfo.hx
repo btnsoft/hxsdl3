@@ -3,11 +3,10 @@ package sdl3;
 
 /** Animated cursor frame info. **/
 class CursorFrameInfo extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(16, 8, 8);
+	public static inline final SIZE = 16;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(16, 8, 8));
+	public function new(count = 1) super(count * 16);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):CursorFrameInfo return view(new CursorFrameInfo(0), index * SIZE);
@@ -16,6 +15,6 @@ class CursorFrameInfo extends sdl3.Mem {
 	inline function get_surface():Null<sdl3.Surface> return getMem(0, new sdl3.Surface(0));
 	inline function set_surface(v:Null<sdl3.Surface>):Null<sdl3.Surface> { setMem(0, v); return v; }
 	public var duration(get, set):Int;
-	inline function get_duration():Int return getI32(sdl3._native.Memory.pick(8, 4, 4));
-	inline function set_duration(v:Int):Int { setI32(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
+	inline function get_duration():Int return getI32(8);
+	inline function set_duration(v:Int):Int { setI32(8, v); return v; }
 }

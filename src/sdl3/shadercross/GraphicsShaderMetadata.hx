@@ -3,11 +3,10 @@ package sdl3.shadercross;
 
 /** Provides a graphic's shader's metadata. **/
 class GraphicsShaderMetadata extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(48, 32, 32);
+	public static inline final SIZE = 48;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(48, 32, 32));
+	public function new(count = 1) super(count * 48);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GraphicsShaderMetadata return view(new GraphicsShaderMetadata(0), index * SIZE);
@@ -18,12 +17,12 @@ class GraphicsShaderMetadata extends sdl3.Mem {
 	inline function get_num_inputs():Int return getI32(16);
 	inline function set_num_inputs(v:Int):Int { setI32(16, v); return v; }
 	public var inputs(get, set):Null<sdl3.shadercross.IOVarMetadata>;
-	inline function get_inputs():Null<sdl3.shadercross.IOVarMetadata> return getMem(sdl3._native.Memory.pick(24, 20, 20), new sdl3.shadercross.IOVarMetadata(0));
-	inline function set_inputs(v:Null<sdl3.shadercross.IOVarMetadata>):Null<sdl3.shadercross.IOVarMetadata> { setMem(sdl3._native.Memory.pick(24, 20, 20), v); return v; }
+	inline function get_inputs():Null<sdl3.shadercross.IOVarMetadata> return getMem(24, new sdl3.shadercross.IOVarMetadata(0));
+	inline function set_inputs(v:Null<sdl3.shadercross.IOVarMetadata>):Null<sdl3.shadercross.IOVarMetadata> { setMem(24, v); return v; }
 	public var num_outputs(get, set):Int;
-	inline function get_num_outputs():Int return getI32(sdl3._native.Memory.pick(32, 24, 24));
-	inline function set_num_outputs(v:Int):Int { setI32(sdl3._native.Memory.pick(32, 24, 24), v); return v; }
+	inline function get_num_outputs():Int return getI32(32);
+	inline function set_num_outputs(v:Int):Int { setI32(32, v); return v; }
 	public var outputs(get, set):Null<sdl3.shadercross.IOVarMetadata>;
-	inline function get_outputs():Null<sdl3.shadercross.IOVarMetadata> return getMem(sdl3._native.Memory.pick(40, 28, 28), new sdl3.shadercross.IOVarMetadata(0));
-	inline function set_outputs(v:Null<sdl3.shadercross.IOVarMetadata>):Null<sdl3.shadercross.IOVarMetadata> { setMem(sdl3._native.Memory.pick(40, 28, 28), v); return v; }
+	inline function get_outputs():Null<sdl3.shadercross.IOVarMetadata> return getMem(40, new sdl3.shadercross.IOVarMetadata(0));
+	inline function set_outputs(v:Null<sdl3.shadercross.IOVarMetadata>):Null<sdl3.shadercross.IOVarMetadata> { setMem(40, v); return v; }
 }

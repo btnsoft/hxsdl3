@@ -3,11 +3,10 @@ package sdl3;
 
 /** Pressure-sensitive pen button event structure (event.pbutton.*) **/
 class PenButtonEvent extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(48, 48, 44);
+	public static inline final SIZE = 48;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(48, 48, 44));
+	public function new(count = 1) super(count * 48);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):PenButtonEvent return view(new PenButtonEvent(0), index * SIZE);

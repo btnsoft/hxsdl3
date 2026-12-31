@@ -3,11 +3,10 @@ package sdl3;
 
 /** Keyboard text editing event structure (event.edit.*) **/
 class TextEditingEvent extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(40, 32, 32);
+	public static inline final SIZE = 40;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(40, 32, 32));
+	public function new(count = 1) super(count * 40);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):TextEditingEvent return view(new TextEditingEvent(0), index * SIZE);
@@ -22,12 +21,12 @@ class TextEditingEvent extends sdl3.Mem {
 	inline function get_windowID():sdl3.WindowID return getI32(16);
 	inline function set_windowID(v:sdl3.WindowID):sdl3.WindowID { setI32(16, v); return v; }
 	public var text(get, set):Null<String>;
-	inline function get_text():Null<String> return getString(sdl3._native.Memory.pick(24, 20, 20));
-	inline function set_text(v:Null<String>):Null<String> { setString(sdl3._native.Memory.pick(24, 20, 20), v); return v; }
+	inline function get_text():Null<String> return getString(24);
+	inline function set_text(v:Null<String>):Null<String> { setString(24, v); return v; }
 	public var start(get, set):Int;
-	inline function get_start():Int return getI32(sdl3._native.Memory.pick(32, 24, 24));
-	inline function set_start(v:Int):Int { setI32(sdl3._native.Memory.pick(32, 24, 24), v); return v; }
+	inline function get_start():Int return getI32(32);
+	inline function set_start(v:Int):Int { setI32(32, v); return v; }
 	public var length(get, set):Int;
-	inline function get_length():Int return getI32(sdl3._native.Memory.pick(36, 28, 28));
-	inline function set_length(v:Int):Int { setI32(sdl3._native.Memory.pick(36, 28, 28), v); return v; }
+	inline function get_length():Int return getI32(36);
+	inline function set_length(v:Int):Int { setI32(36, v); return v; }
 }

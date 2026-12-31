@@ -13,7 +13,6 @@
 #else
 #	define HXSDL_ASSERT(test, what) _Static_assert(test, "SDL layout differs on this platform: " what)
 #endif
-#define HXSDL_PICK(wide, narrow, x86) (sizeof(void *) == 8 ? (wide) : (narrow))
 #define HXSDL_BLOCKING_BEGIN hl_blocking(true);
 #define HXSDL_BLOCKING_END hl_blocking(false);
 

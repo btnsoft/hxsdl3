@@ -14,8 +14,7 @@
 		<set name="HXSDL3" value="${haxelib:hxsdl3}/native" />
 
 		<section if="windows">
-			<set name="HXSDL3_PLATFORM" value="windows-x86" />
-			<set name="HXSDL3_PLATFORM" value="windows-x64" if="HXCPP_M64" />
+			<set name="HXSDL3_PLATFORM" value="windows-x64" />
 			<set name="HXSDL3_PLATFORM" value="windows-arm64" if="HXCPP_ARM64" />
 		</section>
 		<section if="linux">

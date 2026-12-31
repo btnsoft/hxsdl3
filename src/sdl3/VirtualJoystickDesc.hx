@@ -3,11 +3,10 @@ package sdl3;
 
 /** The structure that describes a virtual joystick. **/
 class VirtualJoystickDesc extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(136, 84, 84);
+	public static inline final SIZE = 136;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) { super(count * sdl3._native.Memory.pick(136, 84, 84)); if (count > 0) { interfaceCallbacks(8, 128, sdl3._native.Memory.pick(64, 48, 48)); version = SIZE; } }
+	public function new(count = 1) { super(count * 136); if (count > 0) { interfaceCallbacks(8, 128, 64); version = SIZE; } }
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):VirtualJoystickDesc return view(new VirtualJoystickDesc(0), index * SIZE);
@@ -49,17 +48,17 @@ class VirtualJoystickDesc extends sdl3.Mem {
 	inline function get_axis_mask():Int return getI32(32);
 	inline function set_axis_mask(v:Int):Int { setI32(32, v); return v; }
 	public var name(get, set):Null<String>;
-	inline function get_name():Null<String> return getString(sdl3._native.Memory.pick(40, 36, 36));
-	inline function set_name(v:Null<String>):Null<String> { setString(sdl3._native.Memory.pick(40, 36, 36), v); return v; }
+	inline function get_name():Null<String> return getString(40);
+	inline function set_name(v:Null<String>):Null<String> { setString(40, v); return v; }
 	public var touchpads(get, set):Null<sdl3.VirtualJoystickTouchpadDesc>;
-	inline function get_touchpads():Null<sdl3.VirtualJoystickTouchpadDesc> return getMem(sdl3._native.Memory.pick(48, 40, 40), new sdl3.VirtualJoystickTouchpadDesc(0));
-	inline function set_touchpads(v:Null<sdl3.VirtualJoystickTouchpadDesc>):Null<sdl3.VirtualJoystickTouchpadDesc> { setMem(sdl3._native.Memory.pick(48, 40, 40), v); return v; }
+	inline function get_touchpads():Null<sdl3.VirtualJoystickTouchpadDesc> return getMem(48, new sdl3.VirtualJoystickTouchpadDesc(0));
+	inline function set_touchpads(v:Null<sdl3.VirtualJoystickTouchpadDesc>):Null<sdl3.VirtualJoystickTouchpadDesc> { setMem(48, v); return v; }
 	public var sensors(get, set):Null<sdl3.VirtualJoystickSensorDesc>;
-	inline function get_sensors():Null<sdl3.VirtualJoystickSensorDesc> return getMem(sdl3._native.Memory.pick(56, 44, 44), new sdl3.VirtualJoystickSensorDesc(0));
-	inline function set_sensors(v:Null<sdl3.VirtualJoystickSensorDesc>):Null<sdl3.VirtualJoystickSensorDesc> { setMem(sdl3._native.Memory.pick(56, 44, 44), v); return v; }
+	inline function get_sensors():Null<sdl3.VirtualJoystickSensorDesc> return getMem(56, new sdl3.VirtualJoystickSensorDesc(0));
+	inline function set_sensors(v:Null<sdl3.VirtualJoystickSensorDesc>):Null<sdl3.VirtualJoystickSensorDesc> { setMem(56, v); return v; }
 	public var userdata(get, set):Null<sdl3.Data>;
-	inline function get_userdata():Null<sdl3.Data> return getMem(sdl3._native.Memory.pick(64, 48, 48), new sdl3.Mem(0));
-	inline function set_userdata(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(sdl3._native.Memory.pick(64, 48, 48), v); return v; }
+	inline function get_userdata():Null<sdl3.Data> return getMem(64, new sdl3.Mem(0));
+	inline function set_userdata(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(64, v); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var Update(never, set):Null<() -> Void>;
 	function set_Update(v:Null<() -> Void>):Null<() -> Void> { sdl3._native.Native.VirtualJoystickDesc_Update(ptr, v != null); closure(0, v == null ? null : function():Void { v(); }); return v; }

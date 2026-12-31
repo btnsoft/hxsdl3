@@ -3,11 +3,10 @@ package sdl3;
 
 /** A structure specifying a location in a transfer buffer. **/
 class GPUTransferBufferLocation extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(16, 8, 8);
+	public static inline final SIZE = 16;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(16, 8, 8));
+	public function new(count = 1) super(count * 16);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUTransferBufferLocation return view(new GPUTransferBufferLocation(0), index * SIZE);
@@ -16,6 +15,6 @@ class GPUTransferBufferLocation extends sdl3.Mem {
 	inline function get_transfer_buffer():sdl3.GPUTransferBuffer return new sdl3.GPUTransferBuffer(getPtr(0));
 	inline function set_transfer_buffer(v:sdl3.GPUTransferBuffer):sdl3.GPUTransferBuffer { setPtr(0, v.ptr); return v; }
 	public var offset(get, set):Int;
-	inline function get_offset():Int return getI32(sdl3._native.Memory.pick(8, 4, 4));
-	inline function set_offset(v:Int):Int { setI32(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
+	inline function get_offset():Int return getI32(8);
+	inline function set_offset(v:Int):Int { setI32(8, v); return v; }
 }

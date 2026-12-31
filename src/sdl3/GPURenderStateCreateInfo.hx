@@ -3,11 +3,10 @@ package sdl3;
 
 /** A structure specifying the parameters of a GPU render state. **/
 class GPURenderStateCreateInfo extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(64, 32, 32);
+	public static inline final SIZE = 64;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(64, 32, 32));
+	public function new(count = 1) super(count * 64);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPURenderStateCreateInfo return view(new GPURenderStateCreateInfo(0), index * SIZE);
@@ -16,24 +15,24 @@ class GPURenderStateCreateInfo extends sdl3.Mem {
 	inline function get_fragment_shader():sdl3.GPUShader return new sdl3.GPUShader(getPtr(0));
 	inline function set_fragment_shader(v:sdl3.GPUShader):sdl3.GPUShader { setPtr(0, v.ptr); return v; }
 	public var num_sampler_bindings(get, set):Int;
-	inline function get_num_sampler_bindings():Int return getI32(sdl3._native.Memory.pick(8, 4, 4));
-	inline function set_num_sampler_bindings(v:Int):Int { setI32(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
+	inline function get_num_sampler_bindings():Int return getI32(8);
+	inline function set_num_sampler_bindings(v:Int):Int { setI32(8, v); return v; }
 	public var sampler_bindings(get, set):Null<sdl3.GPUTextureSamplerBinding>;
-	inline function get_sampler_bindings():Null<sdl3.GPUTextureSamplerBinding> return getMem(sdl3._native.Memory.pick(16, 8, 8), new sdl3.GPUTextureSamplerBinding(0));
-	inline function set_sampler_bindings(v:Null<sdl3.GPUTextureSamplerBinding>):Null<sdl3.GPUTextureSamplerBinding> { setMem(sdl3._native.Memory.pick(16, 8, 8), v); return v; }
+	inline function get_sampler_bindings():Null<sdl3.GPUTextureSamplerBinding> return getMem(16, new sdl3.GPUTextureSamplerBinding(0));
+	inline function set_sampler_bindings(v:Null<sdl3.GPUTextureSamplerBinding>):Null<sdl3.GPUTextureSamplerBinding> { setMem(16, v); return v; }
 	public var num_storage_textures(get, set):Int;
-	inline function get_num_storage_textures():Int return getI32(sdl3._native.Memory.pick(24, 12, 12));
-	inline function set_num_storage_textures(v:Int):Int { setI32(sdl3._native.Memory.pick(24, 12, 12), v); return v; }
+	inline function get_num_storage_textures():Int return getI32(24);
+	inline function set_num_storage_textures(v:Int):Int { setI32(24, v); return v; }
 	public var storage_textures(get, set):Null<sdl3.PtrRef>;
-	inline function get_storage_textures():Null<sdl3.PtrRef> return getMem(sdl3._native.Memory.pick(32, 16, 16), new sdl3.PtrRef(0));
-	inline function set_storage_textures(v:Null<sdl3.PtrRef>):Null<sdl3.PtrRef> { setMem(sdl3._native.Memory.pick(32, 16, 16), v); return v; }
+	inline function get_storage_textures():Null<sdl3.PtrRef> return getMem(32, new sdl3.PtrRef(0));
+	inline function set_storage_textures(v:Null<sdl3.PtrRef>):Null<sdl3.PtrRef> { setMem(32, v); return v; }
 	public var num_storage_buffers(get, set):Int;
-	inline function get_num_storage_buffers():Int return getI32(sdl3._native.Memory.pick(40, 20, 20));
-	inline function set_num_storage_buffers(v:Int):Int { setI32(sdl3._native.Memory.pick(40, 20, 20), v); return v; }
+	inline function get_num_storage_buffers():Int return getI32(40);
+	inline function set_num_storage_buffers(v:Int):Int { setI32(40, v); return v; }
 	public var storage_buffers(get, set):Null<sdl3.PtrRef>;
-	inline function get_storage_buffers():Null<sdl3.PtrRef> return getMem(sdl3._native.Memory.pick(48, 24, 24), new sdl3.PtrRef(0));
-	inline function set_storage_buffers(v:Null<sdl3.PtrRef>):Null<sdl3.PtrRef> { setMem(sdl3._native.Memory.pick(48, 24, 24), v); return v; }
+	inline function get_storage_buffers():Null<sdl3.PtrRef> return getMem(48, new sdl3.PtrRef(0));
+	inline function set_storage_buffers(v:Null<sdl3.PtrRef>):Null<sdl3.PtrRef> { setMem(48, v); return v; }
 	public var props(get, set):sdl3.PropertiesID;
-	inline function get_props():sdl3.PropertiesID return getI32(sdl3._native.Memory.pick(56, 28, 28));
-	inline function set_props(v:sdl3.PropertiesID):sdl3.PropertiesID { setI32(sdl3._native.Memory.pick(56, 28, 28), v); return v; }
+	inline function get_props():sdl3.PropertiesID return getI32(56);
+	inline function set_props(v:sdl3.PropertiesID):sdl3.PropertiesID { setI32(56, v); return v; }
 }

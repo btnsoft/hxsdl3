@@ -4,7 +4,7 @@
     tools/natives.py [platform...]     all platforms below when none is given
     tools/natives.py --check-github    compare the pinned hashes with the ones GitHub reports
 
-Platforms: windows-x64, windows-arm64, windows-x86, and on a Mac only (the .dmg files need hdiutil): macos.
+Platforms: windows-x64, windows-arm64, and on a Mac only (the .dmg files need hdiutil): macos.
 Linux has no official binaries, see tools/linux. SDL_shadercross has no releases, see tools/shadercross.sh.
 Versions and SHA-256 hashes are pinned in tools/natives.json. Downloads are kept in build/natives."""
 
@@ -16,7 +16,7 @@ LIB = os.path.join(ROOT, "native", "lib")
 with open(os.path.join(ROOT, "tools", "natives.json"), encoding="utf-8") as f:
 	MANIFEST = json.load(f)
 
-WINDOWS = ["windows-x64", "windows-arm64", "windows-x86"]
+WINDOWS = ["windows-x64", "windows-arm64"]
 
 
 def sha256(path):

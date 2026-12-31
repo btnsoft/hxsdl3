@@ -19,7 +19,7 @@ Microsoft's shader compiler, so leave it out when you compile your shaders befor
 |---|---|---|---|
 | `macos` (arm64 and x86_64) | official, macOS 11 (x86_64: 10.13) | built here, macOS 11 | yes |
 | `windows-x64` | official | built here | yes |
-| `windows-arm64`, `windows-x86` | official | built here | no |
+| `windows-arm64` | official | built here | no |
 | `linux-x64`, `linux-arm64` | built here, glibc 2.28 | built here | yes |
 
 "Official" files are the ones from the libsdl-org releases. On macOS their frameworks are turned into plain

@@ -3,11 +3,10 @@ package sdl3;
 
 /** Information about an assertion failure. **/
 class AssertData extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(48, 28, 28);
+	public static inline final SIZE = 48;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(48, 28, 28));
+	public function new(count = 1) super(count * 48);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):AssertData return view(new AssertData(0), index * SIZE);
@@ -22,15 +21,15 @@ class AssertData extends sdl3.Mem {
 	inline function get_condition():Null<String> return getString(8);
 	inline function set_condition(v:Null<String>):Null<String> { setString(8, v); return v; }
 	public var filename(get, set):Null<String>;
-	inline function get_filename():Null<String> return getString(sdl3._native.Memory.pick(16, 12, 12));
-	inline function set_filename(v:Null<String>):Null<String> { setString(sdl3._native.Memory.pick(16, 12, 12), v); return v; }
+	inline function get_filename():Null<String> return getString(16);
+	inline function set_filename(v:Null<String>):Null<String> { setString(16, v); return v; }
 	public var linenum(get, set):Int;
-	inline function get_linenum():Int return getI32(sdl3._native.Memory.pick(24, 16, 16));
-	inline function set_linenum(v:Int):Int { setI32(sdl3._native.Memory.pick(24, 16, 16), v); return v; }
+	inline function get_linenum():Int return getI32(24);
+	inline function set_linenum(v:Int):Int { setI32(24, v); return v; }
 	public var function_(get, set):Null<String>;
-	inline function get_function_():Null<String> return getString(sdl3._native.Memory.pick(32, 20, 20));
-	inline function set_function_(v:Null<String>):Null<String> { setString(sdl3._native.Memory.pick(32, 20, 20), v); return v; }
+	inline function get_function_():Null<String> return getString(32);
+	inline function set_function_(v:Null<String>):Null<String> { setString(32, v); return v; }
 	public var next(get, set):Null<sdl3.AssertData>;
-	inline function get_next():Null<sdl3.AssertData> return getMem(sdl3._native.Memory.pick(40, 24, 24), new sdl3.AssertData(0));
-	inline function set_next(v:Null<sdl3.AssertData>):Null<sdl3.AssertData> { setMem(sdl3._native.Memory.pick(40, 24, 24), v); return v; }
+	inline function get_next():Null<sdl3.AssertData> return getMem(40, new sdl3.AssertData(0));
+	inline function set_next(v:Null<sdl3.AssertData>):Null<sdl3.AssertData> { setMem(40, v); return v; }
 }

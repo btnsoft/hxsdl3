@@ -3,11 +3,10 @@ package sdl3;
 
 /** A structure specifying parameters in a sampler binding call. **/
 class GPUTextureSamplerBinding extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(16, 8, 8);
+	public static inline final SIZE = 16;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(16, 8, 8));
+	public function new(count = 1) super(count * 16);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUTextureSamplerBinding return view(new GPUTextureSamplerBinding(0), index * SIZE);
@@ -16,6 +15,6 @@ class GPUTextureSamplerBinding extends sdl3.Mem {
 	inline function get_texture():sdl3.GPUTexture return new sdl3.GPUTexture(getPtr(0));
 	inline function set_texture(v:sdl3.GPUTexture):sdl3.GPUTexture { setPtr(0, v.ptr); return v; }
 	public var sampler(get, set):sdl3.GPUSampler;
-	inline function get_sampler():sdl3.GPUSampler return new sdl3.GPUSampler(getPtr(sdl3._native.Memory.pick(8, 4, 4)));
-	inline function set_sampler(v:sdl3.GPUSampler):sdl3.GPUSampler { setPtr(sdl3._native.Memory.pick(8, 4, 4), v.ptr); return v; }
+	inline function get_sampler():sdl3.GPUSampler return new sdl3.GPUSampler(getPtr(8));
+	inline function set_sampler(v:sdl3.GPUSampler):sdl3.GPUSampler { setPtr(8, v.ptr); return v; }
 }

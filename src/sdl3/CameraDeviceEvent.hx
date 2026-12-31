@@ -3,11 +3,10 @@ package sdl3;
 
 /** Camera device event structure (event.cdevice.*) **/
 class CameraDeviceEvent extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(24, 24, 20);
+	public static inline final SIZE = 24;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(24, 24, 20));
+	public function new(count = 1) super(count * 24);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):CameraDeviceEvent return view(new CameraDeviceEvent(0), index * SIZE);

@@ -3,11 +3,10 @@ package sdl3;
 
 /** Function interface for SDL_Storage. **/
 class StorageInterface extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(96, 48, 48);
+	public static inline final SIZE = 96;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) { super(count * sdl3._native.Memory.pick(96, 48, 48)); if (count > 0) { interfaceCallbacks(11, 1, -1); version = SIZE; } }
+	public function new(count = 1) { super(count * 96); if (count > 0) { interfaceCallbacks(11, 1, -1); version = SIZE; } }
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):StorageInterface return view(new StorageInterface(0), index * SIZE);

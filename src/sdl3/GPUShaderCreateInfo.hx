@@ -3,11 +3,10 @@ package sdl3;
 
 /** A structure specifying code and metadata for creating a shader object. **/
 class GPUShaderCreateInfo extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(56, 40, 40);
+	public static inline final SIZE = 56;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(56, 40, 40));
+	public function new(count = 1) super(count * 56);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUShaderCreateInfo return view(new GPUShaderCreateInfo(0), index * SIZE);
@@ -16,30 +15,30 @@ class GPUShaderCreateInfo extends sdl3.Mem {
 	inline function get_code_size():haxe.Int64 return getSize(0);
 	inline function set_code_size(v:haxe.Int64):haxe.Int64 { setSize(0, v); return v; }
 	public var code(get, set):Null<sdl3.UInt8Ref>;
-	inline function get_code():Null<sdl3.UInt8Ref> return getMem(sdl3._native.Memory.pick(8, 4, 4), new sdl3.UInt8Ref(0));
-	inline function set_code(v:Null<sdl3.UInt8Ref>):Null<sdl3.UInt8Ref> { setMem(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
+	inline function get_code():Null<sdl3.UInt8Ref> return getMem(8, new sdl3.UInt8Ref(0));
+	inline function set_code(v:Null<sdl3.UInt8Ref>):Null<sdl3.UInt8Ref> { setMem(8, v); return v; }
 	public var entrypoint(get, set):Null<String>;
-	inline function get_entrypoint():Null<String> return getString(sdl3._native.Memory.pick(16, 8, 8));
-	inline function set_entrypoint(v:Null<String>):Null<String> { setString(sdl3._native.Memory.pick(16, 8, 8), v); return v; }
+	inline function get_entrypoint():Null<String> return getString(16);
+	inline function set_entrypoint(v:Null<String>):Null<String> { setString(16, v); return v; }
 	public var format(get, set):sdl3.GPUShaderFormat;
-	inline function get_format():sdl3.GPUShaderFormat return getI32(sdl3._native.Memory.pick(24, 12, 12));
-	inline function set_format(v:sdl3.GPUShaderFormat):sdl3.GPUShaderFormat { setI32(sdl3._native.Memory.pick(24, 12, 12), v); return v; }
+	inline function get_format():sdl3.GPUShaderFormat return getI32(24);
+	inline function set_format(v:sdl3.GPUShaderFormat):sdl3.GPUShaderFormat { setI32(24, v); return v; }
 	public var stage(get, set):sdl3.GPUShaderStage;
-	inline function get_stage():sdl3.GPUShaderStage return getI32(sdl3._native.Memory.pick(28, 16, 16));
-	inline function set_stage(v:sdl3.GPUShaderStage):sdl3.GPUShaderStage { setI32(sdl3._native.Memory.pick(28, 16, 16), v); return v; }
+	inline function get_stage():sdl3.GPUShaderStage return getI32(28);
+	inline function set_stage(v:sdl3.GPUShaderStage):sdl3.GPUShaderStage { setI32(28, v); return v; }
 	public var num_samplers(get, set):Int;
-	inline function get_num_samplers():Int return getI32(sdl3._native.Memory.pick(32, 20, 20));
-	inline function set_num_samplers(v:Int):Int { setI32(sdl3._native.Memory.pick(32, 20, 20), v); return v; }
+	inline function get_num_samplers():Int return getI32(32);
+	inline function set_num_samplers(v:Int):Int { setI32(32, v); return v; }
 	public var num_storage_textures(get, set):Int;
-	inline function get_num_storage_textures():Int return getI32(sdl3._native.Memory.pick(36, 24, 24));
-	inline function set_num_storage_textures(v:Int):Int { setI32(sdl3._native.Memory.pick(36, 24, 24), v); return v; }
+	inline function get_num_storage_textures():Int return getI32(36);
+	inline function set_num_storage_textures(v:Int):Int { setI32(36, v); return v; }
 	public var num_storage_buffers(get, set):Int;
-	inline function get_num_storage_buffers():Int return getI32(sdl3._native.Memory.pick(40, 28, 28));
-	inline function set_num_storage_buffers(v:Int):Int { setI32(sdl3._native.Memory.pick(40, 28, 28), v); return v; }
+	inline function get_num_storage_buffers():Int return getI32(40);
+	inline function set_num_storage_buffers(v:Int):Int { setI32(40, v); return v; }
 	public var num_uniform_buffers(get, set):Int;
-	inline function get_num_uniform_buffers():Int return getI32(sdl3._native.Memory.pick(44, 32, 32));
-	inline function set_num_uniform_buffers(v:Int):Int { setI32(sdl3._native.Memory.pick(44, 32, 32), v); return v; }
+	inline function get_num_uniform_buffers():Int return getI32(44);
+	inline function set_num_uniform_buffers(v:Int):Int { setI32(44, v); return v; }
 	public var props(get, set):sdl3.PropertiesID;
-	inline function get_props():sdl3.PropertiesID return getI32(sdl3._native.Memory.pick(48, 36, 36));
-	inline function set_props(v:sdl3.PropertiesID):sdl3.PropertiesID { setI32(sdl3._native.Memory.pick(48, 36, 36), v); return v; }
+	inline function get_props():sdl3.PropertiesID return getI32(48);
+	inline function set_props(v:sdl3.PropertiesID):sdl3.PropertiesID { setI32(48, v); return v; }
 }

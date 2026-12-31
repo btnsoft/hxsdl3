@@ -3,11 +3,10 @@ package sdl3;
 
 /** A structure specifying the parameters of a graphics pipeline state. **/
 class GPUGraphicsPipelineCreateInfo extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(168, 132, 132);
+	public static inline final SIZE = 168;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(168, 132, 132));
+	public function new(count = 1) super(count * 168);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUGraphicsPipelineCreateInfo return view(new GPUGraphicsPipelineCreateInfo(0), index * SIZE);
@@ -16,22 +15,22 @@ class GPUGraphicsPipelineCreateInfo extends sdl3.Mem {
 	inline function get_vertex_shader():sdl3.GPUShader return new sdl3.GPUShader(getPtr(0));
 	inline function set_vertex_shader(v:sdl3.GPUShader):sdl3.GPUShader { setPtr(0, v.ptr); return v; }
 	public var fragment_shader(get, set):sdl3.GPUShader;
-	inline function get_fragment_shader():sdl3.GPUShader return new sdl3.GPUShader(getPtr(sdl3._native.Memory.pick(8, 4, 4)));
-	inline function set_fragment_shader(v:sdl3.GPUShader):sdl3.GPUShader { setPtr(sdl3._native.Memory.pick(8, 4, 4), v.ptr); return v; }
+	inline function get_fragment_shader():sdl3.GPUShader return new sdl3.GPUShader(getPtr(8));
+	inline function set_fragment_shader(v:sdl3.GPUShader):sdl3.GPUShader { setPtr(8, v.ptr); return v; }
 	public var vertex_input_state(get, never):sdl3.GPUVertexInputState;
-	inline function get_vertex_input_state():sdl3.GPUVertexInputState return view(new sdl3.GPUVertexInputState(0), sdl3._native.Memory.pick(16, 8, 8));
+	inline function get_vertex_input_state():sdl3.GPUVertexInputState return view(new sdl3.GPUVertexInputState(0), 16);
 	public var primitive_type(get, set):sdl3.GPUPrimitiveType;
-	inline function get_primitive_type():sdl3.GPUPrimitiveType return getI32(sdl3._native.Memory.pick(48, 24, 24));
-	inline function set_primitive_type(v:sdl3.GPUPrimitiveType):sdl3.GPUPrimitiveType { setI32(sdl3._native.Memory.pick(48, 24, 24), v); return v; }
+	inline function get_primitive_type():sdl3.GPUPrimitiveType return getI32(48);
+	inline function set_primitive_type(v:sdl3.GPUPrimitiveType):sdl3.GPUPrimitiveType { setI32(48, v); return v; }
 	public var rasterizer_state(get, never):sdl3.GPURasterizerState;
-	inline function get_rasterizer_state():sdl3.GPURasterizerState return view(new sdl3.GPURasterizerState(0), sdl3._native.Memory.pick(52, 28, 28));
+	inline function get_rasterizer_state():sdl3.GPURasterizerState return view(new sdl3.GPURasterizerState(0), 52);
 	public var multisample_state(get, never):sdl3.GPUMultisampleState;
-	inline function get_multisample_state():sdl3.GPUMultisampleState return view(new sdl3.GPUMultisampleState(0), sdl3._native.Memory.pick(80, 56, 56));
+	inline function get_multisample_state():sdl3.GPUMultisampleState return view(new sdl3.GPUMultisampleState(0), 80);
 	public var depth_stencil_state(get, never):sdl3.GPUDepthStencilState;
-	inline function get_depth_stencil_state():sdl3.GPUDepthStencilState return view(new sdl3.GPUDepthStencilState(0), sdl3._native.Memory.pick(92, 68, 68));
+	inline function get_depth_stencil_state():sdl3.GPUDepthStencilState return view(new sdl3.GPUDepthStencilState(0), 92);
 	public var target_info(get, never):sdl3.GPUGraphicsPipelineTargetInfo;
-	inline function get_target_info():sdl3.GPUGraphicsPipelineTargetInfo return view(new sdl3.GPUGraphicsPipelineTargetInfo(0), sdl3._native.Memory.pick(136, 112, 112));
+	inline function get_target_info():sdl3.GPUGraphicsPipelineTargetInfo return view(new sdl3.GPUGraphicsPipelineTargetInfo(0), 136);
 	public var props(get, set):sdl3.PropertiesID;
-	inline function get_props():sdl3.PropertiesID return getI32(sdl3._native.Memory.pick(160, 128, 128));
-	inline function set_props(v:sdl3.PropertiesID):sdl3.PropertiesID { setI32(sdl3._native.Memory.pick(160, 128, 128), v); return v; }
+	inline function get_props():sdl3.PropertiesID return getI32(160);
+	inline function set_props(v:sdl3.PropertiesID):sdl3.PropertiesID { setI32(160, v); return v; }
 }

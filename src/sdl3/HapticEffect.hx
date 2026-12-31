@@ -3,11 +3,10 @@ package sdl3;
 
 /** The generic template for any haptic effect. **/
 class HapticEffect extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(72, 68, 68);
+	public static inline final SIZE = 72;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(72, 68, 68));
+	public function new(count = 1) super(count * 72);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):HapticEffect return view(new HapticEffect(0), index * SIZE);

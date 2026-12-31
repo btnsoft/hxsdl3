@@ -65,7 +65,6 @@ Platforms: ";
 		return (system == "Windows" ? "windows-" : "linux-") + switch arch.toLowerCase() {
 			case "x86_64" | "amd64": "x64";
 			case "aarch64" | "arm64": "arm64";
-			case "x86" | "i386" | "i686": "x86";
 			case other: other;
 		};
 	}

@@ -3,11 +3,10 @@ package sdl3.ttf;
 
 /** Draw sequence returned by TTF_GetGPUTextDrawData **/
 class GPUAtlasDrawSequence extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(56, 32, 32);
+	public static inline final SIZE = 56;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(56, 32, 32));
+	public function new(count = 1) super(count * 56);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUAtlasDrawSequence return view(new GPUAtlasDrawSequence(0), index * SIZE);
@@ -16,24 +15,24 @@ class GPUAtlasDrawSequence extends sdl3.Mem {
 	inline function get_atlas_texture():sdl3.GPUTexture return new sdl3.GPUTexture(getPtr(0));
 	inline function set_atlas_texture(v:sdl3.GPUTexture):sdl3.GPUTexture { setPtr(0, v.ptr); return v; }
 	public var xy(get, set):Null<sdl3.FPoint>;
-	inline function get_xy():Null<sdl3.FPoint> return getMem(sdl3._native.Memory.pick(8, 4, 4), new sdl3.FPoint(0));
-	inline function set_xy(v:Null<sdl3.FPoint>):Null<sdl3.FPoint> { setMem(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
+	inline function get_xy():Null<sdl3.FPoint> return getMem(8, new sdl3.FPoint(0));
+	inline function set_xy(v:Null<sdl3.FPoint>):Null<sdl3.FPoint> { setMem(8, v); return v; }
 	public var uv(get, set):Null<sdl3.FPoint>;
-	inline function get_uv():Null<sdl3.FPoint> return getMem(sdl3._native.Memory.pick(16, 8, 8), new sdl3.FPoint(0));
-	inline function set_uv(v:Null<sdl3.FPoint>):Null<sdl3.FPoint> { setMem(sdl3._native.Memory.pick(16, 8, 8), v); return v; }
+	inline function get_uv():Null<sdl3.FPoint> return getMem(16, new sdl3.FPoint(0));
+	inline function set_uv(v:Null<sdl3.FPoint>):Null<sdl3.FPoint> { setMem(16, v); return v; }
 	public var num_vertices(get, set):Int;
-	inline function get_num_vertices():Int return getI32(sdl3._native.Memory.pick(24, 12, 12));
-	inline function set_num_vertices(v:Int):Int { setI32(sdl3._native.Memory.pick(24, 12, 12), v); return v; }
+	inline function get_num_vertices():Int return getI32(24);
+	inline function set_num_vertices(v:Int):Int { setI32(24, v); return v; }
 	public var indices(get, set):Null<sdl3.Int32Ref>;
-	inline function get_indices():Null<sdl3.Int32Ref> return getMem(sdl3._native.Memory.pick(32, 16, 16), new sdl3.Int32Ref(0));
-	inline function set_indices(v:Null<sdl3.Int32Ref>):Null<sdl3.Int32Ref> { setMem(sdl3._native.Memory.pick(32, 16, 16), v); return v; }
+	inline function get_indices():Null<sdl3.Int32Ref> return getMem(32, new sdl3.Int32Ref(0));
+	inline function set_indices(v:Null<sdl3.Int32Ref>):Null<sdl3.Int32Ref> { setMem(32, v); return v; }
 	public var num_indices(get, set):Int;
-	inline function get_num_indices():Int return getI32(sdl3._native.Memory.pick(40, 20, 20));
-	inline function set_num_indices(v:Int):Int { setI32(sdl3._native.Memory.pick(40, 20, 20), v); return v; }
+	inline function get_num_indices():Int return getI32(40);
+	inline function set_num_indices(v:Int):Int { setI32(40, v); return v; }
 	public var image_type(get, set):sdl3.ttf.ImageType;
-	inline function get_image_type():sdl3.ttf.ImageType return getI32(sdl3._native.Memory.pick(44, 24, 24));
-	inline function set_image_type(v:sdl3.ttf.ImageType):sdl3.ttf.ImageType { setI32(sdl3._native.Memory.pick(44, 24, 24), v); return v; }
+	inline function get_image_type():sdl3.ttf.ImageType return getI32(44);
+	inline function set_image_type(v:sdl3.ttf.ImageType):sdl3.ttf.ImageType { setI32(44, v); return v; }
 	public var next(get, set):Null<sdl3.ttf.GPUAtlasDrawSequence>;
-	inline function get_next():Null<sdl3.ttf.GPUAtlasDrawSequence> return getMem(sdl3._native.Memory.pick(48, 28, 28), new sdl3.ttf.GPUAtlasDrawSequence(0));
-	inline function set_next(v:Null<sdl3.ttf.GPUAtlasDrawSequence>):Null<sdl3.ttf.GPUAtlasDrawSequence> { setMem(sdl3._native.Memory.pick(48, 28, 28), v); return v; }
+	inline function get_next():Null<sdl3.ttf.GPUAtlasDrawSequence> return getMem(48, new sdl3.ttf.GPUAtlasDrawSequence(0));
+	inline function set_next(v:Null<sdl3.ttf.GPUAtlasDrawSequence>):Null<sdl3.ttf.GPUAtlasDrawSequence> { setMem(48, v); return v; }
 }

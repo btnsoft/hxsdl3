@@ -3,11 +3,10 @@ package sdl3.shadercross;
 
 /** Various parameters that can be specified when transpiling from SPIR-V. **/
 class SPIRV_Info extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(32, 20, 20);
+	public static inline final SIZE = 32;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(32, 20, 20));
+	public function new(count = 1) super(count * 32);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):SPIRV_Info return view(new SPIRV_Info(0), index * SIZE);
@@ -16,15 +15,15 @@ class SPIRV_Info extends sdl3.Mem {
 	inline function get_bytecode():Null<sdl3.UInt8Ref> return getMem(0, new sdl3.UInt8Ref(0));
 	inline function set_bytecode(v:Null<sdl3.UInt8Ref>):Null<sdl3.UInt8Ref> { setMem(0, v); return v; }
 	public var bytecode_size(get, set):haxe.Int64;
-	inline function get_bytecode_size():haxe.Int64 return getSize(sdl3._native.Memory.pick(8, 4, 4));
-	inline function set_bytecode_size(v:haxe.Int64):haxe.Int64 { setSize(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
+	inline function get_bytecode_size():haxe.Int64 return getSize(8);
+	inline function set_bytecode_size(v:haxe.Int64):haxe.Int64 { setSize(8, v); return v; }
 	public var entrypoint(get, set):Null<String>;
-	inline function get_entrypoint():Null<String> return getString(sdl3._native.Memory.pick(16, 8, 8));
-	inline function set_entrypoint(v:Null<String>):Null<String> { setString(sdl3._native.Memory.pick(16, 8, 8), v); return v; }
+	inline function get_entrypoint():Null<String> return getString(16);
+	inline function set_entrypoint(v:Null<String>):Null<String> { setString(16, v); return v; }
 	public var shader_stage(get, set):sdl3.shadercross.ShaderStage;
-	inline function get_shader_stage():sdl3.shadercross.ShaderStage return getI32(sdl3._native.Memory.pick(24, 12, 12));
-	inline function set_shader_stage(v:sdl3.shadercross.ShaderStage):sdl3.shadercross.ShaderStage { setI32(sdl3._native.Memory.pick(24, 12, 12), v); return v; }
+	inline function get_shader_stage():sdl3.shadercross.ShaderStage return getI32(24);
+	inline function set_shader_stage(v:sdl3.shadercross.ShaderStage):sdl3.shadercross.ShaderStage { setI32(24, v); return v; }
 	public var props(get, set):sdl3.PropertiesID;
-	inline function get_props():sdl3.PropertiesID return getI32(sdl3._native.Memory.pick(28, 16, 16));
-	inline function set_props(v:sdl3.PropertiesID):sdl3.PropertiesID { setI32(sdl3._native.Memory.pick(28, 16, 16), v); return v; }
+	inline function get_props():sdl3.PropertiesID return getI32(28);
+	inline function set_props(v:sdl3.PropertiesID):sdl3.PropertiesID { setI32(28, v); return v; }
 }

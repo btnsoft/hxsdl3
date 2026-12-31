@@ -3,11 +3,10 @@ package sdl3;
 
 /** A structure specifying parameters related to transferring data to or from a texture. **/
 class GPUTextureTransferInfo extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(24, 16, 16);
+	public static inline final SIZE = 24;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(24, 16, 16));
+	public function new(count = 1) super(count * 24);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUTextureTransferInfo return view(new GPUTextureTransferInfo(0), index * SIZE);
@@ -16,12 +15,12 @@ class GPUTextureTransferInfo extends sdl3.Mem {
 	inline function get_transfer_buffer():sdl3.GPUTransferBuffer return new sdl3.GPUTransferBuffer(getPtr(0));
 	inline function set_transfer_buffer(v:sdl3.GPUTransferBuffer):sdl3.GPUTransferBuffer { setPtr(0, v.ptr); return v; }
 	public var offset(get, set):Int;
-	inline function get_offset():Int return getI32(sdl3._native.Memory.pick(8, 4, 4));
-	inline function set_offset(v:Int):Int { setI32(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
+	inline function get_offset():Int return getI32(8);
+	inline function set_offset(v:Int):Int { setI32(8, v); return v; }
 	public var pixels_per_row(get, set):Int;
-	inline function get_pixels_per_row():Int return getI32(sdl3._native.Memory.pick(12, 8, 8));
-	inline function set_pixels_per_row(v:Int):Int { setI32(sdl3._native.Memory.pick(12, 8, 8), v); return v; }
+	inline function get_pixels_per_row():Int return getI32(12);
+	inline function set_pixels_per_row(v:Int):Int { setI32(12, v); return v; }
 	public var rows_per_layer(get, set):Int;
-	inline function get_rows_per_layer():Int return getI32(sdl3._native.Memory.pick(16, 12, 12));
-	inline function set_rows_per_layer(v:Int):Int { setI32(sdl3._native.Memory.pick(16, 12, 12), v); return v; }
+	inline function get_rows_per_layer():Int return getI32(16);
+	inline function set_rows_per_layer(v:Int):Int { setI32(16, v); return v; }
 }

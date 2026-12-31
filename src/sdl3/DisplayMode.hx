@@ -3,11 +3,10 @@ package sdl3;
 
 /** The structure that defines a display mode. **/
 class DisplayMode extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(40, 36, 36);
+	public static inline final SIZE = 40;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(40, 36, 36));
+	public function new(count = 1) super(count * 40);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):DisplayMode return view(new DisplayMode(0), index * SIZE);

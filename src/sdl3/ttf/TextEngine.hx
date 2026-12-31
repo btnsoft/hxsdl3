@@ -3,11 +3,10 @@ package sdl3.ttf;
 
 /** A text engine used to create text objects. **/
 class TextEngine extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(32, 16, 16);
+	public static inline final SIZE = 32;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) { super(count * sdl3._native.Memory.pick(32, 16, 16)); if (count > 0) { interfaceCallbacks(2, 0, sdl3._native.Memory.pick(8, 4, 4)); version = SIZE; } }
+	public function new(count = 1) { super(count * 32); if (count > 0) { interfaceCallbacks(2, 0, 8); version = SIZE; } }
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):TextEngine return view(new TextEngine(0), index * SIZE);
@@ -16,8 +15,8 @@ class TextEngine extends sdl3.Mem {
 	inline function get_version():Int return getI32(0);
 	inline function set_version(v:Int):Int { setI32(0, v); return v; }
 	public var userdata(get, set):Null<sdl3.Data>;
-	inline function get_userdata():Null<sdl3.Data> return getMem(sdl3._native.Memory.pick(8, 4, 4), new sdl3.Mem(0));
-	inline function set_userdata(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
+	inline function get_userdata():Null<sdl3.Data> return getMem(8, new sdl3.Mem(0));
+	inline function set_userdata(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(8, v); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var CreateText(never, set):Null<(text:Null<sdl3.ttf.Text>) -> Bool>;
 	function set_CreateText(v:Null<(text:Null<sdl3.ttf.Text>) -> Bool>):Null<(text:Null<sdl3.ttf.Text>) -> Bool> { sdl3._native.NativeTtf.TextEngine_CreateText(ptr, v != null); closure(0, v == null ? null : function(p0:sdl3.Ptr):Bool { return v(sdl3.Mem.wrap(new sdl3.ttf.Text(0), p0)); }); return v; }

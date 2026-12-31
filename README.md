@@ -49,7 +49,6 @@ Early. Everything is generated from the SDL headers: 1500 functions, 140 structs
 | macOS (Apple silicon) | tested | tested |
 | Windows x64 | tested | tested |
 | Linux x64 | tested without a real GPU or desktop | tested without a real GPU or desktop |
-| Windows x86 | no | builds, but crashes at random in the thread tests |
 
 The tests use a hidden window, a silent sound device and faked input. The oldest HashLink that works is 1.12.
 On Windows, drawing to a window was tested with Vulkan; Direct3D 12 was only tested drawing to a texture.
@@ -60,7 +59,7 @@ collector test. The reason is not known yet.
 
 ## Setup
 
-Needs Haxe 4.3.
+Needs Haxe 4.3 and a 64-bit system.
 
 ```sh
 haxelib dev hxsdl3 path/to/hxsdl3

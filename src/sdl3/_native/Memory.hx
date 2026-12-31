@@ -31,7 +31,6 @@ class Memory {
 	public static overload extern inline function keep(v:Ptr):Void {}
 	@:hlNative("hxsdl3", "keep") static function keepObject(v:Dynamic):Void {}
 	/** HashLink programs are 64-bit. **/
-	public static inline function pick(wide:Int, narrow:Int, x86:Int):Int return wide;
 	@:hlNative("hxsdl3", "slot_create") public static function slotCreate(count:Int, final_:Int, untilZero:Bool):Ptr return null;
 	@:hlNative("hxsdl3", "slot_set") public static function slotSet(slot:Ptr, index:Int, closure:Dynamic):Void {}
 	@:hlNative("hxsdl3", "slot_release") public static function slotRelease(slot:Ptr):Void {}
@@ -62,7 +61,6 @@ extern class Memory {
 	@:native("hxsdl_mem_address") static function address(p:Ptr):cpp.Int64;
 	@:native("hxsdl_keep") overload static function keep(v:Dynamic):Void;
 	@:native("hxsdl_keep_pointer") overload static function keep(v:Ptr):Void;
-	@:native("HXSDL_PICK") static function pick(wide:Int, narrow:Int, x86:Int):Int;
 	@:native("hxsdl3_slot_create") static function slotCreate(count:Int, final_:Int, untilZero:Bool):Ptr;
 	@:native("hxsdl3_slot_set") static function slotSet(slot:Ptr, index:Int, closure:Dynamic):Void;
 	@:native("hxsdl3_slot_release") static function slotRelease(slot:Ptr):Void;

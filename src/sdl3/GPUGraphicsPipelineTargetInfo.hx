@@ -3,11 +3,10 @@ package sdl3;
 
 /** A structure specifying the descriptions of render targets used in a graphics pipeline. **/
 class GPUGraphicsPipelineTargetInfo extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(24, 16, 16);
+	public static inline final SIZE = 24;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(24, 16, 16));
+	public function new(count = 1) super(count * 24);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUGraphicsPipelineTargetInfo return view(new GPUGraphicsPipelineTargetInfo(0), index * SIZE);
@@ -16,12 +15,12 @@ class GPUGraphicsPipelineTargetInfo extends sdl3.Mem {
 	inline function get_color_target_descriptions():Null<sdl3.GPUColorTargetDescription> return getMem(0, new sdl3.GPUColorTargetDescription(0));
 	inline function set_color_target_descriptions(v:Null<sdl3.GPUColorTargetDescription>):Null<sdl3.GPUColorTargetDescription> { setMem(0, v); return v; }
 	public var num_color_targets(get, set):Int;
-	inline function get_num_color_targets():Int return getI32(sdl3._native.Memory.pick(8, 4, 4));
-	inline function set_num_color_targets(v:Int):Int { setI32(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
+	inline function get_num_color_targets():Int return getI32(8);
+	inline function set_num_color_targets(v:Int):Int { setI32(8, v); return v; }
 	public var depth_stencil_format(get, set):sdl3.GPUTextureFormat;
-	inline function get_depth_stencil_format():sdl3.GPUTextureFormat return getI32(sdl3._native.Memory.pick(12, 8, 8));
-	inline function set_depth_stencil_format(v:sdl3.GPUTextureFormat):sdl3.GPUTextureFormat { setI32(sdl3._native.Memory.pick(12, 8, 8), v); return v; }
+	inline function get_depth_stencil_format():sdl3.GPUTextureFormat return getI32(12);
+	inline function set_depth_stencil_format(v:sdl3.GPUTextureFormat):sdl3.GPUTextureFormat { setI32(12, v); return v; }
 	public var has_depth_stencil_target(get, set):Bool;
-	inline function get_has_depth_stencil_target():Bool return getBool(sdl3._native.Memory.pick(16, 12, 12));
-	inline function set_has_depth_stencil_target(v:Bool):Bool { setBool(sdl3._native.Memory.pick(16, 12, 12), v); return v; }
+	inline function get_has_depth_stencil_target():Bool return getBool(16);
+	inline function set_has_depth_stencil_target(v:Bool):Bool { setBool(16, v); return v; }
 }

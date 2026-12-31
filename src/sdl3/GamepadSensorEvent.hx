@@ -3,11 +3,10 @@ package sdl3;
 
 /** Gamepad sensor event structure (event.gsensor.*) **/
 class GamepadSensorEvent extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(48, 48, 44);
+	public static inline final SIZE = 48;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(48, 48, 44));
+	public function new(count = 1) super(count * 48);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GamepadSensorEvent return view(new GamepadSensorEvent(0), index * SIZE);
@@ -27,6 +26,6 @@ class GamepadSensorEvent extends sdl3.Mem {
 	public var data(get, never):sdl3.FloatRef;
 	inline function get_data():sdl3.FloatRef return view(new sdl3.FloatRef(0), 24);
 	public var sensor_timestamp(get, set):haxe.Int64;
-	inline function get_sensor_timestamp():haxe.Int64 return getI64(sdl3._native.Memory.pick(40, 40, 36));
-	inline function set_sensor_timestamp(v:haxe.Int64):haxe.Int64 { setI64(sdl3._native.Memory.pick(40, 40, 36), v); return v; }
+	inline function get_sensor_timestamp():haxe.Int64 return getI64(40);
+	inline function set_sensor_timestamp(v:haxe.Int64):haxe.Int64 { setI64(40, v); return v; }
 }

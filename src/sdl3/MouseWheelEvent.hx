@@ -3,11 +3,10 @@ package sdl3;
 
 /** Mouse wheel event structure (event.wheel.*) **/
 class MouseWheelEvent extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(56, 56, 52);
+	public static inline final SIZE = 56;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(56, 56, 52));
+	public function new(count = 1) super(count * 56);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):MouseWheelEvent return view(new MouseWheelEvent(0), index * SIZE);

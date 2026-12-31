@@ -264,6 +264,48 @@ static int SDLCALL hxsdl_cb_CreateThreadWithProperties_fn(void *data) {
 	HXSDL_LEAVE(result == 0)
 	return (int)result;
 }
+static Sint64 SDLCALL hxsdl_cb_IOStreamInterface_size(void *userdata) {
+	int64_t result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
+	::Dynamic value = c(); result = (int64_t)value->__ToInt64();
+	HXSDL_LEAVE(result == 0)
+	return (Sint64)result;
+}
+static Sint64 SDLCALL hxsdl_cb_IOStreamInterface_seek(void *userdata, Sint64 offset, SDL_IOWhence whence) {
+	int64_t result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 1)
+	::Dynamic value = c(::Dynamic((::cpp::Int64)offset), ::Dynamic((int)whence)); result = (int64_t)value->__ToInt64();
+	HXSDL_LEAVE(result == 0)
+	return (Sint64)result;
+}
+static size_t SDLCALL hxsdl_cb_IOStreamInterface_read(void *userdata, void *ptr, size_t size, SDL_IOStatus *status) {
+	int64_t result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 2)
+	::Dynamic value = c(hxsdl_box((void *)ptr), ::Dynamic((::cpp::Int64)size), hxsdl_box((void *)status)); result = (int64_t)value->__ToInt64();
+	HXSDL_LEAVE(result == 0)
+	return (size_t)result;
+}
+static size_t SDLCALL hxsdl_cb_IOStreamInterface_write(void *userdata, const void *ptr, size_t size, SDL_IOStatus *status) {
+	int64_t result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 3)
+	::Dynamic value = c(hxsdl_box((void *)ptr), ::Dynamic((::cpp::Int64)size), hxsdl_box((void *)status)); result = (int64_t)value->__ToInt64();
+	HXSDL_LEAVE(result == 0)
+	return (size_t)result;
+}
+static bool SDLCALL hxsdl_cb_IOStreamInterface_flush(void *userdata, SDL_IOStatus *status) {
+	bool result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 4)
+	::Dynamic value = c(hxsdl_box((void *)status)); result = value->__ToInt() != 0;
+	HXSDL_LEAVE(result == 0)
+	return (bool)result;
+}
+static bool SDLCALL hxsdl_cb_IOStreamInterface_close(void *userdata) {
+	bool result = 0;
+	HXSDL_ENTER((hxsdl_slot *)userdata, 5)
+	::Dynamic value = c(); result = value->__ToInt() != 0;
+	HXSDL_LEAVE(result == 0)
+	return (bool)result;
+}
 static bool SDLCALL hxsdl_cb_StorageInterface_close(void *userdata) {
 	bool result = 0;
 	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
@@ -390,46 +432,4 @@ static void SDLCALL hxsdl_cb_VirtualJoystickDesc_Cleanup(void *userdata) {
 	HXSDL_ENTER((hxsdl_slot *)userdata, 7)
 	c();
 	HXSDL_LEAVE(0)
-}
-static Sint64 SDLCALL hxsdl_cb_IOStreamInterface_size(void *userdata) {
-	int64_t result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
-	::Dynamic value = c(); result = (int64_t)value->__ToInt64();
-	HXSDL_LEAVE(result == 0)
-	return (Sint64)result;
-}
-static Sint64 SDLCALL hxsdl_cb_IOStreamInterface_seek(void *userdata, Sint64 offset, SDL_IOWhence whence) {
-	int64_t result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 1)
-	::Dynamic value = c(::Dynamic((::cpp::Int64)offset), ::Dynamic((int)whence)); result = (int64_t)value->__ToInt64();
-	HXSDL_LEAVE(result == 0)
-	return (Sint64)result;
-}
-static size_t SDLCALL hxsdl_cb_IOStreamInterface_read(void *userdata, void *ptr, size_t size, SDL_IOStatus *status) {
-	int64_t result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 2)
-	::Dynamic value = c(hxsdl_box((void *)ptr), ::Dynamic((::cpp::Int64)size), hxsdl_box((void *)status)); result = (int64_t)value->__ToInt64();
-	HXSDL_LEAVE(result == 0)
-	return (size_t)result;
-}
-static size_t SDLCALL hxsdl_cb_IOStreamInterface_write(void *userdata, const void *ptr, size_t size, SDL_IOStatus *status) {
-	int64_t result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 3)
-	::Dynamic value = c(hxsdl_box((void *)ptr), ::Dynamic((::cpp::Int64)size), hxsdl_box((void *)status)); result = (int64_t)value->__ToInt64();
-	HXSDL_LEAVE(result == 0)
-	return (size_t)result;
-}
-static bool SDLCALL hxsdl_cb_IOStreamInterface_flush(void *userdata, SDL_IOStatus *status) {
-	bool result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 4)
-	::Dynamic value = c(hxsdl_box((void *)status)); result = value->__ToInt() != 0;
-	HXSDL_LEAVE(result == 0)
-	return (bool)result;
-}
-static bool SDLCALL hxsdl_cb_IOStreamInterface_close(void *userdata) {
-	bool result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 5)
-	::Dynamic value = c(); result = value->__ToInt() != 0;
-	HXSDL_LEAVE(result == 0)
-	return (bool)result;
 }

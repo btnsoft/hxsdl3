@@ -3,11 +3,10 @@ package sdl3;
 
 /** A structure specifying additional options when using Vulkan. **/
 class GPUVulkanOptions extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(56, 28, 28);
+	public static inline final SIZE = 56;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(56, 28, 28));
+	public function new(count = 1) super(count * 56);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUVulkanOptions return view(new GPUVulkanOptions(0), index * SIZE);
@@ -16,21 +15,21 @@ class GPUVulkanOptions extends sdl3.Mem {
 	inline function get_vulkan_api_version():Int return getI32(0);
 	inline function set_vulkan_api_version(v:Int):Int { setI32(0, v); return v; }
 	public var feature_list(get, set):Null<sdl3.Data>;
-	inline function get_feature_list():Null<sdl3.Data> return getMem(sdl3._native.Memory.pick(8, 4, 4), new sdl3.Mem(0));
-	inline function set_feature_list(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
+	inline function get_feature_list():Null<sdl3.Data> return getMem(8, new sdl3.Mem(0));
+	inline function set_feature_list(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(8, v); return v; }
 	public var vulkan_10_physical_device_features(get, set):Null<sdl3.Data>;
-	inline function get_vulkan_10_physical_device_features():Null<sdl3.Data> return getMem(sdl3._native.Memory.pick(16, 8, 8), new sdl3.Mem(0));
-	inline function set_vulkan_10_physical_device_features(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(sdl3._native.Memory.pick(16, 8, 8), v); return v; }
+	inline function get_vulkan_10_physical_device_features():Null<sdl3.Data> return getMem(16, new sdl3.Mem(0));
+	inline function set_vulkan_10_physical_device_features(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(16, v); return v; }
 	public var device_extension_count(get, set):Int;
-	inline function get_device_extension_count():Int return getI32(sdl3._native.Memory.pick(24, 12, 12));
-	inline function set_device_extension_count(v:Int):Int { setI32(sdl3._native.Memory.pick(24, 12, 12), v); return v; }
+	inline function get_device_extension_count():Int return getI32(24);
+	inline function set_device_extension_count(v:Int):Int { setI32(24, v); return v; }
 	public var device_extension_names(get, set):Null<sdl3.PtrRef>;
-	inline function get_device_extension_names():Null<sdl3.PtrRef> return getMem(sdl3._native.Memory.pick(32, 16, 16), new sdl3.PtrRef(0));
-	inline function set_device_extension_names(v:Null<sdl3.PtrRef>):Null<sdl3.PtrRef> { setMem(sdl3._native.Memory.pick(32, 16, 16), v); return v; }
+	inline function get_device_extension_names():Null<sdl3.PtrRef> return getMem(32, new sdl3.PtrRef(0));
+	inline function set_device_extension_names(v:Null<sdl3.PtrRef>):Null<sdl3.PtrRef> { setMem(32, v); return v; }
 	public var instance_extension_count(get, set):Int;
-	inline function get_instance_extension_count():Int return getI32(sdl3._native.Memory.pick(40, 20, 20));
-	inline function set_instance_extension_count(v:Int):Int { setI32(sdl3._native.Memory.pick(40, 20, 20), v); return v; }
+	inline function get_instance_extension_count():Int return getI32(40);
+	inline function set_instance_extension_count(v:Int):Int { setI32(40, v); return v; }
 	public var instance_extension_names(get, set):Null<sdl3.PtrRef>;
-	inline function get_instance_extension_names():Null<sdl3.PtrRef> return getMem(sdl3._native.Memory.pick(48, 24, 24), new sdl3.PtrRef(0));
-	inline function set_instance_extension_names(v:Null<sdl3.PtrRef>):Null<sdl3.PtrRef> { setMem(sdl3._native.Memory.pick(48, 24, 24), v); return v; }
+	inline function get_instance_extension_names():Null<sdl3.PtrRef> return getMem(48, new sdl3.PtrRef(0));
+	inline function set_instance_extension_names(v:Null<sdl3.PtrRef>):Null<sdl3.PtrRef> { setMem(48, v); return v; }
 }

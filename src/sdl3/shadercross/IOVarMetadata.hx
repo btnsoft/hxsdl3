@@ -3,11 +3,10 @@ package sdl3.shadercross;
 
 /** Metadata about a variable in a shader. **/
 class IOVarMetadata extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(24, 16, 16);
+	public static inline final SIZE = 24;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(24, 16, 16));
+	public function new(count = 1) super(count * 24);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):IOVarMetadata return view(new IOVarMetadata(0), index * SIZE);
@@ -16,12 +15,12 @@ class IOVarMetadata extends sdl3.Mem {
 	inline function get_name():Null<String> return getString(0);
 	inline function set_name(v:Null<String>):Null<String> { setString(0, v); return v; }
 	public var location(get, set):Int;
-	inline function get_location():Int return getI32(sdl3._native.Memory.pick(8, 4, 4));
-	inline function set_location(v:Int):Int { setI32(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
+	inline function get_location():Int return getI32(8);
+	inline function set_location(v:Int):Int { setI32(8, v); return v; }
 	public var vector_type(get, set):sdl3.shadercross.IOVarType;
-	inline function get_vector_type():sdl3.shadercross.IOVarType return getI32(sdl3._native.Memory.pick(12, 8, 8));
-	inline function set_vector_type(v:sdl3.shadercross.IOVarType):sdl3.shadercross.IOVarType { setI32(sdl3._native.Memory.pick(12, 8, 8), v); return v; }
+	inline function get_vector_type():sdl3.shadercross.IOVarType return getI32(12);
+	inline function set_vector_type(v:sdl3.shadercross.IOVarType):sdl3.shadercross.IOVarType { setI32(12, v); return v; }
 	public var vector_size(get, set):Int;
-	inline function get_vector_size():Int return getI32(sdl3._native.Memory.pick(16, 12, 12));
-	inline function set_vector_size(v:Int):Int { setI32(sdl3._native.Memory.pick(16, 12, 12), v); return v; }
+	inline function get_vector_size():Int return getI32(16);
+	inline function set_vector_size(v:Int):Int { setI32(16, v); return v; }
 }

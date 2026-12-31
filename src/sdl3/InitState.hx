@@ -3,11 +3,10 @@ package sdl3;
 
 /** A structure used for thread-safe initialization and shutdown. **/
 class InitState extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(24, 24, 16);
+	public static inline final SIZE = 24;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(24, 24, 16));
+	public function new(count = 1) super(count * 24);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):InitState return view(new InitState(0), index * SIZE);
@@ -15,6 +14,6 @@ class InitState extends sdl3.Mem {
 	public var status(get, never):sdl3.AtomicInt;
 	inline function get_status():sdl3.AtomicInt return view(new sdl3.AtomicInt(0), 0);
 	public var thread(get, set):sdl3.ThreadID;
-	inline function get_thread():sdl3.ThreadID return getI64(sdl3._native.Memory.pick(8, 8, 4));
-	inline function set_thread(v:sdl3.ThreadID):sdl3.ThreadID { setI64(sdl3._native.Memory.pick(8, 8, 4), v); return v; }
+	inline function get_thread():sdl3.ThreadID return getI64(8);
+	inline function set_thread(v:sdl3.ThreadID):sdl3.ThreadID { setI64(8, v); return v; }
 }

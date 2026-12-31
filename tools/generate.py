@@ -476,46 +476,38 @@ class Api:
 # ---- struct layout ----
 
 class Layout:
-    """Sizes and offsets for 64-bit, 32-bit, and 32-bit where 8-byte values are 4-aligned (x86 Linux)."""
-    MODELS = [(8, 8), (4, 8), (4, 4)]
+    """Sizes and offsets on 64-bit systems, which are the same on all of them."""
 
     def __init__(self, api):
         self.api = api
         self.cache = {}
 
-    def value(self, results):
-        return str(results[0]) if len(set(results)) == 1 else f"HXSDL_PICK({', '.join(map(str, results))})"
-
-    def haxe(self, results):
-        return str(results[0]) if len(set(results)) == 1 else f"sdl3._native.Memory.pick({', '.join(map(str, results))})"
-
-    def scalar(self, ctype, model):
-        pointer, wide = model
+    def scalar(self, ctype):
         t = clean(ctype)
         if "(" in t or t.endswith("*"):
-            return pointer, pointer
+            return 8, 8
         if t in ("bool",):
             return 1, 1
         if t in ("float", "double"):
-            return (4, 4) if t == "float" else (8, wide)
+            return (4, 4) if t == "float" else (8, 8)
         if t in self.api.enums:
             return 4, 4
         if t in INTS:
-            size = pointer if INTS[t] == "size" else SIZES[INTS[t]]
-            return size, min(size, wide) if size == 8 else size
+            size = 8 if INTS[t] == "size" else SIZES[INTS[t]]
+            return size, size
         if t in self.api.records:
-            layout = self.of(t, model)
+            layout = self.of(t)
             return layout[""], layout["align"]
         if t in self.api.typedefs:
-            return self.scalar(self.api.typedefs[t], model)
-        return pointer, pointer
+            return self.scalar(self.api.typedefs[t])
+        return 8, 8
 
-    def of(self, name, model):
-        if (name, model) not in self.cache:
-            self.cache[name, model] = self.record(self.api.records[name], model)
-        return self.cache[name, model]
+    def of(self, name):
+        if name not in self.cache:
+            self.cache[name] = self.record(self.api.records[name])
+        return self.cache[name]
 
-    def record(self, node, model):
+    def record(self, node):
         out, offset, align, size = {}, 0, 1, 0
         union, anonymous = node.get("tagUsed") == "union", None
         for child in node.get("inner", []):
@@ -529,10 +521,10 @@ class Layout:
                 ctype, count = array.group(1), int(array.group(2))
             nested = None
             if "unnamed" in ctype or "anonymous" in ctype:
-                nested = self.record(anonymous, model)
+                nested = self.record(anonymous)
                 fsize, falign = nested[""], nested["align"]
             else:
-                fsize, falign = self.scalar(ctype, model)
+                fsize, falign = self.scalar(ctype)
             at = 0 if union else (offset + falign - 1) // falign * falign
             out[child.get("name", "")or "_"] = at
             if nested:
@@ -544,9 +536,6 @@ class Layout:
             align = max(align, falign)
         out[""], out["align"] = (size + align - 1) // align * align, align
         return out
-
-    def all(self, name):
-        return [self.of(name, model) for model in self.MODELS]
 
 
 # ---- writing the binding ----
@@ -889,17 +878,16 @@ class Generator:
 
     def record(self, name):
         api, lib, cls = self.api, library_of(name), type_name(name)
-        out, layouts = self.out[lib.key], self.layout.all(name)
-        size = [l[""] for l in layouts]
-        out.asserts.append(f'HXSDL_ASSERT(sizeof({name}) == {self.layout.value(size)}, "{name}");')
+        out, layout = self.out[lib.key], self.layout.of(name)
+        size = layout[""]
+        out.asserts.append(f'HXSDL_ASSERT(sizeof({name}) == {size}, "{name}");')
         callbacks, lines, has_version, simple = api.struct_callbacks(name), [], False, []
         final = sum(1 << i for i, c in enumerate(callbacks) if (name, c) in FINAL_CALLBACKS)
         for path, ctype, count in self.fields(api.records[name]):
-            offsets = [l[path] for l in layouts]
-            offset = self.layout.haxe(offsets)
+            offset = layout[path]
             field = path.replace(".", "_")
             safe = haxe_name(field, MEM_MEMBERS)
-            out.asserts.append(f'HXSDL_ASSERT(offsetof({name}, {path}) == {self.layout.value(offsets)}, "{name}.{path}");')
+            out.asserts.append(f'HXSDL_ASSERT(offsetof({name}, {path}) == {offset}, "{name}.{path}");')
             has_version = has_version or field == "version"
             if path in callbacks:
                 index = list(callbacks).index(path)
@@ -942,20 +930,17 @@ class Generator:
                 target = "sdl3.Mem" if t.kind == "data" else t.haxe
                 lines.append(f"\tinline function get_{safe}():{shown} return getMem({offset}, new {target}(0));")
                 lines.append(f"\tinline function set_{safe}(v:{shown}):{shown} {{ setMem({offset}, v); return v; }}")
-        start = f"super(count * {self.layout.haxe(size)});"
+        start = f"super(count * {size});"
         if callbacks:
-            userdata = next((self.layout.haxe([l["userdata"] for l in layouts]) for p, _, _ in self.fields(api.records[name]) if p == "userdata"), "-1")
+            userdata = next((layout["userdata"] for p, _, _ in self.fields(api.records[name]) if p == "userdata"), "-1")
             start = f"{{ {start} if (count > 0) {{ interfaceCallbacks({len(callbacks)}, {final}, {userdata});" \
                     f"{' version = SIZE;' if has_version else ''} }} }}"
         if 1 < len(simple) <= 6 and len(simple) == len(list(self.fields(api.records[name]))):
             args, sets = ", ".join(f"{n}:{t}" for n, t in simple), " ".join(f"out.{n} = {n};" for n, _ in simple)
             lines.append(f"\n\t/** A new struct with these values. **/\n\tpublic static function of({args}):{cls} {{ "
                          f"final out = new {cls}(); {sets} return out; }}")
-        constant = len(set(size)) == 1
-        size_line = f"\tpublic static inline final SIZE = {size[0]};" if constant else \
-            f"\tpublic static var SIZE(get, never):Int;\n\tstatic inline function get_SIZE():Int return {self.layout.haxe(size)};"
         self.emit_type(name, f"""{api.doc(name)}class {cls} extends sdl3.Mem {{
-{size_line}
+	public static inline final SIZE = {size};
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
 	public function new(count = 1) {start}
@@ -1069,7 +1054,7 @@ class Generator:
             self.function(name)
         reachable, pending = set(), {n for n in api.used if n in api.records}
         while pending:
-            name = pending.pop()
+            name = min(pending)  # always in the same order
             reachable.add(name)
             self.record(name)
             pending = {n for n in api.used if n in api.records} - reachable

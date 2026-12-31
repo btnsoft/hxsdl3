@@ -3,11 +3,10 @@ package sdl3.net;
 
 /** The data provided for new incoming packets from NET_ReceiveDatagram(). **/
 class Datagram extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(32, 16, 16);
+	public static inline final SIZE = 32;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(32, 16, 16));
+	public function new(count = 1) super(count * 32);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):Datagram return view(new Datagram(0), index * SIZE);
@@ -16,12 +15,12 @@ class Datagram extends sdl3.Mem {
 	inline function get_addr():sdl3.net.Address return new sdl3.net.Address(getPtr(0));
 	inline function set_addr(v:sdl3.net.Address):sdl3.net.Address { setPtr(0, v.ptr); return v; }
 	public var port(get, set):Int;
-	inline function get_port():Int return getU16(sdl3._native.Memory.pick(8, 4, 4));
-	inline function set_port(v:Int):Int { setU16(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
+	inline function get_port():Int return getU16(8);
+	inline function set_port(v:Int):Int { setU16(8, v); return v; }
 	public var buf(get, set):Null<sdl3.UInt8Ref>;
-	inline function get_buf():Null<sdl3.UInt8Ref> return getMem(sdl3._native.Memory.pick(16, 8, 8), new sdl3.UInt8Ref(0));
-	inline function set_buf(v:Null<sdl3.UInt8Ref>):Null<sdl3.UInt8Ref> { setMem(sdl3._native.Memory.pick(16, 8, 8), v); return v; }
+	inline function get_buf():Null<sdl3.UInt8Ref> return getMem(16, new sdl3.UInt8Ref(0));
+	inline function set_buf(v:Null<sdl3.UInt8Ref>):Null<sdl3.UInt8Ref> { setMem(16, v); return v; }
 	public var buflen(get, set):Int;
-	inline function get_buflen():Int return getI32(sdl3._native.Memory.pick(24, 12, 12));
-	inline function set_buflen(v:Int):Int { setI32(sdl3._native.Memory.pick(24, 12, 12), v); return v; }
+	inline function get_buflen():Int return getI32(24);
+	inline function set_buflen(v:Int):Int { setI32(24, v); return v; }
 }

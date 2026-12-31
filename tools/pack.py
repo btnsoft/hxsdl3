@@ -15,7 +15,7 @@ PACKS = os.path.join(ROOT, "build", "packs")
 MANIFEST = os.path.join(ROOT, "native", "packs.json")
 
 HDLL = ["macos", "linux-x64", "linux-arm64", "windows-x64"]
-PLATFORMS = HDLL + ["windows-arm64", "windows-x86"]
+PLATFORMS = HDLL + ["windows-arm64"]
 
 
 def expected(platform):

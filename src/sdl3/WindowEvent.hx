@@ -3,11 +3,10 @@ package sdl3;
 
 /** Window state change event data (event.window.*) **/
 class WindowEvent extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(32, 32, 28);
+	public static inline final SIZE = 32;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(32, 32, 28));
+	public function new(count = 1) super(count * 32);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):WindowEvent return view(new WindowEvent(0), index * SIZE);

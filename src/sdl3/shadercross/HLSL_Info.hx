@@ -3,11 +3,10 @@ package sdl3.shadercross;
 
 /** Information needed to compile an HLSL shader. **/
 class HLSL_Info extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(40, 24, 24);
+	public static inline final SIZE = 40;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(40, 24, 24));
+	public function new(count = 1) super(count * 40);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):HLSL_Info return view(new HLSL_Info(0), index * SIZE);
@@ -16,18 +15,18 @@ class HLSL_Info extends sdl3.Mem {
 	inline function get_source():Null<String> return getString(0);
 	inline function set_source(v:Null<String>):Null<String> { setString(0, v); return v; }
 	public var entrypoint(get, set):Null<String>;
-	inline function get_entrypoint():Null<String> return getString(sdl3._native.Memory.pick(8, 4, 4));
-	inline function set_entrypoint(v:Null<String>):Null<String> { setString(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
+	inline function get_entrypoint():Null<String> return getString(8);
+	inline function set_entrypoint(v:Null<String>):Null<String> { setString(8, v); return v; }
 	public var include_dir(get, set):Null<String>;
-	inline function get_include_dir():Null<String> return getString(sdl3._native.Memory.pick(16, 8, 8));
-	inline function set_include_dir(v:Null<String>):Null<String> { setString(sdl3._native.Memory.pick(16, 8, 8), v); return v; }
+	inline function get_include_dir():Null<String> return getString(16);
+	inline function set_include_dir(v:Null<String>):Null<String> { setString(16, v); return v; }
 	public var defines(get, set):Null<sdl3.shadercross.HLSL_Define>;
-	inline function get_defines():Null<sdl3.shadercross.HLSL_Define> return getMem(sdl3._native.Memory.pick(24, 12, 12), new sdl3.shadercross.HLSL_Define(0));
-	inline function set_defines(v:Null<sdl3.shadercross.HLSL_Define>):Null<sdl3.shadercross.HLSL_Define> { setMem(sdl3._native.Memory.pick(24, 12, 12), v); return v; }
+	inline function get_defines():Null<sdl3.shadercross.HLSL_Define> return getMem(24, new sdl3.shadercross.HLSL_Define(0));
+	inline function set_defines(v:Null<sdl3.shadercross.HLSL_Define>):Null<sdl3.shadercross.HLSL_Define> { setMem(24, v); return v; }
 	public var shader_stage(get, set):sdl3.shadercross.ShaderStage;
-	inline function get_shader_stage():sdl3.shadercross.ShaderStage return getI32(sdl3._native.Memory.pick(32, 16, 16));
-	inline function set_shader_stage(v:sdl3.shadercross.ShaderStage):sdl3.shadercross.ShaderStage { setI32(sdl3._native.Memory.pick(32, 16, 16), v); return v; }
+	inline function get_shader_stage():sdl3.shadercross.ShaderStage return getI32(32);
+	inline function set_shader_stage(v:sdl3.shadercross.ShaderStage):sdl3.shadercross.ShaderStage { setI32(32, v); return v; }
 	public var props(get, set):sdl3.PropertiesID;
-	inline function get_props():sdl3.PropertiesID return getI32(sdl3._native.Memory.pick(36, 20, 20));
-	inline function set_props(v:sdl3.PropertiesID):sdl3.PropertiesID { setI32(sdl3._native.Memory.pick(36, 20, 20), v); return v; }
+	inline function get_props():sdl3.PropertiesID return getI32(36);
+	inline function set_props(v:sdl3.PropertiesID):sdl3.PropertiesID { setI32(36, v); return v; }
 }

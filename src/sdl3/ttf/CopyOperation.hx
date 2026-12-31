@@ -3,11 +3,10 @@ package sdl3.ttf;
 
 /** A texture copy draw operation. **/
 class CopyOperation extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(64, 52, 52);
+	public static inline final SIZE = 64;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * sdl3._native.Memory.pick(64, 52, 52));
+	public function new(count = 1) super(count * 64);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):CopyOperation return view(new CopyOperation(0), index * SIZE);
@@ -22,10 +21,10 @@ class CopyOperation extends sdl3.Mem {
 	inline function get_glyph_font():sdl3.ttf.Font return new sdl3.ttf.Font(getPtr(8));
 	inline function set_glyph_font(v:sdl3.ttf.Font):sdl3.ttf.Font { setPtr(8, v.ptr); return v; }
 	public var glyph_index(get, set):Int;
-	inline function get_glyph_index():Int return getI32(sdl3._native.Memory.pick(16, 12, 12));
-	inline function set_glyph_index(v:Int):Int { setI32(sdl3._native.Memory.pick(16, 12, 12), v); return v; }
+	inline function get_glyph_index():Int return getI32(16);
+	inline function set_glyph_index(v:Int):Int { setI32(16, v); return v; }
 	public var src(get, never):sdl3.Rect;
-	inline function get_src():sdl3.Rect return view(new sdl3.Rect(0), sdl3._native.Memory.pick(20, 16, 16));
+	inline function get_src():sdl3.Rect return view(new sdl3.Rect(0), 20);
 	public var dst(get, never):sdl3.Rect;
-	inline function get_dst():sdl3.Rect return view(new sdl3.Rect(0), sdl3._native.Memory.pick(36, 32, 32));
+	inline function get_dst():sdl3.Rect return view(new sdl3.Rect(0), 36);
 }

@@ -3,11 +3,10 @@ package sdl3;
 
 /** The function pointers that drive an SDL_IOStream. **/
 class IOStreamInterface extends sdl3.Mem {
-	public static var SIZE(get, never):Int;
-	static inline function get_SIZE():Int return sdl3._native.Memory.pick(56, 28, 28);
+	public static inline final SIZE = 56;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) { super(count * sdl3._native.Memory.pick(56, 28, 28)); if (count > 0) { interfaceCallbacks(6, 32, -1); version = SIZE; } }
+	public function new(count = 1) { super(count * 56); if (count > 0) { interfaceCallbacks(6, 32, -1); version = SIZE; } }
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):IOStreamInterface return view(new IOStreamInterface(0), index * SIZE);

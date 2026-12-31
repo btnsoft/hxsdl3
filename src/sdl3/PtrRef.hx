@@ -2,8 +2,7 @@ package sdl3;
 
 /** C `T **`: an out parameter, or an array when `count` is more than one. **/
 class PtrRef extends Mem {
-	static var STRIDE(get, never):Int;
-	static inline function get_STRIDE():Int return sdl3._native.Memory.pick(8, 4, 4);
+	static inline final STRIDE = 8;
 
 	public var value(get, set):Ptr;
 
