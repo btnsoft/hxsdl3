@@ -23,4 +23,7 @@ class GPUMultisampleState extends sdl3.Mem {
 	public var enable_alpha_to_coverage(get, set):Bool;
 	inline function get_enable_alpha_to_coverage():Bool return getBool(9);
 	inline function set_enable_alpha_to_coverage(v:Bool):Bool { setBool(9, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(sample_count:sdl3.GPUSampleCount, sample_mask:Int, enable_mask:Bool, enable_alpha_to_coverage:Bool):GPUMultisampleState { final out = new GPUMultisampleState(); out.sample_count = sample_count; out.sample_mask = sample_mask; out.enable_mask = enable_mask; out.enable_alpha_to_coverage = enable_alpha_to_coverage; return out; }
 }

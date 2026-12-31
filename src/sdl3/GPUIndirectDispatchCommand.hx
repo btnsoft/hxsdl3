@@ -20,4 +20,7 @@ class GPUIndirectDispatchCommand extends sdl3.Mem {
 	public var groupcount_z(get, set):Int;
 	inline function get_groupcount_z():Int return getI32(8);
 	inline function set_groupcount_z(v:Int):Int { setI32(8, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(groupcount_x:Int, groupcount_y:Int, groupcount_z:Int):GPUIndirectDispatchCommand { final out = new GPUIndirectDispatchCommand(); out.groupcount_x = groupcount_x; out.groupcount_y = groupcount_y; out.groupcount_z = groupcount_z; return out; }
 }

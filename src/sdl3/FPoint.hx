@@ -17,4 +17,7 @@ class FPoint extends sdl3.Mem {
 	public var y(get, set):Float;
 	inline function get_y():Float return getF32(4);
 	inline function set_y(v:Float):Float { setF32(4, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(x:Float, y:Float):FPoint { final out = new FPoint(); out.x = x; out.y = y; return out; }
 }

@@ -23,4 +23,7 @@ class FColor extends sdl3.Mem {
 	public var a(get, set):Float;
 	inline function get_a():Float return getF32(12);
 	inline function set_a(v:Float):Float { setF32(12, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(r:Float, g:Float, b:Float, a:Float):FColor { final out = new FColor(); out.r = r; out.g = g; out.b = b; out.a = a; return out; }
 }

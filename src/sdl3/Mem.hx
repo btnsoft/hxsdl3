@@ -56,6 +56,10 @@ class Mem {
 	public static inline function address(mem:Null<Mem>):Ptr
 		return mem == null ? null : mem.ptr;
 
+	/** The memory from byte `at` on, without copying: C `memory + at`. Keeps the whole alive. **/
+	public function slice(at:Int):Mem
+		return view(new Mem(0), at);
+
 	function view<M:Mem>(target:M, at:Int):M {
 		target.ptr = Memory.add(ptr, at);
 		target._root = _root;

@@ -24,4 +24,7 @@ class Finger extends sdl3.Mem {
 	public var pressure(get, set):Float;
 	inline function get_pressure():Float return getF32(16);
 	inline function set_pressure(v:Float):Float { setF32(16, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(id:sdl3.FingerID, x:Float, y:Float, pressure:Float):Finger { final out = new Finger(); out.id = id; out.x = x; out.y = y; out.pressure = pressure; return out; }
 }

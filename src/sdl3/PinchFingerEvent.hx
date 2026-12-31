@@ -23,4 +23,7 @@ class PinchFingerEvent extends sdl3.Mem {
 	public var windowID(get, set):sdl3.WindowID;
 	inline function get_windowID():sdl3.WindowID return getI32(20);
 	inline function set_windowID(v:sdl3.WindowID):sdl3.WindowID { setI32(20, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(type:sdl3.EventType, timestamp:haxe.Int64, scale:Float, windowID:sdl3.WindowID):PinchFingerEvent { final out = new PinchFingerEvent(); out.type = type; out.timestamp = timestamp; out.scale = scale; out.windowID = windowID; return out; }
 }

@@ -26,4 +26,7 @@ class JoyButtonEvent extends sdl3.Mem {
 	public var down(get, set):Bool;
 	inline function get_down():Bool return getBool(21);
 	inline function set_down(v:Bool):Bool { setBool(21, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(type:sdl3.EventType, timestamp:haxe.Int64, which:sdl3.JoystickID, button:Int, down:Bool):JoyButtonEvent { final out = new JoyButtonEvent(); out.type = type; out.timestamp = timestamp; out.which = which; out.button = button; out.down = down; return out; }
 }

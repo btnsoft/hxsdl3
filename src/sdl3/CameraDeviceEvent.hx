@@ -21,4 +21,7 @@ class CameraDeviceEvent extends sdl3.Mem {
 	public var which(get, set):sdl3.CameraID;
 	inline function get_which():sdl3.CameraID return getI32(16);
 	inline function set_which(v:sdl3.CameraID):sdl3.CameraID { setI32(16, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(type:sdl3.EventType, timestamp:haxe.Int64, which:sdl3.CameraID):CameraDeviceEvent { final out = new CameraDeviceEvent(); out.type = type; out.timestamp = timestamp; out.which = which; return out; }
 }

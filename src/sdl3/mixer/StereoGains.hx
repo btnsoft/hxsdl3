@@ -17,4 +17,7 @@ class StereoGains extends sdl3.Mem {
 	public var right(get, set):Float;
 	inline function get_right():Float return getF32(4);
 	inline function set_right(v:Float):Float { setF32(4, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(left:Float, right:Float):StereoGains { final out = new StereoGains(); out.left = left; out.right = right; return out; }
 }

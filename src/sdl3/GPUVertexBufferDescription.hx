@@ -23,4 +23,7 @@ class GPUVertexBufferDescription extends sdl3.Mem {
 	public var instance_step_rate(get, set):Int;
 	inline function get_instance_step_rate():Int return getI32(12);
 	inline function set_instance_step_rate(v:Int):Int { setI32(12, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(slot:Int, pitch:Int, input_rate:sdl3.GPUVertexInputRate, instance_step_rate:Int):GPUVertexBufferDescription { final out = new GPUVertexBufferDescription(); out.slot = slot; out.pitch = pitch; out.input_rate = input_rate; out.instance_step_rate = instance_step_rate; return out; }
 }

@@ -26,4 +26,7 @@ class GPUIndexedIndirectDrawCommand extends sdl3.Mem {
 	public var first_instance(get, set):Int;
 	inline function get_first_instance():Int return getI32(16);
 	inline function set_first_instance(v:Int):Int { setI32(16, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(num_indices:Int, num_instances:Int, first_index:Int, vertex_offset:Int, first_instance:Int):GPUIndexedIndirectDrawCommand { final out = new GPUIndexedIndirectDrawCommand(); out.num_indices = num_indices; out.num_instances = num_instances; out.first_index = first_index; out.vertex_offset = vertex_offset; out.first_instance = first_instance; return out; }
 }

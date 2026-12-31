@@ -21,4 +21,7 @@ class JoyDeviceEvent extends sdl3.Mem {
 	public var which(get, set):sdl3.JoystickID;
 	inline function get_which():sdl3.JoystickID return getI32(16);
 	inline function set_which(v:sdl3.JoystickID):sdl3.JoystickID { setI32(16, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(type:sdl3.EventType, timestamp:haxe.Int64, which:sdl3.JoystickID):JoyDeviceEvent { final out = new JoyDeviceEvent(); out.type = type; out.timestamp = timestamp; out.which = which; return out; }
 }

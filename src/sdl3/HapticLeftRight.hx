@@ -23,4 +23,7 @@ class HapticLeftRight extends sdl3.Mem {
 	public var small_magnitude(get, set):Int;
 	inline function get_small_magnitude():Int return getU16(10);
 	inline function set_small_magnitude(v:Int):Int { setU16(10, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(type:sdl3.HapticEffectType, length:Int, large_magnitude:Int, small_magnitude:Int):HapticLeftRight { final out = new HapticLeftRight(); out.type = type; out.length = length; out.large_magnitude = large_magnitude; out.small_magnitude = small_magnitude; return out; }
 }

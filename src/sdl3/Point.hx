@@ -17,4 +17,7 @@ class Point extends sdl3.Mem {
 	public var y(get, set):Int;
 	inline function get_y():Int return getI32(4);
 	inline function set_y(v:Int):Int { setI32(4, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(x:Int, y:Int):Point { final out = new Point(); out.x = x; out.y = y; return out; }
 }

@@ -27,4 +27,7 @@ class PathInfo extends sdl3.Mem {
 	public var access_time(get, set):sdl3.Time;
 	inline function get_access_time():sdl3.Time return getI64(sdl3._native.Memory.pick(32, 32, 28));
 	inline function set_access_time(v:sdl3.Time):sdl3.Time { setI64(sdl3._native.Memory.pick(32, 32, 28), v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(type:sdl3.PathType, size:haxe.Int64, create_time:sdl3.Time, modify_time:sdl3.Time, access_time:sdl3.Time):PathInfo { final out = new PathInfo(); out.type = type; out.size = size; out.create_time = create_time; out.modify_time = modify_time; out.access_time = access_time; return out; }
 }

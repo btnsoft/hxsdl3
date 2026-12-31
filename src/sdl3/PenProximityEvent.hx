@@ -29,4 +29,7 @@ class PenProximityEvent extends sdl3.Mem {
 	public var device_type(get, set):sdl3.PenDeviceType;
 	inline function get_device_type():sdl3.PenDeviceType return getI32(28);
 	inline function set_device_type(v:sdl3.PenDeviceType):sdl3.PenDeviceType { setI32(28, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(type:sdl3.EventType, timestamp:haxe.Int64, windowID:sdl3.WindowID, which:sdl3.PenID, pen_state:sdl3.PenInputFlags, device_type:sdl3.PenDeviceType):PenProximityEvent { final out = new PenProximityEvent(); out.type = type; out.timestamp = timestamp; out.windowID = windowID; out.which = which; out.pen_state = pen_state; out.device_type = device_type; return out; }
 }

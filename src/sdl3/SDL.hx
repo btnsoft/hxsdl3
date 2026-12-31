@@ -26,6 +26,11 @@ class SDL {
 	public static inline final HAT_LEFTUP:Int = 9;
 	public static inline final HAT_LEFTDOWN:Int = 12;
 	public static inline final MAIN_HANDLED:Int = 1;
+	public static inline final BUTTON_LEFT:Int = 1;
+	public static inline final BUTTON_MIDDLE:Int = 2;
+	public static inline final BUTTON_RIGHT:Int = 3;
+	public static inline final BUTTON_X1:Int = 4;
+	public static inline final BUTTON_X2:Int = 5;
 	public static inline final PEN_MOUSEID:Int = -2;
 	public static inline final PEN_TOUCHID:Int = -2;
 	public static inline final ALPHA_OPAQUE:Int = 255;
