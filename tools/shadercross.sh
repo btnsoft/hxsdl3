@@ -2,7 +2,7 @@
 # Builds SDL_shadercross, which has no releases, with SPIRV-Cross and DXC as shared libraries.
 #   tools/shadercross.sh <platform>
 # macos: on a Mac. windows-x64, windows-arm64, windows-x86: in Git Bash with the Visual C++ environment of that
-# target. linux-*: inside the container, see tools/linux. It is a development tool, so there is none for mobile systems.
+# target. linux-*: inside the container, see tools/linux.
 # SDL3 has to be in native/lib/<platform> already. Needs CMake, Ninja, Python 3 and git.
 set -e
 cd "$(dirname "$0")/.."

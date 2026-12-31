@@ -6,12 +6,8 @@ class Test {
 	static var failed = 0;
 	static var passed = 0;
 
-	/** Android has no standard output, only a log. **/
-	static function say(text:String)
-		#if android SDL.LogMessage(LogCategory.APPLICATION, LogPriority.INFO, text) #else Sys.println(text) #end;
-
 	public static function check(what:String, ok:Bool) {
-		if (ok) passed++ else { failed++; say('FAIL $what   SDL: ${SDL.GetError()}'); }
+		if (ok) passed++ else { failed++; Sys.println('FAIL $what   SDL: ${SDL.GetError()}'); }
 	}
 
 	static function main() {
@@ -32,9 +28,8 @@ class Test {
 		Libraries.run();
 		Stress.run();
 		SDL.Quit();
-		say('$passed passed, $failed failed (${#if hl "HashLink" #else "hxcpp" #end}, ${SDL.GetPlatform()}, SDL ${SDL.GetRevision()})');
-		// Android aborts a program that exits while the system still draws its window: there, main returns.
-		#if !android Sys.exit(failed == 0 ? 0 : 1); #end
+		Sys.println('$passed passed, $failed failed (${#if hl "HashLink" #else "hxcpp" #end}, ${SDL.GetPlatform()}, SDL ${SDL.GetRevision()})');
+		Sys.exit(failed == 0 ? 0 : 1);
 	}
 
 	public static function collect() {
@@ -125,8 +120,7 @@ class Test {
 		check("window flags", SDL.GetWindowFlags(w).has(WindowFlags.HIDDEN) && !SDL.GetWindowFlags(w).has(WindowFlags.FULLSCREEN));
 		check("title", SDL.SetWindowTitle(w, "oyun") && SDL.GetWindowTitle(w) == "oyun");
 		final x = new Int32Ref(), y = new Int32Ref();
-		// On Android a window always has the size of the screen.
-		check("out parameters", SDL.GetWindowSize(w, x, y) && #if android x.value > 320 && y.value > 200 #else x.value == 320 && y.value == 200 #end);
+		check("out parameters", SDL.GetWindowSize(w, x, y) && x.value == 320 && y.value == 200);
 		check("same handle", SDL.GetWindowFromID(SDL.GetWindowID(w)) == w);
 		final list = [w, null];
 		check("handle in array", list[0] == w);

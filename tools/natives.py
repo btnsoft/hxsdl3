@@ -4,13 +4,11 @@
     tools/natives.py [platform...]     all platforms below when none is given
     tools/natives.py --check-github    compare the pinned hashes with the ones GitHub reports
 
-Platforms: windows-x64, windows-arm64, windows-x86, android-arm64-v8a, android-armeabi-v7a, android-x86,
-android-x86_64, and on a Mac only (the .dmg files need hdiutil): macos, ios, tvos.
+Platforms: windows-x64, windows-arm64, windows-x86, and on a Mac only (the .dmg files need hdiutil): macos.
 Linux has no official binaries, see tools/linux. SDL_shadercross has no releases, see tools/shadercross.sh.
-The official SDL3_ttf for 64-bit Android needs tools/android_ttf.sh afterwards.
 Versions and SHA-256 hashes are pinned in tools/natives.json. Downloads are kept in build/natives."""
 
-import hashlib, io, json, os, plistlib, re, shutil, subprocess, sys, tempfile, urllib.request, zipfile
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile, urllib.request, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "build", "natives")
@@ -19,8 +17,6 @@ with open(os.path.join(ROOT, "tools", "natives.json"), encoding="utf-8") as f:
 	MANIFEST = json.load(f)
 
 WINDOWS = ["windows-x64", "windows-arm64", "windows-x86"]
-ANDROID = ["android-arm64-v8a", "android-armeabi-v7a", "android-x86", "android-x86_64"]
-APPLE = ["macos", "ios", "tvos"]
 
 
 def sha256(path):
@@ -91,19 +87,6 @@ def windows(platform):
 					write(platform, "licenses/%s.txt" % lib, archive.read(name))
 
 
-def android(platform):
-	abi = platform.split("-", 1)[1]
-	for lib in MANIFEST:
-		with zipfile.ZipFile(fetch(lib, "-android.zip")) as outer:
-			aar = next(n for n in outer.namelist() if n.endswith(".aar"))
-			with zipfile.ZipFile(io.BytesIO(outer.read(aar))) as archive:
-				write(platform, "lib%s.so" % lib,
-					archive.read("prefab/modules/%s-shared/libs/android.%s/lib%s.so" % (lib, abi, lib)))
-				write(platform, "licenses/%s.txt" % lib, archive.read("META-INF/LICENSE.txt"))
-				if lib == "SDL3":
-					write(platform, "SDL3.jar", archive.read("classes.jar"))
-
-
 class Image:
 	"""A mounted .dmg, read-only and not shown in the Finder."""
 
@@ -129,7 +112,7 @@ def frameworks(lib, root):
 		yield name, os.path.join(root, "optional", name + ".xcframework")
 
 
-def apple(platform):
+def macos(platform):
 	for lib in MANIFEST:
 		with Image(fetch(lib, ".dmg")) as root:
 			write(platform, "licenses/%s.txt" % lib, read(root, "LICENSE.txt"))
@@ -138,10 +121,7 @@ def apple(platform):
 					resources = os.path.join(source, "macos-arm64_x86_64", name + ".framework", "Versions", "A", "Resources")
 					file = next(n for n in ("LICENSE", "COPYING") if os.path.exists(os.path.join(resources, n)))
 					write(platform, codec_license(lib, name), read(resources, file))
-				if platform == "macos":
-					dylib(name, os.path.join(source, "macos-arm64_x86_64", name + ".framework", "Versions", "A", name))
-				else:
-					xcframework(platform, name, source)
+				dylib(name, os.path.join(source, "macos-arm64_x86_64", name + ".framework", "Versions", "A", name))
 
 
 def dylib(name, binary):
@@ -161,25 +141,6 @@ def dylib(name, binary):
 		command += ["-delete_rpath", rpath]
 	subprocess.run(command + ["-add_rpath", "@loader_path", path], check=True, stderr=subprocess.DEVNULL)
 	subprocess.run(["codesign", "--force", "--sign", "-", path], check=True, stderr=subprocess.DEVNULL)
-
-
-def xcframework(platform, name, source):
-	"""Copies the device and simulator slices of one platform, without debug symbols."""
-	target = os.path.join(LIB, platform, name + ".xcframework")
-	shutil.rmtree(target, ignore_errors=True)
-	info = plistlib.loads(read(source, "Info.plist"))
-	info["AvailableLibraries"] = [l for l in info["AvailableLibraries"] if l["SupportedPlatform"] == platform]
-	for library in info["AvailableLibraries"]:
-		library.pop("DebugSymbolsPath", None)
-		part = library["LibraryIdentifier"], library["LibraryPath"]
-		if any("/" in p or p.startswith(".") for p in part):
-			sys.exit("unexpected path in %s" % source)
-		for folder, dirs, files in os.walk(os.path.join(source, *part)):
-			if any(os.path.islink(os.path.join(folder, n)) for n in dirs + files):
-				sys.exit("unexpected link in %s" % folder)
-		shutil.copytree(os.path.join(source, *part), os.path.join(target, *part))
-	with open(os.path.join(target, "Info.plist"), "wb") as f:
-		plistlib.dump(info, f)
 
 
 def check_github():
@@ -203,15 +164,15 @@ def main():
 	args = sys.argv[1:]
 	if args == ["--check-github"]:
 		sys.exit(0 if check_github() else 1)
-	known = WINDOWS + ANDROID + APPLE
+	known = WINDOWS + ["macos"]
 	for platform in args:
 		if platform not in known:
 			sys.exit(__doc__)
 	mac = sys.platform == "darwin"
-	if not mac and any(p in APPLE for p in args):
-		sys.exit("macos, ios and tvos come from .dmg files, which can only be read on a Mac.")
-	for platform in args or [p for p in known if mac or p not in APPLE]:
-		(windows if platform in WINDOWS else android if platform in ANDROID else apple)(platform)
+	if not mac and "macos" in args:
+		sys.exit("macos comes from .dmg files, which can only be read on a Mac.")
+	for platform in args or [p for p in known if mac or p != "macos"]:
+		(windows if platform in WINDOWS else macos)(platform)
 		linked_licenses(platform)
 		print("native/lib/" + platform)
 

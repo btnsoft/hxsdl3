@@ -161,7 +161,6 @@ class Behaviour {
 		for (i in 0...count.value) ok = ok && Mem.wrap(new DisplayMode(0), modes.get(i)).w > 0;
 		check("array of structs", ok);
 		SDL.free(modes);
-		#if !android
 		final a = SDL.CreateWindow("a", 100, 100, WindowFlags.HIDDEN), b = SDL.CreateWindow("b", 100, 100, WindowFlags.HIDDEN);
 		final windows = SDL.GetWindows(count);
 		check("array of handles", count.value == 2 && [windows.get(0), windows.get(1)].contains(a.ptr));
@@ -171,7 +170,6 @@ class Behaviour {
 		check("handle in a property", new Window(SDL.GetPointerProperty(props, "other", null).ptr) == b);
 		SDL.DestroyWindow(b);
 		SDL.DestroyWindow(a);
-		#end
 		check("destroyed display", SDL.GetDisplayName(9999) == null && SDL.GetError() != "");
 	}
 
@@ -209,7 +207,6 @@ class Behaviour {
 		final count = new Int32Ref(), locales = SDL.GetPreferredLocales(count);
 		check("locales", count.value == 0 || Mem.wrap(new Locale(0), locales.get(0)).language.length >= 2);
 		SDL.free(locales);
-		#if !android
 		final windows = SDL.GetPlatform() == "Windows";
 		final process = SDL.CreateProcess(PtrRef.ofStrings(windows ? ["cmd", "/c", "echo merhaba"] : ["echo", "merhaba"]), true);
 		final size = new SizeRef(), code = Int32Ref.of([-1]);
@@ -217,7 +214,6 @@ class Behaviour {
 		check("process output", output != null && StringTools.trim(output.asString()) == "merhaba" && code.value == 0);
 		SDL.free(output);
 		SDL.DestroyProcess(process);
-		#end
 	}
 
 	/** `null` for everything: an error or nothing, never a crash. **/

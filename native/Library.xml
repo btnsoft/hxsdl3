@@ -22,12 +22,6 @@
 			<set name="HXSDL3_PLATFORM" value="linux-x64" />
 			<set name="HXSDL3_PLATFORM" value="linux-arm64" if="HXCPP_ARM64" />
 		</section>
-		<section if="android">
-			<set name="HXSDL3_PLATFORM" value="android-arm64-v8a" />
-			<set name="HXSDL3_PLATFORM" value="android-armeabi-v7a" if="HXCPP_ARMV7" />
-			<set name="HXSDL3_PLATFORM" value="android-x86" if="HXCPP_X86" />
-			<set name="HXSDL3_PLATFORM" value="android-x86_64" if="HXCPP_X86_64" />
-		</section>
 		<set name="HXSDL3_PLATFORM" value="macos" if="macos" />
 		<set name="HXSDL3_LIB" value="${HXSDL3}/lib/${HXSDL3_PLATFORM}" />
 		<set name="HXSDL3_LIB" value="${SDL3_LIB}" if="SDL3_LIB" />
@@ -46,16 +40,10 @@
 			<compilerflag value="-I${HXSDL3}/include" />
 			<compilerflag value="-Iinclude" />
 		</files>
-		<files id="runtime" if="android">
-			<compilerflag value="-include" />
-			<compilerflag value="${HXSDL3}/hxcpp_android_registers.h" />
-		</files>
 		<target id="haxe">
 			<files id="hxsdl3" />
 			<flag value="-Wl,-rpath,@loader_path" if="macos" unless="static_link" />
 			<flag value="-Wl,-rpath,$ORIGIN" if="linux" unless="static_link" />
-			<!-- Newer devices have memory pages of 16 KB. -->
-			<flag value="-Wl,-z,max-page-size=16384" if="android" unless="static_link" />
 		</target>
 	</section>
 
@@ -81,12 +69,12 @@
 		<set name="HXSDL3_FILE" value="lib${HXSDL3_LINK}.dylib" ifExists="${HXSDL3_LIB}/lib${HXSDL3_LINK}.dylib" />
 		<set name="HXSDL3_FILE" value="lib${HXSDL3_LINK}.0.dylib" ifExists="${HXSDL3_LIB}/lib${HXSDL3_LINK}.0.dylib" />
 	</section>
-	<section if="linux || android">
+	<section if="linux">
 		<set name="HXSDL3_FILE" value="lib${HXSDL3_LINK}.so" ifExists="${HXSDL3_LIB}/lib${HXSDL3_LINK}.so" />
 		<set name="HXSDL3_FILE" value="lib${HXSDL3_LINK}.so.0" ifExists="${HXSDL3_LIB}/lib${HXSDL3_LINK}.so.0" />
 	</section>
-	<!-- On iOS and tvOS, and in a static library, linking is up to the app. -->
-	<section unless="iphone || appletv || static_link">
+	<!-- In a static library linking is up to the app. -->
+	<section unless="static_link">
 		<error value="hxsdl3: there is no ${HXSDL3_LINK} library in ${HXSDL3_LIB}" unless="HXSDL3_FILE" />
 		<copyFile name="${HXSDL3_FILE}" from="${HXSDL3_LIB}" unless="windows" />
 		<copyFile name="${HXSDL3_LINK}.dll" from="${HXSDL3_LIB}" if="windows" />

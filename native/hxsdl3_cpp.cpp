@@ -19,14 +19,3 @@ static hxsdl_slot *hxsdl_main_slot;
 extern "C" void *hxsdl3_slot_create(int count, int final, bool until_zero) { return hxsdl_slot_create(count, final, until_zero); }
 void hxsdl3_slot_set(void *slot, int index, ::Dynamic closure) { ((hxsdl_slot *)slot)->closures[index] = closure.mPtr; }
 extern "C" void hxsdl3_slot_release(void *slot) { hxsdl_slot_release((hxsdl_slot *)slot); }
-
-#if defined(HX_ANDROID) && !defined(HXCPP_EXE_LINK)
-/* SDLActivity loads libmain.so and calls this on a thread of its own. */
-extern "C" void hxcpp_main();
-extern "C" __attribute__((visibility("default"))) int SDL_main(int argc, char *argv[])
-{
-	(void)argc; (void)argv;
-	hxcpp_main();
-	return 0;
-}
-#endif

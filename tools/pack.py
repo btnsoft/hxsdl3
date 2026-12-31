@@ -7,7 +7,7 @@
 
 The same files always give the same zip."""
 
-import hashlib, json, os, re, struct, sys, zipfile
+import hashlib, json, os, re, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.path.join(ROOT, "native", "lib")
@@ -15,30 +15,18 @@ PACKS = os.path.join(ROOT, "build", "packs")
 MANIFEST = os.path.join(ROOT, "native", "packs.json")
 
 HDLL = ["macos", "linux-x64", "linux-arm64", "windows-x64"]
-MOBILE = ["android-arm64-v8a", "android-armeabi-v7a", "android-x86", "android-x86_64", "ios", "tvos"]
-PLATFORMS = HDLL + ["windows-arm64", "windows-x86"] + MOBILE
+PLATFORMS = HDLL + ["windows-arm64", "windows-x86"]
 
 
 def expected(platform):
-	"""What a pack must contain. SDL_shadercross is a development tool and not made for mobile systems. The
-	HashLink files are the ones that have glue in native/."""
+	"""What a pack must contain. The HashLink files are the ones that have glue in native/."""
 	system = platform.split("-")[0]
-	pattern = {"windows": "{}.dll", "macos": "lib{}.dylib", "linux": "lib{}.so.0", "android": "lib{}.so"}.get(system, "{}.xcframework")
-	names = ["SDL3", "SDL3_image", "SDL3_ttf", "SDL3_mixer", "SDL3_net"] + ([] if platform in MOBILE else ["SDL3_shadercross"])
+	pattern = {"windows": "{}.dll", "macos": "lib{}.dylib", "linux": "lib{}.so.0"}[system]
+	names = ["SDL3", "SDL3_image", "SDL3_ttf", "SDL3_mixer", "SDL3_net", "SDL3_shadercross"]
 	files = [pattern.format(name) for name in names]
 	if platform in HDLL:
 		files += [f[:-len("_hl.c")] + ".hdll" for f in sorted(os.listdir(os.path.join(ROOT, "native"))) if f.endswith("_hl.c")]
 	return files
-
-
-def alignment(path):
-	"""The smallest alignment of the loaded segments of a 64-bit ELF file."""
-	with open(path, "rb") as f:
-		data = f.read()
-	offset, = struct.unpack_from("<Q", data, 32)
-	size, count = struct.unpack_from("<HH", data, 54)
-	headers = [struct.unpack_from("<IIQQQQQQ", data, offset + size * i) for i in range(count)]
-	return min(h[7] for h in headers if h[0] == 1)
 
 
 def pack(platform):
@@ -46,10 +34,6 @@ def pack(platform):
 	missing = [name for name in expected(platform) if not os.path.exists(os.path.join(folder, name))]
 	if missing:
 		sys.exit("native/lib/%s has no %s" % (platform, ", ".join(missing)))
-	if platform in ("android-arm64-v8a", "android-x86_64"):
-		for name in expected(platform):
-			if alignment(os.path.join(folder, name)) < 0x4000:
-				sys.exit("%s/%s does not load on devices with 16 KB pages, see tools/android_ttf.sh" % (platform, name))
 	names = []
 	for path, dirs, files in os.walk(folder):
 		dirs[:] = [d for d in dirs if not d.startswith(".")]
