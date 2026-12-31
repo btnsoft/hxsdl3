@@ -105,6 +105,7 @@ CALLBACKS = {
     "MIX_SetTrackStoppedCallback": "keyed track", "MIX_SetTrackRawCallback": "keyed track",
     "MIX_SetTrackCookedCallback": "keyed track",     "MIX_SetPostMixCallback": "keyed mixer", "MIX_SetGroupPostMixCallback": "keyed group",
 }
+NOTES = {"SDL_SetLogOutputFunction": "`null` brings back the default output."}
 # These callbacks come last and end the life of all closures of the call or interface.
 FINAL_CALLBACKS = {("SDL_SetClipboardData", "cleanup"), ("SDL_IOStreamInterface", "close"),
                    ("SDL_StorageInterface", "close"), ("SDL_VirtualJoystickDesc", "Cleanup")}
@@ -853,6 +854,7 @@ class Generator:
         if name in api.condition:
             platforms = ", ".join(sorted({p.capitalize() for p in re.findall(r"SDL_PLATFORM_(\w+)", api.condition[name])}))
             note = f"Only on {platforms}; elsewhere it does nothing."
+        note = NOTES.get(name, note)
         out.functions += 1
         out.raw.append(f"{api.doc(name, chr(9), note)}\tpublic static function {fn}"
                        f"({', '.join(f'{n}:{t}' for n, t in shown)}):{haxe_ret} {{ {' '.join(code)} }}")

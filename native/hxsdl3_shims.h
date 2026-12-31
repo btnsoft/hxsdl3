@@ -19,6 +19,12 @@ static inline void hxshim_SDL_LogMessage(int category, SDL_LogPriority priority,
 static inline size_t hxshim_SDL_IOprintf(SDL_IOStream *context, const char *text) { return SDL_IOprintf(context, "%s", text); }
 static inline bool hxshim_SDL_RenderDebugTextFormat(SDL_Renderer *renderer, float x, float y, const char *text) { return SDL_RenderDebugText(renderer, x, y, text); }
 
+/* A closure cannot be the default function, so NULL brings it back, as in SDL_SetAssertionHandler. */
+static inline void hxshim_SDL_SetLogOutputFunction(SDL_LogOutputFunction callback, void *userdata)
+{
+	SDL_SetLogOutputFunction(callback ? callback : SDL_GetDefaultLogOutputFunction(), userdata);
+}
+
 /* Macros in C. */
 static inline SDL_Thread *hxshim_SDL_CreateThread(SDL_ThreadFunction fn, const char *name, void *data) { return SDL_CreateThread(fn, name, data); }
 static inline SDL_Thread *hxshim_SDL_CreateThreadWithProperties(SDL_ThreadFunction fn, SDL_PropertiesID props, void *data)
