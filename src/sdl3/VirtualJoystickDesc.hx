@@ -76,8 +76,8 @@ class VirtualJoystickDesc extends sdl3.Mem {
 	public var SetLED(never, set):Null<(red:Int, green:Int, blue:Int) -> Bool>;
 	function set_SetLED(v:Null<(red:Int, green:Int, blue:Int) -> Bool>):Null<(red:Int, green:Int, blue:Int) -> Bool> { sdl3._native.Native.VirtualJoystickDesc_SetLED(ptr, v != null); closure(4, v == null ? null : function(p0:Int, p1:Int, p2:Int):Bool { return v(p0, p1, p2); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
-	public var SendEffect(never, set):Null<(size:Int) -> Bool>;
-	function set_SendEffect(v:Null<(size:Int) -> Bool>):Null<(size:Int) -> Bool> { sdl3._native.Native.VirtualJoystickDesc_SendEffect(ptr, v != null); closure(5, v == null ? null : function(p0:Int):Bool { return v(p0); }); return v; }
+	public var SendEffect(never, set):Null<(data:Null<sdl3.Mem>, size:Int) -> Bool>;
+	function set_SendEffect(v:Null<(data:Null<sdl3.Mem>, size:Int) -> Bool>):Null<(data:Null<sdl3.Mem>, size:Int) -> Bool> { sdl3._native.Native.VirtualJoystickDesc_SendEffect(ptr, v != null); closure(5, v == null ? null : function(p0:sdl3.Ptr, p1:Int):Bool { return v(sdl3.Mem.wrap(new sdl3.Mem(0), p0), p1); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var SetSensorsEnabled(never, set):Null<(enabled:Bool) -> Bool>;
 	function set_SetSensorsEnabled(v:Null<(enabled:Bool) -> Bool>):Null<(enabled:Bool) -> Bool> { sdl3._native.Native.VirtualJoystickDesc_SetSensorsEnabled(ptr, v != null); closure(6, v == null ? null : function(p0:Bool):Bool { return v(p0); }); return v; }

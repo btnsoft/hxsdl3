@@ -4,4 +4,21 @@
 	<set name="HXSDL3_LINK" value="SDL3_image" />
 	<set name="HXSDL3_PART" value="image" />
 	<include name="${haxelib:hxsdl3}/native/Library.xml" />
+
+	<!-- What the library itself loads, by platform. -->
+	<copyFile name="libavif.dylib" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libavif.dylib" />
+	<copyFile name="libjxl.dylib" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libjxl.dylib" />
+	<copyFile name="libwebp.dylib" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libwebp.dylib" />
+	<copyFile name="libavif-16.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libavif-16.dll" />
+	<copyFile name="libpng16-16.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libpng16-16.dll" />
+	<copyFile name="libtiff-6.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libtiff-6.dll" />
+	<copyFile name="libwebp-7.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libwebp-7.dll" />
+	<copyFile name="libwebpdemux-2.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libwebpdemux-2.dll" />
+	<copyFile name="libwebpmux-3.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libwebpmux-3.dll" />
+	<copyFile name="aom.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/aom.dll" />
+	<copyFile name="dav1d.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/dav1d.dll" />
+	<copyFile name="libwebp.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libwebp.dll" />
+	<copyFile name="libwebpdemux.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libwebpdemux.dll" />
+	<copyFile name="libwebpmux.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libwebpmux.dll" />
+	<copyFile name="tiff.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/tiff.dll" />
 </xml>
