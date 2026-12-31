@@ -17,4 +17,7 @@ class VirtualJoystickSensorDesc extends sdl3.Mem {
 	public var rate(get, set):Float;
 	inline function get_rate():Float return getF32(4);
 	inline function set_rate(v:Float):Float { setF32(4, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(type:sdl3.SensorType, rate:Float):VirtualJoystickSensorDesc { final out = new VirtualJoystickSensorDesc(); out.type = type; out.rate = rate; return out; }
 }

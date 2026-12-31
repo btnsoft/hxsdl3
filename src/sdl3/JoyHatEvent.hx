@@ -26,4 +26,7 @@ class JoyHatEvent extends sdl3.Mem {
 	public var value(get, set):Int;
 	inline function get_value():Int return getU8(21);
 	inline function set_value(v:Int):Int { setU8(21, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(type:sdl3.EventType, timestamp:haxe.Int64, which:sdl3.JoystickID, hat:Int, value:Int):JoyHatEvent { final out = new JoyHatEvent(); out.type = type; out.timestamp = timestamp; out.which = which; out.hat = hat; out.value = value; return out; }
 }

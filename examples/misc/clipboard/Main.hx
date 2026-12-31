@@ -64,12 +64,12 @@ class Main {
 				switch (event.type : EventType) {
 					case QUIT:
 						running = false;
-					case MOUSE_BUTTON_DOWN if (event.button.button == MouseButtonFlags.LEFT):
+					case MOUSE_BUTTON_DOWN if (event.button.button == SDL.BUTTON_LEFT):
 						point.x = event.button.x;
 						point.y = event.button.y;
 						copyPressed = SDL.PointInRectFloat(point, copyRect);
 						pastePressed = SDL.PointInRectFloat(point, pasteRect);
-					case MOUSE_BUTTON_UP if (event.button.button == MouseButtonFlags.LEFT):
+					case MOUSE_BUTTON_UP if (event.button.button == SDL.BUTTON_LEFT):
 						point.x = event.button.x;
 						point.y = event.button.y;
 						if (copyPressed && SDL.PointInRectFloat(point, copyRect))

@@ -23,4 +23,7 @@ class GPUIndirectDrawCommand extends sdl3.Mem {
 	public var first_instance(get, set):Int;
 	inline function get_first_instance():Int return getI32(12);
 	inline function set_first_instance(v:Int):Int { setI32(12, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(num_vertices:Int, num_instances:Int, first_vertex:Int, first_instance:Int):GPUIndirectDrawCommand { final out = new GPUIndirectDrawCommand(); out.num_vertices = num_vertices; out.num_instances = num_instances; out.first_vertex = first_vertex; out.first_instance = first_instance; return out; }
 }

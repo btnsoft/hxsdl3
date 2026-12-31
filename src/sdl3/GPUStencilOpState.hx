@@ -23,4 +23,7 @@ class GPUStencilOpState extends sdl3.Mem {
 	public var compare_op(get, set):sdl3.GPUCompareOp;
 	inline function get_compare_op():sdl3.GPUCompareOp return getI32(12);
 	inline function set_compare_op(v:sdl3.GPUCompareOp):sdl3.GPUCompareOp { setI32(12, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(fail_op:sdl3.GPUStencilOp, pass_op:sdl3.GPUStencilOp, depth_fail_op:sdl3.GPUStencilOp, compare_op:sdl3.GPUCompareOp):GPUStencilOpState { final out = new GPUStencilOpState(); out.fail_op = fail_op; out.pass_op = pass_op; out.depth_fail_op = depth_fail_op; out.compare_op = compare_op; return out; }
 }

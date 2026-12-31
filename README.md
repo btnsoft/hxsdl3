@@ -35,7 +35,8 @@ The other SDL libraries are separate classes, and a program only needs the ones 
 | SDL_net 3.2.0 | `sdl3.net.NET` |
 | SDL_shadercross 3.0.0 | `sdl3.shadercross.ShaderCross` |
 
-[`examples/cube`](examples/cube/Cube.hx) draws a cube with SDL_GPU and uses a gamepad and audio.
+There are 49 [examples](examples/README.md), most of them ports of SDL's own. `python3 examples/run.py renderer/geometry`
+runs one.
 
 ## Status
 
@@ -65,9 +66,11 @@ haxelib dev hxsdl3 path/to/hxsdl3
 ## Things to know
 
 - **Structs** are classes: `new Rect()`. `new Rect(8)` is an array of eight; `rects.at(3)` is one of them.
-  Their memory is native, zeroed, and freed by the garbage collector. Whatever you assign to a pointer
-  field stays alive with the struct, if the struct is yours. SDL's own structs cannot keep Haxe memory alive.
+  Small ones can be made with their values: `FRect.of(10, 10, 64, 64)`. Their memory is native, zeroed, and freed by
+  the garbage collector. Whatever you assign to a pointer field stays alive with the struct, if the struct is yours.
+  SDL's own structs cannot keep Haxe memory alive.
 - **Out parameters** use `Int32Ref`, `FloatRef`, `PtrRef` and so on: `SDL.GetWindowSize(window, w, h); w.value`.
+  Handles come back as pointers: `new Window(ref.value)`.
 - **Callbacks** are closures: `SDL.AddTimer(100, (id, interval) -> interval)`. There is no `userdata`, a closure has
   its own. They stay alive as long as SDL may call them. Audio, timer and thread callbacks run on other threads, so
   what they share with the main thread needs a mutex or an `AtomicInt`.
@@ -76,6 +79,8 @@ haxelib dev hxsdl3 path/to/hxsdl3
 - **Strings** are converted for you, and strings SDL allocates for the caller are freed for you. Arrays it
   allocates are not: call `SDL.free`.
 - `Uint32` is `Int`, so values above 2^31 look negative. 64-bit integers are `haxe.Int64`.
+  `Int64.toInt` throws when the value does not fit: subtract or divide first, for example with `GetTicksNS`.
+- `SDL.GetBasePath()` is the folder of the running program, which is that of `hl` on HashLink.
 - Use after destroy and wrong array sizes crash, as they do in C.
 
 ## Patches and differences

@@ -19,4 +19,7 @@ class AudioSpec extends sdl3.Mem {
 	public var freq(get, set):Int;
 	inline function get_freq():Int return getI32(8);
 	inline function set_freq(v:Int):Int { setI32(8, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(format:sdl3.AudioFormat, channels:Int, freq:Int):AudioSpec { final out = new AudioSpec(); out.format = format; out.channels = channels; out.freq = freq; return out; }
 }

@@ -21,4 +21,7 @@ class RenderEvent extends sdl3.Mem {
 	public var windowID(get, set):sdl3.WindowID;
 	inline function get_windowID():sdl3.WindowID return getI32(16);
 	inline function set_windowID(v:sdl3.WindowID):sdl3.WindowID { setI32(16, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(type:sdl3.EventType, timestamp:haxe.Int64, windowID:sdl3.WindowID):RenderEvent { final out = new RenderEvent(); out.type = type; out.timestamp = timestamp; out.windowID = windowID; return out; }
 }

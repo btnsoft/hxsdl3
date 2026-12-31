@@ -23,4 +23,7 @@ class FRect extends sdl3.Mem {
 	public var h(get, set):Float;
 	inline function get_h():Float return getF32(12);
 	inline function set_h(v:Float):Float { setF32(12, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(x:Float, y:Float, w:Float, h:Float):FRect { final out = new FRect(); out.x = x; out.y = y; out.w = w; out.h = h; return out; }
 }

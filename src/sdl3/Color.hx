@@ -23,4 +23,7 @@ class Color extends sdl3.Mem {
 	public var a(get, set):Int;
 	inline function get_a():Int return getU8(3);
 	inline function set_a(v:Int):Int { setU8(3, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(r:Int, g:Int, b:Int, a:Int):Color { final out = new Color(); out.r = r; out.g = g; out.b = b; out.a = a; return out; }
 }

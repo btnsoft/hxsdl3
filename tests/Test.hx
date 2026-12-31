@@ -59,6 +59,13 @@ class Test {
 		final p = new Point(); p.x = 3; p.y = 4;
 		check("inline function", SDL.PointInRect(p, a));
 
+		final made = FRect.of(1, 2, 3.5, 4);
+		check("struct with values", made.y == 2 && made.w == 3.5);
+		final middle = Int32Ref.of([1, 2, 3]).slice(8);
+		collect();
+		check("slice", middle.getI32(0) == 3);
+		check("mouse buttons", SDL.BUTTON_RIGHT == 3 && MouseButtonFlags.RMASK.has(MouseButtonFlags.RMASK) && !(MouseButtonFlags.LMASK | MouseButtonFlags.MMASK).has(MouseButtonFlags.RMASK));
+
 		// A pointer stored in a struct must keep its target alive, also through an array element.
 		final info = new GPUGraphicsPipelineCreateInfo();
 		(function() {

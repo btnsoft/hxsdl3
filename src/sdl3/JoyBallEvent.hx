@@ -30,4 +30,7 @@ class JoyBallEvent extends sdl3.Mem {
 	public var yrel(get, set):Int;
 	inline function get_yrel():Int return getS16(26);
 	inline function set_yrel(v:Int):Int { setS16(26, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(type:sdl3.EventType, timestamp:haxe.Int64, which:sdl3.JoystickID, ball:Int, xrel:Int, yrel:Int):JoyBallEvent { final out = new JoyBallEvent(); out.type = type; out.timestamp = timestamp; out.which = which; out.ball = ball; out.xrel = xrel; out.yrel = yrel; return out; }
 }

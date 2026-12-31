@@ -29,4 +29,7 @@ class CameraSpec extends sdl3.Mem {
 	public var framerate_denominator(get, set):Int;
 	inline function get_framerate_denominator():Int return getI32(20);
 	inline function set_framerate_denominator(v:Int):Int { setI32(20, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(format:sdl3.PixelFormat, colorspace:sdl3.Colorspace, width:Int, height:Int, framerate_numerator:Int, framerate_denominator:Int):CameraSpec { final out = new CameraSpec(); out.format = format; out.colorspace = colorspace; out.width = width; out.height = height; out.framerate_numerator = framerate_numerator; out.framerate_denominator = framerate_denominator; return out; }
 }

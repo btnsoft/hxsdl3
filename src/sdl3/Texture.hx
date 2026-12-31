@@ -22,4 +22,7 @@ class Texture extends sdl3.Mem {
 	public var refcount(get, set):Int;
 	inline function get_refcount():Int return getI32(12);
 	inline function set_refcount(v:Int):Int { setI32(12, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(format:sdl3.PixelFormat, w:Int, h:Int, refcount:Int):Texture { final out = new Texture(); out.format = format; out.w = w; out.h = h; out.refcount = refcount; return out; }
 }

@@ -23,4 +23,7 @@ class Rect extends sdl3.Mem {
 	public var h(get, set):Int;
 	inline function get_h():Int return getI32(12);
 	inline function set_h(v:Int):Int { setI32(12, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(x:Int, y:Int, w:Int, h:Int):Rect { final out = new Rect(); out.x = x; out.y = y; out.w = w; out.h = h; return out; }
 }

@@ -27,4 +27,7 @@ class JoyBatteryEvent extends sdl3.Mem {
 	public var percent(get, set):Int;
 	inline function get_percent():Int return getI32(24);
 	inline function set_percent(v:Int):Int { setI32(24, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(type:sdl3.EventType, timestamp:haxe.Int64, which:sdl3.JoystickID, state:sdl3.PowerState, percent:Int):JoyBatteryEvent { final out = new JoyBatteryEvent(); out.type = type; out.timestamp = timestamp; out.which = which; out.state = state; out.percent = percent; return out; }
 }

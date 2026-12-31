@@ -23,4 +23,7 @@ class GPUVertexAttribute extends sdl3.Mem {
 	public var offset(get, set):Int;
 	inline function get_offset():Int return getI32(12);
 	inline function set_offset(v:Int):Int { setI32(12, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(location:Int, buffer_slot:Int, format:sdl3.GPUVertexElementFormat, offset:Int):GPUVertexAttribute { final out = new GPUVertexAttribute(); out.location = location; out.buffer_slot = buffer_slot; out.format = format; out.offset = offset; return out; }
 }
