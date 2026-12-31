@@ -142,7 +142,7 @@ HAXE_RESERVED = {
     "macro", "new", "null", "operator", "overload", "override", "package", "private", "public", "return", "static",
     "super", "switch", "this", "throw", "true", "try", "typedef", "untyped", "using", "var", "while",
 }
-MEM_MEMBERS = {"ptr", "at", "SIZE"}
+MEM_MEMBERS = {"ptr", "at", "SIZE", "view", "as", "open", "closure"}
 USERDATA = {"userdata", "data", "appstate"}
 
 T = collections.namedtuple("T", "kind scalar haxe name")
@@ -619,8 +619,10 @@ class Generator:
         # A callback that is handed on to a callback stays an address.
         types = [(p, T("data", None, "sdl3.Data", None) if self.api.callback_type(clean(p.type)) else self.api.resolve(p.type))
                  for p in params]
-        passed = [(p, t) for p, t in types if not (p.name in USERDATA and clean(p.type) in ("void*", "void**"))]
-        data = next((p for p, t in types if p.name in USERDATA and clean(p.type) == "void*"), None)
+        # Only one parameter is the userdata: SendEffect has `void *userdata` and `const void *data`.
+        data = next((p for name in ("userdata", "appstate", "data") for p in params
+                     if p.name == name and clean(p.type) in ("void*", "void**") and "const" not in p.type), None)
+        passed = [(p, t) for p, t in types if p is not data]
         source = f"(hxsdl_slot *){data.name}" if data and data.name != "appstate" else "hxsdl_main_slot"
         c_params = ", ".join(f"{p.type}{'' if p.type.endswith('*') else ' '}{p.name}" for p in params) or "void"
         c_ret = ret_type
@@ -762,6 +764,10 @@ class Generator:
                     code = wrap(safe, memory if policy[0] == "once" else ())
                     closures.append(f"{safe} == null ? null : {code}")
                 if policy[0] == "timer":
+                    returned = f"return {wraps[0][0]}(" if "toNative64" not in closures[0] else "return sdl3._native.Convert.toNative64("
+                    # The timer forgets itself when its closure ends it.
+                    a, b = closures[0].index(returned) + 7, closures[0].rindex(";")
+                    closures[0] = f"{closures[0][:a]}timer.next({closures[0][a:b]}){closures[0][b:]}"
                     before.append(f"final timer = new sdl3._native.Callbacks.Timer(); final slot = timer.start({closures[0]});")
                 else:
                     before.append(f"final slot = sdl3._native.Callbacks.slot([{', '.join(closures)}], {once});")
@@ -769,7 +775,11 @@ class Generator:
                     after.append("sdl3._native.Callbacks.release(slot);")
                 elif policy[0] == "keyed":
                     # A final callback releases the previous closures itself.
-                    after.append("" if any(w[2] for w in wraps) else f"sdl3._native.Callbacks.replace({key(name)}, slot);")
+                    if not any(w[2] for w in wraps):
+                        # After a failure SDL still uses the previous closure.
+                        ok = {"handle": "result.ptr != null"}.get(ret.kind, "result" if ret.scalar == "bool" else None)
+                        replace = f"sdl3._native.Callbacks.replace({key(name)}, slot);"
+                        after.append(f"if ({ok}) {replace} else sdl3._native.Callbacks.release(slot);" if ok else replace)
                 elif policy[0] == "watch":
                     after.append(f"sdl3._native.Callbacks.watch({self.watch_key(name, params, policy[1:])}, {wraps[0][0]}, slot);")
                 elif policy[0] == "timer":

@@ -1152,6 +1152,12 @@ class Native {
 	@:hlNative("hxsdl3", "StorageInterface_rename") public static function StorageInterface_rename(self:sdl3.Ptr, on:Bool):Void {}
 	@:hlNative("hxsdl3", "StorageInterface_copy") public static function StorageInterface_copy(self:sdl3.Ptr, on:Bool):Void {}
 	@:hlNative("hxsdl3", "StorageInterface_space_remaining") public static function StorageInterface_space_remaining(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "IOStreamInterface_size") public static function IOStreamInterface_size(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "IOStreamInterface_seek") public static function IOStreamInterface_seek(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "IOStreamInterface_read") public static function IOStreamInterface_read(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "IOStreamInterface_write") public static function IOStreamInterface_write(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "IOStreamInterface_flush") public static function IOStreamInterface_flush(self:sdl3.Ptr, on:Bool):Void {}
+	@:hlNative("hxsdl3", "IOStreamInterface_close") public static function IOStreamInterface_close(self:sdl3.Ptr, on:Bool):Void {}
 	@:hlNative("hxsdl3", "VirtualJoystickDesc_Update") public static function VirtualJoystickDesc_Update(self:sdl3.Ptr, on:Bool):Void {}
 	@:hlNative("hxsdl3", "VirtualJoystickDesc_SetPlayerIndex") public static function VirtualJoystickDesc_SetPlayerIndex(self:sdl3.Ptr, on:Bool):Void {}
 	@:hlNative("hxsdl3", "VirtualJoystickDesc_Rumble") public static function VirtualJoystickDesc_Rumble(self:sdl3.Ptr, on:Bool):Void {}
@@ -1160,12 +1166,6 @@ class Native {
 	@:hlNative("hxsdl3", "VirtualJoystickDesc_SendEffect") public static function VirtualJoystickDesc_SendEffect(self:sdl3.Ptr, on:Bool):Void {}
 	@:hlNative("hxsdl3", "VirtualJoystickDesc_SetSensorsEnabled") public static function VirtualJoystickDesc_SetSensorsEnabled(self:sdl3.Ptr, on:Bool):Void {}
 	@:hlNative("hxsdl3", "VirtualJoystickDesc_Cleanup") public static function VirtualJoystickDesc_Cleanup(self:sdl3.Ptr, on:Bool):Void {}
-	@:hlNative("hxsdl3", "IOStreamInterface_size") public static function IOStreamInterface_size(self:sdl3.Ptr, on:Bool):Void {}
-	@:hlNative("hxsdl3", "IOStreamInterface_seek") public static function IOStreamInterface_seek(self:sdl3.Ptr, on:Bool):Void {}
-	@:hlNative("hxsdl3", "IOStreamInterface_read") public static function IOStreamInterface_read(self:sdl3.Ptr, on:Bool):Void {}
-	@:hlNative("hxsdl3", "IOStreamInterface_write") public static function IOStreamInterface_write(self:sdl3.Ptr, on:Bool):Void {}
-	@:hlNative("hxsdl3", "IOStreamInterface_flush") public static function IOStreamInterface_flush(self:sdl3.Ptr, on:Bool):Void {}
-	@:hlNative("hxsdl3", "IOStreamInterface_close") public static function IOStreamInterface_close(self:sdl3.Ptr, on:Bool):Void {}
 }
 #elseif cpp
 @:include("hxsdl3.h")
@@ -2320,6 +2320,12 @@ extern class Native {
 	@:native("hxsdl3_StorageInterface_rename") public static function StorageInterface_rename(self:sdl3.Ptr, on:Bool):Void;
 	@:native("hxsdl3_StorageInterface_copy") public static function StorageInterface_copy(self:sdl3.Ptr, on:Bool):Void;
 	@:native("hxsdl3_StorageInterface_space_remaining") public static function StorageInterface_space_remaining(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_IOStreamInterface_size") public static function IOStreamInterface_size(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_IOStreamInterface_seek") public static function IOStreamInterface_seek(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_IOStreamInterface_read") public static function IOStreamInterface_read(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_IOStreamInterface_write") public static function IOStreamInterface_write(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_IOStreamInterface_flush") public static function IOStreamInterface_flush(self:sdl3.Ptr, on:Bool):Void;
+	@:native("hxsdl3_IOStreamInterface_close") public static function IOStreamInterface_close(self:sdl3.Ptr, on:Bool):Void;
 	@:native("hxsdl3_VirtualJoystickDesc_Update") public static function VirtualJoystickDesc_Update(self:sdl3.Ptr, on:Bool):Void;
 	@:native("hxsdl3_VirtualJoystickDesc_SetPlayerIndex") public static function VirtualJoystickDesc_SetPlayerIndex(self:sdl3.Ptr, on:Bool):Void;
 	@:native("hxsdl3_VirtualJoystickDesc_Rumble") public static function VirtualJoystickDesc_Rumble(self:sdl3.Ptr, on:Bool):Void;
@@ -2328,12 +2334,6 @@ extern class Native {
 	@:native("hxsdl3_VirtualJoystickDesc_SendEffect") public static function VirtualJoystickDesc_SendEffect(self:sdl3.Ptr, on:Bool):Void;
 	@:native("hxsdl3_VirtualJoystickDesc_SetSensorsEnabled") public static function VirtualJoystickDesc_SetSensorsEnabled(self:sdl3.Ptr, on:Bool):Void;
 	@:native("hxsdl3_VirtualJoystickDesc_Cleanup") public static function VirtualJoystickDesc_Cleanup(self:sdl3.Ptr, on:Bool):Void;
-	@:native("hxsdl3_IOStreamInterface_size") public static function IOStreamInterface_size(self:sdl3.Ptr, on:Bool):Void;
-	@:native("hxsdl3_IOStreamInterface_seek") public static function IOStreamInterface_seek(self:sdl3.Ptr, on:Bool):Void;
-	@:native("hxsdl3_IOStreamInterface_read") public static function IOStreamInterface_read(self:sdl3.Ptr, on:Bool):Void;
-	@:native("hxsdl3_IOStreamInterface_write") public static function IOStreamInterface_write(self:sdl3.Ptr, on:Bool):Void;
-	@:native("hxsdl3_IOStreamInterface_flush") public static function IOStreamInterface_flush(self:sdl3.Ptr, on:Bool):Void;
-	@:native("hxsdl3_IOStreamInterface_close") public static function IOStreamInterface_close(self:sdl3.Ptr, on:Bool):Void;
 }
 #else
 #error "hxsdl3 needs HashLink or hxcpp"
