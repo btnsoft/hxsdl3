@@ -72,7 +72,7 @@ jobs:
           curl -sfL -o libhxcpp.zip "$LIBHXCPP_URL"
           echo "$LIBHXCPP_SHA256  libhxcpp.zip" | shasum -a 256 -c -
           haxelib newrepo && haxelib install libhxcpp.zip --quiet && haxelib run libhxcpp setup && haxelib dev hxsdl3 .
-          python3 tests/run.py
+          python3 tests/run.py --packed
       - run: python3 tests/examples/check.py
         env:
           HXCPP_CACHE_MB: 0 # parallel builds would delete each other's cache folders
@@ -123,7 +123,7 @@ jobs:
           curl -sfL -o libhxcpp.zip "$LIBHXCPP_URL"
           echo "$LIBHXCPP_SHA256  libhxcpp.zip" | sha256sum -c -
           haxelib newrepo && haxelib install libhxcpp.zip --quiet && haxelib run libhxcpp setup && haxelib dev hxsdl3 .
-          python tests/run.py
+          python tests/run.py --packed
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: windows-${{ matrix.arch }}
@@ -165,7 +165,6 @@ jobs:
         if: matrix.arch == 'x64'
         with:
           haxe-version: ${{ env.HAXE }}
-      # after packing, because the test builds the HashLink files again with the compiler of the runner
       - name: Test
         if: matrix.arch == 'x64'
         run: |
@@ -177,8 +176,8 @@ jobs:
           haxelib newrepo && haxelib install libhxcpp.zip --quiet && haxelib run libhxcpp setup && haxelib dev hxsdl3 .
           echo "HASHLINK=$PWD/hashlink" >> "$GITHUB_ENV"
           sudo apt-get update && sudo apt-get install -y $LINUX_DISPLAY
-          HASHLINK="$PWD/hashlink" xvfb-run -a python3 tests/run.py
-          SDL_VIDEO_DRIVER=dummy HASHLINK="$PWD/hashlink" python3 tests/run.py # has a clipboard of its own
+          HASHLINK="$PWD/hashlink" xvfb-run -a python3 tests/run.py --packed
+          SDL_VIDEO_DRIVER=dummy HASHLINK="$PWD/hashlink" python3 tests/run.py --packed # has a clipboard of its own
       - name: Examples
         if: matrix.arch == 'x64'
         env:
@@ -190,7 +189,7 @@ jobs:
           curl -sfL -o hxcpp.zip "$HXCPP_URL"
           echo "$HXCPP_SHA256  hxcpp.zip" | sha256sum -c -
           haxelib run libhxcpp off && haxelib install hxcpp.zip --quiet
-          xvfb-run -a python3 tests/run.py cpp
+          xvfb-run -a python3 tests/run.py cpp --packed
 
   # C++ only: HashLink 1.16 has no release for Linux on arm64
   linux-arm64-test:
@@ -205,12 +204,11 @@ jobs:
           path: build/packs
       - name: Test
         run: |
-          mkdir -p native/lib/linux-arm64 && unzip -q build/packs/hxsdl3-linux-arm64.zip -d native/lib/linux-arm64
           sudo apt-get update && sudo apt-get install -y haxe g++ $LINUX_DISPLAY
           curl -sfL -o libhxcpp.zip "$LIBHXCPP_URL"
           echo "$LIBHXCPP_SHA256  libhxcpp.zip" | sha256sum -c -
           haxelib newrepo && haxelib install libhxcpp.zip --quiet && haxelib run libhxcpp setup && haxelib dev hxsdl3 .
-          xvfb-run -a python3 tests/run.py cpp
+          xvfb-run -a python3 tests/run.py cpp --packed
 
   packs:
     needs: [macos, windows, linux, linux-arm64-test]

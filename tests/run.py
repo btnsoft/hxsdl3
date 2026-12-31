@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Runs the tests on HashLink and C++ (libhxcpp or hxcpp) at the same time, on macOS, Windows and Linux.
 
-    python3 tests/run.py [hl] [cpp] [--cube] [haxe arguments]
+    python3 tests/run.py [hl] [cpp] [--cube] [--packed] [haxe arguments]
 
 HashLink is found like in tools/build_hdll.py: set HASHLINK, or have hl in PATH. --cube also draws one frame of
-examples/cube to build/<target>-cube.bmp; it needs a GPU driver, but no window. The full output is in
-build/<target>.log.
+examples/cube to build/<target>-cube.bmp; it needs a GPU driver, but no window. --packed tests what users get: it
+replaces native/lib/<platform> with the content of build/packs/hxsdl3-<platform>.zip and builds no .hdll files.
+The full output is in build/<target>.log.
 """
 import os
 import platform
@@ -13,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import time
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -29,8 +31,9 @@ class Failed(Exception):
 
 
 class Target:
-    def __init__(self, name, haxe_args):
+    def __init__(self, name, haxe_args, packed):
         self.name = name
+        self.packed = packed
         self.haxe_args = haxe_args
         self.log = open(BUILD / f"{name}.log", "w+", encoding="utf-8", errors="replace")
 
@@ -57,7 +60,8 @@ class Target:
 
 class HashLink(Target):
     def prepare(self):
-        self.run([sys.executable, ROOT / "tools" / "build_hdll.py"], "tools/build_hdll.py")
+        if not self.packed:
+            self.run([sys.executable, ROOT / "tools" / "build_hdll.py"], "tools/build_hdll.py")
         self.hl = build_hdll.hashlink("hl.exe" if WINDOWS else "hl", ["build/bin", "bin", ".", "x64/Release"])
 
     def command(self, program):
@@ -118,17 +122,30 @@ def test(target, cube):
         return False
 
 
+def unpack():
+    """Puts the pack of this platform in the place where `haxelib run hxsdl3 install` puts it."""
+    pack = BUILD / "packs" / f"hxsdl3-{build_hdll.host()}.zip"
+    folder = ROOT / "native" / "lib" / build_hdll.host()
+    if not pack.exists():
+        raise SystemExit(f"there is no {pack}: run tools/pack.py {build_hdll.host()}")
+    shutil.rmtree(folder, ignore_errors=True)
+    with zipfile.ZipFile(pack) as archive:
+        archive.extractall(folder)
+
+
 def main():
     args = sys.argv[1:]
     if "--help" in args or "-h" in args:
         raise SystemExit(__doc__)
-    cube = "--cube" in args
+    cube, packed = "--cube" in args, "--packed" in args
     kinds = {"hl": HashLink, "cpp": Hxcpp}
     names = [a for a in args if a in kinds] or list(kinds)
-    haxe_args = [a for a in args if a not in kinds and a != "--cube"]
+    haxe_args = [a for a in args if a not in kinds and a not in ("--cube", "--packed")]
     BUILD.mkdir(exist_ok=True)
     sys.stdout.reconfigure(errors="replace")
-    targets = [kinds[name](name, haxe_args) for name in names]
+    if packed:
+        unpack()
+    targets = [kinds[name](name, haxe_args, packed) for name in names]
     with ThreadPoolExecutor() as pool:
         ok = all(list(pool.map(lambda t: test(t, cube), targets)))
     raise SystemExit(0 if ok else 1)
