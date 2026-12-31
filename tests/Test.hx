@@ -12,6 +12,7 @@ class Test {
 
 	static function main() {
 		structs();
+		views();
 		strings();
 		SDL.SetHint(SDL.HINT_AUDIO_DRIVER, "dummy");
 		SDL.SetHint(SDL.HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
@@ -38,6 +39,26 @@ class Test {
 			#if hl hl.Gc.major(); #else cpp.vm.Gc.run(true); #end
 			for (_ in 0...2000) new Rect(4);
 		}
+	}
+
+	/** Memory that is seen as another type belongs to its first owner, and is freed once. **/
+	static function views() {
+		final owners = [for (i in 0...500) { final r = new Rect(); r.x = i; r; }];
+		for (owner in owners) {
+			owner.as(new Rect());
+			Mem.wrap(new Rect(), owner.ptr);
+		}
+		collect();
+		final others = [for (_ in 0...2000) new Rect()];
+		var kept = 0;
+		for (i in 0...owners.length) if (owners[i].x == i) kept++;
+		check("memory seen as another type", kept == owners.length && others.length == 2000);
+
+		final all = new Rect(2), last = all.at(1);
+		last.x = 7;
+		owners[3].as(all);
+		collect();
+		check("parts of a reused struct", last.x == 7 && all.x == 3);
 	}
 
 	static function structs() {

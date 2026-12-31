@@ -19,13 +19,17 @@ class Mem {
 	/** Byte offset from the start of `_root`. **/
 	var _offset:Int = 0;
 
+	/** The memory this object allocated itself. `ptr` may be changed to show other memory later, but parts of this one
+		may still be in use, so it lives as long as the object. **/
+	var _owned:Ptr;
+
 	/** Objects whose memory is pointed to from this allocation, by offset. **/
 	var _kept:Map<Int, Mem>;
 
 	public function new(size:Int) {
 		_root = this;
 		if (size > 0) {
-			ptr = Memory.alloc(size);
+			ptr = _owned = Memory.alloc(size);
 			#if cpp
 			cpp.vm.Gc.setFinalizer(this, cpp.Function.fromStaticFunction(release));
 			#end
@@ -34,13 +38,15 @@ class Mem {
 
 	#if cpp
 	static function release(mem:Mem):Void
-		Memory.free(mem.ptr);
+		Memory.free(mem._owned);
 	#end
 
 	/** Points `target` at memory owned by someone else. `null` stays `null`. **/
 	public static function wrap<M:Mem>(target:M, address:Ptr):Null<M> {
 		if (address == null) return null;
 		target.ptr = address;
+		target._root = target;
+		target._offset = 0;
 		return target;
 	}
 
@@ -124,12 +130,13 @@ class Mem {
 	public function getMem<M:Mem>(at:Int, target:M):Null<M> {
 		final kept = _root._kept == null ? null : _root._kept.get(_offset + at);
 		final address = getPtr(at);
-		if (kept != null) {
+		final result = wrap(target, address);
+		if (kept != null && result != null) {
 			target._root = kept;
 			// The pointer may be to the middle, such as an element of an array.
 			target._offset = Int64.sub(Memory.address(address), Memory.address(kept.ptr)).low;
 		}
-		return wrap(target, address);
+		return result;
 	}
 
 	/** Reads this memory itself as C text up to its `NUL`, for functions that return text as `void *`. **/
