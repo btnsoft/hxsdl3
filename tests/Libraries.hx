@@ -82,7 +82,8 @@ class Libraries {
 		final out = new FloatRef(4800);
 		check("generate", MIX.Generate(mixer, out, 4800 * 4) > 0);
 		var top = 0.0;
-		for (i in 0...4800) if (out.get(i) > top) top = out.get(i);
+		// 20 ms are 960 frames. SDL_mixer 3.2.6 always writes 256 at once and leaves the rest of the last ones uninitialized.
+		for (i in 0...960 * 2) if (out.get(i) > top) top = out.get(i);
 		check("mixed sound", top > 0.2 && top <= 0.2501);
 		check("mixer callbacks", stopped == 1 && mixed == 4800);
 		MIX.DestroyMixer(mixer);
