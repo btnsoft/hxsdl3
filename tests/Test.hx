@@ -25,6 +25,7 @@ class Test {
 		surface();
 		Callbacks.run();
 		Libraries.run();
+		Stress.run();
 		SDL.Quit();
 		Sys.println('$passed passed, $failed failed (${#if hl "HashLink" #else "hxcpp" #end}, ${SDL.GetPlatform()}, SDL ${SDL.GetRevision()})');
 		Sys.exit(failed == 0 ? 0 : 1);
