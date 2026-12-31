@@ -31,6 +31,6 @@ class AssertData extends sdl3.Mem {
 	inline function get_function_():Null<String> return getString(sdl3._native.Memory.pick(32, 20, 20));
 	inline function set_function_(v:Null<String>):Null<String> { setString(sdl3._native.Memory.pick(32, 20, 20), v); return v; }
 	public var next(get, set):Null<sdl3.AssertData>;
-	inline function get_next():Null<sdl3.AssertData> return sdl3.Mem.wrap(new sdl3.AssertData(0), getPtr(sdl3._native.Memory.pick(40, 24, 24)));
+	inline function get_next():Null<sdl3.AssertData> return getMem(sdl3._native.Memory.pick(40, 24, 24), new sdl3.AssertData(0));
 	inline function set_next(v:Null<sdl3.AssertData>):Null<sdl3.AssertData> { setMem(sdl3._native.Memory.pick(40, 24, 24), v); return v; }
 }

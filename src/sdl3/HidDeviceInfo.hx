@@ -51,6 +51,6 @@ class HidDeviceInfo extends sdl3.Mem {
 	inline function get_bus_type():sdl3.HidBusType return getI32(sdl3._native.Memory.pick(68, 44, 44));
 	inline function set_bus_type(v:sdl3.HidBusType):sdl3.HidBusType { setI32(sdl3._native.Memory.pick(68, 44, 44), v); return v; }
 	public var next(get, set):Null<sdl3.HidDeviceInfo>;
-	inline function get_next():Null<sdl3.HidDeviceInfo> return sdl3.Mem.wrap(new sdl3.HidDeviceInfo(0), getPtr(sdl3._native.Memory.pick(72, 48, 48)));
+	inline function get_next():Null<sdl3.HidDeviceInfo> return getMem(sdl3._native.Memory.pick(72, 48, 48), new sdl3.HidDeviceInfo(0));
 	inline function set_next(v:Null<sdl3.HidDeviceInfo>):Null<sdl3.HidDeviceInfo> { setMem(sdl3._native.Memory.pick(72, 48, 48), v); return v; }
 }

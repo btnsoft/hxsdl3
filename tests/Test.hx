@@ -68,6 +68,23 @@ class Test {
 		collect();
 		check("kept alive", info.vertex_input_state.vertex_attributes.at(1).offset == 1234);
 
+		// The same through a pointer to an array element, which must not mix up the fields of that array.
+		final outer = new GPUGraphicsPipelineCreateInfo();
+		(function() {
+			final buffers = new GPUVertexInputState(2);
+			buffers.at(0).vertex_attributes = new GPUVertexAttribute(1);
+			buffers.at(0).vertex_attributes.offset = 11;
+			final holder = new PtrRef();
+			holder.setMem(0, buffers.at(1));
+			final second = holder.getMem(0, new GPUVertexInputState(0));
+			second.vertex_attributes = new GPUVertexAttribute(1);
+			second.vertex_attributes.offset = 22;
+			outer.vertex_input_state.vertex_attributes = buffers.at(0).vertex_attributes;
+			info.vertex_input_state.vertex_attributes = second.vertex_attributes;
+		})();
+		collect();
+		check("kept through elements", outer.vertex_input_state.vertex_attributes.offset == 11 && info.vertex_input_state.vertex_attributes.offset == 22);
+
 		final wide = new Int64Ref();
 		wide.value = Int64.make(0x12345678, 0x9ABCDEF0);
 		check("int64", wide.value == Int64.make(0x12345678, 0x9ABCDEF0));

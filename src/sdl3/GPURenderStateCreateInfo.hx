@@ -19,19 +19,19 @@ class GPURenderStateCreateInfo extends sdl3.Mem {
 	inline function get_num_sampler_bindings():Int return getI32(sdl3._native.Memory.pick(8, 4, 4));
 	inline function set_num_sampler_bindings(v:Int):Int { setI32(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
 	public var sampler_bindings(get, set):Null<sdl3.GPUTextureSamplerBinding>;
-	inline function get_sampler_bindings():Null<sdl3.GPUTextureSamplerBinding> return sdl3.Mem.wrap(new sdl3.GPUTextureSamplerBinding(0), getPtr(sdl3._native.Memory.pick(16, 8, 8)));
+	inline function get_sampler_bindings():Null<sdl3.GPUTextureSamplerBinding> return getMem(sdl3._native.Memory.pick(16, 8, 8), new sdl3.GPUTextureSamplerBinding(0));
 	inline function set_sampler_bindings(v:Null<sdl3.GPUTextureSamplerBinding>):Null<sdl3.GPUTextureSamplerBinding> { setMem(sdl3._native.Memory.pick(16, 8, 8), v); return v; }
 	public var num_storage_textures(get, set):Int;
 	inline function get_num_storage_textures():Int return getI32(sdl3._native.Memory.pick(24, 12, 12));
 	inline function set_num_storage_textures(v:Int):Int { setI32(sdl3._native.Memory.pick(24, 12, 12), v); return v; }
 	public var storage_textures(get, set):Null<sdl3.PtrRef>;
-	inline function get_storage_textures():Null<sdl3.PtrRef> return sdl3.Mem.wrap(new sdl3.PtrRef(0), getPtr(sdl3._native.Memory.pick(32, 16, 16)));
+	inline function get_storage_textures():Null<sdl3.PtrRef> return getMem(sdl3._native.Memory.pick(32, 16, 16), new sdl3.PtrRef(0));
 	inline function set_storage_textures(v:Null<sdl3.PtrRef>):Null<sdl3.PtrRef> { setMem(sdl3._native.Memory.pick(32, 16, 16), v); return v; }
 	public var num_storage_buffers(get, set):Int;
 	inline function get_num_storage_buffers():Int return getI32(sdl3._native.Memory.pick(40, 20, 20));
 	inline function set_num_storage_buffers(v:Int):Int { setI32(sdl3._native.Memory.pick(40, 20, 20), v); return v; }
 	public var storage_buffers(get, set):Null<sdl3.PtrRef>;
-	inline function get_storage_buffers():Null<sdl3.PtrRef> return sdl3.Mem.wrap(new sdl3.PtrRef(0), getPtr(sdl3._native.Memory.pick(48, 24, 24)));
+	inline function get_storage_buffers():Null<sdl3.PtrRef> return getMem(sdl3._native.Memory.pick(48, 24, 24), new sdl3.PtrRef(0));
 	inline function set_storage_buffers(v:Null<sdl3.PtrRef>):Null<sdl3.PtrRef> { setMem(sdl3._native.Memory.pick(48, 24, 24), v); return v; }
 	public var props(get, set):sdl3.PropertiesID;
 	inline function get_props():sdl3.PropertiesID return getI32(sdl3._native.Memory.pick(56, 28, 28));

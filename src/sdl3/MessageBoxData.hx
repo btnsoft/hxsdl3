@@ -28,9 +28,9 @@ class MessageBoxData extends sdl3.Mem {
 	inline function get_numbuttons():Int return getI32(sdl3._native.Memory.pick(32, 16, 16));
 	inline function set_numbuttons(v:Int):Int { setI32(sdl3._native.Memory.pick(32, 16, 16), v); return v; }
 	public var buttons(get, set):Null<sdl3.MessageBoxButtonData>;
-	inline function get_buttons():Null<sdl3.MessageBoxButtonData> return sdl3.Mem.wrap(new sdl3.MessageBoxButtonData(0), getPtr(sdl3._native.Memory.pick(40, 20, 20)));
+	inline function get_buttons():Null<sdl3.MessageBoxButtonData> return getMem(sdl3._native.Memory.pick(40, 20, 20), new sdl3.MessageBoxButtonData(0));
 	inline function set_buttons(v:Null<sdl3.MessageBoxButtonData>):Null<sdl3.MessageBoxButtonData> { setMem(sdl3._native.Memory.pick(40, 20, 20), v); return v; }
 	public var colorScheme(get, set):Null<sdl3.MessageBoxColorScheme>;
-	inline function get_colorScheme():Null<sdl3.MessageBoxColorScheme> return sdl3.Mem.wrap(new sdl3.MessageBoxColorScheme(0), getPtr(sdl3._native.Memory.pick(48, 24, 24)));
+	inline function get_colorScheme():Null<sdl3.MessageBoxColorScheme> return getMem(sdl3._native.Memory.pick(48, 24, 24), new sdl3.MessageBoxColorScheme(0));
 	inline function set_colorScheme(v:Null<sdl3.MessageBoxColorScheme>):Null<sdl3.MessageBoxColorScheme> { setMem(sdl3._native.Memory.pick(48, 24, 24), v); return v; }
 }

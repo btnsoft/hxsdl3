@@ -16,16 +16,16 @@ class GPUAtlasDrawSequence extends sdl3.Mem {
 	inline function get_atlas_texture():sdl3.GPUTexture return new sdl3.GPUTexture(getPtr(0));
 	inline function set_atlas_texture(v:sdl3.GPUTexture):sdl3.GPUTexture { setPtr(0, v.ptr); return v; }
 	public var xy(get, set):Null<sdl3.FPoint>;
-	inline function get_xy():Null<sdl3.FPoint> return sdl3.Mem.wrap(new sdl3.FPoint(0), getPtr(sdl3._native.Memory.pick(8, 4, 4)));
+	inline function get_xy():Null<sdl3.FPoint> return getMem(sdl3._native.Memory.pick(8, 4, 4), new sdl3.FPoint(0));
 	inline function set_xy(v:Null<sdl3.FPoint>):Null<sdl3.FPoint> { setMem(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
 	public var uv(get, set):Null<sdl3.FPoint>;
-	inline function get_uv():Null<sdl3.FPoint> return sdl3.Mem.wrap(new sdl3.FPoint(0), getPtr(sdl3._native.Memory.pick(16, 8, 8)));
+	inline function get_uv():Null<sdl3.FPoint> return getMem(sdl3._native.Memory.pick(16, 8, 8), new sdl3.FPoint(0));
 	inline function set_uv(v:Null<sdl3.FPoint>):Null<sdl3.FPoint> { setMem(sdl3._native.Memory.pick(16, 8, 8), v); return v; }
 	public var num_vertices(get, set):Int;
 	inline function get_num_vertices():Int return getI32(sdl3._native.Memory.pick(24, 12, 12));
 	inline function set_num_vertices(v:Int):Int { setI32(sdl3._native.Memory.pick(24, 12, 12), v); return v; }
 	public var indices(get, set):Null<sdl3.Int32Ref>;
-	inline function get_indices():Null<sdl3.Int32Ref> return sdl3.Mem.wrap(new sdl3.Int32Ref(0), getPtr(sdl3._native.Memory.pick(32, 16, 16)));
+	inline function get_indices():Null<sdl3.Int32Ref> return getMem(sdl3._native.Memory.pick(32, 16, 16), new sdl3.Int32Ref(0));
 	inline function set_indices(v:Null<sdl3.Int32Ref>):Null<sdl3.Int32Ref> { setMem(sdl3._native.Memory.pick(32, 16, 16), v); return v; }
 	public var num_indices(get, set):Int;
 	inline function get_num_indices():Int return getI32(sdl3._native.Memory.pick(40, 20, 20));
@@ -34,6 +34,6 @@ class GPUAtlasDrawSequence extends sdl3.Mem {
 	inline function get_image_type():sdl3.ttf.ImageType return getI32(sdl3._native.Memory.pick(44, 24, 24));
 	inline function set_image_type(v:sdl3.ttf.ImageType):sdl3.ttf.ImageType { setI32(sdl3._native.Memory.pick(44, 24, 24), v); return v; }
 	public var next(get, set):Null<sdl3.ttf.GPUAtlasDrawSequence>;
-	inline function get_next():Null<sdl3.ttf.GPUAtlasDrawSequence> return sdl3.Mem.wrap(new sdl3.ttf.GPUAtlasDrawSequence(0), getPtr(sdl3._native.Memory.pick(48, 28, 28)));
+	inline function get_next():Null<sdl3.ttf.GPUAtlasDrawSequence> return getMem(sdl3._native.Memory.pick(48, 28, 28), new sdl3.ttf.GPUAtlasDrawSequence(0));
 	inline function set_next(v:Null<sdl3.ttf.GPUAtlasDrawSequence>):Null<sdl3.ttf.GPUAtlasDrawSequence> { setMem(sdl3._native.Memory.pick(48, 28, 28), v); return v; }
 }

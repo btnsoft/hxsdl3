@@ -16,7 +16,7 @@ class GPUComputePipelineCreateInfo extends sdl3.Mem {
 	inline function get_code_size():haxe.Int64 return getSize(0);
 	inline function set_code_size(v:haxe.Int64):haxe.Int64 { setSize(0, v); return v; }
 	public var code(get, set):Null<sdl3.UInt8Ref>;
-	inline function get_code():Null<sdl3.UInt8Ref> return sdl3.Mem.wrap(new sdl3.UInt8Ref(0), getPtr(sdl3._native.Memory.pick(8, 4, 4)));
+	inline function get_code():Null<sdl3.UInt8Ref> return getMem(sdl3._native.Memory.pick(8, 4, 4), new sdl3.UInt8Ref(0));
 	inline function set_code(v:Null<sdl3.UInt8Ref>):Null<sdl3.UInt8Ref> { setMem(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
 	public var entrypoint(get, set):Null<String>;
 	inline function get_entrypoint():Null<String> return getString(sdl3._native.Memory.pick(16, 8, 8));

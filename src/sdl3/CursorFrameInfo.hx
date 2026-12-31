@@ -13,7 +13,7 @@ class CursorFrameInfo extends sdl3.Mem {
 	public inline function at(index:Int):CursorFrameInfo return view(new CursorFrameInfo(0), index * SIZE);
 
 	public var surface(get, set):Null<sdl3.Surface>;
-	inline function get_surface():Null<sdl3.Surface> return sdl3.Mem.wrap(new sdl3.Surface(0), getPtr(0));
+	inline function get_surface():Null<sdl3.Surface> return getMem(0, new sdl3.Surface(0));
 	inline function set_surface(v:Null<sdl3.Surface>):Null<sdl3.Surface> { setMem(0, v); return v; }
 	public var duration(get, set):Int;
 	inline function get_duration():Int return getI32(sdl3._native.Memory.pick(8, 4, 4));
