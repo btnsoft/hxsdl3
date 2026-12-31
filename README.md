@@ -2,6 +2,14 @@
 
 SDL3 for Haxe, on HashLink and hxcpp. The same Haxe code runs on both.
 
+![The showcase](docs/showcase.webp)
+
+- **The SDL3 API**, with the GPU part, plus SDL_image, SDL_ttf, SDL_mixer, SDL_net and SDL_shadercross.
+- **Direct3D 12, Vulkan and Metal** from the same code. Shaders can be written once in HLSL.
+- **No C to write and no SDL to build.** The libraries come ready made for Windows, macOS and Linux.
+- **Made for Haxe:** closures as callbacks, structs that the garbage collector frees, typed enums and flags.
+- **Generated from the SDL headers:** 1500 functions and 140 structs, whose layout the C compiler checks.
+
 You write only Haxe. The binding is the plain SDL API: a function, struct or value has its C name
 without the `SDL_` prefix, so the [SDL wiki](https://wiki.libsdl.org/SDL3/FrontPage) is the documentation.
 
@@ -24,7 +32,9 @@ class Main {
 }
 ```
 
-The other SDL libraries are separate classes, and a program only needs the ones it uses:
+## Libraries
+
+A program only needs the ones it uses:
 
 | | |
 |---|---|
@@ -35,102 +45,62 @@ The other SDL libraries are separate classes, and a program only needs the ones 
 | SDL_net 3.2.0 | `sdl3.net.NET` |
 | SDL_shadercross 3.0.0 | `sdl3.shadercross.ShaderCross` |
 
-![The showcase](docs/showcase.webp)
+## Examples
 
-There are 50 [examples](examples/README.md), most of them ports of SDL's own. `python3 examples/run.py demo/showcase` runs
-the one in the picture. It uses all the libraries at once and lists what works on your computer.
+There are 50 [examples](examples/README.md), most of them ports of SDL's own. The one in the picture uses all the
+libraries at once and lists what works on your computer:
 
-## Status
+```sh
+python3 examples/run.py demo/showcase
+```
 
-Early. Everything is generated from the SDL headers: 1500 functions, 140 structs, and the callbacks.
+## Platforms
 
 | | HashLink | hxcpp |
 |---|---|---|
-| macOS (Apple silicon) | tested | tested |
-| Windows x64 | tested | tested |
-| Linux x64 | tested without a real GPU or desktop | tested without a real GPU or desktop |
-| Linux arm64 | not tested | tested in an emulator only |
+| Windows x64 | yes | yes |
+| macOS, Apple silicon | yes | yes |
+| Linux x64 | yes | yes |
+| Linux arm64 | | yes |
+| Windows arm64 | | built, not run yet |
 
-The tests use a hidden window, a silent sound device and faked input. The oldest HashLink that works is 1.12.
-On Windows, drawing to a window was tested with Direct3D 12 and Vulkan, on an Intel GPU.
-On Linux, HashLink 1.16 passes, but a nightly build of the coming 2.0 (458d8cc) crashed at random in the garbage
-collector test. The reason is not known yet.
-
-[`docs/coverage.md`](docs/coverage.md) lists everything that is not bound, with the reason.
+HashLink 1.12 or newer, Haxe 4.3. [`docs/testing.md`](docs/testing.md) tells what was tested where.
 
 ## Setup
-
-Needs Haxe 4.3 and a 64-bit system.
 
 ```sh
 haxelib dev hxsdl3 path/to/hxsdl3
 haxelib run hxsdl3 install         # downloads the SDL libraries for this computer
 ```
 
-There is no release yet, so `install` has nothing to download today. Until then `docs/natives.md` tells how to build the
-libraries, and the "Packs" workflow keeps them as artifacts.
-
 - **hxcpp:** nothing else. The glue is compiled with your program and the libraries are copied next to it. Use
   hxcpp 4.3.184 or newer on Apple silicon.
 - **HashLink:** `haxelib run hxsdl3 copy <folder>` puts the `.hdll` files and the SDL libraries next to your `.hl` file.
 
-[`docs/natives.md`](docs/natives.md) has the list of platforms and tells how the libraries are made.
+`install` needs the first release, which is not out yet. Until then, [`docs/natives.md`](docs/natives.md) tells how to
+build the libraries.
 
-## Things to know
+## Documentation
 
-- **Structs** are classes: `new Rect()`. `new Rect(8)` is an array of eight; `rects.at(3)` is one of them.
-  Small ones can be made with their values: `FRect.of(10, 10, 64, 64)`. Their memory is native, zeroed, and freed by
-  the garbage collector. Whatever you assign to a pointer field stays alive with the struct, if the struct is yours.
-  SDL's own structs cannot keep Haxe memory alive.
-- **Out parameters** use `Int32Ref`, `FloatRef`, `PtrRef` and so on: `SDL.GetWindowSize(window, w, h); w.value`.
-  Handles come back as pointers: `new Window(ref.value)`.
-- **Callbacks** are closures: `SDL.AddTimer(100, (id, interval) -> interval)`. There is no `userdata`, a closure has
-  its own. They stay alive as long as SDL may call them. Audio, timer and thread callbacks run on other threads, so
-  what they share with the main thread needs a mutex or an `AtomicInt`.
-- **`void *`** accepts structs, refs, `Mem` and `haxe.io.Bytes`.
-- **Handles** (`Window`, `GPUDevice`, ...) are plain pointers. You destroy them, as in C.
-- **Strings** are converted for you, and strings SDL allocates for the caller are freed for you. Arrays it
-  allocates are not: call `SDL.free`.
-- `Uint32` is `Int`, so values above 2^31 look negative. 64-bit integers are `haxe.Int64`.
-  `Int64.toInt` throws when the value does not fit: subtract or divide first, for example with `GetTicksNS`.
-- `SDL.GetBasePath()` is the folder of the running program, which is that of `hl` on HashLink.
-- Use after destroy and wrong array sizes crash, as they do in C.
+- [SDL wiki](https://wiki.libsdl.org/SDL3/FrontPage): every function, under its C name
+- [`docs/guide.md`](docs/guide.md): how structs, pointers, callbacks and strings look in Haxe
+- [`docs/coverage.md`](docs/coverage.md): the few functions that only make sense in C and are left out
+- [`docs/natives.md`](docs/natives.md): the native libraries and how they are made
+- [`docs/testing.md`](docs/testing.md): what was tested, and bugs we found in the libraries
 
-## Patches and differences
+## Patches
 
-SDL, HashLink and hxcpp are used as they are published. This is everything that hxsdl3 changes or works around:
+No source file of SDL, its libraries, HashLink or hxcpp is changed. What differs from the originals:
 
-- **HashLink on Windows** (`native/delayload.c`). `hl.exe` comes with an `SDL3.dll` of its own, often an older one, which
-  Windows would load first. The `.hdll` files load the SDL libraries next to them instead.
-- **HashLink 1.12 to 1.15** (`native/hxsdl3_runtime_hl.h`). They do not export the function that prints an uncaught
-  exception, so callbacks use a copy of it. On Windows, `hl.h` also turns names like `CreateWindow` into macros, so there
-  the glue defines its functions without them.
-- **The SDL libraries for macOS** (`tools/natives.py`). The official frameworks become plain `.dylib` files: other install
-  names and search path, and a new ad hoc signature.
-- **The SDL libraries for Linux** (`tools/linux`). Built here, because there are no official ones: without sndio, and with
-  `--undefined-version`, because libtiff's symbol list does not suit the linker lld.
-- **SDL_shadercross** (`tools/shadercross.sh`). Built here, because it has no releases. On Windows it comes with Microsoft's
-  own DXC. On Linux DXC is built without zlib, and the name inside `libdxil.so` is corrected so that DXC finds it.
-- No source file of an SDL library is changed. [`docs/natives.md`](docs/natives.md#changes-to-the-libraries) has every build
-  option that differs from the defaults.
-- **Functions that differ from C** (`native/hxsdl3_shims.h`):
-  - The functions with a format and `...` (`Log`, `SetError`, `IOprintf`, ...) take one finished string.
-  - `SetLogOutputFunction(null)` brings back the default output. In C it turns logging off.
-  - `SetTLS` has no destructor.
-  - `wchar_t` strings of the `hid_` functions are normal strings.
-  - `CallEnumerateDirectoryCallback` and `WideToUTF8` are extra.
+- **macOS:** the official frameworks are turned into plain `.dylib` files and signed again.
+- **Linux:** the SDL libraries are built here, because there are no official ones. The name inside `libdxil.so` is corrected.
+- **SDL_shadercross:** built here, because it has no releases.
+- **HashLink on Windows:** the `.hdll` files load the SDL next to them, not the older one that comes with `hl.exe`.
+- **HashLink 1.12 to 1.15:** callbacks use a copy of a HashLink function that these versions do not export.
+- **A few functions differ from C**, for example those with `...` take one finished string.
 
-## Bugs in the libraries
-
-We found these while testing and do not patch them:
-
-- **SDL_mixer 3.2.6:** `MIX.CreateSineWaveAudio` with a length plays garbage at its end. Make it endless (`-1`) and set
-  `MIX.PROP_PLAY_MAX_MILLISECONDS_NUMBER` when you play it.
-- **SDL 3.4.22:** a renderer from `CreateGPURenderer` stops with the assertion "Viewport size exceeds current render target
-  dimensions" when its window grows, if the `GPUDevice` is in debug mode. Turn debug mode off for such a device.
-  `CreateGPUDeviceWithProperties` has it on by default.
-- **SDL 3.4.22:** `GlobDirectory` with `CASEINSENSITIVE` finds nothing when the path has a letter that gets longer or
-  shorter in lower case, such as `İ`.
+The details are in [`docs/natives.md`](docs/natives.md#changes-to-the-libraries) and
+[`docs/guide.md`](docs/guide.md#functions-that-differ-from-c).
 
 ## Development
 
@@ -139,9 +109,6 @@ python3 tools/generate.py      # regenerate from native/include, needs clang
 python3 tests/run.py           # both targets, needs HashLink; --cube also draws a picture with the GPU
 python3 tests/examples/check.py   # builds and runs every example
 ```
-
-Without a desktop, in an SSH session for example, set `SDL_GPU_DRIVER=vulkan` on Windows, because Direct3D 12 cannot draw to
-a window there. On Linux use `xvfb-run -a`.
 
 To move to a new SDL version, replace the headers in `native/include` and run the generator. The C compiler checks
 every struct size and field offset, so a mismatch is a build error.
