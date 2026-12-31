@@ -4,7 +4,7 @@ import sdl3.*;
 	A spinning cube drawn with SDL_GPU, straight on the SDL API.
 
 	Left stick or arrow keys turn it, South or Space plays a tone, Escape quits.
-	With CUBE_SHOT=file.bmp it draws one frame without showing a window, saves it and quits.
+	With CUBE_SHOT=file.bmp it draws one frame without a window, saves it and quits.
 **/
 class Cube {
 	static inline final WIDTH = 960;
@@ -17,14 +17,17 @@ class Cube {
 		final shot = Sys.getEnv("CUBE_SHOT");
 		if (shot != null) SDL.SetHint(SDL.HINT_AUDIO_DRIVER, "dummy");
 		ok(SDL.Init(InitFlags.VIDEO | InitFlags.AUDIO | InitFlags.GAMEPAD), "SDL_Init");
-		final window = SDL.CreateWindow("hxsdl3 cube", WIDTH, HEIGHT, shot != null ? WindowFlags.HIDDEN : WindowFlags.RESIZABLE);
-		ok(window != null, "SDL_CreateWindow");
 		final gpu = SDL.CreateGPUDevice(GPUShaderFormat.MSL | GPUShaderFormat.DXIL | GPUShaderFormat.SPIRV, false, null);
 		ok(gpu != null, "SDL_CreateGPUDevice");
-		ok(SDL.ClaimWindowForGPUDevice(gpu, window), "SDL_ClaimWindowForGPUDevice");
 		Sys.println('GPU driver: ${SDL.GetGPUDeviceDriver(gpu)}');
 
-		final format = SDL.GetGPUSwapchainTextureFormat(gpu, window);
+		var window:Window = null, format = GPUTextureFormat.R8G8B8A8_UNORM;
+		if (shot == null) {
+			window = SDL.CreateWindow("hxsdl3 cube", WIDTH, HEIGHT, WindowFlags.RESIZABLE);
+			ok(window != null, "SDL_CreateWindow");
+			ok(SDL.ClaimWindowForGPUDevice(gpu, window), "SDL_ClaimWindowForGPUDevice");
+			format = SDL.GetGPUSwapchainTextureFormat(gpu, window);
+		}
 		final pipeline = createPipeline(gpu, format);
 		final vertices = createVertexBuffer(gpu);
 		final tone = createTone();
@@ -43,9 +46,9 @@ class Cube {
 		SDL.DestroyAudioStream(tone.stream);
 		SDL.ReleaseGPUBuffer(gpu, vertices);
 		SDL.ReleaseGPUGraphicsPipeline(gpu, pipeline);
-		SDL.ReleaseWindowFromGPUDevice(gpu, window);
+		if (window != null) SDL.ReleaseWindowFromGPUDevice(gpu, window);
 		SDL.DestroyGPUDevice(gpu);
-		SDL.DestroyWindow(window);
+		if (window != null) SDL.DestroyWindow(window);
 		SDL.Quit();
 	}
 
