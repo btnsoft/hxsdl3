@@ -1,0 +1,51 @@
+package sdl3._native;
+
+import sdl3.Ptr;
+
+#if hl
+class Memory {
+	public static inline function alloc(size:Int):Ptr {
+		final b = new hl.Bytes(size);
+		b.fill(0, size, 0);
+		return b;
+	}
+
+	public static inline function add(p:Ptr, at:Int):Ptr return at == 0 ? p : p.offset(at);
+	public static inline function copy(to:Ptr, from:Ptr, size:Int):Void to.blit(0, from, 0, size);
+	public static inline function getU8(p:Ptr, at:Int):Int return p.getUI8(at);
+	public static inline function setU8(p:Ptr, at:Int, v:Int):Void p.setUI8(at, v);
+	public static inline function getU16(p:Ptr, at:Int):Int return p.getUI16(at);
+	public static inline function setU16(p:Ptr, at:Int, v:Int):Void p.setUI16(at, v);
+	public static inline function getI32(p:Ptr, at:Int):Int return p.getI32(at);
+	public static inline function setI32(p:Ptr, at:Int, v:Int):Void p.setI32(at, v);
+	public static inline function getF32(p:Ptr, at:Int):Float return p.getF32(at);
+	public static inline function setF32(p:Ptr, at:Int, v:Float):Void p.setF32(at, v);
+	public static inline function getF64(p:Ptr, at:Int):Float return p.getF64(at);
+	public static inline function setF64(p:Ptr, at:Int, v:Float):Void p.setF64(at, v);
+	@:hlNative("hxsdl3", "mem_get_ptr") public static function getPtr(p:Ptr, at:Int):Ptr return null;
+	@:hlNative("hxsdl3", "mem_set_ptr") public static function setPtr(p:Ptr, at:Int, v:Ptr):Void {}
+}
+#else
+@:include("hxsdl3.h")
+extern class Memory {
+	@:native("hxsdl_mem_alloc") static function alloc(size:Int):Ptr;
+	@:native("hxsdl_mem_free") static function free(p:Ptr):Void;
+	@:native("hxsdl_mem_add") static function add(p:Ptr, at:Int):Ptr;
+	@:native("hxsdl_mem_copy") static function copy(to:Ptr, from:Ptr, size:Int):Void;
+	@:native("hxsdl_mem_get_u8") static function getU8(p:Ptr, at:Int):Int;
+	@:native("hxsdl_mem_set_u8") static function setU8(p:Ptr, at:Int, v:Int):Void;
+	@:native("hxsdl_mem_get_u16") static function getU16(p:Ptr, at:Int):Int;
+	@:native("hxsdl_mem_set_u16") static function setU16(p:Ptr, at:Int, v:Int):Void;
+	@:native("hxsdl_mem_get_i32") static function getI32(p:Ptr, at:Int):Int;
+	@:native("hxsdl_mem_set_i32") static function setI32(p:Ptr, at:Int, v:Int):Void;
+	@:native("hxsdl_mem_get_f32") static function getF32(p:Ptr, at:Int):Float;
+	@:native("hxsdl_mem_set_f32") static function setF32(p:Ptr, at:Int, v:Float):Void;
+	@:native("hxsdl_mem_get_f64") static function getF64(p:Ptr, at:Int):Float;
+	@:native("hxsdl_mem_set_f64") static function setF64(p:Ptr, at:Int, v:Float):Void;
+	@:native("hxsdl_mem_get_ptr") static function getPtr(p:Ptr, at:Int):Ptr;
+	@:native("hxsdl_mem_set_ptr") static function setPtr(p:Ptr, at:Int, v:Ptr):Void;
+	@:native("hxsdl_mem_of_array") static function ofArray(a:haxe.io.BytesData):Ptr;
+	@:native("hxsdl_to_utf8") static function toUtf8(s:String):Ptr;
+	@:native("hxsdl_from_utf8") static function fromUtf8(p:Ptr):String;
+}
+#end

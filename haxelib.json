@@ -1,0 +1,12 @@
+{
+  "name": "hxsdl3",
+  "url": "https://github.com/btnsoft/hxsdl3",
+  "license": "MIT",
+  "tags": ["sdl", "sdl3", "gpu", "gamedev", "hashlink", "cpp"],
+  "description": "SDL3 bindings for Haxe, on HashLink and hxcpp.",
+  "version": "0.1.0",
+  "classPath": "src",
+  "releasenote": "First version.",
+  "contributors": ["btnsoft"],
+  "dependencies": {}
+}

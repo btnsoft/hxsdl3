@@ -1,0 +1,4 @@
+-cp tests
+-lib hxsdl3
+-main Test
+-cpp build/cpp

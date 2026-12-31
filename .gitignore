@@ -1,0 +1,6 @@
+.tools/
+.haxelib/
+build/
+native/lib/
+__pycache__/
+.DS_Store
