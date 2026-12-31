@@ -196,7 +196,8 @@ class Behaviour {
 		final loaded = SDL.LoadFile(path, size);
 		check("load file", loaded.asString() == "içerik" && size.value == text.length);
 		SDL.free(loaded);
-		final count = new Int32Ref(), found = SDL.GlobDirectory(folder, "*.TXT", GlobFlags.CASEINSENSITIVE, count);
+		// Without CASEINSENSITIVE: SDL 3.4.22 then finds nothing in a folder whose name gets longer in lower case, such as "İ".
+		final count = new Int32Ref(), found = SDL.GlobDirectory(folder, "*.txt", 0, count);
 		check("glob", count.value == 1 && found.strings()[0] == "ğ dosya.txt");
 		SDL.free(found);
 		check("remove", SDL.RemovePath(path) && !SDL.GetPathInfo(path, null));
