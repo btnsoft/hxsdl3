@@ -46,6 +46,10 @@
 			<compilerflag value="-I${HXSDL3}/include" />
 			<compilerflag value="-Iinclude" />
 		</files>
+		<files id="runtime" if="android">
+			<compilerflag value="-include" />
+			<compilerflag value="${HXSDL3}/hxcpp_android_registers.h" />
+		</files>
 		<target id="haxe">
 			<files id="hxsdl3" />
 			<flag value="-Wl,-rpath,@executable_path" if="macos" unless="static_link" />

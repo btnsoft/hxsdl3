@@ -78,6 +78,24 @@ haxelib dev hxsdl3 path/to/hxsdl3
 - `Uint32` is `Int`, so values above 2^31 look negative. 64-bit integers are `haxe.Int64`.
 - Use after destroy and wrong array sizes crash, as they do in C.
 
+## Patches and differences
+
+SDL, HashLink and hxcpp are used as they are published. This is everything that hxsdl3 changes or works around:
+
+- **hxcpp on Android arm64** (`native/hxcpp_android_registers.h`). hxcpp 4.3.184 finds objects that are only in CPU
+  registers with `setjmp`, but Android's `setjmp` scrambles the registers it saves. The garbage collector then frees
+  objects that are in use, and programs with threads crash at random, also without SDL. When a program uses hxsdl3,
+  its Android arm64 build compiles the hxcpp runtime with a replacement that saves the registers as they are. Your
+  hxcpp installation is not modified. This can go once hxcpp is fixed.
+- **HashLink on Windows** (`native/delayload.c`). `hl.exe` comes with an `SDL3.dll` of its own, often an older one, which
+  Windows would load first. The `.hdll` files load the SDL libraries next to them instead.
+- **Functions that differ from C** (`native/hxsdl3_shims.h`):
+  - The functions with a format and `...` (`Log`, `SetError`, `IOprintf`, ...) take one finished string.
+  - `SetLogOutputFunction(null)` brings back the default output. In C it turns logging off.
+  - `SetTLS` has no destructor.
+  - `wchar_t` strings of the `hid_` functions are normal strings.
+  - `CallEnumerateDirectoryCallback` and `WideToUTF8` are extra.
+
 ## Development
 
 ```sh

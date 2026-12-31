@@ -27,6 +27,7 @@ class Test {
 		gamepad();
 		audio();
 		surface();
+		Behaviour.run();
 		Callbacks.run();
 		Libraries.run();
 		Stress.run();
