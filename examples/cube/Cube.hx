@@ -19,7 +19,7 @@ class Cube {
 		ok(SDL.Init(InitFlags.VIDEO | InitFlags.AUDIO | InitFlags.GAMEPAD), "SDL_Init");
 		final window = SDL.CreateWindow("hxsdl3 cube", WIDTH, HEIGHT, shot != null ? WindowFlags.HIDDEN : WindowFlags.RESIZABLE);
 		ok(window != null, "SDL_CreateWindow");
-		final gpu = SDL.CreateGPUDevice(GPUShaderFormat.MSL | GPUShaderFormat.SPIRV, false, null);
+		final gpu = SDL.CreateGPUDevice(GPUShaderFormat.MSL | GPUShaderFormat.DXIL | GPUShaderFormat.SPIRV, false, null);
 		ok(gpu != null, "SDL_CreateGPUDevice");
 		ok(SDL.ClaimWindowForGPUDevice(gpu, window), "SDL_ClaimWindowForGPUDevice");
 		Sys.println('GPU driver: ${SDL.GetGPUDeviceDriver(gpu)}');
@@ -138,13 +138,15 @@ class Cube {
 	static inline final DEPTH = GPUTextureFormat.D16_UNORM;
 
 	static function loadShader(gpu:GPUDevice, name:String, stage:GPUShaderStage, uniforms:Int):GPUShader {
-		final metal = SDL.GetGPUShaderFormats(gpu).has(GPUShaderFormat.MSL);
-		final code = haxe.Resource.getBytes(name + (metal ? ".msl" : ".spv"));
+		// The formats that this GPU driver takes: MSL with Metal, DXIL with Direct3D 12, SPIR-V with Vulkan.
+		final formats = SDL.GetGPUShaderFormats(gpu);
+		final metal = formats.has(GPUShaderFormat.MSL), direct3d = formats.has(GPUShaderFormat.DXIL);
+		final code = haxe.Resource.getBytes(name + (metal ? ".msl" : direct3d ? ".dxil" : ".spv"));
 		final info = new GPUShaderCreateInfo();
 		info.code = Mem.ofBytes(code).as(new UInt8Ref(0));
 		info.code_size = code.length;
 		info.entrypoint = metal ? "main0" : "main";
-		info.format = metal ? GPUShaderFormat.MSL : GPUShaderFormat.SPIRV;
+		info.format = metal ? GPUShaderFormat.MSL : direct3d ? GPUShaderFormat.DXIL : GPUShaderFormat.SPIRV;
 		info.stage = stage;
 		info.num_uniform_buffers = uniforms;
 		final shader = SDL.CreateGPUShader(gpu, info);
