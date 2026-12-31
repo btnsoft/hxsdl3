@@ -21,4 +21,7 @@ class KeyboardDeviceEvent extends sdl3.Mem {
 	public var which(get, set):sdl3.KeyboardID;
 	inline function get_which():sdl3.KeyboardID return getI32(16);
 	inline function set_which(v:sdl3.KeyboardID):sdl3.KeyboardID { setI32(16, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(type:sdl3.EventType, timestamp:haxe.Int64, which:sdl3.KeyboardID):KeyboardDeviceEvent { final out = new KeyboardDeviceEvent(); out.type = type; out.timestamp = timestamp; out.which = which; return out; }
 }

@@ -56,6 +56,10 @@ class Mem {
 	public static inline function address(mem:Null<Mem>):Ptr
 		return mem == null ? null : mem.ptr;
 
+	/** The memory from byte `at` on, without copying: C `memory + at`. Keeps the whole alive. **/
+	public function slice(at:Int):Mem
+		return view(new Mem(0), at);
+
 	function view<M:Mem>(target:M, at:Int):M {
 		target.ptr = Memory.add(ptr, at);
 		target._root = _root;
@@ -74,8 +78,10 @@ class Mem {
 	/** Copies `length` bytes out of native memory. **/
 	public function toBytes(length:Int, from = 0):haxe.io.Bytes {
 		final out = haxe.io.Bytes.alloc(length);
-		if (length > 0)
+		if (length > 0) {
 			Memory.copy(ofBytes(out).ptr, Memory.add(ptr, from), length);
+			Memory.keep(this);
+		}
 		return out;
 	}
 
@@ -113,13 +119,32 @@ class Mem {
 			_root._kept.remove(_offset + at);
 	}
 
+	/** Points `target` at the memory that a pointer stored at `at` points to, or returns `null`.
+		What `setMem` stored there stays alive with `target`, also without this struct. **/
+	public function getMem<M:Mem>(at:Int, target:M):Null<M> {
+		final kept = _root._kept == null ? null : _root._kept.get(_offset + at);
+		final address = getPtr(at);
+		if (kept != null) {
+			target._root = kept;
+			// The pointer may be to the middle, such as an element of an array.
+			target._offset = Int64.sub(Memory.address(address), Memory.address(kept.ptr)).low;
+		}
+		return wrap(target, address);
+	}
+
 	/** Reads this memory itself as C text up to its `NUL`, for functions that return text as `void *`. **/
-	public function asString():Null<String>
-		return Convert.fromUtf8(ptr);
+	public function asString():Null<String> {
+		final text = Convert.fromUtf8(ptr);
+		Memory.keep(this);
+		return text;
+	}
 
 	/** Reads the C string that a `char *` stored at `at` points to. **/
-	public function getString(at:Int):Null<String>
-		return Convert.fromUtf8(getPtr(at));
+	public function getString(at:Int):Null<String> {
+		final text = Convert.fromUtf8(getPtr(at));
+		Memory.keep(this);
+		return text;
+	}
 
 	// ---- structs of callbacks that SDL calls, such as IOStreamInterface ----
 

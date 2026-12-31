@@ -3,11 +3,6 @@ package sdl3;
 
 /** A bitmask of pressed mouse buttons, as reported by SDL_GetMouseState, etc. **/
 enum abstract MouseButtonFlags(Int) from Int to Int {
-	var LEFT = 1;
-	var MIDDLE = 2;
-	var RIGHT = 3;
-	var X1 = 4;
-	var X2 = 5;
 	var LMASK = 1;
 	var MMASK = 2;
 	var RMASK = 4;

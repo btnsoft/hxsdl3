@@ -23,4 +23,7 @@ class GraphicsShaderResourceInfo extends sdl3.Mem {
 	public var num_uniform_buffers(get, set):Int;
 	inline function get_num_uniform_buffers():Int return getI32(12);
 	inline function set_num_uniform_buffers(v:Int):Int { setI32(12, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(num_samplers:Int, num_storage_textures:Int, num_storage_buffers:Int, num_uniform_buffers:Int):GraphicsShaderResourceInfo { final out = new GraphicsShaderResourceInfo(); out.num_samplers = num_samplers; out.num_storage_textures = num_storage_textures; out.num_storage_buffers = num_storage_buffers; out.num_uniform_buffers = num_uniform_buffers; return out; }
 }

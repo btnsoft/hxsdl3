@@ -17,4 +17,7 @@ class CommonEvent extends sdl3.Mem {
 	public var timestamp(get, set):haxe.Int64;
 	inline function get_timestamp():haxe.Int64 return getI64(8);
 	inline function set_timestamp(v:haxe.Int64):haxe.Int64 { setI64(8, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(type:Int, timestamp:haxe.Int64):CommonEvent { final out = new CommonEvent(); out.type = type; out.timestamp = timestamp; return out; }
 }

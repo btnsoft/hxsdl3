@@ -13,7 +13,7 @@ class SPIRV_Info extends sdl3.Mem {
 	public inline function at(index:Int):SPIRV_Info return view(new SPIRV_Info(0), index * SIZE);
 
 	public var bytecode(get, set):Null<sdl3.UInt8Ref>;
-	inline function get_bytecode():Null<sdl3.UInt8Ref> return sdl3.Mem.wrap(new sdl3.UInt8Ref(0), getPtr(0));
+	inline function get_bytecode():Null<sdl3.UInt8Ref> return getMem(0, new sdl3.UInt8Ref(0));
 	inline function set_bytecode(v:Null<sdl3.UInt8Ref>):Null<sdl3.UInt8Ref> { setMem(0, v); return v; }
 	public var bytecode_size(get, set):haxe.Int64;
 	inline function get_bytecode_size():haxe.Int64 return getSize(sdl3._native.Memory.pick(8, 4, 4));

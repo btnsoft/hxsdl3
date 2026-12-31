@@ -22,9 +22,9 @@ class Animation extends sdl3.Mem {
 	inline function get_count():Int return getI32(8);
 	inline function set_count(v:Int):Int { setI32(8, v); return v; }
 	public var frames(get, set):Null<sdl3.PtrRef>;
-	inline function get_frames():Null<sdl3.PtrRef> return sdl3.Mem.wrap(new sdl3.PtrRef(0), getPtr(sdl3._native.Memory.pick(16, 12, 12)));
+	inline function get_frames():Null<sdl3.PtrRef> return getMem(sdl3._native.Memory.pick(16, 12, 12), new sdl3.PtrRef(0));
 	inline function set_frames(v:Null<sdl3.PtrRef>):Null<sdl3.PtrRef> { setMem(sdl3._native.Memory.pick(16, 12, 12), v); return v; }
 	public var delays(get, set):Null<sdl3.Int32Ref>;
-	inline function get_delays():Null<sdl3.Int32Ref> return sdl3.Mem.wrap(new sdl3.Int32Ref(0), getPtr(sdl3._native.Memory.pick(24, 16, 16)));
+	inline function get_delays():Null<sdl3.Int32Ref> return getMem(sdl3._native.Memory.pick(24, 16, 16), new sdl3.Int32Ref(0));
 	inline function set_delays(v:Null<sdl3.Int32Ref>):Null<sdl3.Int32Ref> { setMem(sdl3._native.Memory.pick(24, 16, 16), v); return v; }
 }

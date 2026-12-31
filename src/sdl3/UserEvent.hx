@@ -25,9 +25,9 @@ class UserEvent extends sdl3.Mem {
 	inline function get_code():Int return getI32(20);
 	inline function set_code(v:Int):Int { setI32(20, v); return v; }
 	public var data1(get, set):Null<sdl3.Data>;
-	inline function get_data1():Null<sdl3.Data> return sdl3.Mem.wrap(new sdl3.Mem(0), getPtr(24));
+	inline function get_data1():Null<sdl3.Data> return getMem(24, new sdl3.Mem(0));
 	inline function set_data1(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(24, v); return v; }
 	public var data2(get, set):Null<sdl3.Data>;
-	inline function get_data2():Null<sdl3.Data> return sdl3.Mem.wrap(new sdl3.Mem(0), getPtr(sdl3._native.Memory.pick(32, 28, 28)));
+	inline function get_data2():Null<sdl3.Data> return getMem(sdl3._native.Memory.pick(32, 28, 28), new sdl3.Mem(0));
 	inline function set_data2(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(sdl3._native.Memory.pick(32, 28, 28), v); return v; }
 }

@@ -22,7 +22,7 @@ class HLSL_Info extends sdl3.Mem {
 	inline function get_include_dir():Null<String> return getString(sdl3._native.Memory.pick(16, 8, 8));
 	inline function set_include_dir(v:Null<String>):Null<String> { setString(sdl3._native.Memory.pick(16, 8, 8), v); return v; }
 	public var defines(get, set):Null<sdl3.shadercross.HLSL_Define>;
-	inline function get_defines():Null<sdl3.shadercross.HLSL_Define> return sdl3.Mem.wrap(new sdl3.shadercross.HLSL_Define(0), getPtr(sdl3._native.Memory.pick(24, 12, 12)));
+	inline function get_defines():Null<sdl3.shadercross.HLSL_Define> return getMem(sdl3._native.Memory.pick(24, 12, 12), new sdl3.shadercross.HLSL_Define(0));
 	inline function set_defines(v:Null<sdl3.shadercross.HLSL_Define>):Null<sdl3.shadercross.HLSL_Define> { setMem(sdl3._native.Memory.pick(24, 12, 12), v); return v; }
 	public var shader_stage(get, set):sdl3.shadercross.ShaderStage;
 	inline function get_shader_stage():sdl3.shadercross.ShaderStage return getI32(sdl3._native.Memory.pick(32, 16, 16));

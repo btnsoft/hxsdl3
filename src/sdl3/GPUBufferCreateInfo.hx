@@ -20,4 +20,7 @@ class GPUBufferCreateInfo extends sdl3.Mem {
 	public var props(get, set):sdl3.PropertiesID;
 	inline function get_props():sdl3.PropertiesID return getI32(8);
 	inline function set_props(v:sdl3.PropertiesID):sdl3.PropertiesID { setI32(8, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(usage:sdl3.GPUBufferUsageFlags, size:Int, props:sdl3.PropertiesID):GPUBufferCreateInfo { final out = new GPUBufferCreateInfo(); out.usage = usage; out.size = size; out.props = props; return out; }
 }

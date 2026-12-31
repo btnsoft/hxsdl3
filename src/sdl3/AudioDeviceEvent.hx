@@ -23,4 +23,7 @@ class AudioDeviceEvent extends sdl3.Mem {
 	public var recording(get, set):Bool;
 	inline function get_recording():Bool return getBool(20);
 	inline function set_recording(v:Bool):Bool { setBool(20, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(type:sdl3.EventType, timestamp:haxe.Int64, which:sdl3.AudioDeviceID, recording:Bool):AudioDeviceEvent { final out = new AudioDeviceEvent(); out.type = type; out.timestamp = timestamp; out.which = which; out.recording = recording; return out; }
 }

@@ -16,7 +16,7 @@ class Palette extends sdl3.Mem {
 	inline function get_ncolors():Int return getI32(0);
 	inline function set_ncolors(v:Int):Int { setI32(0, v); return v; }
 	public var colors(get, set):Null<sdl3.Color>;
-	inline function get_colors():Null<sdl3.Color> return sdl3.Mem.wrap(new sdl3.Color(0), getPtr(sdl3._native.Memory.pick(8, 4, 4)));
+	inline function get_colors():Null<sdl3.Color> return getMem(sdl3._native.Memory.pick(8, 4, 4), new sdl3.Color(0));
 	inline function set_colors(v:Null<sdl3.Color>):Null<sdl3.Color> { setMem(sdl3._native.Memory.pick(8, 4, 4), v); return v; }
 	public var version(get, set):Int;
 	inline function get_version():Int return getI32(sdl3._native.Memory.pick(16, 8, 8));

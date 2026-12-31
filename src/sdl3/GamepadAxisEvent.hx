@@ -27,4 +27,7 @@ class GamepadAxisEvent extends sdl3.Mem {
 	public var value(get, set):Int;
 	inline function get_value():Int return getS16(24);
 	inline function set_value(v:Int):Int { setS16(24, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(type:sdl3.EventType, timestamp:haxe.Int64, which:sdl3.JoystickID, axis:Int, value:Int):GamepadAxisEvent { final out = new GamepadAxisEvent(); out.type = type; out.timestamp = timestamp; out.which = which; out.axis = axis; out.value = value; return out; }
 }

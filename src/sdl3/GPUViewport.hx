@@ -29,4 +29,7 @@ class GPUViewport extends sdl3.Mem {
 	public var max_depth(get, set):Float;
 	inline function get_max_depth():Float return getF32(20);
 	inline function set_max_depth(v:Float):Float { setF32(20, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(x:Float, y:Float, w:Float, h:Float, min_depth:Float, max_depth:Float):GPUViewport { final out = new GPUViewport(); out.x = x; out.y = y; out.w = w; out.h = h; out.min_depth = min_depth; out.max_depth = max_depth; return out; }
 }

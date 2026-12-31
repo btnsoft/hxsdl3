@@ -15,18 +15,17 @@
 static inline ::Dynamic hxsdl_box(void *p) { return ::Dynamic(::cpp::Pointer<hxsdl_opaque>((hxsdl_opaque *)p)); }
 static inline void *hxsdl_unbox(const ::Dynamic &value) { return value.mPtr ? (void *)::cpp::Pointer<hxsdl_opaque>(value).ptr : 0; }
 
-/* Leaves the free zone if this thread is in one, else registers the thread; undone at the end. Like on
-   HashLink, the top of the stack is put a little higher, so that the whole frame is scanned. */
+/* Leaves the free zone if this thread is in one, else registers the thread; undone at the end. */
 struct hxsdl_scope {
 	bool was_free;
-	hxsdl_scope() : was_free(::hx::TryExitGCFreeZone()) { ::hx::PushTopOfStack((void **)this + 16); }
+	hxsdl_scope(void *stack_top) : was_free(::hx::TryExitGCFreeZone()) { ::hx::PushTopOfStack(stack_top); }
 	~hxsdl_scope() { ::hx::PopTopOfStack(); if (was_free) ::hx::EnterGCFreeZone(); }
 };
 
 #define HXSDL_ENTER(source, index) \
 	hxsdl_slot *slot = source; \
 	const int slot_index = index; \
-	hxsdl_scope scope; \
+	hxsdl_scope scope(HXSDL_STACK_TOP); \
 	if (slot && slot->closures[slot_index]) { \
 		::Dynamic c((::hx::Object *)slot->closures[slot_index]); \
 		try {

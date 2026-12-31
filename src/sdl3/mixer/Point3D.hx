@@ -20,4 +20,7 @@ class Point3D extends sdl3.Mem {
 	public var z(get, set):Float;
 	inline function get_z():Float return getF32(8);
 	inline function set_z(v:Float):Float { setF32(8, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(x:Float, y:Float, z:Float):Point3D { final out = new Point3D(); out.x = x; out.y = y; out.z = z; return out; }
 }

@@ -35,7 +35,8 @@ The other SDL libraries are separate classes, and a program only needs the ones 
 | SDL_net 3.2.0 | `sdl3.net.NET` |
 | SDL_shadercross 3.0.0 | `sdl3.shadercross.ShaderCross` |
 
-[`examples/cube`](examples/cube/Cube.hx) draws a cube with SDL_GPU and uses a gamepad and audio.
+There are 49 [examples](examples/README.md), most of them ports of SDL's own. `python3 examples/run.py renderer/geometry`
+runs one.
 
 ## Status
 
@@ -66,9 +67,11 @@ haxelib run hxsdl3 install         # downloads the SDL libraries for this comput
 ## Things to know
 
 - **Structs** are classes: `new Rect()`. `new Rect(8)` is an array of eight; `rects.at(3)` is one of them.
-  Their memory is native, zeroed, and freed by the garbage collector. Whatever you assign to a pointer
-  field stays alive with the struct, if the struct is yours. SDL's own structs cannot keep Haxe memory alive.
+  Small ones can be made with their values: `FRect.of(10, 10, 64, 64)`. Their memory is native, zeroed, and freed by
+  the garbage collector. Whatever you assign to a pointer field stays alive with the struct, if the struct is yours.
+  SDL's own structs cannot keep Haxe memory alive.
 - **Out parameters** use `Int32Ref`, `FloatRef`, `PtrRef` and so on: `SDL.GetWindowSize(window, w, h); w.value`.
+  Handles come back as pointers: `new Window(ref.value)`.
 - **Callbacks** are closures: `SDL.AddTimer(100, (id, interval) -> interval)`. There is no `userdata`, a closure has
   its own. They stay alive as long as SDL may call them. Audio, timer and thread callbacks run on other threads, so
   what they share with the main thread needs a mutex or an `AtomicInt`.
@@ -77,7 +80,27 @@ haxelib run hxsdl3 install         # downloads the SDL libraries for this comput
 - **Strings** are converted for you, and strings SDL allocates for the caller are freed for you. Arrays it
   allocates are not: call `SDL.free`.
 - `Uint32` is `Int`, so values above 2^31 look negative. 64-bit integers are `haxe.Int64`.
+  `Int64.toInt` throws when the value does not fit: subtract or divide first, for example with `GetTicksNS`.
+- `SDL.GetBasePath()` is the folder of the running program, which is that of `hl` on HashLink.
 - Use after destroy and wrong array sizes crash, as they do in C.
+
+## Patches and differences
+
+SDL, HashLink and hxcpp are used as they are published. This is everything that hxsdl3 changes or works around:
+
+- **hxcpp on Android arm64** (`native/hxcpp_android_registers.h`). hxcpp 4.3.184 finds objects that are only in CPU
+  registers with `setjmp`, but Android's `setjmp` scrambles the registers it saves. The garbage collector then frees
+  objects that are in use, and programs with threads crash at random, also without SDL. When a program uses hxsdl3,
+  its Android arm64 build compiles the hxcpp runtime with a replacement that saves the registers as they are. Your
+  hxcpp installation is not modified. This can go once hxcpp is fixed.
+- **HashLink on Windows** (`native/delayload.c`). `hl.exe` comes with an `SDL3.dll` of its own, often an older one, which
+  Windows would load first. The `.hdll` files load the SDL libraries next to them instead.
+- **Functions that differ from C** (`native/hxsdl3_shims.h`):
+  - The functions with a format and `...` (`Log`, `SetError`, `IOprintf`, ...) take one finished string.
+  - `SetLogOutputFunction(null)` brings back the default output. In C it turns logging off.
+  - `SetTLS` has no destructor.
+  - `wchar_t` strings of the `hid_` functions are normal strings.
+  - `CallEnumerateDirectoryCallback` and `WideToUTF8` are extra.
 
 ## Development
 

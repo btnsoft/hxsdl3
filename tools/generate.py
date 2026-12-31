@@ -143,7 +143,7 @@ HAXE_RESERVED = {
     "macro", "new", "null", "operator", "overload", "override", "package", "private", "public", "return", "static",
     "super", "switch", "this", "throw", "true", "try", "typedef", "untyped", "using", "var", "while",
 }
-MEM_MEMBERS = {"ptr", "at", "SIZE", "view", "as", "open", "closure"}
+MEM_MEMBERS = {"ptr", "at", "SIZE", "view", "as", "open", "closure", "getMem", "setMem", "slice", "of"}
 USERDATA = {"userdata", "data", "appstate"}
 
 T = collections.namedtuple("T", "kind scalar haxe name")
@@ -892,7 +892,7 @@ class Generator:
         out, layouts = self.out[lib.key], self.layout.all(name)
         size = [l[""] for l in layouts]
         out.asserts.append(f'HXSDL_ASSERT(sizeof({name}) == {self.layout.value(size)}, "{name}");')
-        callbacks, lines, has_version = api.struct_callbacks(name), [], False
+        callbacks, lines, has_version, simple = api.struct_callbacks(name), [], False, []
         final = sum(1 << i for i, c in enumerate(callbacks) if (name, c) in FINAL_CALLBACKS)
         for path, ctype, count in self.fields(api.records[name]):
             offsets = [l[path] for l in layouts]
@@ -927,6 +927,7 @@ class Generator:
                              f"\tinline function get_{safe}():{target} return view(new {target}(0), {offset});")
                 continue
             shown = self.shown_type(t)
+            simple += [(safe, shown)] if t.kind == "scalar" else []
             lines.append(f"\tpublic var {safe}(get, set):{shown};")
             if t.kind == "scalar":
                 lines.append(f"\tinline function get_{safe}():{shown} return get{ACCESS[t.scalar]}({offset});")
@@ -939,13 +940,17 @@ class Generator:
                 lines.append(f"\tinline function set_{safe}(v:{shown}):{shown} {{ setString({offset}, v); return v; }}")
             else:
                 target = "sdl3.Mem" if t.kind == "data" else t.haxe
-                lines.append(f"\tinline function get_{safe}():{shown} return sdl3.Mem.wrap(new {target}(0), getPtr({offset}));")
+                lines.append(f"\tinline function get_{safe}():{shown} return getMem({offset}, new {target}(0));")
                 lines.append(f"\tinline function set_{safe}(v:{shown}):{shown} {{ setMem({offset}, v); return v; }}")
         start = f"super(count * {self.layout.haxe(size)});"
         if callbacks:
             userdata = next((self.layout.haxe([l["userdata"] for l in layouts]) for p, _, _ in self.fields(api.records[name]) if p == "userdata"), "-1")
             start = f"{{ {start} if (count > 0) {{ interfaceCallbacks({len(callbacks)}, {final}, {userdata});" \
                     f"{' version = SIZE;' if has_version else ''} }} }}"
+        if 1 < len(simple) <= 6 and len(simple) == len(list(self.fields(api.records[name]))):
+            args, sets = ", ".join(f"{n}:{t}" for n, t in simple), " ".join(f"out.{n} = {n};" for n, _ in simple)
+            lines.append(f"\n\t/** A new struct with these values. **/\n\tpublic static function of({args}):{cls} {{ "
+                         f"final out = new {cls}(); {sets} return out; }}")
         constant = len(set(size)) == 1
         size_line = f"\tpublic static inline final SIZE = {size[0]};" if constant else \
             f"\tpublic static var SIZE(get, never):Int;\n\tstatic inline function get_SIZE():Int return {self.layout.haxe(size)};"
@@ -983,6 +988,8 @@ class Generator:
             prefixes = ["_".join(parts[:n]) + "_" for n in range(len(parts) - 1, 0, -1)]
             prefix = next(p for p in prefixes if sum(m.startswith(p) for m in members) >= 0.6 * len(members))
             groups[name] = [] if name.endswith("ID") else [m for m in members if m.startswith(prefix)]
+        # SDL_BUTTON_LEFT is the number of a button and SDL_BUTTON_LMASK its flag.
+        groups["SDL_MouseButtonFlags"] = [m for m in groups["SDL_MouseButtonFlags"] if m.endswith("MASK")]
         return {k: v for k, v in groups.items() if k in self.api.used}
 
     def simple_types(self, constants, groups):

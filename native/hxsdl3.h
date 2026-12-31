@@ -1,7 +1,9 @@
 /* What the generated hxcpp code sees. */
 #ifndef HXSDL3_H
 #define HXSDL3_H
+#ifndef HXCPP_H /* GCC cannot include its precompiled hxcpp.h a second time. */
 #include <hxcpp.h>
+#endif
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>

@@ -20,4 +20,7 @@ class MessageBoxColor extends sdl3.Mem {
 	public var b(get, set):Int;
 	inline function get_b():Int return getU8(2);
 	inline function set_b(v:Int):Int { setU8(2, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(r:Int, g:Int, b:Int):MessageBoxColor { final out = new MessageBoxColor(); out.r = r; out.g = g; out.b = b; return out; }
 }

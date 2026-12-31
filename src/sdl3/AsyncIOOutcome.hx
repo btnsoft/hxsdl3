@@ -22,7 +22,7 @@ class AsyncIOOutcome extends sdl3.Mem {
 	inline function get_result():sdl3.AsyncIOResult return getI32(sdl3._native.Memory.pick(12, 8, 8));
 	inline function set_result(v:sdl3.AsyncIOResult):sdl3.AsyncIOResult { setI32(sdl3._native.Memory.pick(12, 8, 8), v); return v; }
 	public var buffer(get, set):Null<sdl3.Data>;
-	inline function get_buffer():Null<sdl3.Data> return sdl3.Mem.wrap(new sdl3.Mem(0), getPtr(sdl3._native.Memory.pick(16, 12, 12)));
+	inline function get_buffer():Null<sdl3.Data> return getMem(sdl3._native.Memory.pick(16, 12, 12), new sdl3.Mem(0));
 	inline function set_buffer(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(sdl3._native.Memory.pick(16, 12, 12), v); return v; }
 	public var offset(get, set):haxe.Int64;
 	inline function get_offset():haxe.Int64 return getI64(sdl3._native.Memory.pick(24, 16, 16));
@@ -34,6 +34,6 @@ class AsyncIOOutcome extends sdl3.Mem {
 	inline function get_bytes_transferred():haxe.Int64 return getI64(sdl3._native.Memory.pick(40, 32, 32));
 	inline function set_bytes_transferred(v:haxe.Int64):haxe.Int64 { setI64(sdl3._native.Memory.pick(40, 32, 32), v); return v; }
 	public var userdata(get, set):Null<sdl3.Data>;
-	inline function get_userdata():Null<sdl3.Data> return sdl3.Mem.wrap(new sdl3.Mem(0), getPtr(sdl3._native.Memory.pick(48, 40, 40)));
+	inline function get_userdata():Null<sdl3.Data> return getMem(sdl3._native.Memory.pick(48, 40, 40), new sdl3.Mem(0));
 	inline function set_userdata(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(sdl3._native.Memory.pick(48, 40, 40), v); return v; }
 }

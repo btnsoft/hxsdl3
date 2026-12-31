@@ -3,6 +3,8 @@
 -main Cube
 -resource shaders/cube.vert.msl@cube.vert.msl
 -resource shaders/cube.vert.spv@cube.vert.spv
+-resource shaders/cube.vert.dxil@cube.vert.dxil
 -resource shaders/cube.frag.msl@cube.frag.msl
 -resource shaders/cube.frag.spv@cube.frag.spv
+-resource shaders/cube.frag.dxil@cube.frag.dxil
 -hl build/cube.hl

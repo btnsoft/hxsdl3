@@ -25,8 +25,11 @@ class Memory {
 	public static inline function getSize(p:Ptr, at:Int):haxe.Int64 return haxe.Int64.make(p.getI32(at + 4), p.getI32(at));
 	public static inline function setSize(p:Ptr, at:Int, v:haxe.Int64):Void { p.setI32(at, v.low); p.setI32(at + 4, v.high); }
 	public static inline function address(p:Ptr):haxe.Int64 return p.address();
-	/** HashLink scans the arguments of the C function, so nothing has to be done. **/
-	public static inline function keep(v:Dynamic):Void {}
+	/** Holds `v` until here. HashLink finds the memory that a C function got on its stack, but only the object
+		knows what else that memory points to. **/
+	public static overload extern inline function keep(v:Mem):Void keepObject(v);
+	public static overload extern inline function keep(v:Ptr):Void {}
+	@:hlNative("hxsdl3", "keep") static function keepObject(v:Dynamic):Void {}
 	/** HashLink programs are 64-bit. **/
 	public static inline function pick(wide:Int, narrow:Int, x86:Int):Int return wide;
 	@:hlNative("hxsdl3", "slot_create") public static function slotCreate(count:Int, final_:Int, untilZero:Bool):Ptr return null;

@@ -22,7 +22,7 @@ class TextEditingCandidatesEvent extends sdl3.Mem {
 	inline function get_windowID():sdl3.WindowID return getI32(16);
 	inline function set_windowID(v:sdl3.WindowID):sdl3.WindowID { setI32(16, v); return v; }
 	public var candidates(get, set):Null<sdl3.PtrRef>;
-	inline function get_candidates():Null<sdl3.PtrRef> return sdl3.Mem.wrap(new sdl3.PtrRef(0), getPtr(sdl3._native.Memory.pick(24, 20, 20)));
+	inline function get_candidates():Null<sdl3.PtrRef> return getMem(sdl3._native.Memory.pick(24, 20, 20), new sdl3.PtrRef(0));
 	inline function set_candidates(v:Null<sdl3.PtrRef>):Null<sdl3.PtrRef> { setMem(sdl3._native.Memory.pick(24, 20, 20), v); return v; }
 	public var num_candidates(get, set):Int;
 	inline function get_num_candidates():Int return getI32(sdl3._native.Memory.pick(32, 24, 24));

@@ -27,4 +27,7 @@ class WindowEvent extends sdl3.Mem {
 	public var data2(get, set):Int;
 	inline function get_data2():Int return getI32(24);
 	inline function set_data2(v:Int):Int { setI32(24, v); return v; }
+
+	/** A new struct with these values. **/
+	public static function of(type:sdl3.EventType, timestamp:haxe.Int64, windowID:sdl3.WindowID, data1:Int, data2:Int):WindowEvent { final out = new WindowEvent(); out.type = type; out.timestamp = timestamp; out.windowID = windowID; out.data1 = data1; out.data2 = data2; return out; }
 }
