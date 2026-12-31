@@ -4,4 +4,16 @@
 	<set name="HXSDL3_LINK" value="SDL3_mixer" />
 	<set name="HXSDL3_PART" value="mixer" />
 	<include name="${haxelib:hxsdl3}/native/Library.xml" />
+
+	<!-- What the library itself loads, by platform. -->
+	<copyFile name="libgme.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libgme.dll" />
+	<copyFile name="libogg-0.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libogg-0.dll" />
+	<copyFile name="libopus-0.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libopus-0.dll" />
+	<copyFile name="libopusfile-0.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libopusfile-0.dll" />
+	<copyFile name="libwavpack-1.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libwavpack-1.dll" />
+	<copyFile name="libxmp.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libxmp.dll" />
+	<copyFile name="gme.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/gme.dll" />
+	<copyFile name="ogg-0.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/ogg-0.dll" />
+	<copyFile name="opus-0.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/opus-0.dll" />
+	<copyFile name="opusfile-0.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/opusfile-0.dll" />
 </xml>

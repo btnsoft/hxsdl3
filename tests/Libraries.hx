@@ -147,7 +147,7 @@ class Libraries {
 		info.entrypoint = "main";
 		info.shader_stage = ShaderStage.FRAGMENT;
 		final msl = ShaderCross.TranspileMSLFromSPIRV(info);
-		check("spir-v to msl", msl != null && msl.getString(0) != null);
+		check("spir-v to msl", msl != null && msl.asString().indexOf("fragment ") >= 0);
 		SDL.free(msl);
 		final meta = ShaderCross.ReflectGraphicsSPIRV(info.bytecode, size.value, 0);
 		check("reflect", meta != null && meta.resource_info.num_uniform_buffers == 1 && meta.num_inputs == 1);

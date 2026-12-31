@@ -24,46 +24,53 @@ class Main {
 }
 ```
 
+The other SDL libraries are separate classes, and a program only needs the ones it uses:
+
+| | |
+|---|---|
+| SDL 3.4.22 | `sdl3.SDL` |
+| SDL_image 3.4.10 | `sdl3.image.IMG` |
+| SDL_ttf 3.2.2 | `sdl3.ttf.TTF` |
+| SDL_mixer 3.2.6 | `sdl3.mixer.MIX` |
+| SDL_net 3.2.0 | `sdl3.net.NET` |
+| SDL_shadercross 3.0.0 | `sdl3.shadercross.ShaderCross` |
+
 [`examples/cube`](examples/cube/Cube.hx) draws a cube with SDL_GPU and uses a gamepad and audio.
 
 ## Status
 
-Early. SDL 3.4.22: 966 functions, 109 structs and 91 enums, generated from the SDL headers.
+Early. Everything is generated from the SDL headers: 1500 functions, 140 structs, and the callbacks.
 
 | | HashLink | hxcpp |
 |---|---|---|
 | macOS (Apple silicon) | tested | tested |
 | Windows, Linux | not tested yet | not tested yet |
 
-Not there yet:
-
-- **Callbacks.** Functions that take one (audio callbacks, event filters, file dialogs, timers) are not
-  bound. Audio works by queueing data with `SDL.PutAudioStreamData`.
-- **Prebuilt SDL libraries.** For now you provide SDL3 yourself, see below.
-- SDL_image, SDL_ttf, SDL_mixer, SDL_net and SDL_shadercross.
-
-[`docs/coverage.md`](docs/coverage.md) lists everything that is not bound, with the reason. Only 64-bit
-platforms are supported.
+[`docs/coverage.md`](docs/coverage.md) lists everything that is not bound, with the reason.
 
 ## Setup
 
-Needs Haxe 4.3. Put the SDL 3.4 library (`libSDL3.dylib`, `libSDL3.so` or `SDL3.dll` with `SDL3.lib`)
-in `native/lib`, then:
+Needs Haxe 4.3. The SDL libraries go in `native/lib/<platform>`, for example `native/lib/macos`,
+`native/lib/linux-x64` or `native/lib/windows-x64`. Then:
 
 ```sh
 haxelib dev hxsdl3 path/to/hxsdl3
 ```
 
-- **hxcpp:** nothing else. The glue is compiled with your program. Use hxcpp 4.3.184 or newer on Apple silicon.
-- **HashLink:** run `HASHLINK=path/to/hashlink tools/build_hdll.sh` once and put `hxsdl3.hdll` and the SDL
-  library next to your `.hl` file.
+- **hxcpp:** nothing else. The glue is compiled with your program and the libraries are copied next to it. Use
+  hxcpp 4.3.184 or newer on Apple silicon.
+- **HashLink:** run `python3 tools/build_hdll.py` once, with `HASHLINK` set to a HashLink release or source tree.
+  Put the `.hdll` files and the SDL libraries you use next to your `.hl` file.
 
 ## Things to know
 
 - **Structs** are classes: `new Rect()`. `new Rect(8)` is an array of eight; `rects.at(3)` is one of them.
   Their memory is native, zeroed, and freed by the garbage collector. Whatever you assign to a pointer
-  field stays alive with the struct.
+  field stays alive with the struct, if the struct is yours. SDL's own structs cannot keep Haxe memory alive.
 - **Out parameters** use `Int32Ref`, `FloatRef`, `PtrRef` and so on: `SDL.GetWindowSize(window, w, h); w.value`.
+- **Callbacks** are closures: `SDL.AddTimer(100, (id, interval) -> interval)`. There is no `userdata`, a closure has
+  its own. They stay alive as long as SDL may call them. Audio, timer and thread callbacks run on other threads, so
+  what they share with the main thread needs a mutex or an `AtomicInt`.
 - **`void *`** accepts structs, refs, `Mem` and `haxe.io.Bytes`.
 - **Handles** (`Window`, `GPUDevice`, ...) are plain pointers. You destroy them, as in C.
 - **Strings** are converted for you, and strings SDL allocates for the caller are freed for you. Arrays it
@@ -75,12 +82,12 @@ haxelib dev hxsdl3 path/to/hxsdl3
 
 ```sh
 python3 tools/generate.py      # regenerate from native/include, needs clang
-HASHLINK=... tests/run.sh      # both targets
+python3 tests/run.py           # both targets, needs HashLink
 ```
 
-To move to a new SDL version, replace `native/include/SDL3` and run the generator. The C compiler checks
+To move to a new SDL version, replace the headers in `native/include` and run the generator. The C compiler checks
 every struct size and field offset, so a mismatch is a build error.
 
 ## License
 
-MIT. The SDL headers in `native/include/SDL3` are under the zlib license.
+MIT. The SDL headers in `native/include` are under the zlib license.

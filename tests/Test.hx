@@ -6,8 +6,12 @@ class Test {
 	static var failed = 0;
 	static var passed = 0;
 
+	/** Android has no standard output, only a log. **/
+	static function say(text:String)
+		#if android SDL.LogMessage(LogCategory.APPLICATION, LogPriority.INFO, text) #else Sys.println(text) #end;
+
 	public static function check(what:String, ok:Bool) {
-		if (ok) passed++ else { failed++; Sys.println('FAIL $what   SDL: ${SDL.GetError()}'); }
+		if (ok) passed++ else { failed++; say('FAIL $what   SDL: ${SDL.GetError()}'); }
 	}
 
 	static function main() {
@@ -26,7 +30,7 @@ class Test {
 		Callbacks.run();
 		Libraries.run();
 		SDL.Quit();
-		Sys.println('$passed passed, $failed failed (${#if hl "HashLink" #else "hxcpp" #end}, ${SDL.GetPlatform()}, SDL ${SDL.GetRevision()})');
+		say('$passed passed, $failed failed (${#if hl "HashLink" #else "hxcpp" #end}, ${SDL.GetPlatform()}, SDL ${SDL.GetRevision()})');
 		Sys.exit(failed == 0 ? 0 : 1);
 	}
 

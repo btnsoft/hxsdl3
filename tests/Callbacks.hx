@@ -57,7 +57,7 @@ class Callbacks {
 		SDL.DestroyProperties(props);
 
 		var found = false;
-		check("enumerate directory", SDL.EnumerateDirectory("tests", (dir, name) -> {
+		check("enumerate directory", SDL.EnumerateDirectory(#if android "" #else "tests" #end, (dir, name) -> {
 			if (name == "Test.hx") found = true;
 			return found ? EnumerationResult.SUCCESS : EnumerationResult.CONTINUE;
 		}) && found);
@@ -79,6 +79,8 @@ class Callbacks {
 		SDL.PushEvent(event);
 		check("event filter", !SDL.HasEvent(EventType.USER));
 		SDL.SetEventFilter(null);
+		check("failed registration", !SDL.SetWindowHitTest(null, (_, _) -> HitTestResult.NORMAL));
+		@:privateAccess check("failed registration is dropped", !sdl3._native.Callbacks.keyed.exists("SDL_SetWindowHitTest:"));
 
 		final values = [];
 		final hint = (name, old, value) -> { values.push(value); };
@@ -91,10 +93,12 @@ class Callbacks {
 
 	static function timers() {
 		final calls = counter();
-		check("timer", SDL.AddTimer(1, (id, interval) -> { calls.add(); return calls.get() < 5 ? interval : 0; }) != 0);
+		final short = SDL.AddTimer(1, (id, interval) -> { calls.add(); return calls.get() < 5 ? interval : 0; });
+		check("timer", short != 0);
 		check("timer repeats", wait(() -> calls.get() >= 5));
 		SDL.Delay(10);
-		check("timer ends", calls.get() == 5);
+		check("timer ends", calls.get() == 5 && !SDL.RemoveTimer(short));
+		@:privateAccess check("ended timer is forgotten", !sdl3._native.Callbacks.Timer.running.exists(short));
 		final more = counter();
 		final id = SDL.AddTimerNS(500000, (id, interval) -> { more.add(); return interval; });
 		check("timer in ns", wait(() -> more.get() >= 3));
@@ -257,11 +261,14 @@ class Callbacks {
 		desc.naxes = GamepadAxis.COUNT;
 		desc.nbuttons = GamepadButton.COUNT;
 		desc.Rumble = (low, high) -> { rumbled = low + high; return true; };
+		var effect = "";
+		desc.SendEffect = (data, size) -> { effect = data.toBytes(size).toString(); return true; };
 		desc.Cleanup = () -> cleaned = true;
 		final id = SDL.AttachVirtualJoystick(desc);
 		Test.collect();
 		final pad = SDL.OpenJoystick(id);
 		check("rumble callback", id != 0 && SDL.RumbleJoystick(pad, 1000, 200, 10) && rumbled == 1200);
+		check("effect callback", SDL.SendJoystickEffect(pad, Bytes.ofString("abc"), 3) && effect == "abc");
 		SDL.CloseJoystick(pad);
 		SDL.DetachVirtualJoystick(id);
 		check("joystick cleanup", cleaned);
@@ -290,12 +297,12 @@ class Callbacks {
 		SDL.SetLogOutputFunction((category, priority, message) -> lines.push('$category $priority $message'));
 		SDL.Log("50% %s");
 		SDL.LogError(LogCategory.AUDIO, "no");
-		SDL.SetLogOutputFunction(null);
 		SDL.SetLogOutputFunction((_, _, message) -> lines.push("again"));
 		SDL.Log("x");
 		check("log callback", lines.join("|") == '0 ${LogPriority.INFO} 50% %s|${LogCategory.AUDIO} ${LogPriority.ERROR} no|again');
-		final quiet = (_, _, _) -> {};
-		SDL.SetLogOutputFunction(quiet);
+		SDL.SetLogOutputFunction(null);
+		SDL.LogMessage(LogCategory.APPLICATION, LogPriority.INFO, "back to the default log");
+		check("default log", lines.length == 3);
 	}
 
 	static function mainThread() {

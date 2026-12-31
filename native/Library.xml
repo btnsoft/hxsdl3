@@ -51,6 +51,8 @@
 			<flag value="-Wl,-rpath,@executable_path" if="macos" unless="static_link" />
 			<flag value="-Wl,-rpath,@loader_path" if="macos" unless="static_link" />
 			<flag value="-Wl,-rpath,$ORIGIN" if="linux" unless="static_link" />
+			<!-- Newer devices have memory pages of 16 KB. -->
+			<flag value="-Wl,-z,max-page-size=16384" if="android" unless="static_link" />
 		</target>
 	</section>
 
