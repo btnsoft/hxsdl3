@@ -40,7 +40,9 @@ class Stress {
 		for (id in timers) SDL.RemoveTimer(id);
 		SDL.DestroyAudioStream(stream);
 		check("stress on threads", bad == 0);
-		check("stress in callbacks", SDL.GetAtomicInt(wrong) == 0 && SDL.GetAtomicInt(ticks) > 0 && SDL.GetAtomicInt(sounds) > 0);
+		check("stress in timers", SDL.GetAtomicInt(ticks) > 0);
+		check("stress in audio callbacks", SDL.GetAtomicInt(sounds) > 0);
+		check("damaged structs in callbacks", SDL.GetAtomicInt(wrong) == 0);
 	}
 
 	/** The number of damaged structs. **/
