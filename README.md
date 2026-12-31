@@ -49,6 +49,7 @@ Early. Everything is generated from the SDL headers: 1500 functions, 140 structs
 | macOS (Apple silicon) | tested | tested |
 | Windows x64 | tested | tested |
 | Linux x64 | tested without a real GPU or desktop | tested without a real GPU or desktop |
+| Linux arm64 | not tested | tested in an emulator only |
 
 The tests use a hidden window, a silent sound device and faked input. The oldest HashLink that works is 1.12.
 On Windows, drawing to a window was tested with Vulkan; Direct3D 12 was only tested drawing to a texture.
