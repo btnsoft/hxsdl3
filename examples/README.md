@@ -94,5 +94,6 @@ sound, and saves a picture of each to `build/shots`.
   `sample.png`.
 - `left.pcm` and `right.pcm` are the data of SDL's planar-data example, which is in the public domain.
 - `music.wav` and `chime.wav` were made for these examples.
+- The four pictures of the showcase were made for it with an image generator.
 - `Roboto-Regular.ttf` is Copyright 2011 Google Inc., under the [Apache License 2.0](assets/Roboto-LICENSE.txt). It was
   reduced to Latin, Greek and Cyrillic letters.
