@@ -12,6 +12,9 @@ hidden window, a silent sound device and faked input.
 | Linux arm64 | not tested | in an emulator | not tested |
 | Windows arm64 | no `.hdll` files | not run | not tested |
 
+The showcase was also used by hand on macOS (both targets) and Windows (HashLink), on Windows with sound, camera, dialogs
+and full screen.
+
 A nightly build of HashLink 2.0 (458d8cc) crashed at random in the garbage collector test on Linux. The reason is not
 known yet.
 
