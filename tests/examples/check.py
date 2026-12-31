@@ -106,6 +106,8 @@ def main():
     parser.add_argument("--compile", action="store_true", help="do not run them")
     args = parser.parse_args()
     os.environ.setdefault("HXCPP_COMPILE_CACHE", str(run.ROOT / "build" / "hxcache"))
+    # After each build hxcpp tidies the cache, and deletes empty folders that another build is about to use.
+    os.environ["HXCPP_CACHE_MB"] = "0"
     SHOTS.mkdir(parents=True, exist_ok=True)
     names = [n for n in run.names() if args.only in n]
     targets = [args.target] if args.target else ["hl", "cpp"]
