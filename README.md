@@ -52,7 +52,7 @@ Early. Everything is generated from the SDL headers: 1500 functions, 140 structs
 | Linux arm64 | not tested | tested in an emulator only |
 
 The tests use a hidden window, a silent sound device and faked input. The oldest HashLink that works is 1.12.
-On Windows, drawing to a window was tested with Vulkan; Direct3D 12 was only tested drawing to a texture.
+On Windows, drawing to a window was tested with Direct3D 12 and Vulkan, on an Intel GPU.
 On Linux, HashLink 1.16 passes, but a nightly build of the coming 2.0 (458d8cc) crashed at random in the garbage
 collector test. The reason is not known yet.
 
