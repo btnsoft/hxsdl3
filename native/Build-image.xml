@@ -9,6 +9,14 @@
 	<copyFile name="libavif.dylib" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libavif.dylib" />
 	<copyFile name="libjxl.dylib" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libjxl.dylib" />
 	<copyFile name="libwebp.dylib" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libwebp.dylib" />
+	<copyFile name="libavif.so.16" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libavif.so.16" />
+	<copyFile name="libaom.so.3" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libaom.so.3" />
+	<copyFile name="libdav1d.so.6" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libdav1d.so.6" />
+	<copyFile name="libpng16.so.16" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libpng16.so.16" />
+	<copyFile name="libtiff.so.6" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libtiff.so.6" />
+	<copyFile name="libwebp.so.7" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libwebp.so.7" />
+	<copyFile name="libwebpdemux.so.2" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libwebpdemux.so.2" />
+	<copyFile name="libwebpmux.so.3" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libwebpmux.so.3" />
 	<copyFile name="libavif-16.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libavif-16.dll" />
 	<copyFile name="libpng16-16.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libpng16-16.dll" />
 	<copyFile name="libtiff-6.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libtiff-6.dll" />

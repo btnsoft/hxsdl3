@@ -6,6 +6,12 @@
 	<include name="${haxelib:hxsdl3}/native/Library.xml" />
 
 	<!-- What the library itself loads, by platform. -->
+	<copyFile name="libgme.so.0" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libgme.so.0" />
+	<copyFile name="libogg.so.0" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libogg.so.0" />
+	<copyFile name="libopus.so.0" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libopus.so.0" />
+	<copyFile name="libopusfile.so.0" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libopusfile.so.0" />
+	<copyFile name="libwavpack.so.1" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libwavpack.so.1" />
+	<copyFile name="libxmp.so.4" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libxmp.so.4" />
 	<copyFile name="libgme.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libgme.dll" />
 	<copyFile name="libogg-0.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libogg-0.dll" />
 	<copyFile name="libopus-0.dll" from="${HXSDL3_LIB}" ifExists="${HXSDL3_LIB}/libopus-0.dll" />
