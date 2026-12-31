@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build_hdll
 import pack
 
-PLATFORMS = ["macos", "windows-x64", "windows-arm64", "linux-x64"]
+PLATFORMS = ["macos", "windows-x64", "windows-arm64", "linux-x64", "linux-arm64"]
 failed = 0
 
 
@@ -48,13 +48,22 @@ def main():
         shutil.copy(ROOT / "Run.hx", library)
         (library / "native" / "packs.json").write_text(json.dumps({"release": "test", "packs": packs}))
 
-        def tool(*args, source="packs"):
+        def tool(*args, source="packs", **more):
             # as haxelib does it: in the library's folder, with the caller's folder at the end
-            env = {**os.environ, "HAXELIB_RUN": "1", "HXSDL3_PACKS": source}
+            env = {**os.environ, "HAXELIB_RUN": "1", "HXSDL3_PACKS": source, **more}
             result = subprocess.run(["haxe", "--run", "Run", *args, str(app) + os.sep], cwd=library, env=env,
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
             return result.returncode == 0, result.stdout
 
+        def installs(platform, **more):
+            shutil.rmtree(library / "native" / "lib", ignore_errors=True)
+            ok, output = tool("install", **more)
+            check(f"install for this computer: {platform}", ok and (library / "native" / "lib" / platform).exists(), output)
+
+        installs(build_hdll.host())
+        if os.name == "nt":
+            # Haxe for Windows is an x64 program. On arm64 Windows says AMD64 to it, and only this names the processor.
+            installs("windows-arm64", PROCESSOR_ARCHITECTURE="AMD64", PROCESSOR_IDENTIFIER="ARMv8 (64-bit) Family 8 Model D49 Revision 0, Microsoft Corporation")
         check("install from a relative folder", *tool("install", *PLATFORMS))
         check("install from an absolute folder", *tool("install", "macos", source=str(app / "packs")))
         check("install from a folder that is not there", not tool("install", "macos", source="nothing")[0])

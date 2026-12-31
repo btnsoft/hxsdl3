@@ -212,8 +212,31 @@ jobs:
           haxelib newrepo && haxelib install libhxcpp.zip --quiet && haxelib run libhxcpp setup && haxelib dev hxsdl3 .
           xvfb-run -a python3 tests/run.py cpp --packed
 
+  # C++ only: HashLink has no release for Windows on arm64. Haxe itself is an x64 program that Windows emulates.
+  windows-arm64-test:
+    if: github.ref_type != 'tag'
+    needs: windows
+    runs-on: windows-11-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows-arm64
+          path: build/packs
+      - uses: krdlab/setup-haxe@c51ca7d694b6b168f589af6fe6b154c907eb72db # v2.2.0
+        with:
+          haxe-version: ${{ env.HAXE }}
+      - name: Test
+        shell: bash
+        run: |
+          curl -sfL -o libhxcpp.zip "$LIBHXCPP_URL"
+          echo "$LIBHXCPP_SHA256  libhxcpp.zip" | sha256sum -c -
+          haxelib newrepo && haxelib install libhxcpp.zip --quiet && haxelib run libhxcpp setup && haxelib dev hxsdl3 .
+          python tests/packs.py
+          python tests/run.py cpp --packed
+
   packs:
-    needs: [macos, windows, linux, linux-arm64-test]
+    needs: [macos, windows, linux, linux-arm64-test, windows-arm64-test]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

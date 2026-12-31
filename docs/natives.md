@@ -27,7 +27,8 @@ Microsoft's shader compiler, so leave it out when you compile your shaders befor
 `.dylib` files, which find each other next to a program, and are signed again (ad hoc, as the originals).
 
 - The `.hdll` files are built with HashLink 1.16. The ones for `linux-arm64` were never run: HashLink has no release for it.
-- `windows-arm64` was built but never run.
+- `windows-arm64` was built but never run. HashLink on such a computer is an x64 program, so name `windows-x64` for it,
+  in `install` and with `--platform` in `copy`.
 - On Linux SDL finds X11, Wayland, PipeWire, PulseAudio, ALSA and so on at run time and needs none of them.
 - Optional formats are separate libraries, and SDL_image and SDL_mixer work without them: AVIF, WebP and TIFF for
   images, Opus, WavPack, tracker and game music for audio. The official files for macOS
@@ -46,7 +47,8 @@ Microsoft's shader compiler, so leave it out when you compile your shaders befor
 | `tools/build_hdll.py` | the `.hdll` files, for the system it runs on |
 | `tools/pack.py` | the packs in `build/packs`, and `native/packs.json` |
 
-`.github/workflows/packs.yml` does all of it and explains how to make a release.
+`.github/workflows/packs.yml` does all of it and explains how to make a release. The package for haxelib is
+`git archive -o build/hxsdl3.zip HEAD haxelib.json LICENSE README.md Run.hx src native docs examples`.
 
 ## Changes to the libraries
 

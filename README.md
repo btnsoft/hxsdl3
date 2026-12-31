@@ -73,7 +73,7 @@ HashLink 1.16 with Rosetta. The details are in [`docs/testing.md`](docs/testing.
 ## Setup
 
 ```sh
-haxelib dev hxsdl3 path/to/hxsdl3
+haxelib install hxsdl3
 haxelib run hxsdl3 install         # downloads the SDL libraries for this computer
 ```
 

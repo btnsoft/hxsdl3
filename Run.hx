@@ -59,7 +59,8 @@ Platforms: ";
 		if (system == "Mac")
 			return "macos";
 		final arch = if (system == "Windows")
-			Sys.getEnv("PROCESSOR_ARCHITEW6432") ?? Sys.getEnv("PROCESSOR_ARCHITECTURE") ?? "";
+			// Haxe is an x64 program. On arm64 Windows says AMD64 to it, and only the identifier names the processor.
+			~/\barm/i.match(Sys.getEnv("PROCESSOR_IDENTIFIER") ?? "") ? "arm64" : Sys.getEnv("PROCESSOR_ARCHITEW6432") ?? Sys.getEnv("PROCESSOR_ARCHITECTURE") ?? "";
 		else
 			output("uname", ["-m"]);
 		return (system == "Windows" ? "windows-" : "linux-") + switch arch.toLowerCase() {
