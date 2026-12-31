@@ -1,4 +1,4 @@
 -cp tests
 -lib hxsdl3
 -main Test
--hl build/hl/test.hl
+-hl build/test.hl

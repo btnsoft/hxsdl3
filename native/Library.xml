@@ -1,0 +1,82 @@
+<!--
+	Adds one SDL library and its glue to an hxcpp build. Build.xml sets these two and includes this file;
+	a further library does the same in its own Build-<name>.xml:
+
+		HXSDL3_GLUE   the glue: native/<HXSDL3_GLUE>_cpp.cpp
+		HXSDL3_LINK   the library: SDL3, SDL3_image, ...
+
+	The library comes from native/lib/<platform>, or from SDL3_LIB (a define or an environment variable), and is
+	copied next to the program. Files that a library loads by itself need a <copyFile> of their own there.
+-->
+<xml>
+	<section unless="HXSDL3">
+		<set name="HXSDL3" value="${haxelib:hxsdl3}/native" />
+
+		<section if="windows">
+			<set name="HXSDL3_PLATFORM" value="windows-x86" />
+			<set name="HXSDL3_PLATFORM" value="windows-x64" if="HXCPP_M64" />
+			<set name="HXSDL3_PLATFORM" value="windows-arm64" if="HXCPP_ARM64" />
+		</section>
+		<section if="linux">
+			<set name="HXSDL3_PLATFORM" value="linux-x64" />
+			<set name="HXSDL3_PLATFORM" value="linux-arm64" if="HXCPP_ARM64" />
+		</section>
+		<section if="android">
+			<set name="HXSDL3_PLATFORM" value="android-arm64-v8a" />
+			<set name="HXSDL3_PLATFORM" value="android-armeabi-v7a" if="HXCPP_ARMV7" />
+			<set name="HXSDL3_PLATFORM" value="android-x86" if="HXCPP_X86" />
+			<set name="HXSDL3_PLATFORM" value="android-x86_64" if="HXCPP_X86_64" />
+		</section>
+		<set name="HXSDL3_PLATFORM" value="macos" if="macos" />
+		<set name="HXSDL3_LIB" value="${HXSDL3}/lib/${HXSDL3_PLATFORM}" />
+		<set name="HXSDL3_LIB" value="${SDL3_LIB}" if="SDL3_LIB" />
+
+		<files id="haxe">
+			<compilerflag value="-I${HXSDL3}" />
+		</files>
+		<files id="__main__">
+			<compilerflag value="-I${HXSDL3}" />
+		</files>
+		<files id="__lib__">
+			<compilerflag value="-I${HXSDL3}" />
+		</files>
+		<files id="hxsdl3">
+			<compilerflag value="-I${HXSDL3}" />
+			<compilerflag value="-I${HXSDL3}/include" />
+			<compilerflag value="-Iinclude" />
+		</files>
+		<target id="haxe">
+			<files id="hxsdl3" />
+			<flag value="-Wl,-rpath,@executable_path" if="macos" unless="static_link" />
+			<flag value="-Wl,-rpath,@loader_path" if="macos" unless="static_link" />
+			<flag value="-Wl,-rpath,$ORIGIN" if="linux" unless="static_link" />
+		</target>
+	</section>
+
+	<files id="hxsdl3">
+		<file name="${HXSDL3}/${HXSDL3_GLUE}_cpp.cpp" />
+	</files>
+
+	<!-- Links the file under the name that the system looks for at run time, so no symbolic links are needed. -->
+	<unset name="HXSDL3_FILE" />
+	<section if="windows">
+		<set name="HXSDL3_FILE" value="${HXSDL3_LINK}.lib" ifExists="${HXSDL3_LIB}/${HXSDL3_LINK}.lib" />
+	</section>
+	<section if="macos">
+		<set name="HXSDL3_FILE" value="lib${HXSDL3_LINK}.dylib" ifExists="${HXSDL3_LIB}/lib${HXSDL3_LINK}.dylib" />
+		<set name="HXSDL3_FILE" value="lib${HXSDL3_LINK}.0.dylib" ifExists="${HXSDL3_LIB}/lib${HXSDL3_LINK}.0.dylib" />
+	</section>
+	<section if="linux || android">
+		<set name="HXSDL3_FILE" value="lib${HXSDL3_LINK}.so" ifExists="${HXSDL3_LIB}/lib${HXSDL3_LINK}.so" />
+		<set name="HXSDL3_FILE" value="lib${HXSDL3_LINK}.so.0" ifExists="${HXSDL3_LIB}/lib${HXSDL3_LINK}.so.0" />
+	</section>
+	<!-- On iOS and tvOS, and in a static library, linking is up to the app. -->
+	<section unless="iphone || appletv || static_link">
+		<error value="hxsdl3: there is no ${HXSDL3_LINK} library in ${HXSDL3_LIB}" unless="HXSDL3_FILE" />
+		<copyFile name="${HXSDL3_FILE}" from="${HXSDL3_LIB}" unless="windows" />
+		<copyFile name="${HXSDL3_LINK}.dll" from="${HXSDL3_LIB}" if="windows" />
+		<target id="haxe">
+			<lib name="${HXSDL3_LIB}/${HXSDL3_FILE}" />
+		</target>
+	</section>
+</xml>
