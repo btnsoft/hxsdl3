@@ -353,7 +353,7 @@ class Callbacks {
 
 	/** Functions of other platforms exist everywhere and fail with an error. **/
 	static function platform() {
-		if (SDL.GetPlatform() != "Android") check("foreign platform", SDL.GetAndroidSDKVersion() == 0 && SDL.GetError() != "");
+		check("foreign platform", SDL.GetAndroidSDKVersion() == 0 && SDL.GetError() != "");
 		final thread = SDL.GetCurrentThreadID();
 		check("thread id", Int64.compare(thread, 0) != 0);
 	}

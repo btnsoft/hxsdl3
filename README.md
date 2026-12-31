@@ -33,7 +33,7 @@ The other SDL libraries are separate classes, and a program only needs the ones 
 | SDL_ttf 3.2.2 | `sdl3.ttf.TTF` |
 | SDL_mixer 3.2.6 | `sdl3.mixer.MIX` |
 | SDL_net 3.2.0 | `sdl3.net.NET` |
-| SDL_shadercross 3.0.0 (a development tool for desktop) | `sdl3.shadercross.ShaderCross` |
+| SDL_shadercross 3.0.0 | `sdl3.shadercross.ShaderCross` |
 
 There are 49 [examples](examples/README.md), most of them ports of SDL's own. `python3 examples/run.py renderer/geometry`
 runs one.
@@ -46,23 +46,23 @@ Early. Everything is generated from the SDL headers: 1500 functions, 140 structs
 |---|---|---|
 | macOS (Apple silicon) | tested | tested |
 | Windows, Linux | not tested yet | not tested yet |
-| Android | no | tested on one arm64 tablet with Android 16 |
 
 [`docs/coverage.md`](docs/coverage.md) lists everything that is not bound, with the reason.
 
 ## Setup
 
-Needs Haxe 4.3. The SDL libraries go in `native/lib/<platform>`, for example `native/lib/macos`,
-`native/lib/linux-x64` or `native/lib/windows-x64`. Then:
+Needs Haxe 4.3.
 
 ```sh
 haxelib dev hxsdl3 path/to/hxsdl3
+haxelib run hxsdl3 install         # downloads the SDL libraries for this computer
 ```
 
 - **hxcpp:** nothing else. The glue is compiled with your program and the libraries are copied next to it. Use
   hxcpp 4.3.184 or newer on Apple silicon.
-- **HashLink:** run `python3 tools/build_hdll.py` once, with `HASHLINK` set to a HashLink release or source tree.
-  Put the `.hdll` files and the SDL libraries you use next to your `.hl` file.
+- **HashLink:** `haxelib run hxsdl3 copy <folder>` puts the `.hdll` files and the SDL libraries next to your `.hl` file.
+
+[`docs/natives.md`](docs/natives.md) has the list of platforms and tells how the libraries are made.
 
 ## Things to know
 
@@ -88,32 +88,22 @@ haxelib dev hxsdl3 path/to/hxsdl3
 
 SDL, HashLink and hxcpp are used as they are published. This is everything that hxsdl3 changes or works around:
 
-- **hxcpp on Android arm64** (`native/hxcpp_android_registers.h`). hxcpp 4.3.184 finds objects that are only in CPU
-  registers with `setjmp`, but Android's `setjmp` scrambles the registers it saves. The garbage collector then frees
-  objects that are in use, and programs with threads crash at random, also without SDL. When a program uses hxsdl3,
-  its Android arm64 build compiles the hxcpp runtime with a replacement that saves the registers as they are. Your
-  hxcpp installation is not modified. This can go once hxcpp is fixed.
 - **HashLink on Windows** (`native/delayload.c`). `hl.exe` comes with an `SDL3.dll` of its own, often an older one, which
   Windows would load first. The `.hdll` files load the SDL libraries next to them instead.
-- **SDL_ttf on 64-bit Android** (`tools/android_ttf.sh`). The official library is not aligned for devices with 16 KB
-  memory pages, so it is built again from the same source with that alignment.
+- **The SDL libraries for macOS** (`tools/natives.py`). The official frameworks become plain `.dylib` files: other install
+  names and search path, and a new ad hoc signature.
+- **The SDL libraries for Linux** (`tools/linux`). Built here, because there are no official ones: without sndio, and with
+  `--undefined-version`, because libtiff's symbol list does not suit the linker lld.
+- **SDL_shadercross** (`tools/shadercross.sh`). Built here, because it has no releases. On Windows it comes with Microsoft's
+  own DXC.
+- No source file of an SDL library is changed. [`docs/natives.md`](docs/natives.md#changes-to-the-libraries) has every build
+  option that differs from the defaults.
 - **Functions that differ from C** (`native/hxsdl3_shims.h`):
   - The functions with a format and `...` (`Log`, `SetError`, `IOprintf`, ...) take one finished string.
   - `SetLogOutputFunction(null)` brings back the default output. In C it turns logging off.
   - `SetTLS` has no destructor.
   - `wchar_t` strings of the `hid_` functions are normal strings.
   - `CallEnumerateDirectoryCallback` and `WideToUTF8` are extra.
-
-## Android
-
-`python3 tools/android.py examples/cube/cpp.hxml --id org.example.cube --name Cube --install` builds an .apk without
-Gradle and starts it on the connected device. It needs `ANDROID_HOME`, `ANDROID_NDK_ROOT` and `JAVA_HOME`.
-
-- `CreateGPUDevice` asks for features that many devices lack, clip distance for example, and then finds no driver. Use
-  `CreateGPUDeviceWithProperties` and turn off what you do not need, and set `enable_depth_clip` in your pipelines.
-- SDL 3.4.22 can crash in `WaitAndAcquireGPUSwapchainTexture` when the app was in the background
-  ([SDL issue 16878](https://github.com/libsdl-org/SDL/issues/16878)). We do not patch SDL. Draw nothing while the
-  window has no `SDL.PROP_WINDOW_ANDROID_WINDOW_POINTER`. The [cube](examples/cube/Cube.hx) shows both.
 
 ## Development
 

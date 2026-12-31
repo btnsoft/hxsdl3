@@ -476,7 +476,7 @@ class Api:
 # ---- struct layout ----
 
 class Layout:
-    """Sizes and offsets for 64-bit, 32-bit, and 32-bit where 8-byte values are 4-aligned (x86 Linux and Android)."""
+    """Sizes and offsets for 64-bit, 32-bit, and 32-bit where 8-byte values are 4-aligned (x86 Linux)."""
     MODELS = [(8, 8), (4, 8), (4, 4)]
 
     def __init__(self, api):
