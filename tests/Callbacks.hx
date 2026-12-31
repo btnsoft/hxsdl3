@@ -57,7 +57,7 @@ class Callbacks {
 		SDL.DestroyProperties(props);
 
 		var found = false;
-		check("enumerate directory", SDL.EnumerateDirectory(#if android "" #else "tests" #end, (dir, name) -> {
+		check("enumerate directory", SDL.EnumerateDirectory("tests", (dir, name) -> {
 			if (name == "Test.hx") found = true;
 			return found ? EnumerationResult.SUCCESS : EnumerationResult.CONTINUE;
 		}) && found);
