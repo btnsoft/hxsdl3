@@ -29,6 +29,7 @@ class Test {
 		surface();
 		Callbacks.run();
 		Libraries.run();
+		Stress.run();
 		SDL.Quit();
 		say('$passed passed, $failed failed (${#if hl "HashLink" #else "hxcpp" #end}, ${SDL.GetPlatform()}, SDL ${SDL.GetRevision()})');
 		// Android aborts a program that exits while the system still draws its window: there, main returns.
