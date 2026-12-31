@@ -83,8 +83,9 @@ class Shot {
 		return SDL._UpdateWindowSurface(window);
 	}
 
+	/** Slow computers draw few frames, so the picture of the showcase waits until its window had both sizes. **/
 	static function due():Bool
-		return !done && SDL.GetTicks() >= time;
+		return !done && SDL.GetTicks() >= time && (input != "island" || frame > 60);
 
 	static function save(surface:Surface) {
 		if (surface == null || !SDL.SaveBMP(surface, path))

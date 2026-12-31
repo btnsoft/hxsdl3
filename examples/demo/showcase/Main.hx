@@ -220,7 +220,7 @@ class Main {
 
 	function run() {
 		final event = new Event(), w = new Int32Ref(), h = new Int32Ref();
-		var frames = 0, last = SDL.GetTicksNS(), time = 0.0, speed = 60.0, nextRing = 2.0;
+		var frames = 0, last = SDL.GetTicksNS(), time = 0.0, speed = 60.0, nextRing = 0.0;
 		while (running) {
 			while (SDL.PollEvent(event)) handle(event);
 			final now = SDL.GetTicksNS();
