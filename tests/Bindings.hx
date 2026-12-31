@@ -7,6 +7,7 @@ import Test.check;
 	strings, bool; MIT) and more of SDL's own suite (iostream, guid, hints, joystick, video; zlib). Written anew for Haxe. **/
 class Bindings {
 	public static function run() {
+		readOnly();
 		userEvents();
 		bools();
 		strings();
@@ -244,5 +245,21 @@ class Bindings {
 		check("clipboard text", SDL.SetClipboardText("kopya ğ") && SDL.HasClipboardText() && SDL.GetClipboardText() == "kopya ğ");
 		check("empty clipboard", SDL.SetClipboardText("") && !SDL.HasClipboardText() && SDL.GetClipboardText() == "");
 		check("primary selection", SDL.SetPrimarySelectionText("seçim") && SDL.GetPrimarySelectionText() == "seçim");
+	}
+
+	/** Fields that the headers call read-only cannot be set: SDL needs them as it made them. **/
+	static function readOnly() {
+		final text = new sdl3.ttf.TextData(), surface = new Surface(), texture = new Texture();
+		check("read-only fields can be read", text.w + text.num_ops + surface.pitch + texture.h == 0 && text.font.ptr == null && text.engine == null);
+		check("read-only numbers of a text", !Compiles.that(text.x = 1) && !Compiles.that(text.y = 1) && !Compiles.that(text.w = 1)
+			&& !Compiles.that(text.h = 1) && !Compiles.that(text.num_ops = 1) && !Compiles.that(text.num_clusters = 1));
+		check("read-only pointers of a text", !Compiles.that(text.font = text.font) && !Compiles.that(text.layout = text.layout)
+			&& !Compiles.that(text.ops = null) && !Compiles.that(text.clusters = null) && !Compiles.that(text.engine = null)
+			&& !Compiles.that(text.props = text.props));
+		check("read-only fields of a surface", !Compiles.that(surface.flags = surface.flags) && !Compiles.that(surface.format = surface.format)
+			&& !Compiles.that(surface.w = 1) && !Compiles.that(surface.h = 1) && !Compiles.that(surface.pitch = 1));
+		check("read-only fields of a texture", !Compiles.that(texture.format = texture.format) && !Compiles.that(texture.w = 1) && !Compiles.that(texture.h = 1));
+		check("the other fields can be set", Compiles.that(text.needs_layout_update = true) && Compiles.that(text.needs_engine_update = true)
+			&& Compiles.that(text.engine_text = null) && Compiles.that(surface.refcount = 2) && Compiles.that(surface.pixels = null));
 	}
 }

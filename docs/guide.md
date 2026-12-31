@@ -9,6 +9,7 @@
 - **Callbacks** are closures: `SDL.AddTimer(100, (id, interval) -> interval)`. There is no `userdata`, a closure has
   its own. They stay alive as long as SDL may call them, and `SDL.Quit` ends them. Audio, timer and thread callbacks run on other threads, so
   what they share with the main thread needs a mutex or an `AtomicInt`.
+- **Fields** that the SDL headers call read-only, such as `surface.w`, have no setter.
 - **`void *`** accepts structs, refs, `Mem` and `haxe.io.Bytes`.
 - **Handles** (`Window`, `GPUDevice`, ...) are plain pointers. You destroy them, as in C.
   `Texture`, `Surface` and `Palette` have fields, so they are structs: `==` compares the Haxe objects. To ask whether SDL

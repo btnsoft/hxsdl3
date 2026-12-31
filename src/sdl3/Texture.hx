@@ -10,19 +10,13 @@ class Texture extends sdl3.Mem {
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):Texture return view(new Texture(0), index * SIZE);
 
-	public var format(get, set):sdl3.PixelFormat;
+	public var format(get, never):sdl3.PixelFormat;
 	inline function get_format():sdl3.PixelFormat return getI32(0);
-	inline function set_format(v:sdl3.PixelFormat):sdl3.PixelFormat { setI32(0, v); return v; }
-	public var w(get, set):Int;
+	public var w(get, never):Int;
 	inline function get_w():Int return getI32(4);
-	inline function set_w(v:Int):Int { setI32(4, v); return v; }
-	public var h(get, set):Int;
+	public var h(get, never):Int;
 	inline function get_h():Int return getI32(8);
-	inline function set_h(v:Int):Int { setI32(8, v); return v; }
 	public var refcount(get, set):Int;
 	inline function get_refcount():Int return getI32(12);
 	inline function set_refcount(v:Int):Int { setI32(12, v); return v; }
-
-	/** A new struct with these values. **/
-	public static function of(format:sdl3.PixelFormat, w:Int, h:Int, refcount:Int):Texture { final out = new Texture(); out.format = format; out.w = w; out.h = h; out.refcount = refcount; return out; }
 }

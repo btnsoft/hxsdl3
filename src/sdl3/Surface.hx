@@ -10,21 +10,16 @@ class Surface extends sdl3.Mem {
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):Surface return view(new Surface(0), index * SIZE);
 
-	public var flags(get, set):sdl3.SurfaceFlags;
+	public var flags(get, never):sdl3.SurfaceFlags;
 	inline function get_flags():sdl3.SurfaceFlags return getI32(0);
-	inline function set_flags(v:sdl3.SurfaceFlags):sdl3.SurfaceFlags { setI32(0, v); return v; }
-	public var format(get, set):sdl3.PixelFormat;
+	public var format(get, never):sdl3.PixelFormat;
 	inline function get_format():sdl3.PixelFormat return getI32(4);
-	inline function set_format(v:sdl3.PixelFormat):sdl3.PixelFormat { setI32(4, v); return v; }
-	public var w(get, set):Int;
+	public var w(get, never):Int;
 	inline function get_w():Int return getI32(8);
-	inline function set_w(v:Int):Int { setI32(8, v); return v; }
-	public var h(get, set):Int;
+	public var h(get, never):Int;
 	inline function get_h():Int return getI32(12);
-	inline function set_h(v:Int):Int { setI32(12, v); return v; }
-	public var pitch(get, set):Int;
+	public var pitch(get, never):Int;
 	inline function get_pitch():Int return getI32(16);
-	inline function set_pitch(v:Int):Int { setI32(16, v); return v; }
 	public var pixels(get, set):Null<sdl3.Data>;
 	inline function get_pixels():Null<sdl3.Data> return getMem(24, new sdl3.Mem(0));
 	inline function set_pixels(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(24, v); return v; }

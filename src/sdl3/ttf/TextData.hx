@@ -11,50 +11,38 @@ class TextData extends sdl3.Mem {
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):TextData return view(new TextData(0), index * SIZE);
 
-	public var font(get, set):sdl3.ttf.Font;
+	public var font(get, never):sdl3.ttf.Font;
 	inline function get_font():sdl3.ttf.Font return new sdl3.ttf.Font(getPtr(0));
-	inline function set_font(v:sdl3.ttf.Font):sdl3.ttf.Font { setPtr(0, v.ptr); return v; }
 	public var color(get, never):sdl3.FColor;
 	inline function get_color():sdl3.FColor return view(new sdl3.FColor(0), 8);
 	public var needs_layout_update(get, set):Bool;
 	inline function get_needs_layout_update():Bool return getBool(24);
 	inline function set_needs_layout_update(v:Bool):Bool { setBool(24, v); return v; }
-	public var layout(get, set):sdl3.ttf.TextLayout;
+	public var layout(get, never):sdl3.ttf.TextLayout;
 	inline function get_layout():sdl3.ttf.TextLayout return new sdl3.ttf.TextLayout(getPtr(32));
-	inline function set_layout(v:sdl3.ttf.TextLayout):sdl3.ttf.TextLayout { setPtr(32, v.ptr); return v; }
-	public var x(get, set):Int;
+	public var x(get, never):Int;
 	inline function get_x():Int return getI32(40);
-	inline function set_x(v:Int):Int { setI32(40, v); return v; }
-	public var y(get, set):Int;
+	public var y(get, never):Int;
 	inline function get_y():Int return getI32(44);
-	inline function set_y(v:Int):Int { setI32(44, v); return v; }
-	public var w(get, set):Int;
+	public var w(get, never):Int;
 	inline function get_w():Int return getI32(48);
-	inline function set_w(v:Int):Int { setI32(48, v); return v; }
-	public var h(get, set):Int;
+	public var h(get, never):Int;
 	inline function get_h():Int return getI32(52);
-	inline function set_h(v:Int):Int { setI32(52, v); return v; }
-	public var num_ops(get, set):Int;
+	public var num_ops(get, never):Int;
 	inline function get_num_ops():Int return getI32(56);
-	inline function set_num_ops(v:Int):Int { setI32(56, v); return v; }
-	public var ops(get, set):Null<sdl3.ttf.DrawOperation>;
+	public var ops(get, never):Null<sdl3.ttf.DrawOperation>;
 	inline function get_ops():Null<sdl3.ttf.DrawOperation> return getMem(64, new sdl3.ttf.DrawOperation(0));
-	inline function set_ops(v:Null<sdl3.ttf.DrawOperation>):Null<sdl3.ttf.DrawOperation> { setMem(64, v); return v; }
-	public var num_clusters(get, set):Int;
+	public var num_clusters(get, never):Int;
 	inline function get_num_clusters():Int return getI32(72);
-	inline function set_num_clusters(v:Int):Int { setI32(72, v); return v; }
-	public var clusters(get, set):Null<sdl3.ttf.SubString>;
+	public var clusters(get, never):Null<sdl3.ttf.SubString>;
 	inline function get_clusters():Null<sdl3.ttf.SubString> return getMem(80, new sdl3.ttf.SubString(0));
-	inline function set_clusters(v:Null<sdl3.ttf.SubString>):Null<sdl3.ttf.SubString> { setMem(80, v); return v; }
-	public var props(get, set):sdl3.PropertiesID;
+	public var props(get, never):sdl3.PropertiesID;
 	inline function get_props():sdl3.PropertiesID return getI32(88);
-	inline function set_props(v:sdl3.PropertiesID):sdl3.PropertiesID { setI32(88, v); return v; }
 	public var needs_engine_update(get, set):Bool;
 	inline function get_needs_engine_update():Bool return getBool(92);
 	inline function set_needs_engine_update(v:Bool):Bool { setBool(92, v); return v; }
-	public var engine(get, set):Null<sdl3.ttf.TextEngine>;
+	public var engine(get, never):Null<sdl3.ttf.TextEngine>;
 	inline function get_engine():Null<sdl3.ttf.TextEngine> return getMem(96, new sdl3.ttf.TextEngine(0));
-	inline function set_engine(v:Null<sdl3.ttf.TextEngine>):Null<sdl3.ttf.TextEngine> { setMem(96, v); return v; }
 	public var engine_text(get, set):Null<sdl3.Data>;
 	inline function get_engine_text():Null<sdl3.Data> return getMem(104, new sdl3.Mem(0));
 	inline function set_engine_text(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(104, v); return v; }

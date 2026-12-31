@@ -423,6 +423,14 @@ class Api:
                         re.finditer(r"([\w \t*]+)\(\s*SDLCALL\s*\*\s*(\w+)\s*\)\s*\([^;]*?\)\s*;", body)}
         return {}
 
+    def read_only(self, name):
+        """Fields of a struct that the header calls read-only."""
+        for text in self.headers.values():
+            match = re.search(r"^(?:typedef )?struct %s\s*\{(.*?)\n\}" % name, text, re.S | re.M)
+            if match:
+                return set(re.findall(r"(\w+);[ \t]*/\*\*<[^\n]*\bread-only\b", match.group(1)))
+        return set()
+
     # ---- docs ----
 
     def index_docs(self):
@@ -924,6 +932,7 @@ class Generator:
         size = layout[""]
         out.asserts.append(f'HXSDL_ASSERT(sizeof({name}) == {size}, "{name}");')
         callbacks, lines, has_version, simple = api.struct_callbacks(name), [], False, []
+        read_only = api.read_only(name)
         for path, ctype, count in self.fields(api.records[name]):
             offset = layout[path]
             field = path.replace(".", "_")
@@ -956,8 +965,9 @@ class Generator:
                              f"\tinline function get_{safe}():{target} return view(new {target}(0), {offset});")
                 continue
             shown = self.shown_type(t)
-            simple += [(safe, shown)] if t.kind == "scalar" else []
-            lines.append(f"\tpublic var {safe}(get, set):{shown};")
+            fixed = path in read_only
+            simple += [(safe, shown)] if t.kind == "scalar" and not fixed else []
+            lines.append(f"\tpublic var {safe}(get, {'never' if fixed else 'set'}):{shown};")
             if t.kind == "scalar":
                 lines.append(f"\tinline function get_{safe}():{shown} return get{ACCESS[t.scalar]}({offset});")
                 lines.append(f"\tinline function set_{safe}(v:{shown}):{shown} {{ set{ACCESS[t.scalar]}({offset}, v); return v; }}")
@@ -971,6 +981,8 @@ class Generator:
                 target = "sdl3.Mem" if t.kind == "data" else t.haxe
                 lines.append(f"\tinline function get_{safe}():{shown} return getMem({offset}, new {target}(0));")
                 lines.append(f"\tinline function set_{safe}(v:{shown}):{shown} {{ setMem({offset}, v); return v; }}")
+            if fixed:
+                lines.pop()  # the setter
         start = f"super(count * {size});"
         if callbacks:
             each = [f"setI32(i * SIZE + {layout['version']}, SIZE);"] if has_version else []
