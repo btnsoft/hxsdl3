@@ -68,12 +68,13 @@ class Shot {
 
 	static function RenderPresent(renderer:Renderer):Bool {
 		frame++;
-		fakeInput();
 		if (due()) {
 			SDL.SetRenderViewport(renderer, null); // reading pixels only covers the viewport
 			save(SDL.RenderReadPixels(renderer, null));
 		}
-		return SDL._RenderPresent(renderer);
+		final ok = SDL._RenderPresent(renderer);
+		fakeInput(); // after the picture, because that is when a real window changes its size
+		return ok;
 	}
 
 	static function UpdateWindowSurface(window:Window):Bool {
@@ -213,12 +214,24 @@ class Shot {
 				e.motion.state = MouseButtonFlags.LMASK;
 				e.motion.xrel = 60;
 				e.motion.yrel = 25;
-			}
+			},
+			e -> resize(e, 1400, 860), // a window that grows, as when it goes full screen
+			nothing,
+			nothing,
+			nothing,
+			e -> resize(e, 1280, 800)
 		]).concat([for (_ in 0...200) nothing]).concat([for (i in 0...800) i % 40 > 0 ? nothing : e -> key(e, EventType.KEY_DOWN, Keycode.SPACE, 0)]),
 	];
 
 	static function nothing(event:Event)
 		event.type = EventType.USER;
+
+	static function resize(event:Event, w:Int, h:Int) {
+		nothing(event);
+		final list = SDL.GetWindows(null);
+		SDL.SetWindowSize(new Window(list.get(0)), w, h);
+		SDL.free(list);
+	}
 
 	static function mouse(event:Event, type:EventType, x:Float, y:Float) {
 		event.type = type;

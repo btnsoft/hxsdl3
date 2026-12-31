@@ -126,6 +126,8 @@ class Main {
 		for (feature in [SDL.PROP_GPU_DEVICE_CREATE_FEATURE_CLIP_DISTANCE_BOOLEAN, SDL.PROP_GPU_DEVICE_CREATE_FEATURE_DEPTH_CLAMPING_BOOLEAN,
 			SDL.PROP_GPU_DEVICE_CREATE_FEATURE_INDIRECT_DRAW_FIRST_INSTANCE_BOOLEAN, SDL.PROP_GPU_DEVICE_CREATE_FEATURE_ANISOTROPY_BOOLEAN])
 			SDL.SetBooleanProperty(props, feature, false);
+		// On by default. SDL's own renderer fails its checks for one frame when the window grows.
+		SDL.SetBooleanProperty(props, SDL.PROP_GPU_DEVICE_CREATE_DEBUGMODE_BOOLEAN, false);
 		final gpu = SDL.CreateGPUDeviceWithProperties(props);
 		SDL.DestroyProperties(props);
 		return gpu;

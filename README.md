@@ -113,6 +113,9 @@ We found these while testing and do not patch them:
 
 - **SDL_mixer 3.2.6:** `MIX.CreateSineWaveAudio` with a length plays garbage at its end. Make it endless (`-1`) and set
   `MIX.PROP_PLAY_MAX_MILLISECONDS_NUMBER` when you play it.
+- **SDL 3.4.22:** a renderer from `CreateGPURenderer` stops with the assertion "Viewport size exceeds current render target
+  dimensions" when its window grows, if the `GPUDevice` is in debug mode. Turn debug mode off for such a device.
+  `CreateGPUDeviceWithProperties` has it on by default.
 - **SDL 3.4.22:** `GlobDirectory` with `CASEINSENSITIVE` finds nothing when the path has a letter that gets longer or
   shorter in lower case, such as `İ`.
 
