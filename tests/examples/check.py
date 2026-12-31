@@ -12,7 +12,9 @@ import platform
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from pathlib import Path
+from threading import Lock
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / "examples"))
@@ -30,6 +32,8 @@ INPUT = {
 TIME = {"audio/planar-data": "400"}  # its sound is short
 DUMMY_VIDEO = {"misc/clipboard", "demo/woodeneye-008"}
 ARGUMENTS = {"demo/bytepusher": lambda: [bytepusher()]}
+# hxcpp shares a precompiled header between builds here, and must not write it in one while another reads it.
+ONE_BUILD = Lock() if platform.system() != "Darwin" else nullcontext()
 NO_PICTURE = {"camera/list", "dialogs/message-box", "net/echo"}  # these only print
 
 
@@ -64,7 +68,9 @@ def check(job):
         # A process of its own, so that its output goes to a log.
         code = f"import sys; sys.path.insert(0, {str(run.EXAMPLES)!r}); import run; from pathlib import Path; " \
                f"run.build({name!r}, {target!r}, Path({str(out)!r}), {extra!r})"
-        if script([sys.executable, "-c", code], log=folder / f"{kind}.log"):
+        with ONE_BUILD if target == "cpp" else nullcontext():
+            failed = script([sys.executable, "-c", code], log=folder / f"{kind}.log")
+        if failed:
             return name, target, f"does not compile, see {folder}/{kind}.log"
         results.append(out)
     if compile_only:
