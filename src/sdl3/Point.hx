@@ -6,7 +6,7 @@ class Point extends sdl3.Mem {
 	public static inline final SIZE = 8;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 8);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):Point return view(new Point(0), index * SIZE);

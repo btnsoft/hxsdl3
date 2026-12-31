@@ -37,8 +37,9 @@ class Mem {
 		Memory.free(mem.ptr);
 	#end
 
-	/** Points `target` at memory owned by someone else. **/
-	public static function wrap<M:Mem>(target:M, address:Ptr):M {
+	/** Points `target` at memory owned by someone else. `null` stays `null`. **/
+	public static function wrap<M:Mem>(target:M, address:Ptr):Null<M> {
+		if (address == null) return null;
 		target.ptr = address;
 		return target;
 	}
@@ -96,6 +97,8 @@ class Mem {
 	public inline function setBool(at:Int, v:Bool):Void Memory.setU8(ptr, at, v ? 1 : 0);
 	public inline function getI64(at:Int):Int64 return Int64.make(getI32(at + 4), getI32(at));
 	public inline function setI64(at:Int, v:Int64):Void { setI32(at, v.low); setI32(at + 4, v.high); }
+	public inline function getSize(at:Int):Int64 return Memory.getSize(ptr, at);
+	public inline function setSize(at:Int, v:Int64):Void Memory.setSize(ptr, at, v);
 	public inline function getPtr(at:Int):Ptr return Memory.getPtr(ptr, at);
 	public inline function setPtr(at:Int, v:Ptr):Void Memory.setPtr(ptr, at, v);
 
@@ -112,6 +115,41 @@ class Mem {
 
 	public function getString(at:Int):Null<String>
 		return Convert.fromUtf8(getPtr(at));
+
+	// ---- structs of callbacks that SDL calls, such as IOStreamInterface ----
+
+	var _closures:Array<Dynamic>;
+	var _final:Int = 0;
+	var _userdata:Int = -1;
+	var _slot:Ptr;
+
+	/** `final_` has a bit for the closure that SDL calls last. `userdata` is that field's offset, or -1. **/
+	function interfaceCallbacks(count:Int, final_:Int, userdata:Int):Void {
+		_closures = [for (_ in 0...count) null];
+		_final = final_;
+		_userdata = userdata;
+	}
+
+	function closure(index:Int, f:Dynamic):Void {
+		_closures[index] = f;
+		if (_slot != null) Memory.slotSet(_slot, index, f);
+	}
+
+	/** Gives SDL its own hold on the closures, for as long as it uses them. Without a closure that SDL calls last,
+		nobody can tell when that ends (a TextEngine is used by all its texts), so the struct then stays forever. **/
+	@:allow(sdl3) function open():Ptr {
+		if (_closures == null) return null; // SDL's own struct
+		if (_final == 0 && _slot != null) return _slot;
+		final count = _closures.length;
+		final slot = Memory.slotCreate(count + 1, _final, false);
+		for (i in 0...count) Memory.slotSet(slot, i, _closures[i]);
+		if (_final == 0) {
+			Memory.slotSet(slot, count, this);
+			_slot = slot;
+		}
+		if (_userdata >= 0) setPtr(_userdata, slot);
+		return slot;
+	}
 
 	/** Stores a pointer to a UTF-8 copy of `v`. **/
 	public function setString(at:Int, v:Null<String>):Void

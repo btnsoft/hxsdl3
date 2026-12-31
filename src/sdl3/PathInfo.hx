@@ -3,27 +3,28 @@ package sdl3;
 
 /** Information about a path on the filesystem. **/
 class PathInfo extends sdl3.Mem {
-	public static inline final SIZE = 40;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(40, 40, 36);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(40, 40, 36));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):PathInfo return view(new PathInfo(0), index * SIZE);
 
-	public var type(get, set):PathType;
-	inline function get_type():PathType return getI32(0);
-	inline function set_type(v:PathType):PathType { setI32(0, v); return v; }
+	public var type(get, set):sdl3.PathType;
+	inline function get_type():sdl3.PathType return getI32(0);
+	inline function set_type(v:sdl3.PathType):sdl3.PathType { setI32(0, v); return v; }
 	public var size(get, set):haxe.Int64;
-	inline function get_size():haxe.Int64 return getI64(8);
-	inline function set_size(v:haxe.Int64):haxe.Int64 { setI64(8, v); return v; }
-	public var create_time(get, set):Time;
-	inline function get_create_time():Time return getI64(16);
-	inline function set_create_time(v:Time):Time { setI64(16, v); return v; }
-	public var modify_time(get, set):Time;
-	inline function get_modify_time():Time return getI64(24);
-	inline function set_modify_time(v:Time):Time { setI64(24, v); return v; }
-	public var access_time(get, set):Time;
-	inline function get_access_time():Time return getI64(32);
-	inline function set_access_time(v:Time):Time { setI64(32, v); return v; }
+	inline function get_size():haxe.Int64 return getI64(sdl3._native.Memory.pick(8, 8, 4));
+	inline function set_size(v:haxe.Int64):haxe.Int64 { setI64(sdl3._native.Memory.pick(8, 8, 4), v); return v; }
+	public var create_time(get, set):sdl3.Time;
+	inline function get_create_time():sdl3.Time return getI64(sdl3._native.Memory.pick(16, 16, 12));
+	inline function set_create_time(v:sdl3.Time):sdl3.Time { setI64(sdl3._native.Memory.pick(16, 16, 12), v); return v; }
+	public var modify_time(get, set):sdl3.Time;
+	inline function get_modify_time():sdl3.Time return getI64(sdl3._native.Memory.pick(24, 24, 20));
+	inline function set_modify_time(v:sdl3.Time):sdl3.Time { setI64(sdl3._native.Memory.pick(24, 24, 20), v); return v; }
+	public var access_time(get, set):sdl3.Time;
+	inline function get_access_time():sdl3.Time return getI64(sdl3._native.Memory.pick(32, 32, 28));
+	inline function set_access_time(v:sdl3.Time):sdl3.Time { setI64(sdl3._native.Memory.pick(32, 32, 28), v); return v; }
 }

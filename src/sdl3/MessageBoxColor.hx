@@ -6,7 +6,7 @@ class MessageBoxColor extends sdl3.Mem {
 	public static inline final SIZE = 3;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 3);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):MessageBoxColor return view(new MessageBoxColor(0), index * SIZE);

@@ -3,33 +3,34 @@ package sdl3;
 
 /** Keyboard IME candidates event structure (event.edit_candidates.*) **/
 class TextEditingCandidatesEvent extends sdl3.Mem {
-	public static inline final SIZE = 48;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(48, 40, 36);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(48, 40, 36));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):TextEditingCandidatesEvent return view(new TextEditingCandidatesEvent(0), index * SIZE);
 
-	public var type(get, set):EventType;
-	inline function get_type():EventType return getI32(0);
-	inline function set_type(v:EventType):EventType { setI32(0, v); return v; }
+	public var type(get, set):sdl3.EventType;
+	inline function get_type():sdl3.EventType return getI32(0);
+	inline function set_type(v:sdl3.EventType):sdl3.EventType { setI32(0, v); return v; }
 	public var timestamp(get, set):haxe.Int64;
 	inline function get_timestamp():haxe.Int64 return getI64(8);
 	inline function set_timestamp(v:haxe.Int64):haxe.Int64 { setI64(8, v); return v; }
-	public var windowID(get, set):WindowID;
-	inline function get_windowID():WindowID return getI32(16);
-	inline function set_windowID(v:WindowID):WindowID { setI32(16, v); return v; }
+	public var windowID(get, set):sdl3.WindowID;
+	inline function get_windowID():sdl3.WindowID return getI32(16);
+	inline function set_windowID(v:sdl3.WindowID):sdl3.WindowID { setI32(16, v); return v; }
 	public var candidates(get, set):Null<sdl3.PtrRef>;
-	inline function get_candidates():Null<sdl3.PtrRef> { final address = getPtr(24); return address == null ? null : sdl3.Mem.wrap(new sdl3.PtrRef(0), address); }
-	inline function set_candidates(v:Null<sdl3.PtrRef>):Null<sdl3.PtrRef> { setMem(24, v); return v; }
+	inline function get_candidates():Null<sdl3.PtrRef> return sdl3.Mem.wrap(new sdl3.PtrRef(0), getPtr(sdl3._native.Memory.pick(24, 20, 20)));
+	inline function set_candidates(v:Null<sdl3.PtrRef>):Null<sdl3.PtrRef> { setMem(sdl3._native.Memory.pick(24, 20, 20), v); return v; }
 	public var num_candidates(get, set):Int;
-	inline function get_num_candidates():Int return getI32(32);
-	inline function set_num_candidates(v:Int):Int { setI32(32, v); return v; }
+	inline function get_num_candidates():Int return getI32(sdl3._native.Memory.pick(32, 24, 24));
+	inline function set_num_candidates(v:Int):Int { setI32(sdl3._native.Memory.pick(32, 24, 24), v); return v; }
 	public var selected_candidate(get, set):Int;
-	inline function get_selected_candidate():Int return getI32(36);
-	inline function set_selected_candidate(v:Int):Int { setI32(36, v); return v; }
+	inline function get_selected_candidate():Int return getI32(sdl3._native.Memory.pick(36, 28, 28));
+	inline function set_selected_candidate(v:Int):Int { setI32(sdl3._native.Memory.pick(36, 28, 28), v); return v; }
 	public var horizontal(get, set):Bool;
-	inline function get_horizontal():Bool return getBool(40);
-	inline function set_horizontal(v:Bool):Bool { setBool(40, v); return v; }
+	inline function get_horizontal():Bool return getBool(sdl3._native.Memory.pick(40, 32, 32));
+	inline function set_horizontal(v:Bool):Bool { setBool(sdl3._native.Memory.pick(40, 32, 32), v); return v; }
 }

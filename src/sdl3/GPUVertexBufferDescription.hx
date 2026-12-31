@@ -6,7 +6,7 @@ class GPUVertexBufferDescription extends sdl3.Mem {
 	public static inline final SIZE = 16;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 16);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUVertexBufferDescription return view(new GPUVertexBufferDescription(0), index * SIZE);
@@ -17,9 +17,9 @@ class GPUVertexBufferDescription extends sdl3.Mem {
 	public var pitch(get, set):Int;
 	inline function get_pitch():Int return getI32(4);
 	inline function set_pitch(v:Int):Int { setI32(4, v); return v; }
-	public var input_rate(get, set):GPUVertexInputRate;
-	inline function get_input_rate():GPUVertexInputRate return getI32(8);
-	inline function set_input_rate(v:GPUVertexInputRate):GPUVertexInputRate { setI32(8, v); return v; }
+	public var input_rate(get, set):sdl3.GPUVertexInputRate;
+	inline function get_input_rate():sdl3.GPUVertexInputRate return getI32(8);
+	inline function set_input_rate(v:sdl3.GPUVertexInputRate):sdl3.GPUVertexInputRate { setI32(8, v); return v; }
 	public var instance_step_rate(get, set):Int;
 	inline function get_instance_step_rate():Int return getI32(12);
 	inline function set_instance_step_rate(v:Int):Int { setI32(12, v); return v; }

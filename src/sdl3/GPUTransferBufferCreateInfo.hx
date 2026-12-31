@@ -6,18 +6,18 @@ class GPUTransferBufferCreateInfo extends sdl3.Mem {
 	public static inline final SIZE = 12;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 12);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUTransferBufferCreateInfo return view(new GPUTransferBufferCreateInfo(0), index * SIZE);
 
-	public var usage(get, set):GPUTransferBufferUsage;
-	inline function get_usage():GPUTransferBufferUsage return getI32(0);
-	inline function set_usage(v:GPUTransferBufferUsage):GPUTransferBufferUsage { setI32(0, v); return v; }
+	public var usage(get, set):sdl3.GPUTransferBufferUsage;
+	inline function get_usage():sdl3.GPUTransferBufferUsage return getI32(0);
+	inline function set_usage(v:sdl3.GPUTransferBufferUsage):sdl3.GPUTransferBufferUsage { setI32(0, v); return v; }
 	public var size(get, set):Int;
 	inline function get_size():Int return getI32(4);
 	inline function set_size(v:Int):Int { setI32(4, v); return v; }
-	public var props(get, set):PropertiesID;
-	inline function get_props():PropertiesID return getI32(8);
-	inline function set_props(v:PropertiesID):PropertiesID { setI32(8, v); return v; }
+	public var props(get, set):sdl3.PropertiesID;
+	inline function get_props():sdl3.PropertiesID return getI32(8);
+	inline function set_props(v:sdl3.PropertiesID):sdl3.PropertiesID { setI32(8, v); return v; }
 }

@@ -6,14 +6,14 @@ class GPUMultisampleState extends sdl3.Mem {
 	public static inline final SIZE = 12;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * 12);
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUMultisampleState return view(new GPUMultisampleState(0), index * SIZE);
 
-	public var sample_count(get, set):GPUSampleCount;
-	inline function get_sample_count():GPUSampleCount return getI32(0);
-	inline function set_sample_count(v:GPUSampleCount):GPUSampleCount { setI32(0, v); return v; }
+	public var sample_count(get, set):sdl3.GPUSampleCount;
+	inline function get_sample_count():sdl3.GPUSampleCount return getI32(0);
+	inline function set_sample_count(v:sdl3.GPUSampleCount):sdl3.GPUSampleCount { setI32(0, v); return v; }
 	public var sample_mask(get, set):Int;
 	inline function get_sample_mask():Int return getI32(4);
 	inline function set_sample_mask(v:Int):Int { setI32(4, v); return v; }

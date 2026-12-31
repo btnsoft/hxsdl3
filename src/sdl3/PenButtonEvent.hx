@@ -3,29 +3,30 @@ package sdl3;
 
 /** Pressure-sensitive pen button event structure (event.pbutton.*) **/
 class PenButtonEvent extends sdl3.Mem {
-	public static inline final SIZE = 48;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(48, 48, 44);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(48, 48, 44));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):PenButtonEvent return view(new PenButtonEvent(0), index * SIZE);
 
-	public var type(get, set):EventType;
-	inline function get_type():EventType return getI32(0);
-	inline function set_type(v:EventType):EventType { setI32(0, v); return v; }
+	public var type(get, set):sdl3.EventType;
+	inline function get_type():sdl3.EventType return getI32(0);
+	inline function set_type(v:sdl3.EventType):sdl3.EventType { setI32(0, v); return v; }
 	public var timestamp(get, set):haxe.Int64;
 	inline function get_timestamp():haxe.Int64 return getI64(8);
 	inline function set_timestamp(v:haxe.Int64):haxe.Int64 { setI64(8, v); return v; }
-	public var windowID(get, set):WindowID;
-	inline function get_windowID():WindowID return getI32(16);
-	inline function set_windowID(v:WindowID):WindowID { setI32(16, v); return v; }
-	public var which(get, set):PenID;
-	inline function get_which():PenID return getI32(20);
-	inline function set_which(v:PenID):PenID { setI32(20, v); return v; }
-	public var pen_state(get, set):PenInputFlags;
-	inline function get_pen_state():PenInputFlags return getI32(24);
-	inline function set_pen_state(v:PenInputFlags):PenInputFlags { setI32(24, v); return v; }
+	public var windowID(get, set):sdl3.WindowID;
+	inline function get_windowID():sdl3.WindowID return getI32(16);
+	inline function set_windowID(v:sdl3.WindowID):sdl3.WindowID { setI32(16, v); return v; }
+	public var which(get, set):sdl3.PenID;
+	inline function get_which():sdl3.PenID return getI32(20);
+	inline function set_which(v:sdl3.PenID):sdl3.PenID { setI32(20, v); return v; }
+	public var pen_state(get, set):sdl3.PenInputFlags;
+	inline function get_pen_state():sdl3.PenInputFlags return getI32(24);
+	inline function set_pen_state(v:sdl3.PenInputFlags):sdl3.PenInputFlags { setI32(24, v); return v; }
 	public var x(get, set):Float;
 	inline function get_x():Float return getF32(28);
 	inline function set_x(v:Float):Float { setF32(28, v); return v; }
@@ -38,7 +39,7 @@ class PenButtonEvent extends sdl3.Mem {
 	public var down(get, set):Bool;
 	inline function get_down():Bool return getBool(37);
 	inline function set_down(v:Bool):Bool { setBool(37, v); return v; }
-	public var device_type(get, set):PenDeviceType;
-	inline function get_device_type():PenDeviceType return getI32(40);
-	inline function set_device_type(v:PenDeviceType):PenDeviceType { setI32(40, v); return v; }
+	public var device_type(get, set):sdl3.PenDeviceType;
+	inline function get_device_type():sdl3.PenDeviceType return getI32(40);
+	inline function set_device_type(v:sdl3.PenDeviceType):sdl3.PenDeviceType { setI32(40, v); return v; }
 }

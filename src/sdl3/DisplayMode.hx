@@ -3,20 +3,21 @@ package sdl3;
 
 /** The structure that defines a display mode. **/
 class DisplayMode extends sdl3.Mem {
-	public static inline final SIZE = 40;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(40, 36, 36);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(40, 36, 36));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):DisplayMode return view(new DisplayMode(0), index * SIZE);
 
-	public var displayID(get, set):DisplayID;
-	inline function get_displayID():DisplayID return getI32(0);
-	inline function set_displayID(v:DisplayID):DisplayID { setI32(0, v); return v; }
-	public var format(get, set):PixelFormat;
-	inline function get_format():PixelFormat return getI32(4);
-	inline function set_format(v:PixelFormat):PixelFormat { setI32(4, v); return v; }
+	public var displayID(get, set):sdl3.DisplayID;
+	inline function get_displayID():sdl3.DisplayID return getI32(0);
+	inline function set_displayID(v:sdl3.DisplayID):sdl3.DisplayID { setI32(0, v); return v; }
+	public var format(get, set):sdl3.PixelFormat;
+	inline function get_format():sdl3.PixelFormat return getI32(4);
+	inline function set_format(v:sdl3.PixelFormat):sdl3.PixelFormat { setI32(4, v); return v; }
 	public var w(get, set):Int;
 	inline function get_w():Int return getI32(8);
 	inline function set_w(v:Int):Int { setI32(8, v); return v; }
@@ -35,7 +36,7 @@ class DisplayMode extends sdl3.Mem {
 	public var refresh_rate_denominator(get, set):Int;
 	inline function get_refresh_rate_denominator():Int return getI32(28);
 	inline function set_refresh_rate_denominator(v:Int):Int { setI32(28, v); return v; }
-	public var internal(get, set):DisplayModeData;
-	inline function get_internal():DisplayModeData return new DisplayModeData(getPtr(32));
-	inline function set_internal(v:DisplayModeData):DisplayModeData { setPtr(32, v.ptr); return v; }
+	public var internal(get, set):sdl3.DisplayModeData;
+	inline function get_internal():sdl3.DisplayModeData return new sdl3.DisplayModeData(getPtr(32));
+	inline function set_internal(v:sdl3.DisplayModeData):sdl3.DisplayModeData { setPtr(32, v.ptr); return v; }
 }

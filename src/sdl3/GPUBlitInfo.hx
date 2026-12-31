@@ -3,30 +3,31 @@ package sdl3;
 
 /** A structure containing parameters for a blit command. **/
 class GPUBlitInfo extends sdl3.Mem {
-	public static inline final SIZE = 96;
+	public static var SIZE(get, never):Int;
+	static inline function get_SIZE():Int return sdl3._native.Memory.pick(96, 88, 88);
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) super(count * SIZE);
+	public function new(count = 1) super(count * sdl3._native.Memory.pick(96, 88, 88));
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):GPUBlitInfo return view(new GPUBlitInfo(0), index * SIZE);
 
-	public var source(get, never):GPUBlitRegion;
-	inline function get_source():GPUBlitRegion return view(new GPUBlitRegion(0), 0);
-	public var destination(get, never):GPUBlitRegion;
-	inline function get_destination():GPUBlitRegion return view(new GPUBlitRegion(0), 32);
-	public var load_op(get, set):GPULoadOp;
-	inline function get_load_op():GPULoadOp return getI32(64);
-	inline function set_load_op(v:GPULoadOp):GPULoadOp { setI32(64, v); return v; }
-	public var clear_color(get, never):FColor;
-	inline function get_clear_color():FColor return view(new FColor(0), 68);
-	public var flip_mode(get, set):FlipMode;
-	inline function get_flip_mode():FlipMode return getI32(84);
-	inline function set_flip_mode(v:FlipMode):FlipMode { setI32(84, v); return v; }
-	public var filter(get, set):GPUFilter;
-	inline function get_filter():GPUFilter return getI32(88);
-	inline function set_filter(v:GPUFilter):GPUFilter { setI32(88, v); return v; }
+	public var source(get, never):sdl3.GPUBlitRegion;
+	inline function get_source():sdl3.GPUBlitRegion return view(new sdl3.GPUBlitRegion(0), 0);
+	public var destination(get, never):sdl3.GPUBlitRegion;
+	inline function get_destination():sdl3.GPUBlitRegion return view(new sdl3.GPUBlitRegion(0), sdl3._native.Memory.pick(32, 28, 28));
+	public var load_op(get, set):sdl3.GPULoadOp;
+	inline function get_load_op():sdl3.GPULoadOp return getI32(sdl3._native.Memory.pick(64, 56, 56));
+	inline function set_load_op(v:sdl3.GPULoadOp):sdl3.GPULoadOp { setI32(sdl3._native.Memory.pick(64, 56, 56), v); return v; }
+	public var clear_color(get, never):sdl3.FColor;
+	inline function get_clear_color():sdl3.FColor return view(new sdl3.FColor(0), sdl3._native.Memory.pick(68, 60, 60));
+	public var flip_mode(get, set):sdl3.FlipMode;
+	inline function get_flip_mode():sdl3.FlipMode return getI32(sdl3._native.Memory.pick(84, 76, 76));
+	inline function set_flip_mode(v:sdl3.FlipMode):sdl3.FlipMode { setI32(sdl3._native.Memory.pick(84, 76, 76), v); return v; }
+	public var filter(get, set):sdl3.GPUFilter;
+	inline function get_filter():sdl3.GPUFilter return getI32(sdl3._native.Memory.pick(88, 80, 80));
+	inline function set_filter(v:sdl3.GPUFilter):sdl3.GPUFilter { setI32(sdl3._native.Memory.pick(88, 80, 80), v); return v; }
 	public var cycle(get, set):Bool;
-	inline function get_cycle():Bool return getBool(92);
-	inline function set_cycle(v:Bool):Bool { setBool(92, v); return v; }
+	inline function get_cycle():Bool return getBool(sdl3._native.Memory.pick(92, 84, 84));
+	inline function set_cycle(v:Bool):Bool { setBool(sdl3._native.Memory.pick(92, 84, 84), v); return v; }
 }
