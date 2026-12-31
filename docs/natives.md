@@ -21,8 +21,11 @@ Microsoft's shader compiler, so leave it out when you compile your shaders befor
 | `windows-x64` | official | built here | yes |
 | `windows-arm64`, `windows-x86` | official | built here | no |
 | `linux-x64`, `linux-arm64` | built here, glibc 2.28 | built here | yes |
-| `android-*` (4 ABIs) | official, with `SDL3.jar` | built here, no HLSL | no |
+| `android-*` (4 ABIs) | official, with `SDL3.jar` | no | no |
 | `ios`, `tvos` (device and simulator) | official `.xcframework` | no | no |
+
+SDL_shadercross is a development tool for desktop systems: compile your shaders there, and ship the result with the
+mobile app.
 
 "Official" files are the ones from the libsdl-org releases. On macOS their frameworks are turned into plain
 `.dylib` files, which find each other next to a program, and are signed again (ad hoc, as the originals).
@@ -74,7 +77,7 @@ The Windows files and the other Android files are the original ones.
 | SDL_ttf on Linux, Android 64-bit | `SDLTTF_VENDORED=ON`, `SDLTTF_STRICT=ON`; Android: `-z max-page-size=16384`, C++ runtime linked in | as above |
 | SDL_mixer on Linux | `SDLMIXER_VENDORED=ON`, `SDLMIXER_STRICT=ON`, `SDLMIXER_FLAC_LIBFLAC=OFF`, `SDLMIXER_MP3_MPG123=OFF`, `SDLMIXER_VORBIS_VORBISFILE=OFF` | the decoders inside SDL_mixer read these formats, as in the official Windows files |
 | SDL_net on Linux | none | |
-| SDL_shadercross | `SDLSHADERCROSS_STATIC=OFF`, `SDLSHADERCROSS_CLI=OFF`; `SDLSHADERCROSS_VENDORED=ON` except on Windows; Android: `SDLSHADERCROSS_DXC=OFF`, 16 KB pages | only the shared library is used; DXC does not support Android |
+| SDL_shadercross | `SDLSHADERCROSS_STATIC=OFF`, `SDLSHADERCROSS_CLI=OFF`; `SDLSHADERCROSS_VENDORED=ON` except on Windows | only the shared library is used |
 | SPIRV-Cross | shared; Windows: C++ runtime linked in | no Visual C++ redistributable needed |
 | DXC on macOS and Linux | the options that SDL_shadercross sets | |
 | DXC on Windows | not built: Microsoft's release 1.9.2602, the one that SDL_shadercross pins | |

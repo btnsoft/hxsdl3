@@ -15,16 +15,16 @@ PACKS = os.path.join(ROOT, "build", "packs")
 MANIFEST = os.path.join(ROOT, "native", "packs.json")
 
 HDLL = ["macos", "linux-x64", "linux-arm64", "windows-x64"]
-NO_SHADERCROSS = ["ios", "tvos"]
-PLATFORMS = HDLL + ["windows-arm64", "windows-x86", "android-arm64-v8a", "android-armeabi-v7a", "android-x86",
-	"android-x86_64"] + NO_SHADERCROSS
+MOBILE = ["android-arm64-v8a", "android-armeabi-v7a", "android-x86", "android-x86_64", "ios", "tvos"]
+PLATFORMS = HDLL + ["windows-arm64", "windows-x86"] + MOBILE
 
 
 def expected(platform):
-	"""What a pack must contain. The HashLink files are the ones that have glue in native/."""
+	"""What a pack must contain. SDL_shadercross is a development tool and not made for mobile systems. The
+	HashLink files are the ones that have glue in native/."""
 	system = platform.split("-")[0]
 	pattern = {"windows": "{}.dll", "macos": "lib{}.dylib", "linux": "lib{}.so.0", "android": "lib{}.so"}.get(system, "{}.xcframework")
-	names = ["SDL3", "SDL3_image", "SDL3_ttf", "SDL3_mixer", "SDL3_net"] + ([] if platform in NO_SHADERCROSS else ["SDL3_shadercross"])
+	names = ["SDL3", "SDL3_image", "SDL3_ttf", "SDL3_mixer", "SDL3_net"] + ([] if platform in MOBILE else ["SDL3_shadercross"])
 	files = [pattern.format(name) for name in names]
 	if platform in HDLL:
 		files += [f[:-len("_hl.c")] + ".hdll" for f in sorted(os.listdir(os.path.join(ROOT, "native"))) if f.endswith("_hl.c")]

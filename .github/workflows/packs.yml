@@ -51,6 +51,9 @@ jobs:
           echo "$HXCPP_SHA256  hxcpp.zip" | shasum -a 256 -c -
           haxelib newrepo && haxelib install hxcpp.zip --quiet && haxelib dev hxsdl3 .
           python3 tests/run.py
+      - run: python3 tests/examples/check.py
+        env:
+          HXCPP_CACHE_MB: 0 # parallel builds would delete each other's cache folders
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: apple
@@ -151,7 +154,6 @@ jobs:
           platforms="android-arm64-v8a android-armeabi-v7a android-x86 android-x86_64"
           python3 tools/natives.py $platforms
           tools/android_ttf.sh
-          for platform in $platforms; do tools/shadercross.sh "$platform"; done
           python3 tools/pack.py $platforms
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

@@ -2,8 +2,7 @@
 # Builds SDL_shadercross, which has no releases, with SPIRV-Cross and DXC as shared libraries.
 #   tools/shadercross.sh <platform>
 # macos: on a Mac. windows-x64, windows-arm64, windows-x86: in Git Bash with the Visual C++ environment of that
-# target. linux-*: inside the container, see tools/linux. android-*: anywhere with ANDROID_NDK_ROOT set, without DXC,
-# so there is no HLSL input. Not for ios and tvos.
+# target. linux-*: inside the container, see tools/linux. It is a development tool, so there is none for mobile systems.
 # SDL3 has to be in native/lib/<platform> already. Needs CMake, Ninja, Python 3 and git.
 set -e
 cd "$(dirname "$0")/.."
@@ -85,21 +84,10 @@ windows-*)
 		"$dxc/bin/$arch/dxcompiler.dll" "$dxc/bin/$arch/dxil.dll" "$out/"
 	cp "$dxc/LICENSE-MS.txt" "$out/licenses/SDL3_shadercross.dxil.txt"
 	;;
-android-*)
-	shadercross -DSDLSHADERCROSS_VENDORED=ON -DSDLSHADERCROSS_DXC=OFF -DANDROID_ABI="${platform#android-}" \
-		-DCMAKE_TOOLCHAIN_FILE="${ANDROID_NDK_ROOT:?}/build/cmake/android.toolchain.cmake" -DANDROID_PLATFORM=android-21 \
-		-DANDROID_STL=c++_static "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-z,max-page-size=16384 -s"
-	cmake --build "$build" --target SDL3_shadercross-shared
-	for name in SDL3_shadercross spirv-cross-c-shared; do
-		cp "$(find "$build" -name "lib$name.so" | head -1)" "$out/"
-	done
-	;;
 *) echo "SDL_shadercross is not built for $platform" >&2; exit 1 ;;
 esac
 
 license SDL3_shadercross LICENSE.txt
 license SDL3_shadercross.spirv-cross external/SPIRV-Cross/LICENSE
-case $platform in android-*) ;; *)
-	license SDL3_shadercross.dxc external/DirectXShaderCompiler/LICENSE.TXT
-	license SDL3_shadercross.dxc-third-party external/DirectXShaderCompiler/ThirdPartyNotices.txt ;;
-esac
+license SDL3_shadercross.dxc external/DirectXShaderCompiler/LICENSE.TXT
+license SDL3_shadercross.dxc-third-party external/DirectXShaderCompiler/ThirdPartyNotices.txt

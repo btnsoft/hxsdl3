@@ -98,6 +98,16 @@ SDL, HashLink and hxcpp are used as they are published. This is everything that 
   Windows would load first. The `.hdll` files load the SDL libraries next to them instead.
 - **SDL_ttf on 64-bit Android** (`tools/android_ttf.sh`). The official library is not aligned for devices with 16 KB
   memory pages, so it is built again from the same source with that alignment.
+- **The SDL libraries for macOS** (`tools/natives.py`). The official frameworks become plain `.dylib` files: other install
+  names and search path, and a new ad hoc signature.
+- **The SDL libraries for iOS and tvOS** (`tools/natives.py`). The official `.xcframework` files without debug symbols and
+  without the slices of the other systems.
+- **The SDL libraries for Linux** (`tools/linux`). Built here, because there are no official ones: without sndio, and with
+  `--undefined-version`, because libtiff's symbol list does not suit the linker lld.
+- **SDL_shadercross** (`tools/shadercross.sh`). Built here, because it has no releases. On Windows it comes with Microsoft's
+  own DXC.
+- No source file of an SDL library is changed. [`docs/natives.md`](docs/natives.md#changes-to-the-libraries) has every build
+  option that differs from the defaults.
 - **Functions that differ from C** (`native/hxsdl3_shims.h`):
   - The functions with a format and `...` (`Log`, `SetError`, `IOprintf`, ...) take one finished string.
   - `SetLogOutputFunction(null)` brings back the default output. In C it turns logging off.
