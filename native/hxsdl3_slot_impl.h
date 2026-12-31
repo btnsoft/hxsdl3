@@ -1,6 +1,7 @@
 /* Creation and release of slots. Included once, by the glue of the core library, which defines
    HXSDL_ROOT(pointer to closure) and HXSDL_UNROOT(pointer to closure). */
 static SDL_SpinLock hxsdl_slot_lock;
+static SDL_AtomicInt hxsdl_slots_alive; /* created and not released: for the tests */
 /* a queue, the oldest first, so that only slots that can go are looked at */
 static hxsdl_slot *hxsdl_released_first, *hxsdl_released_last;
 
@@ -39,6 +40,7 @@ static void hxsdl_slot_release(hxsdl_slot *slot)
 		HXSDL_UNROOT(&slot->closures[i]);
 		slot->closures[i] = NULL;
 	}
+	SDL_AddAtomicInt(&hxsdl_slots_alive, -1);
 	hxsdl_slot_retire(slot);
 }
 
@@ -52,5 +54,6 @@ static hxsdl_slot *hxsdl_slot_create(int count, int final, bool until_zero)
 	slot->until_zero = until_zero;
 	slot->release = hxsdl_slot_release;
 	for (i = 0; i < count; i++) HXSDL_ROOT(&slot->closures[i]);
+	SDL_AddAtomicInt(&hxsdl_slots_alive, 1);
 	return slot;
 }

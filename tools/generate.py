@@ -109,9 +109,18 @@ NOTES = {"SDL_SetLogOutputFunction": "`null` brings back the default output."}
 # These callbacks come last and end the life of all closures of the call or interface.
 FINAL_CALLBACKS = {("SDL_SetClipboardData", "cleanup"), ("SDL_IOStreamInterface", "close"),
                    ("SDL_StorageInterface", "close"), ("SDL_VirtualJoystickDesc", "Cleanup")}
+# What SDL destroys the object with, when that is destroyed first.
+OWNERS = {
+    "SDL_SetTrayEntryCallback": "sdl3._native.Callbacks.tray(entry)",
+    "MIX_SetTrackStoppedCallback": "GetTrackMixer(track).ptr", "MIX_SetTrackRawCallback": "GetTrackMixer(track).ptr",
+    "MIX_SetTrackCookedCallback": "GetTrackMixer(track).ptr", "MIX_SetGroupPostMixCallback": "GetGroupMixer(group).ptr",
+}
+OWNERS_END = {"SDL_DestroyTray", "MIX_DestroyMixer"}
+# These may end subsystems of SDL.
+ENDINGS = {"SDL_Quit", "SDL_QuitSubSystem", "SDL_EnterAppMainCallbacks", "MIX_Quit", "MIX_DestroyMixer"}
 # Destroying the object drops its closures.
 DESTROYS = {
-    "SDL_DestroyAudioStream": ["SDL_SetAudioStreamGetCallback", "SDL_SetAudioStreamPutCallback", "SDL_OpenAudioDeviceStream"],
+    "SDL_DestroyAudioStream": ["SDL_SetAudioStreamGetCallback", "SDL_SetAudioStreamPutCallback"],
     "SDL_CloseAudioDevice": ["SDL_SetAudioPostmixCallback"], "SDL_DestroyWindow": ["SDL_SetWindowHitTest"],
     "SDL_RemoveTrayEntry": ["SDL_SetTrayEntryCallback"],
     "MIX_DestroyTrack": ["MIX_SetTrackStoppedCallback", "MIX_SetTrackRawCallback", "MIX_SetTrackCookedCallback"],
@@ -602,8 +611,10 @@ class Generator:
             return "Null<sdl3.Data>" if not returned else "Null<sdl3.Mem>"
         return f"Null<{t.haxe}>" if t.kind in ("structptr", "ref") else t.haxe
 
-    def callback(self, lib, tag, index, signature, condition=None):
-        """Emits the C trampoline. Returns the Haxe type and a function that wraps a closure expression."""
+    def callback(self, lib, tag, index, signature, condition=None, last=False):
+        """Emits the C trampoline. Returns the Haxe type and a function that wraps a closure expression.
+
+        SDL calls the `last` one even if the program gave no closure for it, and that is a success."""
         ret_type, params = signature
         ret = self.api.resolve(ret_type)
         # A callback that is handed on to a callback stays an address.
@@ -637,6 +648,8 @@ class Generator:
         bound = f"(({abi[0]} (*)(void *{', ' + types_c if types_c else ''}))c->fun)(c->value{''.join(', ' + a for a in args_c)})"
         store = "" if ret.kind == "void" else "result = "
         result = "" if ret.kind == "void" else f"\tvolatile {abi[0]} result = 0;\n" if abi[0] != "void *" else "\tvoid *volatile result = NULL;\n"
+        if last and abi[0] == "bool":
+            result = result.replace("= 0;", f"= !hxsdl_has({source}, {index});")
         finish = "0" if ret.kind != "scalar" else "result == 0"
         back = "" if ret.kind == "void" else f"\treturn ({c_ret})result;\n"
         out.callbacks_hl.append(
@@ -744,8 +757,7 @@ class Generator:
             raise SystemExit(f"{name}: {reason}")
 
         memory = [k for k in keep if not k.endswith("Utf8")]
-        key = lambda n: '"%s:" + sdl3._native.Callbacks.id(%s)' % (n, "null" if len(policy) < 2 else
-                                                                   "result.ptr" if policy[1] == "result" else self.key(params, policy[1]))
+        object_of = lambda: "null" if len(policy) < 2 else "result.ptr" if policy[1] == "result" else self.key(params, policy[1])
         if slots:
             natives.append((ABI_PTR, "slot", ABI_PTR[2]))
             call.append("slot")
@@ -765,6 +777,8 @@ class Generator:
                     closures[0] = f"{closures[0][:a]}timer.next({closures[0][a:b]}){closures[0][b:]}"
                     before.append(f"final timer = new sdl3._native.Callbacks.Timer(); final slot = timer.start({closures[0]});")
                 else:
+                    if name == "SDL_AddHintCallback":
+                        before.append("RemoveHintCallback(name, callback);")  # as SDL does with the same function
                     before.append(f"final slot = sdl3._native.Callbacks.slot([{', '.join(closures)}], {once});")
                 if policy[0] in ("sync", "main"):
                     after.append("sdl3._native.Callbacks.release(slot);")
@@ -773,16 +787,23 @@ class Generator:
                     if not any(w[2] for w in wraps):
                         # After a failure SDL still uses the previous closure.
                         ok = {"handle": "result.ptr != null"}.get(ret.kind, "result" if ret.scalar == "bool" else None)
-                        replace = f"sdl3._native.Callbacks.replace({key(name)}, slot);"
+                        registered = f'"{name}"'
+                        if name == "SDL_OpenAudioDeviceStream":
+                            # It sets one of these two for the program.
+                            registered = 'IsAudioDevicePlayback(GetAudioStreamDevice(result)) ? "SDL_SetAudioStreamGetCallback" : ' \
+                                         '"SDL_SetAudioStreamPutCallback"'
+                        owner = f", {OWNERS[name]}" if name in OWNERS else ""
+                        replace = f"sdl3._native.Callbacks.replace({registered}, {object_of()}, slot{owner});"
                         after.append(f"if ({ok}) {replace} else sdl3._native.Callbacks.release(slot);" if ok else replace)
                 elif policy[0] == "watch":
-                    after.append(f"sdl3._native.Callbacks.watch({self.watch_key(name, params, policy[1:])}, {wraps[0][0]}, slot);")
+                    before.append(f"sdl3._native.Callbacks.watch({self.watch_key(name, params, policy[1:])}, {wraps[0][0]}, slot);")
+                    after.append("if (!result) sdl3._native.Callbacks.forget(slot);")
                 elif policy[0] == "timer":
                     after.append("timer.started(result);")
         elif interface:
             safe, struct = interface
             userdata = "userdata" in [c.get("name") for c in api.records[struct]["inner"]]
-            before.append(f"final slot = {safe} == null ? null : {safe}.open();")
+            before.append(f"final slot = {safe} == null ? null : {safe}.open({self.interface(struct)});")
             if "slot" in c_args:
                 natives.append((ABI_PTR, "slot", ABI_PTR[2]))
                 call.append("slot")
@@ -790,14 +811,23 @@ class Generator:
                 raise SystemExit(f"{name}: no place for the interface's userdata")
         if (slots and policy[0] == "once") or (interface and interface[1] in {n for n, _ in FINAL_CALLBACKS}):
             # Nothing will be called after a failure. Releasing twice is harmless.
-            failed = {"scalar": "!result" if ret.scalar == "bool" else None, "handle": "result.ptr == null"}.get(ret.kind)
+            failed = {"scalar": "!result" if ret.scalar == "bool" else "(result : Int) == 0" if interface else None, "handle": "result.ptr == null"}.get(ret.kind)
             if failed:
                 after.append(f"if ({failed}) sdl3._native.Callbacks.release(slot);")
         if name == "SDL_RemoveTimer":
             after.append("if (result) sdl3._native.Callbacks.Timer.removed(id);")
         if name in DESTROYS:
             for owner in DESTROYS[name]:
-                after.append(f'sdl3._native.Callbacks.replace("{owner}:" + sdl3._native.Callbacks.id({self.key(params, params[0].name)}), null);')
+                after.append(f'sdl3._native.Callbacks.replace("{owner}", {self.key(params, params[0].name)}, null);')
+        if name in OWNERS_END:
+            after.append(f"sdl3._native.Callbacks.destroyed({self.key(params, params[0].name)});")
+        if name == "MIX_Quit":
+            # It counts, and only the last one destroys the mixers.
+            after.append('final error = sdl3.SDL.GetError(); if (GetNumAudioDecoders() < 0) sdl3._native.Callbacks.dropAll("MIX_"); '
+                         "sdl3.SDL.SetError(error);")
+        if name in ENDINGS:
+            before.append("final ending = new sdl3._native.Ending();")
+            after.append(f"ending.done({'true' if name in ('SDL_Quit', 'SDL_EnterAppMainCallbacks') else ''});")
 
         c_call = f"{'hxshim_' if header == 'hxsdl3_shims.h' or 'hxshim_' + name in api.header_of else ''}{name}({', '.join(c_args)})"
         if ret.kind == "struct":
@@ -858,6 +888,13 @@ class Generator:
         safe = haxe_name(p.name)
         return f"{safe}.ptr" if self.api.resolve(p.type).kind == "handle" else f"sdl3._native.Callbacks.number({safe})"
 
+    def interface(self, name):
+        """The arguments of Mem.open: how many callbacks, which one SDL calls last, and where the userdata is."""
+        callbacks = self.api.struct_callbacks(name)
+        layout = self.layout.of(name)
+        final = sum(1 << i for i, c in enumerate(callbacks) if (name, c) in FINAL_CALLBACKS)
+        return f"{len(callbacks)}, {final}, {layout.get('userdata', -1)}"
+
     def watch_key(self, name, params, extra):
         return f'"{name}"' + "".join(f' + ":" + {haxe_name(e)}' for e in extra)
 
@@ -887,7 +924,6 @@ class Generator:
         size = layout[""]
         out.asserts.append(f'HXSDL_ASSERT(sizeof({name}) == {size}, "{name}");')
         callbacks, lines, has_version, simple = api.struct_callbacks(name), [], False, []
-        final = sum(1 << i for i, c in enumerate(callbacks) if (name, c) in FINAL_CALLBACKS)
         for path, ctype, count in self.fields(api.records[name]):
             offset = layout[path]
             field = path.replace(".", "_")
@@ -896,14 +932,14 @@ class Generator:
             has_version = has_version or field == "version"
             if path in callbacks:
                 index = list(callbacks).index(path)
-                haxe_type, wrap = self.callback(lib, f"{cls}_{field}", index, callbacks[path])
+                haxe_type, wrap = self.callback(lib, f"{cls}_{field}", index, callbacks[path], last=(name, path) in FINAL_CALLBACKS)
                 self.native(lib, f"{cls}_{field}", ("void", "_VOID", "Void"), [(ABI_PTR, "self", ABI_PTR[2]), (ABI["bool"], "on", "Bool")],
                             f"(({name} *)self)->{field} = on ? hxsdl_cb_{cls}_{field} : NULL;")
                 lines.append(f"\t/** Write only. Takes effect when the struct is passed to SDL. **/\n"
                              f"\tpublic var {safe}(never, set):Null<{haxe_type}>;\n"
                              f"\tfunction set_{safe}(v:Null<{haxe_type}>):Null<{haxe_type}> {{ "
                              f"{self.native_class(lib)}.{cls}_{field}(ptr, {'true' if (name, path) in FINAL_CALLBACKS else 'v != null'}); "
-                             f"closure({index}, v == null ? null : {wrap('v')}); return v; }}")
+                             f"closure({len(callbacks)}, {index}, v == null ? null : {wrap('v')}); return v; }}")
                 continue
             if "wchar_t" in ctype:
                 lines.append(f"\tpublic var {safe}(get, never):Null<String>;\n"
@@ -937,9 +973,11 @@ class Generator:
                 lines.append(f"\tinline function set_{safe}(v:{shown}):{shown} {{ setMem({offset}, v); return v; }}")
         start = f"super(count * {size});"
         if callbacks:
-            userdata = next((layout["userdata"] for p, _, _ in self.fields(api.records[name]) if p == "userdata"), "-1")
-            start = f"{{ {start} if (count > 0) {{ interfaceCallbacks({len(callbacks)}, {final}, {userdata});" \
-                    f"{' version = SIZE;' if has_version else ''} }} }}"
+            each = [f"setI32(i * SIZE + {layout['version']}, SIZE);"] if has_version else []
+            # SDL always tells us about the end, so that the closures can go.
+            each += [f"{self.native_class(lib)}.{cls}_{c}(sdl3._native.Memory.add(ptr, i * SIZE), true);"
+                     for c in callbacks if (name, c) in FINAL_CALLBACKS]
+            start = f"{{ {start} for (i in 0...count) {{ {' '.join(each)} }} }}"
         if 1 < len(simple) <= 6 and len(simple) == len(list(self.fields(api.records[name]))):
             args, sets = ", ".join(f"{n}:{t}" for n, t in simple), " ".join(f"out.{n} = {n};" for n, _ in simple)
             lines.append(f"\n\t/** A new struct with these values. **/\n\tpublic static function of({args}):{cls} {{ "

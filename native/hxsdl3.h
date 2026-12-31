@@ -25,6 +25,7 @@ inline bool operator==(const ::cpp::Pointer<hxsdl_opaque> &a, const ::cpp::Point
 extern "C" void *hxsdl3_slot_create(int count, int final, bool until_zero);
 void hxsdl3_slot_set(void *slot, int index, ::Dynamic closure);
 extern "C" void hxsdl3_slot_release(void *slot);
+extern "C" int hxsdl3_slots_alive();
 
 static inline void *hxsdl_mem_alloc(int size) { return calloc(1, (size_t)size); }
 static inline void hxsdl_mem_free(void *p) { free(p); }

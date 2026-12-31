@@ -288,14 +288,14 @@ static bool SDLCALL hxsdl_cb_IOStreamInterface_flush(void *userdata, SDL_IOStatu
 	return (bool)result;
 }
 static bool SDLCALL hxsdl_cb_IOStreamInterface_close(void *userdata) {
-	bool result = 0;
+	bool result = !hxsdl_has((hxsdl_slot *)userdata, 5);
 	HXSDL_ENTER((hxsdl_slot *)userdata, 5)
 	::Dynamic value = c(); result = value->__ToInt() != 0;
 	HXSDL_LEAVE(result == 0)
 	return (bool)result;
 }
 static bool SDLCALL hxsdl_cb_StorageInterface_close(void *userdata) {
-	bool result = 0;
+	bool result = !hxsdl_has((hxsdl_slot *)userdata, 0);
 	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
 	::Dynamic value = c(); result = value->__ToInt() != 0;
 	HXSDL_LEAVE(result == 0)

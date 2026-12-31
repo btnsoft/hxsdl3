@@ -6,7 +6,7 @@ class StorageInterface extends sdl3.Mem {
 	public static inline final SIZE = 96;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) { super(count * 96); if (count > 0) { interfaceCallbacks(11, 1, -1); version = SIZE; } }
+	public function new(count = 1) { super(count * 96); for (i in 0...count) { setI32(i * SIZE + 0, SIZE); sdl3._native.Native.StorageInterface_close(sdl3._native.Memory.add(ptr, i * SIZE), true); } }
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):StorageInterface return view(new StorageInterface(0), index * SIZE);
@@ -16,35 +16,35 @@ class StorageInterface extends sdl3.Mem {
 	inline function set_version(v:Int):Int { setI32(0, v); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var close(never, set):Null<() -> Bool>;
-	function set_close(v:Null<() -> Bool>):Null<() -> Bool> { sdl3._native.Native.StorageInterface_close(ptr, true); closure(0, v == null ? null : function():Bool { return v(); }); return v; }
+	function set_close(v:Null<() -> Bool>):Null<() -> Bool> { sdl3._native.Native.StorageInterface_close(ptr, true); closure(11, 0, v == null ? null : function():Bool { return v(); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var ready(never, set):Null<() -> Bool>;
-	function set_ready(v:Null<() -> Bool>):Null<() -> Bool> { sdl3._native.Native.StorageInterface_ready(ptr, v != null); closure(1, v == null ? null : function():Bool { return v(); }); return v; }
+	function set_ready(v:Null<() -> Bool>):Null<() -> Bool> { sdl3._native.Native.StorageInterface_ready(ptr, v != null); closure(11, 1, v == null ? null : function():Bool { return v(); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var enumerate(never, set):Null<(path:Null<String>, callback:Null<sdl3.Mem>, callback_userdata:Null<sdl3.Mem>) -> Bool>;
-	function set_enumerate(v:Null<(path:Null<String>, callback:Null<sdl3.Mem>, callback_userdata:Null<sdl3.Mem>) -> Bool>):Null<(path:Null<String>, callback:Null<sdl3.Mem>, callback_userdata:Null<sdl3.Mem>) -> Bool> { sdl3._native.Native.StorageInterface_enumerate(ptr, v != null); closure(2, v == null ? null : function(p0:sdl3.Ptr, p1:sdl3.Ptr, p2:sdl3.Ptr):Bool { return v(sdl3._native.Convert.fromUtf8(p0), sdl3.Mem.wrap(new sdl3.Mem(0), p1), sdl3.Mem.wrap(new sdl3.Mem(0), p2)); }); return v; }
+	function set_enumerate(v:Null<(path:Null<String>, callback:Null<sdl3.Mem>, callback_userdata:Null<sdl3.Mem>) -> Bool>):Null<(path:Null<String>, callback:Null<sdl3.Mem>, callback_userdata:Null<sdl3.Mem>) -> Bool> { sdl3._native.Native.StorageInterface_enumerate(ptr, v != null); closure(11, 2, v == null ? null : function(p0:sdl3.Ptr, p1:sdl3.Ptr, p2:sdl3.Ptr):Bool { return v(sdl3._native.Convert.fromUtf8(p0), sdl3.Mem.wrap(new sdl3.Mem(0), p1), sdl3.Mem.wrap(new sdl3.Mem(0), p2)); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var info(never, set):Null<(path:Null<String>, info:Null<sdl3.PathInfo>) -> Bool>;
-	function set_info(v:Null<(path:Null<String>, info:Null<sdl3.PathInfo>) -> Bool>):Null<(path:Null<String>, info:Null<sdl3.PathInfo>) -> Bool> { sdl3._native.Native.StorageInterface_info(ptr, v != null); closure(3, v == null ? null : function(p0:sdl3.Ptr, p1:sdl3.Ptr):Bool { return v(sdl3._native.Convert.fromUtf8(p0), sdl3.Mem.wrap(new sdl3.PathInfo(0), p1)); }); return v; }
+	function set_info(v:Null<(path:Null<String>, info:Null<sdl3.PathInfo>) -> Bool>):Null<(path:Null<String>, info:Null<sdl3.PathInfo>) -> Bool> { sdl3._native.Native.StorageInterface_info(ptr, v != null); closure(11, 3, v == null ? null : function(p0:sdl3.Ptr, p1:sdl3.Ptr):Bool { return v(sdl3._native.Convert.fromUtf8(p0), sdl3.Mem.wrap(new sdl3.PathInfo(0), p1)); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var read_file(never, set):Null<(path:Null<String>, destination:Null<sdl3.Mem>, length:haxe.Int64) -> Bool>;
-	function set_read_file(v:Null<(path:Null<String>, destination:Null<sdl3.Mem>, length:haxe.Int64) -> Bool>):Null<(path:Null<String>, destination:Null<sdl3.Mem>, length:haxe.Int64) -> Bool> { sdl3._native.Native.StorageInterface_read_file(ptr, v != null); closure(4, v == null ? null : function(p0:sdl3.Ptr, p1:sdl3.Ptr, p2:sdl3._native.I64):Bool { return v(sdl3._native.Convert.fromUtf8(p0), sdl3.Mem.wrap(new sdl3.Mem(0), p1), sdl3._native.Convert.fromNative64(p2)); }); return v; }
+	function set_read_file(v:Null<(path:Null<String>, destination:Null<sdl3.Mem>, length:haxe.Int64) -> Bool>):Null<(path:Null<String>, destination:Null<sdl3.Mem>, length:haxe.Int64) -> Bool> { sdl3._native.Native.StorageInterface_read_file(ptr, v != null); closure(11, 4, v == null ? null : function(p0:sdl3.Ptr, p1:sdl3.Ptr, p2:sdl3._native.I64):Bool { return v(sdl3._native.Convert.fromUtf8(p0), sdl3.Mem.wrap(new sdl3.Mem(0), p1), sdl3._native.Convert.fromNative64(p2)); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var write_file(never, set):Null<(path:Null<String>, source:Null<sdl3.Mem>, length:haxe.Int64) -> Bool>;
-	function set_write_file(v:Null<(path:Null<String>, source:Null<sdl3.Mem>, length:haxe.Int64) -> Bool>):Null<(path:Null<String>, source:Null<sdl3.Mem>, length:haxe.Int64) -> Bool> { sdl3._native.Native.StorageInterface_write_file(ptr, v != null); closure(5, v == null ? null : function(p0:sdl3.Ptr, p1:sdl3.Ptr, p2:sdl3._native.I64):Bool { return v(sdl3._native.Convert.fromUtf8(p0), sdl3.Mem.wrap(new sdl3.Mem(0), p1), sdl3._native.Convert.fromNative64(p2)); }); return v; }
+	function set_write_file(v:Null<(path:Null<String>, source:Null<sdl3.Mem>, length:haxe.Int64) -> Bool>):Null<(path:Null<String>, source:Null<sdl3.Mem>, length:haxe.Int64) -> Bool> { sdl3._native.Native.StorageInterface_write_file(ptr, v != null); closure(11, 5, v == null ? null : function(p0:sdl3.Ptr, p1:sdl3.Ptr, p2:sdl3._native.I64):Bool { return v(sdl3._native.Convert.fromUtf8(p0), sdl3.Mem.wrap(new sdl3.Mem(0), p1), sdl3._native.Convert.fromNative64(p2)); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var mkdir(never, set):Null<(path:Null<String>) -> Bool>;
-	function set_mkdir(v:Null<(path:Null<String>) -> Bool>):Null<(path:Null<String>) -> Bool> { sdl3._native.Native.StorageInterface_mkdir(ptr, v != null); closure(6, v == null ? null : function(p0:sdl3.Ptr):Bool { return v(sdl3._native.Convert.fromUtf8(p0)); }); return v; }
+	function set_mkdir(v:Null<(path:Null<String>) -> Bool>):Null<(path:Null<String>) -> Bool> { sdl3._native.Native.StorageInterface_mkdir(ptr, v != null); closure(11, 6, v == null ? null : function(p0:sdl3.Ptr):Bool { return v(sdl3._native.Convert.fromUtf8(p0)); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var remove(never, set):Null<(path:Null<String>) -> Bool>;
-	function set_remove(v:Null<(path:Null<String>) -> Bool>):Null<(path:Null<String>) -> Bool> { sdl3._native.Native.StorageInterface_remove(ptr, v != null); closure(7, v == null ? null : function(p0:sdl3.Ptr):Bool { return v(sdl3._native.Convert.fromUtf8(p0)); }); return v; }
+	function set_remove(v:Null<(path:Null<String>) -> Bool>):Null<(path:Null<String>) -> Bool> { sdl3._native.Native.StorageInterface_remove(ptr, v != null); closure(11, 7, v == null ? null : function(p0:sdl3.Ptr):Bool { return v(sdl3._native.Convert.fromUtf8(p0)); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var rename(never, set):Null<(oldpath:Null<String>, newpath:Null<String>) -> Bool>;
-	function set_rename(v:Null<(oldpath:Null<String>, newpath:Null<String>) -> Bool>):Null<(oldpath:Null<String>, newpath:Null<String>) -> Bool> { sdl3._native.Native.StorageInterface_rename(ptr, v != null); closure(8, v == null ? null : function(p0:sdl3.Ptr, p1:sdl3.Ptr):Bool { return v(sdl3._native.Convert.fromUtf8(p0), sdl3._native.Convert.fromUtf8(p1)); }); return v; }
+	function set_rename(v:Null<(oldpath:Null<String>, newpath:Null<String>) -> Bool>):Null<(oldpath:Null<String>, newpath:Null<String>) -> Bool> { sdl3._native.Native.StorageInterface_rename(ptr, v != null); closure(11, 8, v == null ? null : function(p0:sdl3.Ptr, p1:sdl3.Ptr):Bool { return v(sdl3._native.Convert.fromUtf8(p0), sdl3._native.Convert.fromUtf8(p1)); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var copy(never, set):Null<(oldpath:Null<String>, newpath:Null<String>) -> Bool>;
-	function set_copy(v:Null<(oldpath:Null<String>, newpath:Null<String>) -> Bool>):Null<(oldpath:Null<String>, newpath:Null<String>) -> Bool> { sdl3._native.Native.StorageInterface_copy(ptr, v != null); closure(9, v == null ? null : function(p0:sdl3.Ptr, p1:sdl3.Ptr):Bool { return v(sdl3._native.Convert.fromUtf8(p0), sdl3._native.Convert.fromUtf8(p1)); }); return v; }
+	function set_copy(v:Null<(oldpath:Null<String>, newpath:Null<String>) -> Bool>):Null<(oldpath:Null<String>, newpath:Null<String>) -> Bool> { sdl3._native.Native.StorageInterface_copy(ptr, v != null); closure(11, 9, v == null ? null : function(p0:sdl3.Ptr, p1:sdl3.Ptr):Bool { return v(sdl3._native.Convert.fromUtf8(p0), sdl3._native.Convert.fromUtf8(p1)); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var space_remaining(never, set):Null<() -> haxe.Int64>;
-	function set_space_remaining(v:Null<() -> haxe.Int64>):Null<() -> haxe.Int64> { sdl3._native.Native.StorageInterface_space_remaining(ptr, v != null); closure(10, v == null ? null : function():sdl3._native.I64 { return sdl3._native.Convert.toNative64(v()); }); return v; }
+	function set_space_remaining(v:Null<() -> haxe.Int64>):Null<() -> haxe.Int64> { sdl3._native.Native.StorageInterface_space_remaining(ptr, v != null); closure(11, 10, v == null ? null : function():sdl3._native.I64 { return sdl3._native.Convert.toNative64(v()); }); return v; }
 }

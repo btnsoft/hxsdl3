@@ -34,6 +34,7 @@ class Memory {
 	@:hlNative("hxsdl3", "slot_create") public static function slotCreate(count:Int, final_:Int, untilZero:Bool):Ptr return null;
 	@:hlNative("hxsdl3", "slot_set") public static function slotSet(slot:Ptr, index:Int, closure:Dynamic):Void {}
 	@:hlNative("hxsdl3", "slot_release") public static function slotRelease(slot:Ptr):Void {}
+	@:hlNative("hxsdl3", "slots_alive") public static function slotsAlive():Int return 0;
 	@:hlNative("hxsdl3", "mem_get_ptr") public static function getPtr(p:Ptr, at:Int):Ptr return null;
 	@:hlNative("hxsdl3", "mem_set_ptr") public static function setPtr(p:Ptr, at:Int, v:Ptr):Void {}
 }
@@ -64,6 +65,7 @@ extern class Memory {
 	@:native("hxsdl3_slot_create") static function slotCreate(count:Int, final_:Int, untilZero:Bool):Ptr;
 	@:native("hxsdl3_slot_set") static function slotSet(slot:Ptr, index:Int, closure:Dynamic):Void;
 	@:native("hxsdl3_slot_release") static function slotRelease(slot:Ptr):Void;
+	@:native("hxsdl3_slots_alive") static function slotsAlive():Int;
 	@:native("hxsdl_mem_of_array") static function ofArray(a:haxe.io.BytesData):Ptr;
 	@:native("hxsdl_to_utf8") static function toUtf8(s:String):Ptr;
 	@:native("hxsdl_from_utf8") static function fromUtf8(p:Ptr):String;

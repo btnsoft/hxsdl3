@@ -6,7 +6,7 @@ class TextEngine extends sdl3.Mem {
 	public static inline final SIZE = 32;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) { super(count * 32); if (count > 0) { interfaceCallbacks(2, 0, 8); version = SIZE; } }
+	public function new(count = 1) { super(count * 32); for (i in 0...count) { setI32(i * SIZE + 0, SIZE); } }
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):TextEngine return view(new TextEngine(0), index * SIZE);
@@ -19,8 +19,8 @@ class TextEngine extends sdl3.Mem {
 	inline function set_userdata(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(8, v); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var CreateText(never, set):Null<(text:Null<sdl3.ttf.Text>) -> Bool>;
-	function set_CreateText(v:Null<(text:Null<sdl3.ttf.Text>) -> Bool>):Null<(text:Null<sdl3.ttf.Text>) -> Bool> { sdl3._native.NativeTtf.TextEngine_CreateText(ptr, v != null); closure(0, v == null ? null : function(p0:sdl3.Ptr):Bool { return v(sdl3.Mem.wrap(new sdl3.ttf.Text(0), p0)); }); return v; }
+	function set_CreateText(v:Null<(text:Null<sdl3.ttf.Text>) -> Bool>):Null<(text:Null<sdl3.ttf.Text>) -> Bool> { sdl3._native.NativeTtf.TextEngine_CreateText(ptr, v != null); closure(2, 0, v == null ? null : function(p0:sdl3.Ptr):Bool { return v(sdl3.Mem.wrap(new sdl3.ttf.Text(0), p0)); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var DestroyText(never, set):Null<(text:Null<sdl3.ttf.Text>) -> Void>;
-	function set_DestroyText(v:Null<(text:Null<sdl3.ttf.Text>) -> Void>):Null<(text:Null<sdl3.ttf.Text>) -> Void> { sdl3._native.NativeTtf.TextEngine_DestroyText(ptr, v != null); closure(1, v == null ? null : function(p0:sdl3.Ptr):Void { v(sdl3.Mem.wrap(new sdl3.ttf.Text(0), p0)); }); return v; }
+	function set_DestroyText(v:Null<(text:Null<sdl3.ttf.Text>) -> Void>):Null<(text:Null<sdl3.ttf.Text>) -> Void> { sdl3._native.NativeTtf.TextEngine_DestroyText(ptr, v != null); closure(2, 1, v == null ? null : function(p0:sdl3.Ptr):Void { v(sdl3.Mem.wrap(new sdl3.ttf.Text(0), p0)); }); return v; }
 }

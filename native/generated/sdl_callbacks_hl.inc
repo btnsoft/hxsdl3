@@ -334,7 +334,7 @@ static bool SDLCALL hxsdl_cb_IOStreamInterface_flush(void *userdata, SDL_IOStatu
 	return (bool)result;
 }
 static bool SDLCALL hxsdl_cb_IOStreamInterface_close(void *userdata) {
-	volatile bool result = 0;
+	volatile bool result = !hxsdl_has((hxsdl_slot *)userdata, 5);
 	HXSDL_ENTER((hxsdl_slot *)userdata, 5)
 	if (c->hasValue) result = ((bool (*)(void *))c->fun)(c->value);
 	else result = ((bool (*)(void))c->fun)();
@@ -342,7 +342,7 @@ static bool SDLCALL hxsdl_cb_IOStreamInterface_close(void *userdata) {
 	return (bool)result;
 }
 static bool SDLCALL hxsdl_cb_StorageInterface_close(void *userdata) {
-	volatile bool result = 0;
+	volatile bool result = !hxsdl_has((hxsdl_slot *)userdata, 0);
 	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
 	if (c->hasValue) result = ((bool (*)(void *))c->fun)(c->value);
 	else result = ((bool (*)(void))c->fun)();

@@ -173,7 +173,7 @@ class TTF {
 	/** Draw text to an SDL surface. **/
 	public static function DrawSurfaceText(text:Null<sdl3.ttf.Text>, x:Int, y:Int, surface:Null<sdl3.Surface>):Bool { return sdl3._native.NativeTtf.DrawSurfaceText(sdl3.Mem.address(text), x, y, sdl3.Mem.address(surface)); }
 	/** Destroy a text engine created for drawing text on SDL surfaces. **/
-	public static function DestroySurfaceTextEngine(engine:Null<sdl3.ttf.TextEngine>):Void { final slot = engine == null ? null : engine.open(); sdl3._native.NativeTtf.DestroySurfaceTextEngine(sdl3.Mem.address(engine)); }
+	public static function DestroySurfaceTextEngine(engine:Null<sdl3.ttf.TextEngine>):Void { final slot = engine == null ? null : engine.open(2, 0, 8); sdl3._native.NativeTtf.DestroySurfaceTextEngine(sdl3.Mem.address(engine)); }
 	/** Create a text engine for drawing text on an SDL renderer. **/
 	public static function CreateRendererTextEngine(renderer:sdl3.Renderer):Null<sdl3.ttf.TextEngine> { return sdl3.Mem.wrap(new sdl3.ttf.TextEngine(0), sdl3._native.NativeTtf.CreateRendererTextEngine(renderer.ptr)); }
 	/** Create a text engine for drawing text on an SDL renderer, with the specified properties. **/
@@ -181,7 +181,7 @@ class TTF {
 	/** Draw text to an SDL renderer. **/
 	public static function DrawRendererText(text:Null<sdl3.ttf.Text>, x:Float, y:Float):Bool { return sdl3._native.NativeTtf.DrawRendererText(sdl3.Mem.address(text), x, y); }
 	/** Destroy a text engine created for drawing text on an SDL renderer. **/
-	public static function DestroyRendererTextEngine(engine:Null<sdl3.ttf.TextEngine>):Void { final slot = engine == null ? null : engine.open(); sdl3._native.NativeTtf.DestroyRendererTextEngine(sdl3.Mem.address(engine)); }
+	public static function DestroyRendererTextEngine(engine:Null<sdl3.ttf.TextEngine>):Void { final slot = engine == null ? null : engine.open(2, 0, 8); sdl3._native.NativeTtf.DestroyRendererTextEngine(sdl3.Mem.address(engine)); }
 	/** Create a text engine for drawing text with the SDL GPU API. **/
 	public static function CreateGPUTextEngine(device:sdl3.GPUDevice):Null<sdl3.ttf.TextEngine> { return sdl3.Mem.wrap(new sdl3.ttf.TextEngine(0), sdl3._native.NativeTtf.CreateGPUTextEngine(device.ptr)); }
 	/** Create a text engine for drawing text with the SDL GPU API, with the specified properties. **/
@@ -189,17 +189,17 @@ class TTF {
 	/** Get the geometry data needed for drawing the text. **/
 	public static function GetGPUTextDrawData(text:Null<sdl3.ttf.Text>):Null<sdl3.ttf.GPUAtlasDrawSequence> { return sdl3.Mem.wrap(new sdl3.ttf.GPUAtlasDrawSequence(0), sdl3._native.NativeTtf.GetGPUTextDrawData(sdl3.Mem.address(text))); }
 	/** Destroy a text engine created for drawing text with the SDL GPU API. **/
-	public static function DestroyGPUTextEngine(engine:Null<sdl3.ttf.TextEngine>):Void { final slot = engine == null ? null : engine.open(); sdl3._native.NativeTtf.DestroyGPUTextEngine(sdl3.Mem.address(engine)); }
+	public static function DestroyGPUTextEngine(engine:Null<sdl3.ttf.TextEngine>):Void { final slot = engine == null ? null : engine.open(2, 0, 8); sdl3._native.NativeTtf.DestroyGPUTextEngine(sdl3.Mem.address(engine)); }
 	/** Sets the winding order of the vertices returned by TTF_GetGPUTextDrawData for a particular GPU text engine. **/
-	public static function SetGPUTextEngineWinding(engine:Null<sdl3.ttf.TextEngine>, winding:sdl3.ttf.GPUTextEngineWinding):Void { final slot = engine == null ? null : engine.open(); sdl3._native.NativeTtf.SetGPUTextEngineWinding(sdl3.Mem.address(engine), winding); }
+	public static function SetGPUTextEngineWinding(engine:Null<sdl3.ttf.TextEngine>, winding:sdl3.ttf.GPUTextEngineWinding):Void { final slot = engine == null ? null : engine.open(2, 0, 8); sdl3._native.NativeTtf.SetGPUTextEngineWinding(sdl3.Mem.address(engine), winding); }
 	/** Get the winding order of the vertices returned by TTF_GetGPUTextDrawData for a particular GPU text engine **/
-	public static function GetGPUTextEngineWinding(engine:Null<sdl3.ttf.TextEngine>):sdl3.ttf.GPUTextEngineWinding { final slot = engine == null ? null : engine.open(); return sdl3._native.NativeTtf.GetGPUTextEngineWinding(sdl3.Mem.address(engine)); }
+	public static function GetGPUTextEngineWinding(engine:Null<sdl3.ttf.TextEngine>):sdl3.ttf.GPUTextEngineWinding { final slot = engine == null ? null : engine.open(2, 0, 8); return sdl3._native.NativeTtf.GetGPUTextEngineWinding(sdl3.Mem.address(engine)); }
 	/** Create a text object from UTF-8 text and a text engine. **/
-	public static function CreateText(engine:Null<sdl3.ttf.TextEngine>, font:sdl3.ttf.Font, text:Null<String>, length:haxe.Int64):Null<sdl3.ttf.Text> { final textUtf8 = sdl3._native.Convert.toUtf8(text); final slot = engine == null ? null : engine.open(); return sdl3.Mem.wrap(new sdl3.ttf.Text(0), sdl3._native.NativeTtf.CreateText(sdl3.Mem.address(engine), font.ptr, textUtf8, sdl3._native.Convert.toNative64(length))); }
+	public static function CreateText(engine:Null<sdl3.ttf.TextEngine>, font:sdl3.ttf.Font, text:Null<String>, length:haxe.Int64):Null<sdl3.ttf.Text> { final textUtf8 = sdl3._native.Convert.toUtf8(text); final slot = engine == null ? null : engine.open(2, 0, 8); return sdl3.Mem.wrap(new sdl3.ttf.Text(0), sdl3._native.NativeTtf.CreateText(sdl3.Mem.address(engine), font.ptr, textUtf8, sdl3._native.Convert.toNative64(length))); }
 	/** Get the properties associated with a text object. **/
 	public static function GetTextProperties(text:Null<sdl3.ttf.Text>):sdl3.PropertiesID { return sdl3._native.NativeTtf.GetTextProperties(sdl3.Mem.address(text)); }
 	/** Set the text engine used by a text object. **/
-	public static function SetTextEngine(text:Null<sdl3.ttf.Text>, engine:Null<sdl3.ttf.TextEngine>):Bool { final slot = engine == null ? null : engine.open(); return sdl3._native.NativeTtf.SetTextEngine(sdl3.Mem.address(text), sdl3.Mem.address(engine)); }
+	public static function SetTextEngine(text:Null<sdl3.ttf.Text>, engine:Null<sdl3.ttf.TextEngine>):Bool { final slot = engine == null ? null : engine.open(2, 0, 8); return sdl3._native.NativeTtf.SetTextEngine(sdl3.Mem.address(text), sdl3.Mem.address(engine)); }
 	/** Get the text engine used by a text object. **/
 	public static function GetTextEngine(text:Null<sdl3.ttf.Text>):Null<sdl3.ttf.TextEngine> { return sdl3.Mem.wrap(new sdl3.ttf.TextEngine(0), sdl3._native.NativeTtf.GetTextEngine(sdl3.Mem.address(text))); }
 	/** Set the font used by a text object. **/

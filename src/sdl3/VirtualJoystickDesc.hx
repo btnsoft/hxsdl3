@@ -6,7 +6,7 @@ class VirtualJoystickDesc extends sdl3.Mem {
 	public static inline final SIZE = 136;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) { super(count * 136); if (count > 0) { interfaceCallbacks(8, 128, 64); version = SIZE; } }
+	public function new(count = 1) { super(count * 136); for (i in 0...count) { setI32(i * SIZE + 0, SIZE); sdl3._native.Native.VirtualJoystickDesc_Cleanup(sdl3._native.Memory.add(ptr, i * SIZE), true); } }
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):VirtualJoystickDesc return view(new VirtualJoystickDesc(0), index * SIZE);
@@ -61,26 +61,26 @@ class VirtualJoystickDesc extends sdl3.Mem {
 	inline function set_userdata(v:Null<sdl3.Data>):Null<sdl3.Data> { setMem(64, v); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var Update(never, set):Null<() -> Void>;
-	function set_Update(v:Null<() -> Void>):Null<() -> Void> { sdl3._native.Native.VirtualJoystickDesc_Update(ptr, v != null); closure(0, v == null ? null : function():Void { v(); }); return v; }
+	function set_Update(v:Null<() -> Void>):Null<() -> Void> { sdl3._native.Native.VirtualJoystickDesc_Update(ptr, v != null); closure(8, 0, v == null ? null : function():Void { v(); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var SetPlayerIndex(never, set):Null<(player_index:Int) -> Void>;
-	function set_SetPlayerIndex(v:Null<(player_index:Int) -> Void>):Null<(player_index:Int) -> Void> { sdl3._native.Native.VirtualJoystickDesc_SetPlayerIndex(ptr, v != null); closure(1, v == null ? null : function(p0:Int):Void { v(p0); }); return v; }
+	function set_SetPlayerIndex(v:Null<(player_index:Int) -> Void>):Null<(player_index:Int) -> Void> { sdl3._native.Native.VirtualJoystickDesc_SetPlayerIndex(ptr, v != null); closure(8, 1, v == null ? null : function(p0:Int):Void { v(p0); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var Rumble(never, set):Null<(low_frequency_rumble:Int, high_frequency_rumble:Int) -> Bool>;
-	function set_Rumble(v:Null<(low_frequency_rumble:Int, high_frequency_rumble:Int) -> Bool>):Null<(low_frequency_rumble:Int, high_frequency_rumble:Int) -> Bool> { sdl3._native.Native.VirtualJoystickDesc_Rumble(ptr, v != null); closure(2, v == null ? null : function(p0:Int, p1:Int):Bool { return v(p0, p1); }); return v; }
+	function set_Rumble(v:Null<(low_frequency_rumble:Int, high_frequency_rumble:Int) -> Bool>):Null<(low_frequency_rumble:Int, high_frequency_rumble:Int) -> Bool> { sdl3._native.Native.VirtualJoystickDesc_Rumble(ptr, v != null); closure(8, 2, v == null ? null : function(p0:Int, p1:Int):Bool { return v(p0, p1); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var RumbleTriggers(never, set):Null<(left_rumble:Int, right_rumble:Int) -> Bool>;
-	function set_RumbleTriggers(v:Null<(left_rumble:Int, right_rumble:Int) -> Bool>):Null<(left_rumble:Int, right_rumble:Int) -> Bool> { sdl3._native.Native.VirtualJoystickDesc_RumbleTriggers(ptr, v != null); closure(3, v == null ? null : function(p0:Int, p1:Int):Bool { return v(p0, p1); }); return v; }
+	function set_RumbleTriggers(v:Null<(left_rumble:Int, right_rumble:Int) -> Bool>):Null<(left_rumble:Int, right_rumble:Int) -> Bool> { sdl3._native.Native.VirtualJoystickDesc_RumbleTriggers(ptr, v != null); closure(8, 3, v == null ? null : function(p0:Int, p1:Int):Bool { return v(p0, p1); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var SetLED(never, set):Null<(red:Int, green:Int, blue:Int) -> Bool>;
-	function set_SetLED(v:Null<(red:Int, green:Int, blue:Int) -> Bool>):Null<(red:Int, green:Int, blue:Int) -> Bool> { sdl3._native.Native.VirtualJoystickDesc_SetLED(ptr, v != null); closure(4, v == null ? null : function(p0:Int, p1:Int, p2:Int):Bool { return v(p0, p1, p2); }); return v; }
+	function set_SetLED(v:Null<(red:Int, green:Int, blue:Int) -> Bool>):Null<(red:Int, green:Int, blue:Int) -> Bool> { sdl3._native.Native.VirtualJoystickDesc_SetLED(ptr, v != null); closure(8, 4, v == null ? null : function(p0:Int, p1:Int, p2:Int):Bool { return v(p0, p1, p2); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var SendEffect(never, set):Null<(data:Null<sdl3.Mem>, size:Int) -> Bool>;
-	function set_SendEffect(v:Null<(data:Null<sdl3.Mem>, size:Int) -> Bool>):Null<(data:Null<sdl3.Mem>, size:Int) -> Bool> { sdl3._native.Native.VirtualJoystickDesc_SendEffect(ptr, v != null); closure(5, v == null ? null : function(p0:sdl3.Ptr, p1:Int):Bool { return v(sdl3.Mem.wrap(new sdl3.Mem(0), p0), p1); }); return v; }
+	function set_SendEffect(v:Null<(data:Null<sdl3.Mem>, size:Int) -> Bool>):Null<(data:Null<sdl3.Mem>, size:Int) -> Bool> { sdl3._native.Native.VirtualJoystickDesc_SendEffect(ptr, v != null); closure(8, 5, v == null ? null : function(p0:sdl3.Ptr, p1:Int):Bool { return v(sdl3.Mem.wrap(new sdl3.Mem(0), p0), p1); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var SetSensorsEnabled(never, set):Null<(enabled:Bool) -> Bool>;
-	function set_SetSensorsEnabled(v:Null<(enabled:Bool) -> Bool>):Null<(enabled:Bool) -> Bool> { sdl3._native.Native.VirtualJoystickDesc_SetSensorsEnabled(ptr, v != null); closure(6, v == null ? null : function(p0:Bool):Bool { return v(p0); }); return v; }
+	function set_SetSensorsEnabled(v:Null<(enabled:Bool) -> Bool>):Null<(enabled:Bool) -> Bool> { sdl3._native.Native.VirtualJoystickDesc_SetSensorsEnabled(ptr, v != null); closure(8, 6, v == null ? null : function(p0:Bool):Bool { return v(p0); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var Cleanup(never, set):Null<() -> Void>;
-	function set_Cleanup(v:Null<() -> Void>):Null<() -> Void> { sdl3._native.Native.VirtualJoystickDesc_Cleanup(ptr, true); closure(7, v == null ? null : function():Void { v(); }); return v; }
+	function set_Cleanup(v:Null<() -> Void>):Null<() -> Void> { sdl3._native.Native.VirtualJoystickDesc_Cleanup(ptr, true); closure(8, 7, v == null ? null : function():Void { v(); }); return v; }
 }

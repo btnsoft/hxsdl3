@@ -6,7 +6,7 @@ class IOStreamInterface extends sdl3.Mem {
 	public static inline final SIZE = 56;
 
 	/** Allocates `count` zeroed structs in a row; use `at` to reach the others. **/
-	public function new(count = 1) { super(count * 56); if (count > 0) { interfaceCallbacks(6, 32, -1); version = SIZE; } }
+	public function new(count = 1) { super(count * 56); for (i in 0...count) { setI32(i * SIZE + 0, SIZE); sdl3._native.Native.IOStreamInterface_close(sdl3._native.Memory.add(ptr, i * SIZE), true); } }
 
 	/** The struct at `index` in an array of structs. **/
 	public inline function at(index:Int):IOStreamInterface return view(new IOStreamInterface(0), index * SIZE);
@@ -16,20 +16,20 @@ class IOStreamInterface extends sdl3.Mem {
 	inline function set_version(v:Int):Int { setI32(0, v); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var size(never, set):Null<() -> haxe.Int64>;
-	function set_size(v:Null<() -> haxe.Int64>):Null<() -> haxe.Int64> { sdl3._native.Native.IOStreamInterface_size(ptr, v != null); closure(0, v == null ? null : function():sdl3._native.I64 { return sdl3._native.Convert.toNative64(v()); }); return v; }
+	function set_size(v:Null<() -> haxe.Int64>):Null<() -> haxe.Int64> { sdl3._native.Native.IOStreamInterface_size(ptr, v != null); closure(6, 0, v == null ? null : function():sdl3._native.I64 { return sdl3._native.Convert.toNative64(v()); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var seek(never, set):Null<(offset:haxe.Int64, whence:sdl3.IOWhence) -> haxe.Int64>;
-	function set_seek(v:Null<(offset:haxe.Int64, whence:sdl3.IOWhence) -> haxe.Int64>):Null<(offset:haxe.Int64, whence:sdl3.IOWhence) -> haxe.Int64> { sdl3._native.Native.IOStreamInterface_seek(ptr, v != null); closure(1, v == null ? null : function(p0:sdl3._native.I64, p1:Int):sdl3._native.I64 { return sdl3._native.Convert.toNative64(v(sdl3._native.Convert.fromNative64(p0), p1)); }); return v; }
+	function set_seek(v:Null<(offset:haxe.Int64, whence:sdl3.IOWhence) -> haxe.Int64>):Null<(offset:haxe.Int64, whence:sdl3.IOWhence) -> haxe.Int64> { sdl3._native.Native.IOStreamInterface_seek(ptr, v != null); closure(6, 1, v == null ? null : function(p0:sdl3._native.I64, p1:Int):sdl3._native.I64 { return sdl3._native.Convert.toNative64(v(sdl3._native.Convert.fromNative64(p0), p1)); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var read(never, set):Null<(ptr:Null<sdl3.Mem>, size:haxe.Int64, status:Null<sdl3.Int32Ref>) -> haxe.Int64>;
-	function set_read(v:Null<(ptr:Null<sdl3.Mem>, size:haxe.Int64, status:Null<sdl3.Int32Ref>) -> haxe.Int64>):Null<(ptr:Null<sdl3.Mem>, size:haxe.Int64, status:Null<sdl3.Int32Ref>) -> haxe.Int64> { sdl3._native.Native.IOStreamInterface_read(ptr, v != null); closure(2, v == null ? null : function(p0:sdl3.Ptr, p1:sdl3._native.I64, p2:sdl3.Ptr):sdl3._native.I64 { return sdl3._native.Convert.toNative64(v(sdl3.Mem.wrap(new sdl3.Mem(0), p0), sdl3._native.Convert.fromNative64(p1), sdl3.Mem.wrap(new sdl3.Int32Ref(0), p2))); }); return v; }
+	function set_read(v:Null<(ptr:Null<sdl3.Mem>, size:haxe.Int64, status:Null<sdl3.Int32Ref>) -> haxe.Int64>):Null<(ptr:Null<sdl3.Mem>, size:haxe.Int64, status:Null<sdl3.Int32Ref>) -> haxe.Int64> { sdl3._native.Native.IOStreamInterface_read(ptr, v != null); closure(6, 2, v == null ? null : function(p0:sdl3.Ptr, p1:sdl3._native.I64, p2:sdl3.Ptr):sdl3._native.I64 { return sdl3._native.Convert.toNative64(v(sdl3.Mem.wrap(new sdl3.Mem(0), p0), sdl3._native.Convert.fromNative64(p1), sdl3.Mem.wrap(new sdl3.Int32Ref(0), p2))); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var write(never, set):Null<(ptr:Null<sdl3.Mem>, size:haxe.Int64, status:Null<sdl3.Int32Ref>) -> haxe.Int64>;
-	function set_write(v:Null<(ptr:Null<sdl3.Mem>, size:haxe.Int64, status:Null<sdl3.Int32Ref>) -> haxe.Int64>):Null<(ptr:Null<sdl3.Mem>, size:haxe.Int64, status:Null<sdl3.Int32Ref>) -> haxe.Int64> { sdl3._native.Native.IOStreamInterface_write(ptr, v != null); closure(3, v == null ? null : function(p0:sdl3.Ptr, p1:sdl3._native.I64, p2:sdl3.Ptr):sdl3._native.I64 { return sdl3._native.Convert.toNative64(v(sdl3.Mem.wrap(new sdl3.Mem(0), p0), sdl3._native.Convert.fromNative64(p1), sdl3.Mem.wrap(new sdl3.Int32Ref(0), p2))); }); return v; }
+	function set_write(v:Null<(ptr:Null<sdl3.Mem>, size:haxe.Int64, status:Null<sdl3.Int32Ref>) -> haxe.Int64>):Null<(ptr:Null<sdl3.Mem>, size:haxe.Int64, status:Null<sdl3.Int32Ref>) -> haxe.Int64> { sdl3._native.Native.IOStreamInterface_write(ptr, v != null); closure(6, 3, v == null ? null : function(p0:sdl3.Ptr, p1:sdl3._native.I64, p2:sdl3.Ptr):sdl3._native.I64 { return sdl3._native.Convert.toNative64(v(sdl3.Mem.wrap(new sdl3.Mem(0), p0), sdl3._native.Convert.fromNative64(p1), sdl3.Mem.wrap(new sdl3.Int32Ref(0), p2))); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var flush(never, set):Null<(status:Null<sdl3.Int32Ref>) -> Bool>;
-	function set_flush(v:Null<(status:Null<sdl3.Int32Ref>) -> Bool>):Null<(status:Null<sdl3.Int32Ref>) -> Bool> { sdl3._native.Native.IOStreamInterface_flush(ptr, v != null); closure(4, v == null ? null : function(p0:sdl3.Ptr):Bool { return v(sdl3.Mem.wrap(new sdl3.Int32Ref(0), p0)); }); return v; }
+	function set_flush(v:Null<(status:Null<sdl3.Int32Ref>) -> Bool>):Null<(status:Null<sdl3.Int32Ref>) -> Bool> { sdl3._native.Native.IOStreamInterface_flush(ptr, v != null); closure(6, 4, v == null ? null : function(p0:sdl3.Ptr):Bool { return v(sdl3.Mem.wrap(new sdl3.Int32Ref(0), p0)); }); return v; }
 	/** Write only. Takes effect when the struct is passed to SDL. **/
 	public var close(never, set):Null<() -> Bool>;
-	function set_close(v:Null<() -> Bool>):Null<() -> Bool> { sdl3._native.Native.IOStreamInterface_close(ptr, true); closure(5, v == null ? null : function():Bool { return v(); }); return v; }
+	function set_close(v:Null<() -> Bool>):Null<() -> Bool> { sdl3._native.Native.IOStreamInterface_close(ptr, true); closure(6, 5, v == null ? null : function():Bool { return v(); }); return v; }
 }

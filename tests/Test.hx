@@ -29,6 +29,7 @@ class Test {
 		Callbacks.run();
 		Libraries.run();
 		Stress.run();
+		Lifetimes.run();
 		SDL.Quit();
 		Sys.println('$passed passed, $failed failed (${#if hl "HashLink" #else "C++" #end}, ${SDL.GetPlatform()}, SDL ${SDL.GetRevision()})');
 		Sys.exit(failed == 0 ? 0 : 1);
@@ -59,6 +60,9 @@ class Test {
 		owners[3].as(all);
 		collect();
 		check("parts of a reused struct", last.x == 7 && all.x == 3);
+
+		final nothing:Data = haxe.io.Bytes.alloc(0);
+		check("empty bytes", Mem.ofBytes(haxe.io.Bytes.alloc(0)) != null && (nothing : Mem) != null);
 	}
 
 	static function structs() {

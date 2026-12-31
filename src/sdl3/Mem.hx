@@ -52,6 +52,7 @@ class Mem {
 
 	/** Shares the memory of `bytes`; nothing is copied. **/
 	public static function ofBytes(bytes:haxe.io.Bytes):Mem {
+		if (bytes.length == 0) return new Mem(0);
 		#if hl
 		return wrap(new Mem(0), bytes.getData().bytes);
 		#else
@@ -155,36 +156,36 @@ class Mem {
 
 	// ---- structs of callbacks that SDL calls, such as IOStreamInterface ----
 
-	var _closures:Array<Dynamic>;
-	var _final:Int = 0;
-	var _userdata:Int = -1;
-	var _slot:Ptr;
+	/** The closures of the interfaces in this allocation, by offset, so that every view of one has the same. **/
+	var _interfaces:Map<Int, Interface>;
 
-	/** `final_` has a bit for the closure that SDL calls last. `userdata` is that field's offset, or -1. **/
-	function interfaceCallbacks(count:Int, final_:Int, userdata:Int):Void {
-		_closures = [for (_ in 0...count) null];
-		_final = final_;
-		_userdata = userdata;
+	function closures(count:Int):Interface {
+		if (_root._interfaces == null) _root._interfaces = [];
+		var all = _root._interfaces.get(_offset);
+		if (all == null) _root._interfaces.set(_offset, all = {closures: [for (_ in 0...count) null], slot: null});
+		return all;
 	}
 
-	function closure(index:Int, f:Dynamic):Void {
-		_closures[index] = f;
-		if (_slot != null) Memory.slotSet(_slot, index, f);
+	function closure(count:Int, index:Int, f:Dynamic):Void {
+		final all = closures(count);
+		all.closures[index] = f;
+		if (all.slot != null) Memory.slotSet(all.slot, index, f);
 	}
 
-	/** Gives SDL its own hold on the closures, for as long as it uses them. Without a closure that SDL calls last,
-		nobody can tell when that ends (a TextEngine is used by all its texts), so the struct then stays forever. **/
-	@:allow(sdl3) function open():Ptr {
-		if (_closures == null) return null; // SDL's own struct
-		if (_final == 0 && _slot != null) return _slot;
-		final count = _closures.length;
-		final slot = Memory.slotCreate(count + 1, _final, false);
-		for (i in 0...count) Memory.slotSet(slot, i, _closures[i]);
-		if (_final == 0) {
+	/** Gives SDL its own hold on the closures, for as long as it uses them. `final_` has a bit for the closure that SDL
+		calls last, `userdata` is that field's offset, or -1. Without a closure that SDL calls last, nobody can tell when
+		that ends (a TextEngine is used by all its texts), so the struct then stays forever. **/
+	@:allow(sdl3) function open(count:Int, final_:Int, userdata:Int):Ptr {
+		if (_root._owned == null && _root._interfaces == null) return null; // SDL's own struct
+		final all = closures(count);
+		if (all.slot != null) return all.slot;
+		final slot = Memory.slotCreate(count + 1, final_, false);
+		for (i in 0...count) Memory.slotSet(slot, i, all.closures[i]);
+		if (final_ == 0) {
 			Memory.slotSet(slot, count, this);
-			_slot = slot;
+			all.slot = slot;
 		}
-		if (_userdata >= 0) setPtr(_userdata, slot);
+		if (userdata >= 0) setPtr(userdata, slot);
 		return slot;
 	}
 
@@ -192,6 +193,9 @@ class Mem {
 	public function setString(at:Int, v:Null<String>):Void
 		setMem(at, v == null ? null : ofBytes(haxe.io.Bytes.ofString(v + "\x00")));
 }
+
+/** `slot` is only kept here when it stays forever. **/
+private typedef Interface = {closures:Array<Dynamic>, slot:Ptr};
 
 #if cpp
 private class BytesMem extends Mem {

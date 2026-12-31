@@ -681,7 +681,7 @@ class SDL {
 	/** Never call this directly. **/
 	public static function ReportAssertion(data:Null<sdl3.AssertData>, func:Null<String>, file:Null<String>, line:Int):sdl3.AssertState { final funcUtf8 = sdl3._native.Convert.toUtf8(func); final fileUtf8 = sdl3._native.Convert.toUtf8(file); return sdl3._native.Native.ReportAssertion(sdl3.Mem.address(data), funcUtf8, fileUtf8, line); }
 	/** Set an application-defined assertion handler. **/
-	public static function SetAssertionHandler(handler:Null<(data:Null<sdl3.AssertData>) -> sdl3.AssertState>):Void { final slot = sdl3._native.Callbacks.slot([handler == null ? null : function(p0:sdl3.Ptr):Int { return (handler(sdl3.Mem.wrap(new sdl3.AssertData(0), p0)) : Int); }], 0); sdl3._native.Native.SetAssertionHandler(slot); sdl3._native.Callbacks.replace("SDL_SetAssertionHandler:" + sdl3._native.Callbacks.id(null), slot); }
+	public static function SetAssertionHandler(handler:Null<(data:Null<sdl3.AssertData>) -> sdl3.AssertState>):Void { final slot = sdl3._native.Callbacks.slot([handler == null ? null : function(p0:sdl3.Ptr):Int { return (handler(sdl3.Mem.wrap(new sdl3.AssertData(0), p0)) : Int); }], 0); sdl3._native.Native.SetAssertionHandler(slot); sdl3._native.Callbacks.replace("SDL_SetAssertionHandler", null, slot); }
 	/** Get the default assertion handler. **/
 	public static function GetDefaultAssertionHandler():Null<sdl3.Mem> { return sdl3.Mem.wrap(new sdl3.Mem(0), sdl3._native.Native.GetDefaultAssertionHandler()); }
 	/** Get the current assertion handler. **/
@@ -878,7 +878,7 @@ class SDL {
 	/** Use this function to create an SDL_IOStream that is backed by dynamically allocated memory. **/
 	public static function IOFromDynamicMem():sdl3.IOStream { return new sdl3.IOStream(sdl3._native.Native.IOFromDynamicMem()); }
 	/** Create a custom SDL_IOStream. **/
-	public static function OpenIO(iface:Null<sdl3.IOStreamInterface>):sdl3.IOStream { final slot = iface == null ? null : iface.open(); final result = new sdl3.IOStream(sdl3._native.Native.OpenIO(sdl3.Mem.address(iface), slot)); if (result.ptr == null) sdl3._native.Callbacks.release(slot); sdl3._native.Memory.keep(iface); return result; }
+	public static function OpenIO(iface:Null<sdl3.IOStreamInterface>):sdl3.IOStream { final slot = iface == null ? null : iface.open(6, 32, -1); final result = new sdl3.IOStream(sdl3._native.Native.OpenIO(sdl3.Mem.address(iface), slot)); if (result.ptr == null) sdl3._native.Callbacks.release(slot); sdl3._native.Memory.keep(iface); return result; }
 	/** Close and free an allocated SDL_IOStream structure. **/
 	public static function CloseIO(context:sdl3.IOStream):Bool { return sdl3._native.Native.CloseIO(context.ptr); }
 	/** Get the properties associated with an SDL_IOStream. **/
@@ -996,7 +996,7 @@ class SDL {
 	/** Change the gain of an audio device. **/
 	public static function SetAudioDeviceGain(devid:sdl3.AudioDeviceID, gain:Float):Bool { return sdl3._native.Native.SetAudioDeviceGain(devid, gain); }
 	/** Close a previously-opened audio device. **/
-	public static function CloseAudioDevice(devid:sdl3.AudioDeviceID):Void { sdl3._native.Native.CloseAudioDevice(devid); sdl3._native.Callbacks.replace("SDL_SetAudioPostmixCallback:" + sdl3._native.Callbacks.id(sdl3._native.Callbacks.number(devid)), null); }
+	public static function CloseAudioDevice(devid:sdl3.AudioDeviceID):Void { sdl3._native.Native.CloseAudioDevice(devid); sdl3._native.Callbacks.replace("SDL_SetAudioPostmixCallback", sdl3._native.Callbacks.number(devid), null); }
 	/** Bind a list of audio streams to an audio device. **/
 	public static function BindAudioStreams(devid:sdl3.AudioDeviceID, streams:Null<sdl3.PtrRef>, num_streams:Int):Bool { final result = sdl3._native.Native.BindAudioStreams(devid, sdl3.Mem.address(streams), num_streams); sdl3._native.Memory.keep(streams); return result; }
 	/** Bind a single audio stream to an audio device. **/
@@ -1058,15 +1058,15 @@ class SDL {
 	/** Unlock an audio stream for serialized access. **/
 	public static function UnlockAudioStream(stream:sdl3.AudioStream):Bool { return sdl3._native.Native.UnlockAudioStream(stream.ptr); }
 	/** Set a callback that runs when data is requested from an audio stream. **/
-	public static function SetAudioStreamGetCallback(stream:sdl3.AudioStream, callback:Null<(stream:sdl3.AudioStream, additional_amount:Int, total_amount:Int) -> Void>):Bool { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3.Ptr, p1:Int, p2:Int):Void { callback(new sdl3.AudioStream(p0), p1, p2); }], 0); final result = sdl3._native.Native.SetAudioStreamGetCallback(stream.ptr, slot); if (result) sdl3._native.Callbacks.replace("SDL_SetAudioStreamGetCallback:" + sdl3._native.Callbacks.id(stream.ptr), slot); else sdl3._native.Callbacks.release(slot); return result; }
+	public static function SetAudioStreamGetCallback(stream:sdl3.AudioStream, callback:Null<(stream:sdl3.AudioStream, additional_amount:Int, total_amount:Int) -> Void>):Bool { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3.Ptr, p1:Int, p2:Int):Void { callback(new sdl3.AudioStream(p0), p1, p2); }], 0); final result = sdl3._native.Native.SetAudioStreamGetCallback(stream.ptr, slot); if (result) sdl3._native.Callbacks.replace("SDL_SetAudioStreamGetCallback", stream.ptr, slot); else sdl3._native.Callbacks.release(slot); return result; }
 	/** Set a callback that runs when data is added to an audio stream. **/
-	public static function SetAudioStreamPutCallback(stream:sdl3.AudioStream, callback:Null<(stream:sdl3.AudioStream, additional_amount:Int, total_amount:Int) -> Void>):Bool { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3.Ptr, p1:Int, p2:Int):Void { callback(new sdl3.AudioStream(p0), p1, p2); }], 0); final result = sdl3._native.Native.SetAudioStreamPutCallback(stream.ptr, slot); if (result) sdl3._native.Callbacks.replace("SDL_SetAudioStreamPutCallback:" + sdl3._native.Callbacks.id(stream.ptr), slot); else sdl3._native.Callbacks.release(slot); return result; }
+	public static function SetAudioStreamPutCallback(stream:sdl3.AudioStream, callback:Null<(stream:sdl3.AudioStream, additional_amount:Int, total_amount:Int) -> Void>):Bool { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3.Ptr, p1:Int, p2:Int):Void { callback(new sdl3.AudioStream(p0), p1, p2); }], 0); final result = sdl3._native.Native.SetAudioStreamPutCallback(stream.ptr, slot); if (result) sdl3._native.Callbacks.replace("SDL_SetAudioStreamPutCallback", stream.ptr, slot); else sdl3._native.Callbacks.release(slot); return result; }
 	/** Free an audio stream. **/
-	public static function DestroyAudioStream(stream:sdl3.AudioStream):Void { sdl3._native.Native.DestroyAudioStream(stream.ptr); sdl3._native.Callbacks.replace("SDL_SetAudioStreamGetCallback:" + sdl3._native.Callbacks.id(stream.ptr), null); sdl3._native.Callbacks.replace("SDL_SetAudioStreamPutCallback:" + sdl3._native.Callbacks.id(stream.ptr), null); sdl3._native.Callbacks.replace("SDL_OpenAudioDeviceStream:" + sdl3._native.Callbacks.id(stream.ptr), null); }
+	public static function DestroyAudioStream(stream:sdl3.AudioStream):Void { sdl3._native.Native.DestroyAudioStream(stream.ptr); sdl3._native.Callbacks.replace("SDL_SetAudioStreamGetCallback", stream.ptr, null); sdl3._native.Callbacks.replace("SDL_SetAudioStreamPutCallback", stream.ptr, null); }
 	/** Convenience function for straightforward audio init for the common case. **/
-	public static function OpenAudioDeviceStream(devid:sdl3.AudioDeviceID, spec:Null<sdl3.AudioSpec>, ?callback:Null<(stream:sdl3.AudioStream, additional_amount:Int, total_amount:Int) -> Void>):sdl3.AudioStream { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3.Ptr, p1:Int, p2:Int):Void { callback(new sdl3.AudioStream(p0), p1, p2); }], 0); final result = new sdl3.AudioStream(sdl3._native.Native.OpenAudioDeviceStream(devid, sdl3.Mem.address(spec), slot)); if (result.ptr != null) sdl3._native.Callbacks.replace("SDL_OpenAudioDeviceStream:" + sdl3._native.Callbacks.id(result.ptr), slot); else sdl3._native.Callbacks.release(slot); sdl3._native.Memory.keep(spec); return result; }
+	public static function OpenAudioDeviceStream(devid:sdl3.AudioDeviceID, spec:Null<sdl3.AudioSpec>, ?callback:Null<(stream:sdl3.AudioStream, additional_amount:Int, total_amount:Int) -> Void>):sdl3.AudioStream { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3.Ptr, p1:Int, p2:Int):Void { callback(new sdl3.AudioStream(p0), p1, p2); }], 0); final result = new sdl3.AudioStream(sdl3._native.Native.OpenAudioDeviceStream(devid, sdl3.Mem.address(spec), slot)); if (result.ptr != null) sdl3._native.Callbacks.replace(IsAudioDevicePlayback(GetAudioStreamDevice(result)) ? "SDL_SetAudioStreamGetCallback" : "SDL_SetAudioStreamPutCallback", result.ptr, slot); else sdl3._native.Callbacks.release(slot); sdl3._native.Memory.keep(spec); return result; }
 	/** Set a callback that fires when data is about to be fed to an audio device. **/
-	public static function SetAudioPostmixCallback(devid:sdl3.AudioDeviceID, callback:Null<(spec:Null<sdl3.AudioSpec>, buffer:Null<sdl3.FloatRef>, buflen:Int) -> Void>):Bool { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3.Ptr, p1:sdl3.Ptr, p2:Int):Void { callback(sdl3.Mem.wrap(new sdl3.AudioSpec(0), p0), sdl3.Mem.wrap(new sdl3.FloatRef(0), p1), p2); }], 0); final result = sdl3._native.Native.SetAudioPostmixCallback(devid, slot); if (result) sdl3._native.Callbacks.replace("SDL_SetAudioPostmixCallback:" + sdl3._native.Callbacks.id(sdl3._native.Callbacks.number(devid)), slot); else sdl3._native.Callbacks.release(slot); return result; }
+	public static function SetAudioPostmixCallback(devid:sdl3.AudioDeviceID, callback:Null<(spec:Null<sdl3.AudioSpec>, buffer:Null<sdl3.FloatRef>, buflen:Int) -> Void>):Bool { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3.Ptr, p1:sdl3.Ptr, p2:Int):Void { callback(sdl3.Mem.wrap(new sdl3.AudioSpec(0), p0), sdl3.Mem.wrap(new sdl3.FloatRef(0), p1), p2); }], 0); final result = sdl3._native.Native.SetAudioPostmixCallback(devid, slot); if (result) sdl3._native.Callbacks.replace("SDL_SetAudioPostmixCallback", sdl3._native.Callbacks.number(devid), slot); else sdl3._native.Callbacks.release(slot); return result; }
 	/** Load the audio data of a WAVE file into memory. **/
 	public static function LoadWAV_IO(src:sdl3.IOStream, closeio:Bool, spec:Null<sdl3.AudioSpec>, audio_buf:Null<sdl3.PtrRef>, audio_len:Null<sdl3.Int32Ref>):Bool { final result = sdl3._native.Native.LoadWAV_IO(src.ptr, closeio, sdl3.Mem.address(spec), sdl3.Mem.address(audio_buf), sdl3.Mem.address(audio_len)); sdl3._native.Memory.keep(spec); sdl3._native.Memory.keep(audio_buf); sdl3._native.Memory.keep(audio_len); return result; }
 	/** Loads a WAV from a file path. **/
@@ -1525,7 +1525,7 @@ class SDL {
 	/** Display the system-level window menu. **/
 	public static function ShowWindowSystemMenu(window:sdl3.Window, x:Int, y:Int):Bool { return sdl3._native.Native.ShowWindowSystemMenu(window.ptr, x, y); }
 	/** Provide a callback that decides if a window region has special properties. **/
-	public static function SetWindowHitTest(window:sdl3.Window, callback:Null<(win:sdl3.Window, area:Null<sdl3.Point>) -> sdl3.HitTestResult>):Bool { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3.Ptr, p1:sdl3.Ptr):Int { return (callback(new sdl3.Window(p0), sdl3.Mem.wrap(new sdl3.Point(0), p1)) : Int); }], 0); final result = sdl3._native.Native.SetWindowHitTest(window.ptr, slot); if (result) sdl3._native.Callbacks.replace("SDL_SetWindowHitTest:" + sdl3._native.Callbacks.id(window.ptr), slot); else sdl3._native.Callbacks.release(slot); return result; }
+	public static function SetWindowHitTest(window:sdl3.Window, callback:Null<(win:sdl3.Window, area:Null<sdl3.Point>) -> sdl3.HitTestResult>):Bool { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3.Ptr, p1:sdl3.Ptr):Int { return (callback(new sdl3.Window(p0), sdl3.Mem.wrap(new sdl3.Point(0), p1)) : Int); }], 0); final result = sdl3._native.Native.SetWindowHitTest(window.ptr, slot); if (result) sdl3._native.Callbacks.replace("SDL_SetWindowHitTest", window.ptr, slot); else sdl3._native.Callbacks.release(slot); return result; }
 	/** Set the shape of a transparent window. **/
 	public static function SetWindowShape(window:sdl3.Window, shape:Null<sdl3.Surface>):Bool { return sdl3._native.Native.SetWindowShape(window.ptr, sdl3.Mem.address(shape)); }
 	/** Request a window to demand attention from the user. **/
@@ -1539,7 +1539,7 @@ class SDL {
 	/** Get the value of the progress bar for the given window’s taskbar icon. **/
 	public static function GetWindowProgressValue(window:sdl3.Window):Float { return sdl3._native.Native.GetWindowProgressValue(window.ptr); }
 	/** Destroy a window. **/
-	public static function DestroyWindow(window:sdl3.Window):Void { sdl3._native.Native.DestroyWindow(window.ptr); sdl3._native.Callbacks.replace("SDL_SetWindowHitTest:" + sdl3._native.Callbacks.id(window.ptr), null); }
+	public static function DestroyWindow(window:sdl3.Window):Void { sdl3._native.Native.DestroyWindow(window.ptr); sdl3._native.Callbacks.replace("SDL_SetWindowHitTest", window.ptr, null); }
 	/** Check whether the screensaver is currently enabled. **/
 	public static function ScreenSaverEnabled():Bool { return sdl3._native.Native.ScreenSaverEnabled(); }
 	/** Allow the screen to be blanked by a screen saver. **/
@@ -1577,7 +1577,7 @@ class SDL {
 	/** Get the EGL surface associated with the window. **/
 	public static function EGL_GetWindowSurface(window:sdl3.Window):sdl3.EGLSurface { return new sdl3.EGLSurface(sdl3._native.Native.EGL_GetWindowSurface(window.ptr)); }
 	/** Sets the callbacks for defining custom EGLAttrib arrays for EGL initialization. **/
-	public static function EGL_SetAttributeCallbacks(platformAttribCallback:Null<() -> Null<sdl3.SizeRef>>, surfaceAttribCallback:Null<(display:sdl3.EGLDisplay, config:sdl3.EGLConfig) -> Null<sdl3.Int32Ref>>, contextAttribCallback:Null<(display:sdl3.EGLDisplay, config:sdl3.EGLConfig) -> Null<sdl3.Int32Ref>>):Void { final slot = sdl3._native.Callbacks.slot([platformAttribCallback == null ? null : { var held:Null<sdl3.Mem> = null; function():sdl3.Ptr { held = platformAttribCallback(); return sdl3.Mem.address(held); }; }, surfaceAttribCallback == null ? null : { var held:Null<sdl3.Mem> = null; function(p0:sdl3.Ptr, p1:sdl3.Ptr):sdl3.Ptr { held = surfaceAttribCallback(new sdl3.EGLDisplay(p0), new sdl3.EGLConfig(p1)); return sdl3.Mem.address(held); }; }, contextAttribCallback == null ? null : { var held:Null<sdl3.Mem> = null; function(p0:sdl3.Ptr, p1:sdl3.Ptr):sdl3.Ptr { held = contextAttribCallback(new sdl3.EGLDisplay(p0), new sdl3.EGLConfig(p1)); return sdl3.Mem.address(held); }; }], 0); sdl3._native.Native.EGL_SetAttributeCallbacks(slot); sdl3._native.Callbacks.replace("SDL_EGL_SetAttributeCallbacks:" + sdl3._native.Callbacks.id(null), slot); }
+	public static function EGL_SetAttributeCallbacks(platformAttribCallback:Null<() -> Null<sdl3.SizeRef>>, surfaceAttribCallback:Null<(display:sdl3.EGLDisplay, config:sdl3.EGLConfig) -> Null<sdl3.Int32Ref>>, contextAttribCallback:Null<(display:sdl3.EGLDisplay, config:sdl3.EGLConfig) -> Null<sdl3.Int32Ref>>):Void { final slot = sdl3._native.Callbacks.slot([platformAttribCallback == null ? null : { var held:Null<sdl3.Mem> = null; function():sdl3.Ptr { held = platformAttribCallback(); return sdl3.Mem.address(held); }; }, surfaceAttribCallback == null ? null : { var held:Null<sdl3.Mem> = null; function(p0:sdl3.Ptr, p1:sdl3.Ptr):sdl3.Ptr { held = surfaceAttribCallback(new sdl3.EGLDisplay(p0), new sdl3.EGLConfig(p1)); return sdl3.Mem.address(held); }; }, contextAttribCallback == null ? null : { var held:Null<sdl3.Mem> = null; function(p0:sdl3.Ptr, p1:sdl3.Ptr):sdl3.Ptr { held = contextAttribCallback(new sdl3.EGLDisplay(p0), new sdl3.EGLConfig(p1)); return sdl3.Mem.address(held); }; }], 0); sdl3._native.Native.EGL_SetAttributeCallbacks(slot); sdl3._native.Callbacks.replace("SDL_EGL_SetAttributeCallbacks", null, slot); }
 	/** Set the swap interval for the current OpenGL context. **/
 	public static function GL_SetSwapInterval(interval:Int):Bool { return sdl3._native.Native.GL_SetSwapInterval(interval); }
 	/** Get the swap interval for the current OpenGL context. **/
@@ -1658,7 +1658,7 @@ class SDL {
 	/** Get the SDL_Joystick associated with a player index. **/
 	public static function GetJoystickFromPlayerIndex(player_index:Int):sdl3.Joystick { return new sdl3.Joystick(sdl3._native.Native.GetJoystickFromPlayerIndex(player_index)); }
 	/** Attach a new virtual joystick. **/
-	public static function AttachVirtualJoystick(desc:Null<sdl3.VirtualJoystickDesc>):sdl3.JoystickID { final slot = desc == null ? null : desc.open(); final result = sdl3._native.Native.AttachVirtualJoystick(sdl3.Mem.address(desc)); sdl3._native.Memory.keep(desc); return result; }
+	public static function AttachVirtualJoystick(desc:Null<sdl3.VirtualJoystickDesc>):sdl3.JoystickID { final slot = desc == null ? null : desc.open(8, 128, 64); final result = sdl3._native.Native.AttachVirtualJoystick(sdl3.Mem.address(desc)); if ((result : Int) == 0) sdl3._native.Callbacks.release(slot); sdl3._native.Memory.keep(desc); return result; }
 	/** Detach a virtual joystick. **/
 	public static function DetachVirtualJoystick(instance_id:sdl3.JoystickID):Bool { return sdl3._native.Native.DetachVirtualJoystick(instance_id); }
 	/** Query whether or not a joystick is virtual. **/
@@ -1956,7 +1956,7 @@ class SDL {
 	/** Move the mouse to the given position in global screen space. **/
 	public static function WarpMouseGlobal(x:Float, y:Float):Bool { return sdl3._native.Native.WarpMouseGlobal(x, y); }
 	/** Set a user-defined function by which to transform relative mouse inputs. **/
-	public static function SetRelativeMouseTransform(callback:Null<(timestamp:haxe.Int64, window:sdl3.Window, mouseID:sdl3.MouseID, x:Null<sdl3.FloatRef>, y:Null<sdl3.FloatRef>) -> Void>):Bool { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3._native.I64, p1:sdl3.Ptr, p2:Int, p3:sdl3.Ptr, p4:sdl3.Ptr):Void { callback(sdl3._native.Convert.fromNative64(p0), new sdl3.Window(p1), p2, sdl3.Mem.wrap(new sdl3.FloatRef(0), p3), sdl3.Mem.wrap(new sdl3.FloatRef(0), p4)); }], 0); final result = sdl3._native.Native.SetRelativeMouseTransform(slot); if (result) sdl3._native.Callbacks.replace("SDL_SetRelativeMouseTransform:" + sdl3._native.Callbacks.id(null), slot); else sdl3._native.Callbacks.release(slot); return result; }
+	public static function SetRelativeMouseTransform(callback:Null<(timestamp:haxe.Int64, window:sdl3.Window, mouseID:sdl3.MouseID, x:Null<sdl3.FloatRef>, y:Null<sdl3.FloatRef>) -> Void>):Bool { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3._native.I64, p1:sdl3.Ptr, p2:Int, p3:sdl3.Ptr, p4:sdl3.Ptr):Void { callback(sdl3._native.Convert.fromNative64(p0), new sdl3.Window(p1), p2, sdl3.Mem.wrap(new sdl3.FloatRef(0), p3), sdl3.Mem.wrap(new sdl3.FloatRef(0), p4)); }], 0); final result = sdl3._native.Native.SetRelativeMouseTransform(slot); if (result) sdl3._native.Callbacks.replace("SDL_SetRelativeMouseTransform", null, slot); else sdl3._native.Callbacks.release(slot); return result; }
 	/** Set relative mouse mode for a window. **/
 	public static function SetWindowRelativeMouseMode(window:sdl3.Window, enabled:Bool):Bool { return sdl3._native.Native.SetWindowRelativeMouseMode(window.ptr, enabled); }
 	/** Query whether relative mouse mode is enabled for a window. **/
@@ -2015,11 +2015,11 @@ class SDL {
 	/** Add an event to the event queue. **/
 	public static function PushEvent(event:Null<sdl3.Event>):Bool { final result = sdl3._native.Native.PushEvent(sdl3.Mem.address(event)); sdl3._native.Memory.keep(event); return result; }
 	/** Set up a filter to process all events before they are added to the internal event queue. **/
-	public static function SetEventFilter(filter:Null<(event:Null<sdl3.Event>) -> Bool>):Void { final slot = sdl3._native.Callbacks.slot([filter == null ? null : function(p0:sdl3.Ptr):Bool { return filter(sdl3.Mem.wrap(new sdl3.Event(0), p0)); }], 0); sdl3._native.Native.SetEventFilter(slot); sdl3._native.Callbacks.replace("SDL_SetEventFilter:" + sdl3._native.Callbacks.id(null), slot); }
+	public static function SetEventFilter(filter:Null<(event:Null<sdl3.Event>) -> Bool>):Void { final slot = sdl3._native.Callbacks.slot([filter == null ? null : function(p0:sdl3.Ptr):Bool { return filter(sdl3.Mem.wrap(new sdl3.Event(0), p0)); }], 0); sdl3._native.Native.SetEventFilter(slot); sdl3._native.Callbacks.replace("SDL_SetEventFilter", null, slot); }
 	/** Query the current event filter. **/
 	public static function GetEventFilter(filter:Null<sdl3.Data>, userdata:Null<sdl3.PtrRef>):Bool { final result = sdl3._native.Native.GetEventFilter(sdl3.Mem.address(filter), sdl3.Mem.address(userdata)); sdl3._native.Memory.keep(filter); sdl3._native.Memory.keep(userdata); return result; }
 	/** < Unused (do not remove) **/
-	public static function AddEventWatch(filter:Null<(event:Null<sdl3.Event>) -> Bool>):Bool { final slot = sdl3._native.Callbacks.slot([filter == null ? null : function(p0:sdl3.Ptr):Bool { return filter(sdl3.Mem.wrap(new sdl3.Event(0), p0)); }], 0); final result = sdl3._native.Native.AddEventWatch(slot); sdl3._native.Callbacks.watch("SDL_AddEventWatch", filter, slot); return result; }
+	public static function AddEventWatch(filter:Null<(event:Null<sdl3.Event>) -> Bool>):Bool { final slot = sdl3._native.Callbacks.slot([filter == null ? null : function(p0:sdl3.Ptr):Bool { return filter(sdl3.Mem.wrap(new sdl3.Event(0), p0)); }], 0); sdl3._native.Callbacks.watch("SDL_AddEventWatch", filter, slot); final result = sdl3._native.Native.AddEventWatch(slot); if (!result) sdl3._native.Callbacks.forget(slot); return result; }
 	/** Remove an event watch callback added with SDL_AddEventWatch(). **/
 	public static function RemoveEventWatch(filter:Null<(event:Null<sdl3.Event>) -> Bool>):Void { final slot = sdl3._native.Callbacks.unwatch("SDL_AddEventWatch", filter); sdl3._native.Native.RemoveEventWatch(slot); sdl3._native.Callbacks.release(slot); }
 	/** Run a specific filter function on the current event queue, removing any events for which the filter returns false. **/
@@ -2367,7 +2367,7 @@ class SDL {
 	/** Get the boolean value of a hint variable. **/
 	public static function GetHintBoolean(name:Null<String>, default_value:Bool):Bool { final nameUtf8 = sdl3._native.Convert.toUtf8(name); final result = sdl3._native.Native.GetHintBoolean(nameUtf8, default_value); sdl3._native.Memory.keep(nameUtf8); return result; }
 	/** Add a function to watch a particular hint. **/
-	public static function AddHintCallback(name:Null<String>, callback:Null<(name:Null<String>, oldValue:Null<String>, newValue:Null<String>) -> Void>):Bool { final nameUtf8 = sdl3._native.Convert.toUtf8(name); final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3.Ptr, p1:sdl3.Ptr, p2:sdl3.Ptr):Void { callback(sdl3._native.Convert.fromUtf8(p0), sdl3._native.Convert.fromUtf8(p1), sdl3._native.Convert.fromUtf8(p2)); }], 0); final result = sdl3._native.Native.AddHintCallback(nameUtf8, slot); sdl3._native.Callbacks.watch("SDL_AddHintCallback" + ":" + name, callback, slot); sdl3._native.Memory.keep(nameUtf8); return result; }
+	public static function AddHintCallback(name:Null<String>, callback:Null<(name:Null<String>, oldValue:Null<String>, newValue:Null<String>) -> Void>):Bool { final nameUtf8 = sdl3._native.Convert.toUtf8(name); RemoveHintCallback(name, callback); final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3.Ptr, p1:sdl3.Ptr, p2:sdl3.Ptr):Void { callback(sdl3._native.Convert.fromUtf8(p0), sdl3._native.Convert.fromUtf8(p1), sdl3._native.Convert.fromUtf8(p2)); }], 0); sdl3._native.Callbacks.watch("SDL_AddHintCallback" + ":" + name, callback, slot); final result = sdl3._native.Native.AddHintCallback(nameUtf8, slot); if (!result) sdl3._native.Callbacks.forget(slot); sdl3._native.Memory.keep(nameUtf8); return result; }
 	/** Remove a function watching a particular hint. **/
 	public static function RemoveHintCallback(name:Null<String>, callback:Null<(name:Null<String>, oldValue:Null<String>, newValue:Null<String>) -> Void>):Void { final nameUtf8 = sdl3._native.Convert.toUtf8(name); final slot = sdl3._native.Callbacks.unwatch("SDL_AddHintCallback" + ":" + name, callback); sdl3._native.Native.RemoveHintCallback(nameUtf8, slot); sdl3._native.Callbacks.release(slot); sdl3._native.Memory.keep(nameUtf8); }
 	/** Initialize the SDL library. **/
@@ -2375,11 +2375,11 @@ class SDL {
 	/** Compatibility function to initialize the SDL library. **/
 	public static function InitSubSystem(flags:sdl3.InitFlags):Bool { return sdl3._native.Native.InitSubSystem(flags); }
 	/** Shut down specific SDL subsystems. **/
-	public static function QuitSubSystem(flags:sdl3.InitFlags):Void { sdl3._native.Native.QuitSubSystem(flags); }
+	public static function QuitSubSystem(flags:sdl3.InitFlags):Void { final ending = new sdl3._native.Ending(); sdl3._native.Native.QuitSubSystem(flags); ending.done(); }
 	/** Get a mask of the specified subsystems which are currently initialized. **/
 	public static function WasInit(flags:sdl3.InitFlags):sdl3.InitFlags { return sdl3._native.Native.WasInit(flags); }
 	/** Clean up all initialized subsystems. **/
-	public static function Quit():Void { sdl3._native.Native.Quit(); }
+	public static function Quit():Void { final ending = new sdl3._native.Ending(); sdl3._native.Native.Quit(); ending.done(true); }
 	/** Return whether this is the main thread. **/
 	public static function IsMainThread():Bool { return sdl3._native.Native.IsMainThread(); }
 	/** Call a function on the main thread during event processing. **/
@@ -2431,7 +2431,7 @@ class SDL {
 	/** Get the current log output function. **/
 	public static function GetLogOutputFunction(callback:Null<sdl3.Data>, userdata:Null<sdl3.PtrRef>):Void { sdl3._native.Native.GetLogOutputFunction(sdl3.Mem.address(callback), sdl3.Mem.address(userdata)); sdl3._native.Memory.keep(callback); sdl3._native.Memory.keep(userdata); }
 	/** Replace the default log output function with one of your own. `null` brings back the default output. **/
-	public static function SetLogOutputFunction(callback:Null<(category:Int, priority:sdl3.LogPriority, message:Null<String>) -> Void>):Void { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:Int, p1:Int, p2:sdl3.Ptr):Void { callback(p0, p1, sdl3._native.Convert.fromUtf8(p2)); }], 0); sdl3._native.Native.SetLogOutputFunction(slot); sdl3._native.Callbacks.replace("SDL_SetLogOutputFunction:" + sdl3._native.Callbacks.id(null), slot); }
+	public static function SetLogOutputFunction(callback:Null<(category:Int, priority:sdl3.LogPriority, message:Null<String>) -> Void>):Void { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:Int, p1:Int, p2:sdl3.Ptr):Void { callback(p0, p1, sdl3._native.Convert.fromUtf8(p2)); }], 0); sdl3._native.Native.SetLogOutputFunction(slot); sdl3._native.Callbacks.replace("SDL_SetLogOutputFunction", null, slot); }
 	/** Create a modal message box. **/
 	public static function ShowMessageBox(messageboxdata:Null<sdl3.MessageBoxData>, buttonid:Null<sdl3.Int32Ref>):Bool { final result = sdl3._native.Native.ShowMessageBox(sdl3.Mem.address(messageboxdata), sdl3.Mem.address(buttonid)); sdl3._native.Memory.keep(messageboxdata); sdl3._native.Memory.keep(buttonid); return result; }
 	/** Display a simple modal message box. **/
@@ -2674,7 +2674,7 @@ class SDL {
 	/** Opens up a container for local filesystem storage. **/
 	public static function OpenFileStorage(path:Null<String>):sdl3.Storage { final pathUtf8 = sdl3._native.Convert.toUtf8(path); final result = new sdl3.Storage(sdl3._native.Native.OpenFileStorage(pathUtf8)); sdl3._native.Memory.keep(pathUtf8); return result; }
 	/** Opens up a container using a client-provided storage interface. **/
-	public static function OpenStorage(iface:Null<sdl3.StorageInterface>):sdl3.Storage { final slot = iface == null ? null : iface.open(); final result = new sdl3.Storage(sdl3._native.Native.OpenStorage(sdl3.Mem.address(iface), slot)); if (result.ptr == null) sdl3._native.Callbacks.release(slot); sdl3._native.Memory.keep(iface); return result; }
+	public static function OpenStorage(iface:Null<sdl3.StorageInterface>):sdl3.Storage { final slot = iface == null ? null : iface.open(11, 1, -1); final result = new sdl3.Storage(sdl3._native.Native.OpenStorage(sdl3.Mem.address(iface), slot)); if (result.ptr == null) sdl3._native.Callbacks.release(slot); sdl3._native.Memory.keep(iface); return result; }
 	/** Closes and frees a storage container. **/
 	public static function CloseStorage(storage:sdl3.Storage):Bool { return sdl3._native.Native.CloseStorage(storage.ptr); }
 	/** Checks if the storage container is ready to use. **/
@@ -2702,7 +2702,7 @@ class SDL {
 	/** Enumerate a directory tree, filtered by pattern, and return a list. **/
 	public static function GlobStorageDirectory(storage:sdl3.Storage, path:Null<String>, pattern:Null<String>, flags:sdl3.GlobFlags, count:Null<sdl3.Int32Ref>):Null<sdl3.PtrRef> { final pathUtf8 = sdl3._native.Convert.toUtf8(path); final patternUtf8 = sdl3._native.Convert.toUtf8(pattern); final result = sdl3.Mem.wrap(new sdl3.PtrRef(0), sdl3._native.Native.GlobStorageDirectory(storage.ptr, pathUtf8, patternUtf8, flags, sdl3.Mem.address(count))); sdl3._native.Memory.keep(pathUtf8); sdl3._native.Memory.keep(patternUtf8); sdl3._native.Memory.keep(count); return result; }
 	/** Set a callback for every X11 event. **/
-	public static function SetX11EventHook(callback:Null<(xevent:Null<sdl3.Mem>) -> Bool>):Void { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3.Ptr):Bool { return callback(sdl3.Mem.wrap(new sdl3.Mem(0), p0)); }], 0); sdl3._native.Native.SetX11EventHook(slot); sdl3._native.Callbacks.replace("SDL_SetX11EventHook:" + sdl3._native.Callbacks.id(null), slot); }
+	public static function SetX11EventHook(callback:Null<(xevent:Null<sdl3.Mem>) -> Bool>):Void { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3.Ptr):Bool { return callback(sdl3.Mem.wrap(new sdl3.Mem(0), p0)); }], 0); sdl3._native.Native.SetX11EventHook(slot); sdl3._native.Callbacks.replace("SDL_SetX11EventHook", null, slot); }
 	/** Query if the current device is a tablet. **/
 	public static function IsTablet():Bool { return sdl3._native.Native.IsTablet(); }
 	/** Query if the current device is a TV. **/
@@ -2775,7 +2775,7 @@ class SDL {
 	/** Returns a list of entries in the menu, in order. **/
 	public static function GetTrayEntries(menu:sdl3.TrayMenu, count:Null<sdl3.Int32Ref>):Null<sdl3.PtrRef> { final result = sdl3.Mem.wrap(new sdl3.PtrRef(0), sdl3._native.Native.GetTrayEntries(menu.ptr, sdl3.Mem.address(count))); sdl3._native.Memory.keep(count); return result; }
 	/** Removes a tray entry. **/
-	public static function RemoveTrayEntry(entry:sdl3.TrayEntry):Void { sdl3._native.Native.RemoveTrayEntry(entry.ptr); sdl3._native.Callbacks.replace("SDL_SetTrayEntryCallback:" + sdl3._native.Callbacks.id(entry.ptr), null); }
+	public static function RemoveTrayEntry(entry:sdl3.TrayEntry):Void { sdl3._native.Native.RemoveTrayEntry(entry.ptr); sdl3._native.Callbacks.replace("SDL_SetTrayEntryCallback", entry.ptr, null); }
 	/** Insert a tray entry at a given position. **/
 	public static function InsertTrayEntryAt(menu:sdl3.TrayMenu, pos:Int, label:Null<String>, flags:sdl3.TrayEntryFlags):sdl3.TrayEntry { final labelUtf8 = sdl3._native.Convert.toUtf8(label); final result = new sdl3.TrayEntry(sdl3._native.Native.InsertTrayEntryAt(menu.ptr, pos, labelUtf8, flags)); sdl3._native.Memory.keep(labelUtf8); return result; }
 	/** Sets the label of an entry. **/
@@ -2791,11 +2791,11 @@ class SDL {
 	/** Gets whether or not an entry is enabled. **/
 	public static function GetTrayEntryEnabled(entry:sdl3.TrayEntry):Bool { return sdl3._native.Native.GetTrayEntryEnabled(entry.ptr); }
 	/** Sets a callback to be invoked when the entry is selected. **/
-	public static function SetTrayEntryCallback(entry:sdl3.TrayEntry, callback:Null<(entry:sdl3.TrayEntry) -> Void>):Void { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3.Ptr):Void { callback(new sdl3.TrayEntry(p0)); }], 0); sdl3._native.Native.SetTrayEntryCallback(entry.ptr, slot); sdl3._native.Callbacks.replace("SDL_SetTrayEntryCallback:" + sdl3._native.Callbacks.id(entry.ptr), slot); }
+	public static function SetTrayEntryCallback(entry:sdl3.TrayEntry, callback:Null<(entry:sdl3.TrayEntry) -> Void>):Void { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3.Ptr):Void { callback(new sdl3.TrayEntry(p0)); }], 0); sdl3._native.Native.SetTrayEntryCallback(entry.ptr, slot); sdl3._native.Callbacks.replace("SDL_SetTrayEntryCallback", entry.ptr, slot, sdl3._native.Callbacks.tray(entry)); }
 	/** Simulate a click on a tray entry. **/
 	public static function ClickTrayEntry(entry:sdl3.TrayEntry):Void { sdl3._native.Native.ClickTrayEntry(entry.ptr); }
 	/** Destroys a tray object. **/
-	public static function DestroyTray(tray:sdl3.Tray):Void { sdl3._native.Native.DestroyTray(tray.ptr); }
+	public static function DestroyTray(tray:sdl3.Tray):Void { sdl3._native.Native.DestroyTray(tray.ptr); sdl3._native.Callbacks.destroyed(tray.ptr); }
 	/** Gets the menu containing a certain tray entry. **/
 	public static function GetTrayEntryParent(entry:sdl3.TrayEntry):sdl3.TrayMenu { return new sdl3.TrayMenu(sdl3._native.Native.GetTrayEntryParent(entry.ptr)); }
 	/** Gets the entry for which the menu is a submenu, if the current menu is a submenu. **/
@@ -2812,7 +2812,7 @@ class SDL {
 	/** Initializes and launches an SDL application, by doing platform-specific initialization before calling your mainFunction and cleanups after it returns, if that is needed for a specific platform, otherwise it just calls mainFunction. **/
 	public static function RunApp(argc:Int, argv:Null<sdl3.PtrRef>, mainFunction:Null<(argc:Int, argv:Null<sdl3.PtrRef>) -> Int>, reserved:Null<sdl3.Data>):Int { final slot = sdl3._native.Callbacks.slot([mainFunction == null ? null : function(p0:Int, p1:sdl3.Ptr):Int { return mainFunction(p0, sdl3.Mem.wrap(new sdl3.PtrRef(0), p1)); }], 0); final result = sdl3._native.Native.RunApp(argc, sdl3.Mem.address(argv), sdl3.Mem.address(reserved), slot); sdl3._native.Callbacks.release(slot); return result; }
 	/** An entry point for SDL's use in SDL_MAIN_USE_CALLBACKS. **/
-	public static function EnterAppMainCallbacks(argc:Int, argv:Null<sdl3.PtrRef>, appinit:Null<(argc:Int, argv:Null<sdl3.PtrRef>) -> sdl3.AppResult>, appiter:Null<() -> sdl3.AppResult>, appevent:Null<(event:Null<sdl3.Event>) -> sdl3.AppResult>, appquit:Null<(result:sdl3.AppResult) -> Void>):Int { final slot = sdl3._native.Callbacks.slot([appinit == null ? null : function(p0:Int, p1:sdl3.Ptr):Int { return (appinit(p0, sdl3.Mem.wrap(new sdl3.PtrRef(0), p1)) : Int); }, appiter == null ? null : function():Int { return (appiter() : Int); }, appevent == null ? null : function(p0:sdl3.Ptr):Int { return (appevent(sdl3.Mem.wrap(new sdl3.Event(0), p0)) : Int); }, appquit == null ? null : function(p0:Int):Void { appquit(p0); }], 0); final result = sdl3._native.Native.EnterAppMainCallbacks(argc, sdl3.Mem.address(argv), slot); sdl3._native.Callbacks.release(slot); return result; }
+	public static function EnterAppMainCallbacks(argc:Int, argv:Null<sdl3.PtrRef>, appinit:Null<(argc:Int, argv:Null<sdl3.PtrRef>) -> sdl3.AppResult>, appiter:Null<() -> sdl3.AppResult>, appevent:Null<(event:Null<sdl3.Event>) -> sdl3.AppResult>, appquit:Null<(result:sdl3.AppResult) -> Void>):Int { final slot = sdl3._native.Callbacks.slot([appinit == null ? null : function(p0:Int, p1:sdl3.Ptr):Int { return (appinit(p0, sdl3.Mem.wrap(new sdl3.PtrRef(0), p1)) : Int); }, appiter == null ? null : function():Int { return (appiter() : Int); }, appevent == null ? null : function(p0:sdl3.Ptr):Int { return (appevent(sdl3.Mem.wrap(new sdl3.Event(0), p0)) : Int); }, appquit == null ? null : function(p0:Int):Void { appquit(p0); }], 0); final ending = new sdl3._native.Ending(); final result = sdl3._native.Native.EnterAppMainCallbacks(argc, sdl3.Mem.address(argv), slot); sdl3._native.Callbacks.release(slot); ending.done(true); return result; }
 	/** Callback from the application to let the suspend continue. **/
 	public static function GDKSuspendComplete():Void { sdl3._native.Native.GDKSuspendComplete(); }
 	/** Dynamically load the Vulkan loader library. **/
@@ -2838,7 +2838,7 @@ class SDL {
 	/** Deregister the win32 window class from an SDL_RegisterApp call. Only on Windows; elsewhere it does nothing. **/
 	public static function UnregisterApp():Void { sdl3._native.Native.UnregisterApp(); }
 	/** Set a callback for every Windows message, run before TranslateMessage(). Only on Windows; elsewhere it does nothing. **/
-	public static function SetWindowsMessageHook(callback:Null<(msg:Null<sdl3.Mem>) -> Bool>):Void { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3.Ptr):Bool { return callback(sdl3.Mem.wrap(new sdl3.Mem(0), p0)); }], 0); sdl3._native.Native.SetWindowsMessageHook(slot); sdl3._native.Callbacks.replace("SDL_SetWindowsMessageHook:" + sdl3._native.Callbacks.id(null), slot); }
+	public static function SetWindowsMessageHook(callback:Null<(msg:Null<sdl3.Mem>) -> Bool>):Void { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function(p0:sdl3.Ptr):Bool { return callback(sdl3.Mem.wrap(new sdl3.Mem(0), p0)); }], 0); sdl3._native.Native.SetWindowsMessageHook(slot); sdl3._native.Callbacks.replace("SDL_SetWindowsMessageHook", null, slot); }
 	/** Get the D3D9 adapter index that matches the specified display. Only on Win32, Wingdk; elsewhere it does nothing. **/
 	public static function GetDirect3D9AdapterIndex(displayID:sdl3.DisplayID):Int { return sdl3._native.Native.GetDirect3D9AdapterIndex(displayID); }
 	/** Get the DXGI Adapter and Output indices for the specified display. Only on Win32, Wingdk; elsewhere it does nothing. **/
@@ -2848,7 +2848,7 @@ class SDL {
 	/** Sets the priority (not nice level) and scheduling policy for a thread. Only on Linux; elsewhere it does nothing. **/
 	public static function SetLinuxThreadPriorityAndPolicy(threadID:haxe.Int64, sdlPriority:Int, schedPolicy:Int):Bool { return sdl3._native.Native.SetLinuxThreadPriorityAndPolicy(sdl3._native.Convert.toNative64(threadID), sdlPriority, schedPolicy); }
 	/** Use this function to set the animation callback on Apple iOS. Only on Ios; elsewhere it does nothing. **/
-	public static function SetiOSAnimationCallback(window:sdl3.Window, interval:Int, callback:Null<() -> Void>, callbackParam:Null<sdl3.Data>):Bool { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function():Void { callback(); }], 0); final result = sdl3._native.Native.SetiOSAnimationCallback(window.ptr, interval, sdl3.Mem.address(callbackParam), slot); if (result) sdl3._native.Callbacks.replace("SDL_SetiOSAnimationCallback:" + sdl3._native.Callbacks.id(window.ptr), slot); else sdl3._native.Callbacks.release(slot); return result; }
+	public static function SetiOSAnimationCallback(window:sdl3.Window, interval:Int, callback:Null<() -> Void>, callbackParam:Null<sdl3.Data>):Bool { final slot = sdl3._native.Callbacks.slot([callback == null ? null : function():Void { callback(); }], 0); final result = sdl3._native.Native.SetiOSAnimationCallback(window.ptr, interval, sdl3.Mem.address(callbackParam), slot); if (result) sdl3._native.Callbacks.replace("SDL_SetiOSAnimationCallback", window.ptr, slot); else sdl3._native.Callbacks.release(slot); return result; }
 	/** Use this function to enable or disable the SDL event pump on Apple iOS. Only on Ios; elsewhere it does nothing. **/
 	public static function SetiOSEventPump(enabled:Bool):Void { sdl3._native.Native.SetiOSEventPump(enabled); }
 	/** Get the Android Java Native Interface Environment of the current thread. Only on Android; elsewhere it does nothing. **/

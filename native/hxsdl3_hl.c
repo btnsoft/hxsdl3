@@ -24,9 +24,11 @@ HL_PRIM void HL_NAME(keep)(vdynamic *object) { (void)object; }
 HL_PRIM void *HL_NAME(slot_create)(int count, int final, bool until_zero) { return hxsdl_slot_create(count, final, until_zero); }
 HL_PRIM void HL_NAME(slot_set)(vbyte *slot, int index, vdynamic *closure) { ((hxsdl_slot *)slot)->closures[index] = closure; }
 HL_PRIM void HL_NAME(slot_release)(vbyte *slot) { hxsdl_slot_release((hxsdl_slot *)slot); }
+HL_PRIM int HL_NAME(slots_alive)(void) { return SDL_GetAtomicInt(&hxsdl_slots_alive); }
 DEFINE_PRIM(_BYTES, mem_get_ptr, _BYTES _I32);
 DEFINE_PRIM(_VOID, mem_set_ptr, _BYTES _I32 _BYTES);
 DEFINE_PRIM(_VOID, keep, _DYN);
 DEFINE_PRIM(_BYTES, slot_create, _I32 _I32 _BOOL);
 DEFINE_PRIM(_VOID, slot_set, _BYTES _I32 _DYN);
 DEFINE_PRIM(_VOID, slot_release, _BYTES);
+DEFINE_PRIM(_I32, slots_alive, _NO_ARG);
