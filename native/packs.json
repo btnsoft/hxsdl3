@@ -1,5 +1,5 @@
 {
-	"release": "v0.1.0",
+	"release": "v0.1.1",
 	"packs": {
 		"macos": {
 			"file": "hxsdl3-macos.zip",
@@ -18,14 +18,14 @@
 		},
 		"windows-x64": {
 			"file": "hxsdl3-windows-x64.zip",
-			"size": 17194237,
-			"sha256": "27f39532a3b3e23bec3b0fb6b78e6dc0a717b6fc4e094230ca611598ea7c691c"
+			"size": 17194238,
+			"sha256": "3b7c1ce063945523426d653c20e558c9413a9a4d0d433310d392a4579e01c85c"
 		},
 		"windows-arm64": {
 			"file": "hxsdl3-windows-arm64.zip",
-			"size": 19084560,
-			"sha256": "b14944255fb1c76cb442bab8169cb5d0cb5fca84ac99707bd483ae68795b7a1a"
+			"size": 19084561,
+			"sha256": "cf019e887236616d40e51c4a25e4d011c31b75befe18309e49ced389e0d8f6ae"
 		}
 	},
-	"run": 52999299973
+	"run": 53010906914
 }

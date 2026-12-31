@@ -62,7 +62,7 @@ python3 examples/run.py demo/showcase
 | macOS, Apple silicon | yes | yes |
 | Linux x64 | yes | yes |
 | Linux arm64 | | yes |
-| Windows arm64 | | built, not run yet |
+| Windows arm64 | | yes |
 
 HashLink 1.12 or newer, Haxe 4.3. [`docs/testing.md`](docs/testing.md) tells what was tested where.
 

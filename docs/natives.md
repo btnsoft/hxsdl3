@@ -27,8 +27,7 @@ Microsoft's shader compiler, so leave it out when you compile your shaders befor
 `.dylib` files, which find each other next to a program, and are signed again (ad hoc, as the originals).
 
 - The `.hdll` files are built with HashLink 1.16. The ones for `linux-arm64` were never run: HashLink has no release for it.
-- `windows-arm64` was built but never run. HashLink on such a computer is an x64 program, so name `windows-x64` for it,
-  in `install` and with `--platform` in `copy`.
+- On Windows arm64 HashLink is an x64 program, so name `windows-x64` for it, in `install` and with `--platform` in `copy`.
 - On Linux SDL finds X11, Wayland, PipeWire, PulseAudio, ALSA and so on at run time and needs none of them.
 - Optional formats are separate libraries, and SDL_image and SDL_mixer work without them: AVIF, WebP and TIFF for
   images, Opus, WavPack, tracker and game music for audio. The official files for macOS

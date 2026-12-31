@@ -14,7 +14,7 @@ tray, which otherwise belong to you. `tests/packs.py` tries `install` and `copy`
 | Windows x64 | 1.12 to 1.16 and nightly | yes | Direct3D 12 and Vulkan, on an Intel GPU |
 | Linux x64 | 1.16 | yes | Vulkan in software, in a container with Xvfb |
 | Linux arm64 | not tested | yes | not tested, only to a texture with Vulkan in software |
-| Windows arm64 | no `.hdll` files | not run | not tested |
+| Windows arm64 | no `.hdll` files | yes | not tested |
 
 The showcase was also used by hand on macOS (both targets) and Windows (HashLink), on Windows with sound, camera, dialogs
 and full screen.
