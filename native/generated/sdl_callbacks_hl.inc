@@ -141,14 +141,6 @@ static bool SDLCALL hxsdl_cb_AddEventWatch_filter(void *userdata, SDL_Event *eve
 	HXSDL_LEAVE(result == 0)
 	return (bool)result;
 }
-static bool SDLCALL hxsdl_cb_RemoveEventWatch_filter(void *userdata, SDL_Event *event) {
-	volatile bool result = 0;
-	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
-	if (c->hasValue) result = ((bool (*)(void *, void *))c->fun)(c->value, (void *)event);
-	else result = ((bool (*)(void *))c->fun)((void *)event);
-	HXSDL_LEAVE(result == 0)
-	return (bool)result;
-}
 static bool SDLCALL hxsdl_cb_FilterEvents_filter(void *userdata, SDL_Event *event) {
 	volatile bool result = 0;
 	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
@@ -166,12 +158,6 @@ static SDL_EnumerationResult SDLCALL hxsdl_cb_EnumerateDirectory_callback(void *
 	return (SDL_EnumerationResult)result;
 }
 static void SDLCALL hxsdl_cb_AddHintCallback_callback(void *userdata, const char *name, const char *oldValue, const char *newValue) {
-	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
-	if (c->hasValue) ((void (*)(void *, void *, void *, void *))c->fun)(c->value, (void *)name, (void *)oldValue, (void *)newValue);
-	else ((void (*)(void *, void *, void *))c->fun)((void *)name, (void *)oldValue, (void *)newValue);
-	HXSDL_LEAVE(0)
-}
-static void SDLCALL hxsdl_cb_RemoveHintCallback_callback(void *userdata, const char *name, const char *oldValue, const char *newValue) {
 	HXSDL_ENTER((hxsdl_slot *)userdata, 0)
 	if (c->hasValue) ((void (*)(void *, void *, void *, void *))c->fun)(c->value, (void *)name, (void *)oldValue, (void *)newValue);
 	else ((void (*)(void *, void *, void *))c->fun)((void *)name, (void *)oldValue, (void *)newValue);

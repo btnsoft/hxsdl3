@@ -700,7 +700,7 @@ HXSDL_API bool HXSDL_NAME(PushEvent)(void * event) { HXSDL_BLOCKING_BEGIN bool r
 HXSDL_API void HXSDL_NAME(SetEventFilter)(void * slot) { HXSDL_BLOCKING_BEGIN SDL_SetEventFilter(hxsdl_has(slot, 0) ? hxsdl_cb_SetEventFilter_filter : NULL, slot); HXSDL_BLOCKING_END }
 HXSDL_API bool HXSDL_NAME(GetEventFilter)(void * filter, void * userdata) { HXSDL_BLOCKING_BEGIN bool result_ = (bool)SDL_GetEventFilter((SDL_EventFilter *)filter, (void **)userdata); HXSDL_BLOCKING_END return result_; }
 HXSDL_API bool HXSDL_NAME(AddEventWatch)(void * slot) { HXSDL_BLOCKING_BEGIN bool result_ = (bool)SDL_AddEventWatch(hxsdl_has(slot, 0) ? hxsdl_cb_AddEventWatch_filter : NULL, slot); HXSDL_BLOCKING_END return result_; }
-HXSDL_API void HXSDL_NAME(RemoveEventWatch)(void * slot) { HXSDL_BLOCKING_BEGIN SDL_RemoveEventWatch(hxsdl_has(slot, 0) ? hxsdl_cb_RemoveEventWatch_filter : NULL, slot); HXSDL_BLOCKING_END }
+HXSDL_API void HXSDL_NAME(RemoveEventWatch)(void * slot) { HXSDL_BLOCKING_BEGIN SDL_RemoveEventWatch(hxsdl_has(slot, 0) ? hxsdl_cb_AddEventWatch_filter : NULL, slot); HXSDL_BLOCKING_END }
 HXSDL_API void HXSDL_NAME(FilterEvents)(void * slot) { HXSDL_BLOCKING_BEGIN SDL_FilterEvents(hxsdl_has(slot, 0) ? hxsdl_cb_FilterEvents_filter : NULL, slot); HXSDL_BLOCKING_END }
 HXSDL_API void HXSDL_NAME(SetEventEnabled)(int type, bool enabled) { HXSDL_BLOCKING_BEGIN SDL_SetEventEnabled((Uint32)type, (bool)enabled); HXSDL_BLOCKING_END }
 HXSDL_API bool HXSDL_NAME(EventEnabled)(int type) { HXSDL_BLOCKING_BEGIN bool result_ = (bool)SDL_EventEnabled((Uint32)type); HXSDL_BLOCKING_END return result_; }
@@ -874,7 +874,7 @@ HXSDL_API void HXSDL_NAME(ResetHints)(void) { HXSDL_BLOCKING_BEGIN SDL_ResetHint
 HXSDL_API void * HXSDL_NAME(GetHint)(void * name) { HXSDL_BLOCKING_BEGIN void * result_ = (void *)SDL_GetHint((const char *)name); HXSDL_BLOCKING_END return result_; }
 HXSDL_API bool HXSDL_NAME(GetHintBoolean)(void * name, bool default_value) { HXSDL_BLOCKING_BEGIN bool result_ = (bool)SDL_GetHintBoolean((const char *)name, (bool)default_value); HXSDL_BLOCKING_END return result_; }
 HXSDL_API bool HXSDL_NAME(AddHintCallback)(void * name, void * slot) { HXSDL_BLOCKING_BEGIN bool result_ = (bool)SDL_AddHintCallback((const char *)name, hxsdl_has(slot, 0) ? hxsdl_cb_AddHintCallback_callback : NULL, slot); HXSDL_BLOCKING_END return result_; }
-HXSDL_API void HXSDL_NAME(RemoveHintCallback)(void * name, void * slot) { HXSDL_BLOCKING_BEGIN SDL_RemoveHintCallback((const char *)name, hxsdl_has(slot, 0) ? hxsdl_cb_RemoveHintCallback_callback : NULL, slot); HXSDL_BLOCKING_END }
+HXSDL_API void HXSDL_NAME(RemoveHintCallback)(void * name, void * slot) { HXSDL_BLOCKING_BEGIN SDL_RemoveHintCallback((const char *)name, hxsdl_has(slot, 0) ? hxsdl_cb_AddHintCallback_callback : NULL, slot); HXSDL_BLOCKING_END }
 HXSDL_API bool HXSDL_NAME(Init)(int flags) { HXSDL_BLOCKING_BEGIN SDL_SetMainReady(); return (bool)SDL_Init((SDL_InitFlags)flags); HXSDL_BLOCKING_END }
 HXSDL_API bool HXSDL_NAME(InitSubSystem)(int flags) { HXSDL_BLOCKING_BEGIN SDL_SetMainReady(); return (bool)SDL_InitSubSystem((SDL_InitFlags)flags); HXSDL_BLOCKING_END }
 HXSDL_API void HXSDL_NAME(QuitSubSystem)(int flags) { HXSDL_BLOCKING_BEGIN SDL_QuitSubSystem((SDL_InitFlags)flags); HXSDL_BLOCKING_END }

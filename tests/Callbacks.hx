@@ -19,8 +19,10 @@ class Callbacks {
 		log();
 		mainThread();
 		app();
-		released();
+		// in this order: each would hide the slowness that the ones before look for
 		manyInARow();
+		removed();
+		released();
 		text();
 		platform();
 	}
@@ -342,6 +344,34 @@ class Callbacks {
 		check("callbacks stay fast", calls == 72000 && last < first * 8 + 0.02);
 		if (last >= first * 8 + 0.02) Sys.println('  2000 callbacks took ${Math.round(first * 1e6)} us, later ${Math.round(last * 1e6)} us');
 		SDL.DestroyProperties(props);
+	}
+
+	/** SDL itself must forget a removed callback: with each one that it still calls, a call takes longer. **/
+	static function removed() {
+		final event = new Event();
+		event.type = EventType.USER;
+		function best(call:() -> Void):Float {
+			var least = 1e9;
+			for (_ in 0...20) {
+				final start = haxe.Timer.stamp();
+				call();
+				least = Math.min(least, haxe.Timer.stamp() - start);
+			}
+			return least;
+		}
+		final push = () -> { SDL.PushEvent(event); SDL.FlushEvent(EventType.USER); };
+		var value = 0;
+		final change = () -> { SDL.SetHint("HXSDL3_REMOVED", '${value++}'); };
+		final before = best(push), beforeHint = best(change);
+		for (_ in 0...5000) {
+			final watch = e -> true, changed = (_, _, _) -> {};
+			SDL.AddEventWatch(watch);
+			SDL.RemoveEventWatch(watch);
+			SDL.AddHintCallback("HXSDL3_REMOVED", changed);
+			SDL.RemoveHintCallback("HXSDL3_REMOVED", changed);
+		}
+		check("removed event watches", best(push) < before * 8 + 0.00002);
+		check("removed hint callbacks", best(change) < beforeHint * 8 + 0.00002);
 	}
 
 	/** Slots must not keep closures alive after their last use. **/

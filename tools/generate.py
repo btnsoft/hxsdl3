@@ -697,11 +697,16 @@ class Generator:
                     if not CALLBACKS.get(name):
                         raise SystemExit(f"{name} takes a callback: say in CALLBACKS how long it lives")
                     haxe_type, wrap = self.callback(lib, f"{fn}_{p.name}", slots, signature, api.condition.get(name))
+                    c_callback = f"hxsdl_cb_{fn}_{p.name}"
+                    if policy[0] == "unwatch":
+                        # SDL looks for the function that was added, so a function of its own would never be found.
+                        out.callbacks_hl.pop(), out.callbacks_cpp.pop()
+                        c_callback = f"hxsdl_cb_{short(policy[1])}_{p.name}"
                     final = (name, p.name) in FINAL_CALLBACKS
                     shown.append((f"?{safe}" if name == "SDL_OpenAudioDeviceStream" else safe, f"Null<{haxe_type}>"))
                     wraps.append((safe, wrap, final))
                     present = "slot" if final else f"hxsdl_has(slot, {slots})"
-                    c_args.append(f"{present} ? hxsdl_cb_{fn}_{p.name} : NULL")
+                    c_args.append(f"{present} ? {c_callback} : NULL")
                     slots += 1
                     continue
                 if clean(p.type) == "void*" and (slots or interface) and p.name in USERDATA | {"callback_data"}:
