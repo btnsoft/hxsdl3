@@ -1,0 +1,6 @@
+file(STRINGS "${CMAKE_CURRENT_LIST_DIR}/../../native/include/SDL3/SDL_version.h" _lines REGEX "^#define SDL_(MAJOR|MINOR|MICRO)_VERSION")
+string(REGEX REPLACE "[^0-9;]" "" _numbers "${_lines}")
+string(REPLACE ";" "." PACKAGE_VERSION "${_numbers}")
+if(NOT PACKAGE_FIND_VERSION VERSION_GREATER PACKAGE_VERSION)
+	set(PACKAGE_VERSION_COMPATIBLE TRUE)
+endif()
