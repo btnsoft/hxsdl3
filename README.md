@@ -1,6 +1,6 @@
 # hxsdl3
 
-SDL3 for Haxe, on HashLink and hxcpp. The same Haxe code runs on both.
+SDL3 for Haxe, on HashLink and C++. The same Haxe code runs on both.
 
 ![The showcase](docs/showcase.webp)
 
@@ -56,7 +56,7 @@ python3 examples/run.py demo/showcase
 
 ## Platforms
 
-| | HashLink | hxcpp |
+| | HashLink | C++ |
 |---|---|---|
 | Windows x64 | yes | yes |
 | macOS, Apple silicon | yes | yes |
@@ -73,8 +73,9 @@ haxelib dev hxsdl3 path/to/hxsdl3
 haxelib run hxsdl3 install         # downloads the SDL libraries for this computer
 ```
 
-- **hxcpp:** nothing else. The glue is compiled with your program and the libraries are copied next to it. Use
-  hxcpp 4.3.184 or newer on Apple silicon. OpenFL's libhxcpp works too.
+- **C++:** we use and recommend [libhxcpp](https://github.com/openfl/libhxcpp), which continues hxcpp:
+  `haxelib install libhxcpp`, then `haxelib run libhxcpp setup`. The glue is compiled with your program and the SDL
+  libraries are copied next to it. hxcpp works too, on Apple silicon from 4.3.184 on.
 - **HashLink:** `haxelib run hxsdl3 copy <folder>` puts the `.hdll` files and the SDL libraries next to your `.hl` file.
 
 `install` needs the first release, which is not out yet. Until then, [`docs/natives.md`](docs/natives.md) tells how to
@@ -90,7 +91,7 @@ build the libraries.
 
 ## Patches
 
-No source file of SDL, its libraries, HashLink or hxcpp is changed. What differs from the originals:
+No source file of SDL, its libraries, HashLink, libhxcpp or hxcpp is changed. What differs from the originals:
 
 - **macOS:** the official frameworks are turned into plain `.dylib` files and signed again.
 - **Linux:** the SDL libraries are built here, because there are no official ones. The name inside `libdxil.so` is corrected.

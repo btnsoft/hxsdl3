@@ -18,6 +18,8 @@ permissions:
 env:
   HAXE: 4.3.7
   HASHLINK_URL: https://github.com/HaxeFoundation/hashlink/releases/download/1.16/hashlink-1.16.0
+  LIBHXCPP_URL: https://github.com/openfl/libhxcpp/releases/download/v6.2.2/libhxcpp-6.2.2.zip
+  LIBHXCPP_SHA256: 20692bcefcc2f044eeac05e50d122aa8d232f677ea985eb8d533555a61de5bbd
   HXCPP_URL: https://github.com/HaxeFoundation/hxcpp/releases/download/v4.3.184/hxcpp-4.3.184.zip
   HXCPP_SHA256: 2b3c53ffbebae544a83bf3dec3f74a77157305fcb95cc099d902925ad75f409d
   SDL_AUDIO_DRIVER: dummy
@@ -67,9 +69,9 @@ jobs:
           haxe-version: ${{ env.HAXE }}
       - name: Test
         run: |
-          curl -sfL -o hxcpp.zip "$HXCPP_URL"
-          echo "$HXCPP_SHA256  hxcpp.zip" | shasum -a 256 -c -
-          haxelib newrepo && haxelib install hxcpp.zip --quiet && haxelib dev hxsdl3 .
+          curl -sfL -o libhxcpp.zip "$LIBHXCPP_URL"
+          echo "$LIBHXCPP_SHA256  libhxcpp.zip" | shasum -a 256 -c -
+          haxelib newrepo && haxelib install libhxcpp.zip --quiet && haxelib run libhxcpp setup && haxelib dev hxsdl3 .
           python3 tests/run.py
       - run: python3 tests/examples/check.py
         env:
@@ -118,9 +120,9 @@ jobs:
         if: matrix.arch == 'x64'
         shell: bash
         run: |
-          curl -sfL -o hxcpp.zip "$HXCPP_URL"
-          echo "$HXCPP_SHA256  hxcpp.zip" | sha256sum -c -
-          haxelib newrepo && haxelib install hxcpp.zip --quiet && haxelib dev hxsdl3 .
+          curl -sfL -o libhxcpp.zip "$LIBHXCPP_URL"
+          echo "$LIBHXCPP_SHA256  libhxcpp.zip" | sha256sum -c -
+          haxelib newrepo && haxelib install libhxcpp.zip --quiet && haxelib run libhxcpp setup && haxelib dev hxsdl3 .
           python tests/run.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -170,9 +172,9 @@ jobs:
           curl -sfL -o hl.tar.gz "$HASHLINK_URL-linux-amd64.tar.gz"
           echo "f393286212fa58cd8466f25cc111dd9c3f2de288a5ad6c9eac3b15ec6b91d5ea  hl.tar.gz" | sha256sum -c -
           mkdir hashlink && tar xzf hl.tar.gz -C hashlink --strip-components 1
-          curl -sfL -o hxcpp.zip "$HXCPP_URL"
-          echo "$HXCPP_SHA256  hxcpp.zip" | sha256sum -c -
-          haxelib newrepo && haxelib install hxcpp.zip --quiet && haxelib dev hxsdl3 .
+          curl -sfL -o libhxcpp.zip "$LIBHXCPP_URL"
+          echo "$LIBHXCPP_SHA256  libhxcpp.zip" | sha256sum -c -
+          haxelib newrepo && haxelib install libhxcpp.zip --quiet && haxelib run libhxcpp setup && haxelib dev hxsdl3 .
           echo "HASHLINK=$PWD/hashlink" >> "$GITHUB_ENV"
           sudo apt-get update && sudo apt-get install -y $LINUX_DISPLAY
           HASHLINK="$PWD/hashlink" xvfb-run -a python3 tests/run.py
@@ -181,8 +183,15 @@ jobs:
         env:
           HXCPP_CACHE_MB: 0 # parallel builds would delete each other's cache folders
         run: xvfb-run -a python3 tests/examples/check.py
+      - name: Test with hxcpp
+        if: matrix.arch == 'x64'
+        run: |
+          curl -sfL -o hxcpp.zip "$HXCPP_URL"
+          echo "$HXCPP_SHA256  hxcpp.zip" | sha256sum -c -
+          haxelib run libhxcpp off && haxelib install hxcpp.zip --quiet
+          xvfb-run -a python3 tests/run.py cpp
 
-  # hxcpp only: HashLink 1.16 has no release for Linux on arm64
+  # C++ only: HashLink 1.16 has no release for Linux on arm64
   linux-arm64-test:
     if: github.ref_type != 'tag'
     needs: linux
@@ -197,9 +206,9 @@ jobs:
         run: |
           mkdir -p native/lib/linux-arm64 && unzip -q build/packs/hxsdl3-linux-arm64.zip -d native/lib/linux-arm64
           sudo apt-get update && sudo apt-get install -y haxe g++ $LINUX_DISPLAY
-          curl -sfL -o hxcpp.zip "$HXCPP_URL"
-          echo "$HXCPP_SHA256  hxcpp.zip" | sha256sum -c -
-          haxelib newrepo && haxelib install hxcpp.zip --quiet && haxelib dev hxsdl3 .
+          curl -sfL -o libhxcpp.zip "$LIBHXCPP_URL"
+          echo "$LIBHXCPP_SHA256  libhxcpp.zip" | sha256sum -c -
+          haxelib newrepo && haxelib install libhxcpp.zip --quiet && haxelib run libhxcpp setup && haxelib dev hxsdl3 .
           xvfb-run -a python3 tests/run.py cpp
 
   packs:

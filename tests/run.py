@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Runs the tests on HashLink and hxcpp at the same time, on macOS, Windows and Linux.
+"""Runs the tests on HashLink and C++ (libhxcpp or hxcpp) at the same time, on macOS, Windows and Linux.
 
     python3 tests/run.py [hl] [cpp] [--cube] [haxe arguments]
 

@@ -436,7 +436,7 @@ class Main {
 	function draw(time:Float, speed:Float) {
 		final right = hud.width - 372;
 		SDL.RenderTexture(renderer, titlePicture, null, hud.area(20, 14, titlePicture.w * 0.62, titlePicture.h * 0.62));
-		hud.text(28, 90, 'SDL3 for Haxe, on ${#if hl "HashLink" #else "hxcpp" #end} and ${SDL.GetPlatform()}, ${Math.round(speed)} frames per second', PALE, Hud.NORMAL);
+		hud.text(28, 90, 'SDL3 for Haxe, on ${#if hl "HashLink" #else "C++" #end} and ${SDL.GetPlatform()}, ${Math.round(speed)} frames per second', PALE, Hud.NORMAL);
 
 		drawChecks(right);
 		drawCamera();

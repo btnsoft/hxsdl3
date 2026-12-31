@@ -3,7 +3,7 @@
 ```sh
 python3 examples/run.py                          # list them
 python3 examples/run.py renderer/geometry        # HashLink
-python3 examples/run.py renderer/geometry cpp    # hxcpp
+python3 examples/run.py renderer/geometry cpp    # C++
 python3 examples/run.py demo/infinite-monkeys hl --monkeys 500
 ```
 

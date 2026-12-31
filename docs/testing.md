@@ -3,7 +3,7 @@
 `tests/run.py` makes 182 checks on each target, and `tests/examples/check.py` builds and runs all 50 examples. They use a
 hidden window, a silent sound device and faked input.
 
-| | HashLink | hxcpp | Drawing to a window |
+| | HashLink | C++ | Drawing to a window |
 |---|---|---|---|
 | macOS, Apple silicon | nightly, also with `.hdll` files built for 1.16 | yes | Metal |
 | macOS, Intel | not run | not run | not tested |
@@ -15,8 +15,8 @@ hidden window, a silent sound device and faked input.
 The showcase was also used by hand on macOS (both targets) and Windows (HashLink), on Windows with sound, camera, dialogs
 and full screen.
 
-The hxcpp column is hxcpp 4.3.184. On macOS the tests also pass with OpenFL's [libhxcpp](https://github.com/openfl/libhxcpp)
-6.2.2.
+The C++ column was tested with hxcpp 4.3.184. On macOS it was tested with
+[libhxcpp](https://github.com/openfl/libhxcpp) 6.2.2 too, which the tests use from now on.
 
 A nightly build of HashLink 2.0 (458d8cc) crashed at random in the garbage collector test on Linux. The reason is not
 known yet.
