@@ -55,7 +55,7 @@ linux-*)
 		cmake --build "$work/tablegen" --target llvm-tblgen clang-tblgen
 		tablegen="-DLLVM_TABLEGEN=$work/tablegen/bin/llvm-tblgen -DCLANG_TABLEGEN=$work/tablegen/bin/clang-tblgen"
 	fi
-	shadercross -DSDLSHADERCROSS_VENDORED=ON -DCMAKE_TOOLCHAIN_FILE="$root/tools/linux/${platform#linux-}.cmake" $tablegen
+	shadercross -DSDLSHADERCROSS_VENDORED=ON -DLLVM_ENABLE_ZLIB=OFF -DCMAKE_TOOLCHAIN_FILE="$root/tools/linux/${platform#linux-}.cmake" $tablegen
 	cmake --build "$build" --target SDL3_shadercross-shared
 	for name in SDL3_shadercross spirv-cross-c-shared dxcompiler dxil; do
 		sh tools/linux/install.sh "$build" "$out" "lib$name.so"

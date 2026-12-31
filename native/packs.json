@@ -6,6 +6,11 @@
 			"size": 32508664,
 			"sha256": "eba7fc7568ed5c733fc009c1ae8ee7a90a14814b3af1ecae5487cf37ea8b120b"
 		},
+		"linux-x64": {
+			"file": "hxsdl3-linux-x64.zip",
+			"size": 20849116,
+			"sha256": "f9f7948e1cc61ecef284b2f50987d922675b7329c225909425e7b36e5d8b7a04"
+		},
 		"windows-x64": {
 			"file": "hxsdl3-windows-x64.zip",
 			"size": 17198712,

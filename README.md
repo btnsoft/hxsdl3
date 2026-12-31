@@ -95,7 +95,7 @@ SDL, HashLink and hxcpp are used as they are published. This is everything that 
 - **The SDL libraries for Linux** (`tools/linux`). Built here, because there are no official ones: without sndio, and with
   `--undefined-version`, because libtiff's symbol list does not suit the linker lld.
 - **SDL_shadercross** (`tools/shadercross.sh`). Built here, because it has no releases. On Windows it comes with Microsoft's
-  own DXC.
+  own DXC. On Linux DXC is built without zlib, and the name inside `libdxil.so` is corrected so that DXC finds it.
 - No source file of an SDL library is changed. [`docs/natives.md`](docs/natives.md#changes-to-the-libraries) has every build
   option that differs from the defaults.
 - **Functions that differ from C** (`native/hxsdl3_shims.h`):
