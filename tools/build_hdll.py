@@ -89,7 +89,7 @@ def build(source, env):
     with tempfile.TemporaryDirectory() as temp:
         if host().startswith("windows"):
             libhl = str(hashlink("libhl.lib", [".", "lib", "x64/Release", "Release"]))
-            command = ["cl", "/nologo", "/std:c11", "/utf-8", "/O2", "/MT", "/LD", *flags,
+            command = [shutil.which("cl", path=env["PATH"]), "/nologo", "/std:c11", "/utf-8", "/O2", "/MT", "/LD", *flags,
                        f"/I{NATIVE}", f"/I{NATIVE / 'include'}", f"/I{header}", str(source), str(NATIVE / "delayload.c"),
                        f"/Fo{temp}\\", f"/Fe{temp}\\{name}.hdll", "/link", f"/IMPLIB:{temp}\\{name}.lib",
                        *files, libhl, "delayimp.lib", *[f"/DELAYLOAD:{lib}.dll" for lib in libraries]]

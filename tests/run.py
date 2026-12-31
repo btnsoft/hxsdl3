@@ -127,6 +127,7 @@ def main():
     names = [a for a in args if a in kinds] or list(kinds)
     haxe_args = [a for a in args if a not in kinds and a != "--cube"]
     BUILD.mkdir(exist_ok=True)
+    sys.stdout.reconfigure(errors="replace")
     targets = [kinds[name](name, haxe_args) for name in names]
     with ThreadPoolExecutor() as pool:
         ok = all(list(pool.map(lambda t: test(t, cube), targets)))
