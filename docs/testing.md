@@ -22,11 +22,31 @@ and full screen.
 The C++ column was tested with hxcpp 4.3.184. On macOS it was tested with
 [libhxcpp](https://github.com/openfl/libhxcpp) 6.2.2 too, which the tests use from now on.
 
-A nightly build of HashLink 2.0 (458d8cc) crashed at random in the garbage collector test on Linux. The reason is not
-known yet.
-
 Without a desktop, in an SSH session for example, set `SDL_GPU_DRIVER=vulkan` on Windows, because Direct3D 12 cannot draw to
 a window there. On Linux use `xvfb-run -a`.
+
+## An hour of everything
+
+Calls, structs, strings, events, GPU copies, drawing, threads, timers and audio callbacks, again and again, with every
+result checked. On an M4, stopped after 54 minutes:
+
+| | Wrong results | Speed | Memory |
+|---|---|---|---|
+| C++ | none in 704,000 rounds | the same at the end | 142 to 144 MB |
+| HashLink 1.16, x64 with Rosetta | none in 215,000 rounds | the same at the end | 121 to 142 MB |
+
+HashLink keeps at least 16 bytes each time a thread is registered, which happens for every callback on another thread.
+It does so without hxsdl3 too.
+
+## HashLink 2.0
+
+Development builds of HashLink 2.0 (458d8cc, e24dc8f and cfe0800) damage memory or crash when a second thread allocates
+while the main thread works. We saw it on Apple silicon within seconds, also when the thread was HashLink's own and not
+one of SDL's. The reason is not known. `HL_GC_CONCURRENT=0` and `HL_GC_THREADS=1` do not help. 458d8cc also crashed
+at random in our garbage collector test on Linux.
+
+HashLink 1.16 and C++ did not show it. Without callbacks from other threads, HashLink 2.0 ran for 20 minutes without
+a wrong result.
 
 ## Bugs in the libraries
 

@@ -66,6 +66,10 @@ python3 examples/run.py demo/showcase
 
 HashLink 1.12 or newer, Haxe 4.3. [`docs/testing.md`](docs/testing.md) tells what was tested where.
 
+**HashLink on Apple silicon:** it needs a development build of HashLink 2.0, and those can damage memory when a second
+thread allocates. If you use timers, audio callbacks or threads there, build for C++, or run the x64 version of
+HashLink 1.16 with Rosetta. The details are in [`docs/testing.md`](docs/testing.md#hashlink-20).
+
 ## Setup
 
 ```sh
