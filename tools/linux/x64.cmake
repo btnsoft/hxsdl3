@@ -1,6 +1,5 @@
 # CMake toolchain: clang and lld with the x86_64 sysroot of the Dockerfile next to this file
-set(CMAKE_SYSTEM_NAME Linux)
-set(CMAKE_SYSTEM_PROCESSOR x86_64)
+# (no CMAKE_SYSTEM_NAME: this is not a cross build, and DXC would build its tools twice)
 set(CMAKE_SYSROOT /sysroot/x64)
 set(CMAKE_C_COMPILER clang)
 set(CMAKE_CXX_COMPILER clang++)
