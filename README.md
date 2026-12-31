@@ -46,7 +46,8 @@ Early. Everything is generated from the SDL headers: 1500 functions, 140 structs
 |---|---|---|
 | macOS (Apple silicon) | tested | tested |
 | Windows, Linux | not tested yet | not tested yet |
-| Android | no | tested on one arm64 tablet with Android 16 |
+| Android (arm64, armv7) | no | tested on one tablet with Android 16 |
+| Android (x86, x86_64), iOS, tvOS | no | not tested |
 
 [`docs/coverage.md`](docs/coverage.md) lists everything that is not bound, with the reason.
 
